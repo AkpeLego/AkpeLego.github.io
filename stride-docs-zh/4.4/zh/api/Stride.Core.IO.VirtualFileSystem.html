@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 VirtualFileSystem | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 VirtualFileSystem | Stride API " name="title"/>
+<meta content="Virtual abstraction over a file system. It handles access to files, http, packages, path rewrite, etc..." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_IO_VirtualFileSystem.md&amp;value=---%0Auid%3A%20Stride.Core.IO.VirtualFileSystem%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.IO.VirtualFileSystem">
+<h1 class="text-break" data-uid="Stride.Core.IO.VirtualFileSystem" id="Stride_Core_IO_VirtualFileSystem">
+类   VirtualFileSystem  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L12" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.IO.html">IO</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.IO.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>虚拟抽象于文件系统。 它处理对文件，http,软件包，路径重写等的访问。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static class VirtualFileSystem</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">VirtualFileSystem</span></div>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.AllDirectorySeparatorChars" id="Stride_Core_IO_VirtualFileSystem_AllDirectorySeparatorChars">
+  AllDirectorySeparatorChars
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L16" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly char[] AllDirectorySeparatorChars</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>[]</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.AltDirectorySeparatorChar" id="Stride_Core_IO_VirtualFileSystem_AltDirectorySeparatorChar">
+  AltDirectorySeparatorChar
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L15" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly char AltDirectorySeparatorChar</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.ApplicationBinary" id="Stride_Core_IO_VirtualFileSystem_ApplicationBinary">
+  ApplicationBinary
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L68" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>应用程序二进制文件夹。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly IVirtualFileProvider ApplicationBinary</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.IO.IVirtualFileProvider.html">IVirtualFileProvider</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.ApplicationCache" id="Stride_Core_IO_VirtualFileSystem_ApplicationCache">
+  ApplicationCache
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L48" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>应用程序缓存文件夹。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly IVirtualFileProvider ApplicationCache</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.IO.IVirtualFileProvider.html">IVirtualFileProvider</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.ApplicationData" id="Stride_Core_IO_VirtualFileSystem_ApplicationData">
+  ApplicationData
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L33" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>应用程序数据文件提供者。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly IVirtualFileProvider ApplicationData</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.IO.IVirtualFileProvider.html">IVirtualFileProvider</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.ApplicationDatabase" id="Stride_Core_IO_VirtualFileSystem_ApplicationDatabase">
+  ApplicationDatabase
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L43" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>应用程序数据库文件提供者(Index级别).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly IVirtualFileProvider ApplicationDatabase</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.IO.IVirtualFileProvider.html">IVirtualFileProvider</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.ApplicationDatabaseIndexName" id="Stride_Core_IO_VirtualFileSystem_ApplicationDatabaseIndexName">
+  ApplicationDatabaseIndexName
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L19" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly string ApplicationDatabaseIndexName</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.ApplicationDatabaseIndexPath" id="Stride_Core_IO_VirtualFileSystem_ApplicationDatabaseIndexPath">
+  ApplicationDatabaseIndexPath
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L20" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly string ApplicationDatabaseIndexPath</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.ApplicationDatabasePath" id="Stride_Core_IO_VirtualFileSystem_ApplicationDatabasePath">
+  ApplicationDatabasePath
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L17" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly string ApplicationDatabasePath</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.ApplicationLocal" id="Stride_Core_IO_VirtualFileSystem_ApplicationLocal">
+  ApplicationLocal
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L58" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>应用程序用户本地文件夹。 包含在备份中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly IVirtualFileProvider ApplicationLocal</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.IO.IVirtualFileProvider.html">IVirtualFileProvider</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.ApplicationObjectDatabase" id="Stride_Core_IO_VirtualFileSystem_ApplicationObjectDatabase">
+  ApplicationObjectDatabase
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L38" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>应用程序数据库文件提供者(ObjectId级别).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static IVirtualFileProvider ApplicationObjectDatabase</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.IO.IVirtualFileProvider.html">IVirtualFileProvider</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.ApplicationRoaming" id="Stride_Core_IO_VirtualFileSystem_ApplicationRoaming">
+  ApplicationRoaming
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L53" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>应用程序用户漫游文件夹。 包含在备份中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly IVirtualFileProvider ApplicationRoaming</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.IO.IVirtualFileProvider.html">IVirtualFileProvider</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.ApplicationTemporary" id="Stride_Core_IO_VirtualFileSystem_ApplicationTemporary">
+  ApplicationTemporary
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L63" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>应用程序临时数据提供者。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly IVirtualFileProvider ApplicationTemporary</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.IO.IVirtualFileProvider.html">IVirtualFileProvider</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.DirectorySeparatorChar" id="Stride_Core_IO_VirtualFileSystem_DirectorySeparatorChar">
+  DirectorySeparatorChar
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L14" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly char DirectorySeparatorChar</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.Drive" id="Stride_Core_IO_VirtualFileSystem_Drive">
+  Drive
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L73" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>整个主机文件系统。 这只应在工具中使用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly DriveFileProvider Drive</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.IO.DriveFileProvider.html">DriveFileProvider</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.LocalDatabasePath" id="Stride_Core_IO_VirtualFileSystem_LocalDatabasePath">
+  LocalDatabasePath
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L18" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly string LocalDatabasePath</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.Providers*" id="Stride_Core_IO_VirtualFileSystem_Providers_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.Providers" id="Stride_Core_IO_VirtualFileSystem_Providers">
+  Providers
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L103" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取注册提供者。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static IEnumerable&lt;IVirtualFileProvider&gt; Providers { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Stride.Core.IO.IVirtualFileProvider.html">IVirtualFileProvider</a>&gt;</dt>
+<dd><p>供养者。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.BuildPath*" id="Stride_Core_IO_VirtualFileSystem_BuildPath_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.BuildPath(System.String,System.String)" id="Stride_Core_IO_VirtualFileSystem_BuildPath_System_String_System_String_">
+  BuildPath(string, string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L353" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static string BuildPath(string path, string relativePath)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+<dt><code>relativePath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.Combine*" id="Stride_Core_IO_VirtualFileSystem_Combine_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.Combine(System.String,System.String)" id="Stride_Core_IO_VirtualFileSystem_Combine_System_String_System_String_">
+  Combine(string, string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L413" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>组合指定的路径。 模拟为<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.path.combine#system-io-path-combine(system-string-system-string)">Combine(string, string)</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static string Combine(string path1, string path2)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>路径1。</p>
+</dd>
+<dt><code>path2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>路径2。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>综合路径。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.CreateDirectory*" id="Stride_Core_IO_VirtualFileSystem_CreateDirectory_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.CreateDirectory(System.String)" id="Stride_Core_IO_VirtualFileSystem_CreateDirectory_System_String_">
+  CreateDirectory(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L241" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建所有目录，以便路径存在。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void CreateDirectory(string path)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>路径</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.CreateRelativePath*" id="Stride_Core_IO_VirtualFileSystem_CreateRelativePath_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.CreateRelativePath(System.String,System.String)" id="Stride_Core_IO_VirtualFileSystem_CreateRelativePath_System_String_System_String_">
+  CreateRelativePath(string, string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L465" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建可以访问的相对路径<code class="paramref">target</code>从<code class="paramref">sourcePath</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static string CreateRelativePath(string target, string sourcePath)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>target</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>目标</p>
+</dd>
+<dt><code>sourcePath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>源之径。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>相对之道。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.DirectoryExists*" id="Stride_Core_IO_VirtualFileSystem_DirectoryExists_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.DirectoryExists(System.String)" id="Stride_Core_IO_VirtualFileSystem_DirectoryExists_System_String_">
+  DirectoryExists(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L189" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>检查目录的存在。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool DirectoryExists(string path)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>要检查的目录路径。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果目录存在， 则不正确。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.FileDelete*" id="Stride_Core_IO_VirtualFileSystem_FileDelete_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.FileDelete(System.String)" id="Stride_Core_IO_VirtualFileSystem_FileDelete_System_String_">
+  FileDelete(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L199" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void FileDelete(string path)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.FileExists*" id="Stride_Core_IO_VirtualFileSystem_FileExists_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.FileExists(System.String)" id="Stride_Core_IO_VirtualFileSystem_FileExists_System_String_">
+  FileExists(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L174" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>检查文件的存在。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool FileExists(string path)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>要检查的文件路径。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果文件存在， 则不正确。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.FileExistsAsync*" id="Stride_Core_IO_VirtualFileSystem_FileExistsAsync_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.FileExistsAsync(System.String)" id="Stride_Core_IO_VirtualFileSystem_FileExistsAsync_System_String_">
+  FileExistsAsync(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L232" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Task&lt;bool&gt; FileExistsAsync(string path)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.FileMove*" id="Stride_Core_IO_VirtualFileSystem_FileMove_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.FileMove(System.String,System.String)" id="Stride_Core_IO_VirtualFileSystem_FileMove_System_String_System_String_">
+  FileMove(string, string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L205" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void FileMove(string sourcePath, string destinationPath)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>sourcePath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+<dt><code>destinationPath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.FileSize*" id="Stride_Core_IO_VirtualFileSystem_FileSize_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.FileSize(System.String)" id="Stride_Core_IO_VirtualFileSystem_FileSize_System_String_">
+  FileSize(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L220" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static long FileSize(string path)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.GetAbsolutePath*" id="Stride_Core_IO_VirtualFileSystem_GetAbsolutePath_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.GetAbsolutePath(System.String)" id="Stride_Core_IO_VirtualFileSystem_GetAbsolutePath_System_String_">
+  GetAbsolutePath(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L287" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得虚拟文件系统上下文中指定路径的绝对路径(系统依赖)。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static string GetAbsolutePath(string path)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>虚拟文件系统的本地路径。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>绝对路径( 系统依赖。 e:\ Path\ To\ Your\ File.x)。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.GetFileName*" id="Stride_Core_IO_VirtualFileSystem_GetFileName_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.GetFileName(System.String)" id="Stride_Core_IO_VirtualFileSystem_GetFileName_System_String_">
+  GetFileName(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L450" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取文件名称及其扩展名 (“ / path/ to/ file/ fileName.ext” - &gt; “ fileName.ext” )</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static string GetFileName(string path)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>含有文件路径和名称的路径</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>文件名称及其扩展名</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.GetLastWriteTime*" id="Stride_Core_IO_VirtualFileSystem_GetLastWriteTime_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.GetLastWriteTime(System.String)" id="Stride_Core_IO_VirtualFileSystem_GetLastWriteTime_System_String_">
+  GetLastWriteTime(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L226" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static DateTime GetLastWriteTime(string path)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.GetParentFolder*" id="Stride_Core_IO_VirtualFileSystem_GetParentFolder_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.GetParentFolder(System.String)" id="Stride_Core_IO_VirtualFileSystem_GetParentFolder_System_String_">
+  GetParentFolder(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L434" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取父文件夹。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static string GetParentFolder(string path)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>路径</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>父文件夹。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>路径</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>路径不包含 /; 路径</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.GetTempFileName*" id="Stride_Core_IO_VirtualFileSystem_GetTempFileName_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.GetTempFileName" id="Stride_Core_IO_VirtualFileSystem_GetTempFileName">
+  GetTempFileName()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L331" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个临时的零字节文件并返回其完整路径。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static string GetTempFileName()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>创建的临时文件的全部路径。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.ListFiles*" id="Stride_Core_IO_VirtualFileSystem_ListFiles_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.ListFiles(System.String,System.String,Stride.Core.IO.VirtualSearchOption)" id="Stride_Core_IO_VirtualFileSystem_ListFiles_System_String_System_String_Stride_Core_IO_VirtualSearchOption_">
+  ListFiles(string, string, VirtualSearchOption)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L320" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在指定的目录中列出匹配模式的文件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Task&lt;string[]&gt; ListFiles(string path, string searchPattern, VirtualSearchOption searchOption)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>路径</p>
+</dd>
+<dt><code>searchPattern</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>搜索图案。</p>
+</dd>
+<dt><code>searchOption</code> <a class="xref" href="Stride.Core.IO.VirtualSearchOption.html">VirtualSearchOption</a></dt>
+<dd><p>搜索选项。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]&gt;</dt>
+<dd><p>匹配模式的文件列表。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.MountFileSystem*" id="Stride_Core_IO_VirtualFileSystem_MountFileSystem_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.MountFileSystem(System.String,System.String)" id="Stride_Core_IO_VirtualFileSystem_MountFileSystem_System_String_System_String_">
+  MountFileSystem(string, string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L141" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在指定的虚拟文件挂载点上挂载指定的路径。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static IVirtualFileProvider MountFileSystem(string mountPoint, string path)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>mountPoint</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>VFS中的挂载点。</p>
+</dd>
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>目录路径。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.IO.IVirtualFileProvider.html">IVirtualFileProvider</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.OpenStream*" id="Stride_Core_IO_VirtualFileSystem_OpenStream_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.OpenStream(System.String,Stride.Core.IO.VirtualFileMode,Stride.Core.IO.VirtualFileAccess,Stride.Core.IO.VirtualFileShare)" id="Stride_Core_IO_VirtualFileSystem_OpenStream_System_String_Stride_Core_IO_VirtualFileMode_Stride_Core_IO_VirtualFileAccess_Stride_Core_IO_VirtualFileShare_">
+  OpenStream(string, VirtualFileMode, VirtualFileAccess, VirtualFileShare)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L255" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从给定路径打开溪流。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Stream OpenStream(string path, VirtualFileMode mode, VirtualFileAccess access, VirtualFileShare share = VirtualFileShare.Read)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>路径</p>
+</dd>
+<dt><code>mode</code> <a class="xref" href="Stride.Core.IO.VirtualFileMode.html">VirtualFileMode</a></dt>
+<dd><p>流开模式(附录，打开，创建等).</p>
+</dd>
+<dt><code>access</code> <a class="xref" href="Stride.Core.IO.VirtualFileAccess.html">VirtualFileAccess</a></dt>
+<dd><p>溪流通达。</p>
+</dd>
+<dt><code>share</code> <a class="xref" href="Stride.Core.IO.VirtualFileShare.html">VirtualFileShare</a></dt>
+<dd><p>溪流共享模式。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+<dd><p>stream溪。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.OpenStream*" id="Stride_Core_IO_VirtualFileSystem_OpenStream_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.OpenStream(System.String,Stride.Core.IO.VirtualFileMode,Stride.Core.IO.VirtualFileAccess,Stride.Core.IO.VirtualFileShare,Stride.Core.IO.IVirtualFileProvider@)" id="Stride_Core_IO_VirtualFileSystem_OpenStream_System_String_Stride_Core_IO_VirtualFileMode_Stride_Core_IO_VirtualFileAccess_Stride_Core_IO_VirtualFileShare_Stride_Core_IO_IVirtualFileProvider__">
+  OpenStream(string, VirtualFileMode, VirtualFileAccess, VirtualFileShare, out IVirtualFileProvider)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L270" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从给定路径打开溪流。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Stream OpenStream(string path, VirtualFileMode mode, VirtualFileAccess access, VirtualFileShare share, out IVirtualFileProvider provider)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>路径</p>
+</dd>
+<dt><code>mode</code> <a class="xref" href="Stride.Core.IO.VirtualFileMode.html">VirtualFileMode</a></dt>
+<dd><p>流开模式(附录，打开，创建等).</p>
+</dd>
+<dt><code>access</code> <a class="xref" href="Stride.Core.IO.VirtualFileAccess.html">VirtualFileAccess</a></dt>
+<dd><p>溪流通达。</p>
+</dd>
+<dt><code>share</code> <a class="xref" href="Stride.Core.IO.VirtualFileShare.html">VirtualFileShare</a></dt>
+<dd><p>溪流共享模式。</p>
+</dd>
+<dt><code>provider</code> <a class="xref" href="Stride.Core.IO.IVirtualFileProvider.html">IVirtualFileProvider</a></dt>
+<dd><p>供养者常载溪。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+<dd><p>stream溪。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.OpenStreamAsync*" id="Stride_Core_IO_VirtualFileSystem_OpenStreamAsync_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.OpenStreamAsync(System.String,Stride.Core.IO.VirtualFileMode,Stride.Core.IO.VirtualFileAccess,Stride.Core.IO.VirtualFileShare)" id="Stride_Core_IO_VirtualFileSystem_OpenStreamAsync_System_String_Stride_Core_IO_VirtualFileMode_Stride_Core_IO_VirtualFileAccess_Stride_Core_IO_VirtualFileShare_">
+  OpenStreamAsync(string, VirtualFileMode, VirtualFileAccess, VirtualFileShare)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L277" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Task&lt;Stream&gt; OpenStreamAsync(string path, VirtualFileMode mode, VirtualFileAccess access, VirtualFileShare share = VirtualFileShare.Read)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+<dt><code>mode</code> <a class="xref" href="Stride.Core.IO.VirtualFileMode.html">VirtualFileMode</a></dt>
+<dd></dd>
+<dt><code>access</code> <a class="xref" href="Stride.Core.IO.VirtualFileAccess.html">VirtualFileAccess</a></dt>
+<dd></dd>
+<dt><code>share</code> <a class="xref" href="Stride.Core.IO.VirtualFileShare.html">VirtualFileShare</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.RegisterProvider*" id="Stride_Core_IO_VirtualFileSystem_RegisterProvider_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.RegisterProvider(Stride.Core.IO.IVirtualFileProvider)" id="Stride_Core_IO_VirtualFileSystem_RegisterProvider_Stride_Core_IO_IVirtualFileProvider_">
+  RegisterProvider(IVirtualFileProvider)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L115" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在指定的挂载位置注册指定的虚拟文件提供者。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void RegisterProvider(IVirtualFileProvider provider)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>provider</code> <a class="xref" href="Stride.Core.IO.IVirtualFileProvider.html">IVirtualFileProvider</a></dt>
+<dd><p>供养者。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.RemountFileSystem*" id="Stride_Core_IO_VirtualFileSystem_RemountFileSystem_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.RemountFileSystem(System.String,System.String)" id="Stride_Core_IO_VirtualFileSystem_RemountFileSystem_System_String_System_String_">
+  RemountFileSystem(string, string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L151" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在指定的虚拟文件挂载点中挂载或重挂指定路径。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static IVirtualFileProvider RemountFileSystem(string mountPoint, string path)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>mountPoint</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>VFS中的挂载点。</p>
+</dd>
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>目录路径。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.IO.IVirtualFileProvider.html">IVirtualFileProvider</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.ResolveAbsolutePath*" id="Stride_Core_IO_VirtualFileSystem_ResolveAbsolutePath_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.ResolveAbsolutePath(System.String)" id="Stride_Core_IO_VirtualFileSystem_ResolveAbsolutePath_System_String_">
+  ResolveAbsolutePath(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L363" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以简化的.或.部分返回路径。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static string ResolveAbsolutePath(string path)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>路径</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>决断的绝对道路。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.ResolvePath*" id="Stride_Core_IO_VirtualFileSystem_ResolvePath_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.ResolvePath(System.String)" id="Stride_Core_IO_VirtualFileSystem_ResolvePath_System_String_">
+  ResolvePath(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L298" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>决断正道。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static string ResolvePath(string path)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>路径</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>决断之道。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.ResolveProvider*" id="Stride_Core_IO_VirtualFileSystem_ResolveProvider_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.ResolveProvider(System.String,System.Boolean)" id="Stride_Core_IO_VirtualFileSystem_ResolveProvider_System_String_System_Boolean_">
+  ResolveProvider(string, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L505" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定给定路径的虚拟文件提供者。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VirtualFileSystem.ResolveProviderResult ResolveProvider(string path, bool resolveTop)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>路径</p>
+</dd>
+<dt><code>resolveTop</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果设置为<code>true</code>[解顶。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.IO.VirtualFileSystem.html">VirtualFileSystem</a>.<a class="xref" href="Stride.Core.IO.VirtualFileSystem.ResolveProviderResult.html">ResolveProviderResult</a></dt>
+<dd><p>虚拟文件系统提供商和其中的本地路径。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd><p>路径无法解决给提供者。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.ResolveProviderUnsafe*" id="Stride_Core_IO_VirtualFileSystem_ResolveProviderUnsafe_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.ResolveProviderUnsafe(System.String,System.Boolean)" id="Stride_Core_IO_VirtualFileSystem_ResolveProviderUnsafe_System_String_System_Boolean_">
+  ResolveProviderUnsafe(string, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L528" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VirtualFileSystem.ResolveProviderResult ResolveProviderUnsafe(string path, bool resolveTop)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+<dt><code>resolveTop</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.IO.VirtualFileSystem.html">VirtualFileSystem</a>.<a class="xref" href="Stride.Core.IO.VirtualFileSystem.ResolveProviderResult.html">ResolveProviderResult</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.IO.VirtualFileSystem.UnregisterProvider*" id="Stride_Core_IO_VirtualFileSystem_UnregisterProvider_"></a>
+<h3 data-uid="Stride.Core.IO.VirtualFileSystem.UnregisterProvider(Stride.Core.IO.IVirtualFileProvider,System.Boolean)" id="Stride_Core_IO_VirtualFileSystem_UnregisterProvider_Stride_Core_IO_IVirtualFileProvider_System_Boolean_">
+  UnregisterProvider(IVirtualFileProvider, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L129" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>取消对指定的虚拟文件提供者的注册。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void UnregisterProvider(IVirtualFileProvider provider, bool dispose = true)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>provider</code> <a class="xref" href="Stride.Core.IO.IVirtualFileProvider.html">IVirtualFileProvider</a></dt>
+<dd><p>供养者。</p>
+</dd>
+<dt><code>dispose</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>指出如果提供者继承了可处理接口，则应予以处置。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileSystem.cs/#L12">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

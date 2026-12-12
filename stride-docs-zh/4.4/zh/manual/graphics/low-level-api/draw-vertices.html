@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>绘制顶点 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="绘制顶点 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="绘制顶点">绘制顶点</h1>
+
+<p><span class="badge text-bg-primary">高级</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>加载场景时，Stride 会通过实体系统自动处理显示场景的绘制调用。本页介绍手动绘制。</p>
+<h2 id="图元">图元</h2>
+<p>Stride 提供以下内置图元：</p>
+<ul>
+<li>平面</li>
+<li>立方体</li>
+<li>球体</li>
+<li>几何球体</li>
+<li>圆柱体</li>
+<li>圆环</li>
+<li>茶壶</li>
+</ul>
+<p>它们不会随 @'Stride.Graphics.GraphicsDevice' 自动创建，因此你需要自己实例化它们。你可以通过 @'Stride.Graphics.GeometricPrimitives.GeometricPrimitive' 类来完成。</p>
+<p><strong>代码：</strong> 创建并使用图元</p>
+<pre><code class="lang-cs">// 创建
+var myCube = GeometricPrimitive.Cube.New(GraphicsDevice);
+var myTorus = GeometricPrimitive.Torus.New(GraphicsDevice);
+ 
+// ...
+ 
+// 在屏幕上绘制一个
+myCube.Draw(CommandList, EffectInstance);
+</code></pre>
+<p>它们没有关联的效果，因此用户在绘制时必须提供 @'Stride.Rendering.EffectInstance'。关于加载效果的信息，请参见<a href="../effects-and-shaders/index.html">效果与着色器</a>。</p>
+<h2 id="自定义绘制">自定义绘制</h2>
+<p>除了内置图元之外，任何几何体都可以通过创建自定义顶点缓冲区来绘制。要创建顶点缓冲区，首先必须定义 @'Stride.Graphics.VertexDeclaration'。顶点声明描述每个顶点的元素及其布局。
+详情参见 @'Stride.Graphics.VertexElement' 参考页。</p>
+<p>接下来，可以从顶点数组创建顶点缓冲区。顶点数据类型必须与 @'Stride.Graphics.VertexDeclaration' 匹配。</p>
+<p>有了顶点缓冲区和声明，就可以创建 @'Stride.Graphics.VertexBufferBinding'。</p>
+<p><strong>代码：</strong> 创建顶点缓冲区</p>
+<pre><code class="lang-cs">// 创建带位置和纹理坐标的顶点布局
+var layout = new VertexDeclaration(VertexElement.Position&lt;Vector3&gt;(), VertexElement.TextureCoordinate&lt;Vector2&gt;()); 
+ 
+// 从顶点数组创建顶点缓冲区
+var vertices = new VertexPositionTexture[vertexCount];
+var vertexBuffer = Buffer.Vertex.New(GraphicsDevice, vertices);
+ 
+// 创建顶点缓冲区绑定
+var vertexBufferBinding = new VertexBufferBinding(vertexBuffer, layout, vertexCount);
+</code></pre>
+<p>要绘制新建的顶点缓冲区，必须把它绑定到管线。顶点布局和要绘制的 @'Stride.Graphics.PrimitiveType' 必须包含在<a href="pipeline-state.html">管线状态</a>对象中。缓冲区本身可以动态设置。</p>
+<p>之后，顶点就可以用 @'Stride.Graphics.CommandList.Draw(System.Int32,System.Int32)' 来渲染了。</p>
+<p><strong>代码：</strong> 绑定并绘制顶点缓冲区</p>
+<pre><code class="lang-cs">// 设置管线状态
+pipelineStateDescription.InputElements = vertexBufferBinding.Layout.CreateInputElements();
+pipelineStateDescription.PrimitiveType = PrimitiveType.TriangleStrip;
+ 
+// 创建并设置 PipelineState 对象
+// ...
+
+// 把顶点缓冲区绑定到管线
+commandList.SetVertexBuffers(0, vertexBuffer, 0, vertexBufferBinding.Stride);
+ 
+// 绘制顶点
+commandList.Draw(vertexCount);
+</code></pre>
+<p>也可以绘制带索引的几何体。要使用索引缓冲区，首先像顶点缓冲区那样创建它并绑定到管线。
+然后就可以用 @'Stride.Graphics.CommandList.DrawIndexed(System.Int32,System.Int32,System.Int32)' 来绘制。</p>
+<p><strong>代码：</strong> 绘制带索引的顶点</p>
+<pre><code class="lang-cs">// 创建索引缓冲区
+var indices = new short[indexCount];
+var is32Bits = false;
+var indexBuffer = Buffer.Index.New(GraphicsDevice, indices);
+ 
+// 设置 VAO
+commandList.SetIndexBuffer(indexBuffer, 0, is32Bits);
+
+// 绘制带索引的顶点
+commandList.DrawIndexed(indexBuffer.ElementCount);
+</code></pre>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

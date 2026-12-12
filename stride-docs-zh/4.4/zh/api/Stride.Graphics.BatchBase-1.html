@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 BatchBase&lt;TDrawInfo&gt; | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 BatchBase&lt;TDrawInfo&gt; | Stride API " name="title"/>
+<meta content="Base class to batch a group of draw calls into one." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Graphics_BatchBase_1.md&amp;value=---%0Auid%3A%20Stride.Graphics.BatchBase%601%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Graphics.BatchBase`1">
+<h1 class="text-break" data-uid="Stride.Graphics.BatchBase`1" id="Stride_Graphics_BatchBase_1">
+类   BatchBase&lt;TDrawInfo&gt;  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L38" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Graphics.html">Graphics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Graphics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>基础课将一组抽奖调用到一组。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract class BatchBase&lt;TDrawInfo&gt; : ComponentBase, IDisposable, IComponent, IReferencable, ICollectorHolder where TDrawInfo : struct</code></pre>
+</div>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TDrawInfo</code></dt>
+<dd><p>包含所有所需信息的结构，以绘制批次的一个要素。</p>
+</dd>
+</dl>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><span class="xref">BatchBase&lt;TDrawInfo&gt;</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+</dd>
+</dl>
+<dl class="typelist derived">
+<dt>派生</dt>
+<dd>
+<div><a class="xref" href="Stride.Graphics.Sprite3DBatch.html">Sprite3DBatch</a></div>
+<div><a class="xref" href="Stride.Graphics.SpriteBatch.html">SpriteBatch</a></div>
+<div><a class="xref" href="Stride.Graphics.UIBatch.html">UIBatch</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_OnNameChanged">ComponentBase.OnNameChanged()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_ToString">ComponentBase.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Graphics.BatchBase`1.#ctor*" id="Stride_Graphics_BatchBase_1__ctor_"></a>
+<h3 data-uid="Stride.Graphics.BatchBase`1.#ctor(Stride.Graphics.GraphicsDevice,Stride.Shaders.EffectBytecode,Stride.Shaders.EffectBytecode,Stride.Graphics.BatchBase{`0}.ResourceBufferInfo,Stride.Graphics.VertexDeclaration,System.Int32)" id="Stride_Graphics_BatchBase_1__ctor_Stride_Graphics_GraphicsDevice_Stride_Shaders_EffectBytecode_Stride_Shaders_EffectBytecode_Stride_Graphics_BatchBase__0__ResourceBufferInfo_Stride_Graphics_VertexDeclaration_System_Int32_">
+  BatchBase(GraphicsDevice, EffectBytecode, EffectBytecode, ResourceBufferInfo, VertexDeclaration, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L118" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected BatchBase(GraphicsDevice device, EffectBytecode defaultEffectBytecode, EffectBytecode defaultEffectBytecodeSRgb, BatchBase&lt;TDrawInfo&gt;.ResourceBufferInfo resourceBufferInfo, VertexDeclaration vertexDeclaration, int indexSize = 2)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd></dd>
+<dt><code>defaultEffectBytecode</code> <span class="xref">EffectBytecode</span></dt>
+<dd></dd>
+<dt><code>defaultEffectBytecodeSRgb</code> <span class="xref">EffectBytecode</span></dt>
+<dd></dd>
+<dt><code>resourceBufferInfo</code> <a class="xref" href="Stride.Graphics.BatchBase-1.html">BatchBase</a>&lt;TDrawInfo&gt;.<a class="xref" href="Stride.Graphics.BatchBase-1.ResourceBufferInfo.html">ResourceBufferInfo</a></dt>
+<dd></dd>
+<dt><code>vertexDeclaration</code> <a class="xref" href="Stride.Graphics.VertexDeclaration.html">VertexDeclaration</a></dt>
+<dd></dd>
+<dt><code>indexSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Graphics.BatchBase`1.DefaultEffect" id="Stride_Graphics_BatchBase_1_DefaultEffect">
+  DefaultEffect
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L109" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected readonly EffectInstance DefaultEffect</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.EffectInstance.html">EffectInstance</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Graphics.BatchBase`1.DefaultEffectSRgb" id="Stride_Graphics_BatchBase_1_DefaultEffectSRgb">
+  DefaultEffectSRgb
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L110" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected readonly EffectInstance DefaultEffectSRgb</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.EffectInstance.html">EffectInstance</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Graphics.BatchBase`1.ResourceContext" id="Stride_Graphics_BatchBase_1_ResourceContext">
+  ResourceContext
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L76" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected BatchBase&lt;TDrawInfo&gt;.DeviceResourceContext ResourceContext</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.BatchBase-1.html">BatchBase</a>&lt;TDrawInfo&gt;.<a class="xref" href="Stride.Graphics.BatchBase-1.DeviceResourceContext.html">DeviceResourceContext</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Graphics.BatchBase`1.ResourceContextPool" id="Stride_Graphics_BatchBase_1_ResourceContextPool">
+  ResourceContextPool
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L75" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected readonly ThreadLocal&lt;BatchBase&lt;TDrawInfo&gt;.DeviceResourceContext&gt; ResourceContextPool</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.threadlocal-1">ThreadLocal</a>&lt;<a class="xref" href="Stride.Graphics.BatchBase-1.html">BatchBase</a>&lt;TDrawInfo&gt;.<a class="xref" href="Stride.Graphics.BatchBase-1.DeviceResourceContext.html">DeviceResourceContext</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Graphics.BatchBase`1.blendState" id="Stride_Graphics_BatchBase_1_blendState">
+  blendState
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L80" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected BlendStateDescription? blendState</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.BlendStateDescription.html">BlendStateDescription</a>?</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Graphics.BatchBase`1.depthStencilState" id="Stride_Graphics_BatchBase_1_depthStencilState">
+  depthStencilState
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L83" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected DepthStencilStateDescription? depthStencilState</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.DepthStencilStateDescription.html">DepthStencilStateDescription</a>?</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Graphics.BatchBase`1.graphicsDevice" id="Stride_Graphics_BatchBase_1_graphicsDevice">
+  graphicsDevice
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L79" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected GraphicsDevice graphicsDevice</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Graphics.BatchBase`1.mutablePipeline" id="Stride_Graphics_BatchBase_1_mutablePipeline">
+  mutablePipeline
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L78" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected MutablePipelineState mutablePipeline</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.MutablePipelineState.html">MutablePipelineState</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Graphics.BatchBase`1.rasterizerState" id="Stride_Graphics_BatchBase_1_rasterizerState">
+  rasterizerState
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L81" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected RasterizerStateDescription? rasterizerState</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.RasterizerStateDescription.html">RasterizerStateDescription</a>?</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Graphics.BatchBase`1.samplerState" id="Stride_Graphics_BatchBase_1_samplerState">
+  samplerState
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L82" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected SamplerState samplerState</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.SamplerState.html">SamplerState</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Graphics.BatchBase`1.sortMode" id="Stride_Graphics_BatchBase_1_sortMode">
+  sortMode
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L85" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected SpriteSortMode sortMode</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.SpriteSortMode.html">SpriteSortMode</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Graphics.BatchBase`1.stencilReferenceValue" id="Stride_Graphics_BatchBase_1_stencilReferenceValue">
+  stencilReferenceValue
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L84" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected int stencilReferenceValue</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Graphics.BatchBase`1.BackToFrontComparer*" id="Stride_Graphics_BatchBase_1_BackToFrontComparer_"></a>
+<h3 data-uid="Stride.Graphics.BatchBase`1.BackToFrontComparer" id="Stride_Graphics_BatchBase_1_BackToFrontComparer">
+  BackToFrontComparer
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L113" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected BatchBase&lt;TDrawInfo&gt;.QueueComparer&lt;BatchBase&lt;TDrawInfo&gt;.ElementInfo&gt; BackToFrontComparer { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.BatchBase-1.html">BatchBase</a>&lt;TDrawInfo&gt;.<a class="xref" href="Stride.Graphics.BatchBase-1.QueueComparer-1.html">QueueComparer</a>&lt;<a class="xref" href="Stride.Graphics.BatchBase-1.html">BatchBase</a>&lt;TDrawInfo&gt;.<a class="xref" href="Stride.Graphics.BatchBase-1.ElementInfo.html">ElementInfo</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.BatchBase`1.Effect*" id="Stride_Graphics_BatchBase_1_Effect_"></a>
+<h3 data-uid="Stride.Graphics.BatchBase`1.Effect" id="Stride_Graphics_BatchBase_1_Effect">
+  Effect
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L107" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当前开始/结束会话使用的效果。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected EffectInstance Effect { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.EffectInstance.html">EffectInstance</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.BatchBase`1.FrontToBackComparer*" id="Stride_Graphics_BatchBase_1_FrontToBackComparer_"></a>
+<h3 data-uid="Stride.Graphics.BatchBase`1.FrontToBackComparer" id="Stride_Graphics_BatchBase_1_FrontToBackComparer">
+  FrontToBackComparer
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L114" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected BatchBase&lt;TDrawInfo&gt;.QueueComparer&lt;BatchBase&lt;TDrawInfo&gt;.ElementInfo&gt; FrontToBackComparer { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.BatchBase-1.html">BatchBase</a>&lt;TDrawInfo&gt;.<a class="xref" href="Stride.Graphics.BatchBase-1.QueueComparer-1.html">QueueComparer</a>&lt;<a class="xref" href="Stride.Graphics.BatchBase-1.html">BatchBase</a>&lt;TDrawInfo&gt;.<a class="xref" href="Stride.Graphics.BatchBase-1.ElementInfo.html">ElementInfo</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.BatchBase`1.GraphicsContext*" id="Stride_Graphics_BatchBase_1_GraphicsContext_"></a>
+<h3 data-uid="Stride.Graphics.BatchBase`1.GraphicsContext" id="Stride_Graphics_BatchBase_1_GraphicsContext">
+  GraphicsContext
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L108" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected GraphicsContext GraphicsContext { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.GraphicsContext.html">GraphicsContext</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.BatchBase`1.Parameters*" id="Stride_Graphics_BatchBase_1_Parameters_"></a>
+<h3 data-uid="Stride.Graphics.BatchBase`1.Parameters" id="Stride_Graphics_BatchBase_1_Parameters">
+  Parameters
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L163" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得SpriteBatch效应上应用的参数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ParameterCollection Parameters { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">ParameterCollection</span></dt>
+<dd><p>参数。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.BatchBase`1.TextureComparer*" id="Stride_Graphics_BatchBase_1_TextureComparer_"></a>
+<h3 data-uid="Stride.Graphics.BatchBase`1.TextureComparer" id="Stride_Graphics_BatchBase_1_TextureComparer">
+  TextureComparer
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L112" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected BatchBase&lt;TDrawInfo&gt;.TextureIdComparer TextureComparer { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.BatchBase-1.html">BatchBase</a>&lt;TDrawInfo&gt;.<a class="xref" href="Stride.Graphics.BatchBase-1.TextureIdComparer.html">TextureIdComparer</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Graphics.BatchBase`1.Begin*" id="Stride_Graphics_BatchBase_1_Begin_"></a>
+<h3 data-uid="Stride.Graphics.BatchBase`1.Begin(Stride.Graphics.GraphicsContext,Stride.Rendering.EffectInstance,Stride.Graphics.SpriteSortMode,System.Nullable{Stride.Graphics.BlendStateDescription},Stride.Graphics.SamplerState,System.Nullable{Stride.Graphics.DepthStencilStateDescription},System.Nullable{Stride.Graphics.RasterizerStateDescription},System.Int32)" id="Stride_Graphics_BatchBase_1_Begin_Stride_Graphics_GraphicsContext_Stride_Rendering_EffectInstance_Stride_Graphics_SpriteSortMode_System_Nullable_Stride_Graphics_BlendStateDescription__Stride_Graphics_SamplerState_System_Nullable_Stride_Graphics_DepthStencilStateDescription__System_Nullable_Stride_Graphics_RasterizerStateDescription__System_Int32_">
+  Begin(GraphicsContext, EffectInstance, SpriteSortMode, BlendStateDescription?, SamplerState, DepthStencilStateDescription?, RasterizerStateDescription?, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L179" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>开始使用指定的排序模式和混合状态、采样器、深度速率、光栅态对象和自定义效果进行图示批次渲染。 对任何状态对象通过无效选择默认默认状态对象(Blend State). AlphaBlend,深度StencilState.None, Rasterizer State. CullCounter Clockwise, Sampler State.LinearClamp. 互联网档案馆的存檔，存档日期2013-12-02. 传递无效效果选择默认效果遮蔽器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void Begin(GraphicsContext graphicsContext, EffectInstance effect, SpriteSortMode sessionSortMode, BlendStateDescription? sessionBlendState, SamplerState sessionSamplerState, DepthStencilStateDescription? sessionDepthStencilState, RasterizerStateDescription? sessionRasterizerState, int stencilValue)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>graphicsContext</code> <a class="xref" href="Stride.Graphics.GraphicsContext.html">GraphicsContext</a></dt>
+<dd><p>要使用的图形上下文。</p>
+</dd>
+<dt><code>effect</code> <a class="xref" href="Stride.Rendering.EffectInstance.html">EffectInstance</a></dt>
+<dd><p>用于此开始/ 结束绘图会话的效果( 无效时的默认效果)</p>
+</dd>
+<dt><code>sessionSortMode</code> <a class="xref" href="Stride.Graphics.SpriteSortMode.html">SpriteSortMode</a></dt>
+<dd><p>用于 Begin/ End 会话的 Sprite 绘图顺序。</p>
+</dd>
+<dt><code>sessionBlendState</code> <a class="xref" href="Stride.Graphics.BlendStateDescription.html">BlendStateDescription</a>?</dt>
+<dd><p>用于开始/ 结束会话的混合状态</p>
+</dd>
+<dt><code>sessionSamplerState</code> <a class="xref" href="Stride.Graphics.SamplerState.html">SamplerState</a></dt>
+<dd><p>开始/结束会议所用的纹理取样</p>
+</dd>
+<dt><code>sessionDepthStencilState</code> <a class="xref" href="Stride.Graphics.DepthStencilStateDescription.html">DepthStencilStateDescription</a>?</dt>
+<dd><p>用于开始/结束会话的深度和定时状态</p>
+</dd>
+<dt><code>sessionRasterizerState</code> <a class="xref" href="Stride.Graphics.RasterizerStateDescription.html">RasterizerStateDescription</a>?</dt>
+<dd><p>开始/结束会话所用的稀释状态</p>
+</dd>
+<dt><code>stencilValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>用于Begin/End届会参考的速率缓冲值</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd><p>一次只有一个SpriteBatch可以使用SpriteSortMode. 即刻</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.BatchBase`1.CheckBeginHasBeenCalled*" id="Stride_Graphics_BatchBase_1_CheckBeginHasBeenCalled_"></a>
+<h3 data-uid="Stride.Graphics.BatchBase`1.CheckBeginHasBeenCalled(System.String)" id="Stride_Graphics_BatchBase_1_CheckBeginHasBeenCalled_System_String_">
+  CheckBeginHasBeenCalled(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L267" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void CheckBeginHasBeenCalled(string functionName)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>functionName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.BatchBase`1.CheckEndHasBeenCalled*" id="Stride_Graphics_BatchBase_1_CheckEndHasBeenCalled_"></a>
+<h3 data-uid="Stride.Graphics.BatchBase`1.CheckEndHasBeenCalled(System.String)" id="Stride_Graphics_BatchBase_1_CheckEndHasBeenCalled_System_String_">
+  CheckEndHasBeenCalled(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L275" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void CheckEndHasBeenCalled(string functionName)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>functionName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.BatchBase`1.Destroy*" id="Stride_Graphics_BatchBase_1_Destroy_"></a>
+<h3 data-uid="Stride.Graphics.BatchBase`1.Destroy" id="Stride_Graphics_BatchBase_1_Destroy">
+  Destroy()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L154" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>处置对象的资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void Destroy()</code></pre>
+</div>
+<h4 class="section" id="Stride_Graphics_BatchBase_1_Destroy_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>覆盖到一个衍生类别中，以实施它特有的处置逻辑。</p>
+<p>此方法在每次呼叫时自动调用<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">Dispose()</a>(或改为)<a class="xref" href="Stride.Core.IReferencable.html#Stride_Core_IReferencable_Release">Release()</a>)将内部引用数降低到零，这意味着没有其它对象(希望)持有这个引用，其资源可以安全释放。</p>
+</div>
+<a data-uid="Stride.Graphics.BatchBase`1.Draw*" id="Stride_Graphics_BatchBase_1_Draw_"></a>
+<h3 data-uid="Stride.Graphics.BatchBase`1.Draw(Stride.Graphics.Texture,Stride.Graphics.BatchBase{`0}.ElementInfo@)" id="Stride_Graphics_BatchBase_1_Draw_Stride_Graphics_Texture_Stride_Graphics_BatchBase__0__ElementInfo__">
+  Draw(Texture, in ElementInfo)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L500" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void Draw(Texture texture, in BatchBase&lt;TDrawInfo&gt;.ElementInfo elementInfo)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>texture</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd></dd>
+<dt><code>elementInfo</code> <a class="xref" href="Stride.Graphics.BatchBase-1.html">BatchBase</a>&lt;TDrawInfo&gt;.<a class="xref" href="Stride.Graphics.BatchBase-1.ElementInfo.html">ElementInfo</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.BatchBase`1.End*" id="Stride_Graphics_BatchBase_1_End_"></a>
+<h3 data-uid="Stride.Graphics.BatchBase`1.End" id="Stride_Graphics_BatchBase_1_End">
+  End()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L286" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>Flushes 的图案批次，并恢复设备状态到Begin被调用之前的状态。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void End()</code></pre>
+</div>
+<a data-uid="Stride.Graphics.BatchBase`1.PrepareForRendering*" id="Stride_Graphics_BatchBase_1_PrepareForRendering_"></a>
+<h3 data-uid="Stride.Graphics.BatchBase`1.PrepareForRendering" id="Stride_Graphics_BatchBase_1_PrepareForRendering">
+  PrepareForRendering()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L232" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void PrepareForRendering()</code></pre>
+</div>
+<a data-uid="Stride.Graphics.BatchBase`1.UpdateBufferValuesFromElementInfo*" id="Stride_Graphics_BatchBase_1_UpdateBufferValuesFromElementInfo_"></a>
+<h3 data-uid="Stride.Graphics.BatchBase`1.UpdateBufferValuesFromElementInfo(Stride.Graphics.BatchBase{`0}.ElementInfo@,System.IntPtr,System.IntPtr,System.Int32)" id="Stride_Graphics_BatchBase_1_UpdateBufferValuesFromElementInfo_Stride_Graphics_BatchBase__0__ElementInfo__System_IntPtr_System_IntPtr_System_Int32_">
+  UpdateBufferValuesFromElementInfo(ref ElementInfo, nint, nint, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L537" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用提供的元素信息更新映射的顶点和索引缓冲值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected abstract void UpdateBufferValuesFromElementInfo(ref BatchBase&lt;TDrawInfo&gt;.ElementInfo elementInfo, nint vertexPointer, nint indexPointer, int vexterStartOffset)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>elementInfo</code> <a class="xref" href="Stride.Graphics.BatchBase-1.html">BatchBase</a>&lt;TDrawInfo&gt;.<a class="xref" href="Stride.Graphics.BatchBase-1.ElementInfo.html">ElementInfo</a></dt>
+<dd><p>包含要绘制元素信息的结构。</p>
+</dd>
+<dt><code>vertexPointer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+<dd><p>指向顶点阵列缓冲器进行更新。</p>
+</dd>
+<dt><code>indexPointer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+<dd><p>要更新的索引数组缓冲器的指针。 如果使用的索引缓冲器是静态的，则此值无效。</p>
+</dd>
+<dt><code>vexterStartOffset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素顶点起始处的顶点缓冲</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/BatchBase.cs/#L38">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

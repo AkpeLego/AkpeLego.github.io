@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>网站部署 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="网站部署 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="网站部署">网站部署</h1>
+
+<p>我们测试了五种不同的部署方式（GitHub Pages、Azure Web App Windows/Linux IIS/Kestrel、Azure Static Web Apps），并选择继续使用现有的 Azure Web Apps IIS ASP.NET 4.8 基础设施。</p>
+<ul>
+<li><a href="#azure-web-apps">Azure Web Apps</a>
+<ul>
+<li><a href="#%E4%BD%BF%E7%94%A8-net-framework-%E9%83%A8%E7%BD%B2">使用 .NET Framework 部署</a></li>
+</ul>
+</li>
+<li><a href="#%E9%83%A8%E7%BD%B2%E5%88%B0-wiki">部署到 Wiki</a></li>
+<li><a href="#%E9%83%A8%E7%BD%B2%E6%B5%8B%E8%AF%95">部署测试</a></li>
+</ul>
+<h1 id="azure-web-apps">Azure Web Apps</h1>
+<h2 id="使用-net-framework-部署">使用 .NET Framework 部署</h2>
+<p>.NET Framework 使用 IIS 托管网站，由 IIS 提供所有静态文件。</p>
+<p><a href="https://github.com/stride3d/stride-website/blob/master/web.config">web.config</a> 文件用于配置 IIS，包括：</p>
+<ul>
+<li>静态文件的 MIME 类型</li>
+<li>重定向</li>
+<li>Gzip 压缩</li>
+<li>静态文件缓存</li>
+<li>自定义响应头</li>
+<li>自定义 404</li>
+<li>缓存</li>
+</ul>
+<p>GitHub Action <a href="https://github.com/stride3d/stride-website/blob/master/.github/workflows/stride-website-release-azure.yml">stride-website-release-azure.yml</a> 会构建网站并将其部署到 Azure Web Apps。</p>
+<p><a href="deployment-azure.html">Azure Web Apps（Windows）配合 IIS 与 Stride 网站的分步部署指南</a>。</p>
+<h1 id="部署到-wiki">部署到 Wiki</h1>
+<p>虽然 GitHub wiki 为项目文档提供了便利的方式，但它有一些缺点，例如默认不属于仓库，且将编辑权限限制为协作者。为解决这些问题并允许社区编辑，我们实现了一种替代方案。</p>
+<p>我们在仓库中创建了一个 <code>wiki</code> 文件夹，其中包含所有 wiki 页面。GitHub Action <code>stride-web-wiki.yml</code> 会将 <code>wiki</code> 文件夹部署到 GitHub wiki。</p>
+<p>GitHub Action <a href="https://github.com/stride3d/stride-website/blob/master/.github/workflows/stride-website-wiki.yml">stride-website-wiki.yml</a> 在以下情况下触发：</p>
+<ol>
+<li><code>stride-website</code> 仓库的 <code>master</code> 分支收到推送/合并</li>
+<li>手动触发该 action</li>
+</ol>
+<p>你可以进入 <strong>Actions</strong> 选项卡并点击 <strong>Run workflow</strong> 按钮来手动触发该 action。</p>
+<p>此 GitHub Action 只监控 <code>wiki</code> 文件夹的改动。对 <code>wiki</code> 文件夹的任何修改都会部署到 GitHub wiki。请注意，对 <code>wiki</code> 文件夹的改动不会触发其他 GitHub Action。</p>
+<p>我们使用 <a href="https://github.com/marketplace/actions/wiki-page-creator-action">Wiki Page Creator GitHub Action</a> 将 <code>wiki</code> 文件夹部署到 GitHub wiki。</p>
+<p><strong>注意</strong>：⚠️ 身份验证需要 GitHub 个人访问精细令牌（GH_PAT）。该令牌作为机密存储在仓库设置中。⚠️</p>
+<h1 id="部署测试">部署测试</h1>
+<p>相关讨论见 <a href="https://github.com/stride3d/stride-website/issues/71">https://github.com/stride3d/stride-website/issues/71</a></p>
+<p>我们进行了基本的<strong>负载测试</strong>，测量不同部署场景下 <code>/blog/</code> 页面的表现。我们只做了 1-2 次测试，因为这一过程耗时且可能没有必要：</p>
+<ul>
+<li>Azure App Service 的硬件：Basic B1，1 核 CPU，1.75 内存，CPU 类型未知，Windows 和 Linux 很可能不同</li>
+<li>GitHub Pages 的硬件：未知</li>
+<li>测试运行 60 秒，2 个线程</li>
+</ul>
+<p><strong>结果</strong></p>
+<ol>
+<li>GitHub Pages - <strong>737 req/sec</strong>
+<ul>
+<li>我们无法控制包括安全响应头、重定向和缓存在内的多个方面。</li>
+</ul>
+</li>
+<li>ASP.NET 4.8 配合 IIS - <strong>186 req/sec</strong>
+<ul>
+<li>我们通过 <code>web.config</code> 完全掌控一切，包括安全响应头、重定向、缓存等</li>
+</ul>
+</li>
+<li>SWA（静态 Web 应用 - 付费） - <strong>160 req/sec</strong>
+<ul>
+<li>不熟悉，但通过 <code>staticwebapp.config.json</code> 应该能有足够公平的控制</li>
+</ul>
+</li>
+<li>.NET 7（Windows）配合 IIS（进程内） - <strong>127 req/sec</strong>
+<ul>
+<li>我们通过 <code>web.config</code> 完全掌控一切，包括安全响应头、重定向、缓存等</li>
+</ul>
+</li>
+<li>.NET 7（Windows）配合 Kestrel（进程外） - <strong>88 req/sec</strong>
+<ul>
+<li>我们通过 ASP.NET Core 中间件完全掌控一切，包括安全响应头、重定向、缓存等</li>
+</ul>
+</li>
+<li>.NET 7（Linux）配合 Kestrel - *<strong>38 req/sec</strong>
+<ul>
+<li>我们通过 ASP.NET Core 中间件完全掌控一切，包括安全响应头、重定向、缓存等</li>
+</ul>
+</li>
+</ol>
+<p><strong>*</strong> 我认为 Linux 慢是由于 Azure App Service 的配置所致，其中 Linux 性能被有意调低，但价格也更便宜。</p>
+<p><strong>建议</strong></p>
+<ol>
+<li>Staging 使用 <strong>ASP.NET 4.8 配合 IIS</strong></li>
+<li>Release 使用 <strong>ASP.NET 4.8 配合 IIS</strong></li>
+</ol>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

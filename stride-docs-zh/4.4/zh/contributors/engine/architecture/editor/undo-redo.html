@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>撤销/重做 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="撤销/重做 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="撤销重做">撤销/重做</h1>
+
+<h2 id="作用">作用</h2>
+<p>编辑器中的每一次变更都被包装进一个事务。当事务完成时，它作为一个单一的可撤销单元落到撤销/重做栈上。回滚会以相反顺序重放其中包含的操作。脏标记系统跟踪哪些资产相对上一次保存快照有未保存的更改，并随栈的变化自动更新。</p>
+<h2 id="架构">架构</h2>
+<p>在变更和撤销/重做栈之间有两层：</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>程序集</th>
+<th>关键类型</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>事务核心</td>
+<td><code>Stride.Core.Design</code> <code>sources/core/Stride.Core.Design/Transactions/</code></td>
+<td><code>ITransactionStack</code>、<code>Transaction</code>、<code>Operation</code>、<code>IMergeableOperation</code></td>
+<td>通用的有界栈和可撤销操作原语</td>
+</tr>
+<tr>
+<td>呈现层服务</td>
+<td><code>Stride.Core.Presentation</code> <code>sources/presentation/Stride.Core.Presentation/</code></td>
+<td><code>IUndoRedoService</code>、<code>DirtyingOperation</code>、<code>AnonymousDirtyingOperation</code>、<code>IDirtiable</code>、<code>DirtiableManager</code></td>
+<td>带人类可读名称的服务包装、脏标记集成和保存快照</td>
+</tr>
+</tbody>
+</table>
+<p>编辑器专属的操作（<code>ContentValueChangeOperation</code>）位于 <code>Stride.Core.Assets.Editor.Wpf</code>（<code>sources/editor/Stride.Core.Assets.Editor.Wpf/Quantum/</code>），用 Quantum 节点引用扩展了基础模型。</p>
+<h2 id="iundoredoservice"><code>IUndoRedoService</code></h2>
+<p>通过 <code>ServiceProvider.Get&lt;IUndoRedoService&gt;()</code> 访问。<code>AssetEditorViewModel</code> 和 <code>AssetViewModel</code> 都通过它们继承的 <code>ServiceProvider</code> 公开它。</p>
+<table>
+<thead>
+<tr>
+<th>成员</th>
+<th>类型</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CreateTransaction()</code></td>
+<td><code>ITransaction</code></td>
+<td>开始一个新事务；当 <code>UndoRedoInProgress == true</code> 时返回一个 <code>DummyTransaction</code> —— 这个哑对象可以安全地释放，但在此窗口内调用 <code>PushOperation</code> 会抛异常；如果变更可能在回滚期间被触发，用 <code>if (!UndoRedoService.UndoRedoInProgress)</code> 保护</td>
+</tr>
+<tr>
+<td><code>PushOperation(Operation)</code></td>
+<td><code>void</code></td>
+<td>向当前事务添加一个操作</td>
+</tr>
+<tr>
+<td><code>SetName(ITransaction, string)</code></td>
+<td><code>void</code></td>
+<td>附加一个人类可读的名称，显示在撤销/重做历史面板中</td>
+</tr>
+<tr>
+<td><code>Undo()</code> / <code>Redo()</code></td>
+<td><code>void</code></td>
+<td>回滚 / 前进栈顶的事务</td>
+</tr>
+<tr>
+<td><code>CanUndo</code> / <code>CanRedo</code></td>
+<td><code>bool</code></td>
+<td>回滚/前进是否可用</td>
+</tr>
+<tr>
+<td><code>UndoRedoInProgress</code></td>
+<td><code>bool</code></td>
+<td>回滚或前进正在执行时为 <code>true</code>；在此期间 <code>CreateTransaction()</code> 是空操作，以防止重入操作</td>
+</tr>
+<tr>
+<td><code>NotifySave()</code></td>
+<td><code>void</code></td>
+<td>把当前栈位置标记为干净状态；所有被跟踪对象的 <code>IsDirty</code> 变为 <code>false</code></td>
+</tr>
+<tr>
+<td><code>NotifySave(IDirtiable)</code></td>
+<td><code>void</code></td>
+<td>只把当前栈位置标记为某一个对象的干净状态，例如从文件重新加载的资产</td>
+</tr>
+<tr>
+<td><code>Done</code> / <code>Undone</code> / <code>Redone</code></td>
+<td>事件</td>
+<td>在每次事务完成、被回滚或被前进后引发</td>
+</tr>
+<tr>
+<td><code>TransactionDiscarded</code></td>
+<td>事件</td>
+<td>当栈已满、最旧的事务被丢弃时引发</td>
+</tr>
+</tbody>
+</table>
+<h2 id="包装一次变更">包装一次变更</h2>
+<p>标准模式——每当你要修改应可撤销的状态时使用它：</p>
+<pre><code>using (var transaction = UndoRedoService.CreateTransaction())
+{
+    var previousValue = target.SomeProperty;
+    target.SomeProperty = newValue;
+
+    UndoRedoService.PushOperation(new AnonymousDirtyingOperation(
+        dirtiables: this.Yield(),   // 'this' 是 AssetViewModel；见下面的 IDirtiable 一节
+        undo: () =&gt; { target.SomeProperty = previousValue; },
+        redo: () =&gt; { target.SomeProperty = newValue; }
+    ));
+
+    // 按惯例 SetName 放在变更之后。
+    UndoRedoService.SetName(transaction, &quot;Set SomeProperty&quot;);
+}
+</code></pre>
+<p><code>new[] { this }</code> 把当前实例捕获为 <code>IEnumerable&lt;IDirtiable&gt;</code>。代码库也使用 <code>this.Yield()</code>（一个来自 <code>Stride.Core.Extensions</code> 命名空间的 Stride 扩展，位于程序集 <code>Stride.Core.Design</code>），两者等价——用你正在编辑的文件中已经导入的那个。传入 <code>AssetViewModel</code>（或任何 <code>IDirtiable</code>），让 <code>DirtiableManager</code> 知道要把哪个资产标记为脏。</p>
+<p><code>ITransaction</code> 实现了 <code>IDisposable</code>。<code>using</code> 块调用 <code>Dispose()</code>，完成事务并把它压入栈。在外部 <code>using</code> 块内嵌套 <code>CreateTransaction()</code> 调用会创建一个子事务——它完成时成为外部事务的单一 <code>Operation</code>。</p>
+<h2 id="编写可复用的操作">编写可复用的操作</h2>
+<p>对于在多个地方使用、或受益于连续编辑合并的操作，继承 <code>DirtyingOperation</code>：</p>
+<pre><code>// sources/editor/Stride.Assets.Editor.Wpf/YourFeature/%%OperationName%%Operation.cs
+using Stride.Core.Presentation.Dirtiables;
+using Stride.Core.Transactions;
+
+namespace Stride.Assets.Presentation.YourFeature;
+
+internal sealed class %%OperationName%%Operation : DirtyingOperation, IMergeableOperation
+{
+    private readonly SomeTargetType target;
+    private readonly ValueType previousValue;
+    private ValueType newValue;
+
+    public %%OperationName%%Operation(
+        SomeTargetType target,
+        ValueType previousValue,
+        ValueType newValue,
+        IEnumerable&lt;IDirtiable&gt; dirtiables)
+        : base(dirtiables)
+    {
+        this.target = target;
+        this.previousValue = previousValue;
+        this.newValue = newValue;
+    }
+
+    // DirtyingOperation 密封了 Rollback()/Rollforward() 并把它们路由到这两个方法。
+    protected override void Undo() =&gt; target.Value = previousValue;
+    protected override void Redo() =&gt; target.Value = newValue;
+
+    // IMergeableOperation —— 可选；合并对同一目标的连续编辑以减少
+    // 栈膨胀。当 Transaction.Complete() 被调用时（即 using 块退出时），
+    // 事务本身会对它持有的每一对连续操作调用 CanMerge。
+    // 如果 CanMerge 返回 true，就会在较早的操作上调用 Merge，
+    // 把较晚的操作作为参数传入；随后较晚的操作被移除。
+    public bool CanMerge(IMergeableOperation otherOperation)
+        =&gt; otherOperation is %%OperationName%%Operation op &amp;&amp; op.target == target;
+
+    public void Merge(Operation otherOperation)
+    {
+        // 吸收较新操作的最终值，使单次撤销能直接从最新值
+        // 跳回最初的 previousValue。
+        newValue = ((%%OperationName%%Operation)otherOperation).newValue;
+    }
+}
+</code></pre>
+<p><code>DirtyingOperation</code> 声明了 <code>protected abstract void Undo()</code> 和 <code>protected abstract void Redo()</code> ——只实现这两个。<code>Dirtiables</code> 构造函数参数被转发给基类，由 <code>DirtiableManager</code> 使用。</p>
+<p><code>IMergeableOperation</code> 是可选的。规范实现参见 <code>sources/editor/Stride.Core.Assets.Editor.Wpf/Quantum/ContentValueChangeOperation.cs</code> 中的 <code>ContentValueChangeOperation</code> ——它合并对同一 Quantum 节点索引的连续值编辑。</p>
+<h2 id="idirtiable-与脏标记"><code>IDirtiable</code> 与脏标记</h2>
+<p><code>IDirtiable</code> 把一个对象标记为&quot;自上次保存以来已修改&quot;。<code>AssetViewModel</code> 已经实现了它——贡献者无需在新类上实现它。</p>
+<p><code>DirtiableManager</code> 监听 <code>ITransactionStack</code> 事件，并自动对栈上操作引用的所有 <code>IDirtiable</code> 对象调用 <code>UpdateDirtiness(bool)</code>：</p>
+<ul>
+<li>新事务被压入后：它的脏标记对象变为脏。</li>
+<li><code>Undo()</code> / <code>Redo()</code> 之后：根据当前栈位置重新计算脏状态。</li>
+<li><code>NotifySave()</code> 之后：当前栈位置被快照；所有被跟踪的脏标记对象变为干净。</li>
+<li><code>NotifySave(IDirtiable)</code> 之后：为那一个脏标记对象快照当前栈位置，它变为干净；撤销在它之前完成的操作会再次使它变脏。当 GameStudio 从文件重新加载一个在 GameStudio 之外被更改的资产时会调用它。下一次 <code>NotifySave()</code> 会替换这些快照。</li>
+</ul>
+<p>构造任何操作时传入 <code>new[] { this }</code>（或 <code>this.Yield()</code>，或资产的 <code>.Dirtiables</code> 属性）——这是操作与它所标记的脏对象之间的链接。</p>
+<h2 id="quantum-如何自动填充栈">Quantum 如何自动填充栈</h2>
+<p>当属性值通过 Quantum 节点呈现器改变时（例如用户在属性网格中编辑某个字段），<code>ContentValueChangeOperation</code> 会被 Quantum 图基础设施自动创建并压入栈。使用 <code>INodePresenterUpdater</code> 或通过 <code>INodePresenter.UpdateValue()</code> 修改值的贡献者会自动获得撤销/重做——无需手动调用 <code>PushOperation</code>。</p>
+<p>只有绕过节点图的变更才需要手动 <code>PushOperation</code>：直接操作集合、重命名资产，或未表达为节点值更新的结构性变更。</p>
+<h2 id="程序集位置">程序集位置</h2>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>程序集</th>
+<th>路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ITransactionStack</code>、<code>Transaction</code>、<code>Operation</code>、<code>IMergeableOperation</code></td>
+<td><code>Stride.Core.Design</code></td>
+<td><code>sources/core/Stride.Core.Design/Transactions/</code></td>
+</tr>
+<tr>
+<td><code>IUndoRedoService</code>、<code>DirtyingOperation</code>、<code>AnonymousDirtyingOperation</code></td>
+<td><code>Stride.Core.Presentation</code></td>
+<td><code>sources/presentation/Stride.Core.Presentation/Services/</code> 和 <code>Dirtiables/</code></td>
+</tr>
+<tr>
+<td><code>IDirtiable</code>、<code>DirtiableManager</code></td>
+<td><code>Stride.Core.Presentation</code></td>
+<td><code>sources/presentation/Stride.Core.Presentation/Dirtiables/</code></td>
+</tr>
+<tr>
+<td><code>ContentValueChangeOperation</code></td>
+<td><code>Stride.Core.Assets.Editor.Wpf</code></td>
+<td><code>sources/editor/Stride.Core.Assets.Editor.Wpf/Quantum/</code></td>
+</tr>
+<tr>
+<td>你的自定义操作</td>
+<td><code>Stride.Assets.Editor.Wpf</code></td>
+<td><code>sources/editor/Stride.Assets.Editor.Wpf/YourFeature/</code></td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

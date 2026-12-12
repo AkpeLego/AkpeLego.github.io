@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>碰撞体形状 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="碰撞体形状 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="碰撞体形状">碰撞体形状</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">设计</span>
+<span class="badge text-bg-secondary">Bepu</span></p>
+<p>每个<a href="colliders.html">碰撞体</a>都应该有一个定义其形状的碰撞体。你可以通过<strong>属性面板</strong>设置它们。</p>
+<p><img src="media/collider-types.png" alt="碰撞体类型"></p>
+<h1 id="空">空</h1>
+<p>空碰撞体不会与其他对象碰撞，它们主要用于通过<a href="constraints.html">约束</a>锚定刚体。</p>
+<h1 id="复合">复合</h1>
+<p>复合碰撞体是由一堆更基础的形状组成的形状，其中大多数都一目了然，而 <code>Convex Hull</code> 在下面有更详细的说明。</p>
+<p><img src="media/compound-types.png" alt="选择碰撞体形状"></p>
+<p>这些独立的图元可以互相相交，也不一定必须与它们所附加的模型匹配。每个形状都有额外的属性，包括尺寸、朝向、偏移等。</p>
+<h1 id="网格">网格</h1>
+<p>网格碰撞体使用 3D 模型本身作为碰撞形状。它们比复合碰撞体慢得多，只有在构建复合碰撞体反而会适得其反时才使用。</p>
+<div class="WARNING">
+<h5>警告</h5>
+<p>切勿对刚体碰撞体使用网格碰撞体，网格碰撞体只能用于静态对象，它们作为刚体实在太慢了。如果确实需要比图元更复杂的形状，请改用凸包。</p>
+</div>
+<h1 id="凸包">凸包</h1>
+<p>凸包是包住另一个形状的凸形状。例如，埃菲尔铁塔的凸包会是一个足够大、能容纳整座塔且没有任何部分突出的金字塔。</p>
+<p>凸形状更容易进行碰撞测试、模拟和求交，与对应的网格相比，可以减少物理引擎需要处理的计算量。</p>
+<h2 id="创建凸包">创建凸包</h2>
+<ol>
+<li><p>在资产视图窗格中，点击“添加资产”按钮，悬停在 Physics-Bepu 选项上并选择 Convex hull</p>
+<p><img src="media/convex-hull-add-asset.png" alt="添加凸包"></p>
+<p>会打开一个新窗口，提示你选择模型资产，选择要用来创建此凸包的资产并点击 Ok。</p>
+<p>现在你可以把这个新凸包添加到你的碰撞体中。</p>
+</li>
+<li><p>选择要添加此凸包的实体，按<a href="static-colliders.html">静态</a>或<a href="rigid-bodies.html">刚体</a>一节所述添加碰撞体组件。</p>
+</li>
+<li><p>在 <code>Colliders</code> 旁边，点击 <img src="../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）并选择 <code>ConvexHullCollider</code></p>
+<p><img src="media/convex-hull-add-to-component.png" alt="添加凸包"></p>
+</li>
+<li><p>点击手形图标，把 <code>Hull</code> 属性设置为刚创建的凸包</p>
+<p><img src="media/convex-hull-set-hull.png" alt="设置属性"></p>
+</li>
+</ol>
+<h2 id="性能注意事项">性能注意事项</h2>
+<p>以下是摘自 <a href="https://github.com/bepu/bepuphysics2/blob/master/Documentation/PerformanceTips.md">Bepu 文档</a>的相关段落</p>
+<p>尽可能使用简单形状。球体和胶囊体最快，其次是立方体、圆柱体，最后是凸包。虽然圆柱体和凸包绝对意义上并不慢，但它们可能比球体和胶囊体慢一个数量级。</p>
+<p>虽然你不必过于害怕圆柱体和凸包（它们仍然相当快），但很难胜过更简单的形状。</p>
+<p>如果需要使用凸包，请使用近似该形状所需的最少顶点数。凸包碰撞检测的成本与其复杂度成正比。</p>
+<p>如果你<em>真的</em>、<em>确实</em>需要一个移动网格，尤其是需要与其他网格碰撞的网格，请花点时间确认你<em>真的</em>、<strong>确实</strong>、<em><strong>认真</strong></em> 需要它，而且没有其他选择，然后改用简单形状的复合体。</p>
+<p>好吧，也许你确实真的非常认真地需要一个真正的移动网格。那就把三角形数量保持在近似所需形状的最小值，并尽量让三角形大小比较均匀。细长的条状三角形会导致又大又低效的包围盒。静态网格遵循同样的优化准则。当你遇到无限薄的单面三角形彼此不碰撞以及性能相对糟糕带来的行为问题时，不要感到意外。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="colliders.html">碰撞体</a></li>
+<li><a href="create-a-bouncing-ball.html">教程：创建弹跳球</a></li>
+<li><a href="script-a-trigger.html">教程：编写触发器脚本</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

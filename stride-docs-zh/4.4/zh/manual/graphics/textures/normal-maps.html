@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>法线贴图 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="法线贴图 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="法线贴图">法线贴图</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p><strong>法线贴图</strong>是一种纹理，它能在不改变模型实际几何形状的前提下，增加表面细节的外观，例如裂缝和凹凸。它包含网格应如何反射光线的信息，从而营造出几何形状复杂得多的错觉。这可以节省大量处理能力。</p>
+<table>
+<thead>
+<tr>
+<th>无法线贴图</th>
+<th>使用法线贴图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../materials/media/material-attributes-15.png" alt="media/material-attributes-15.png"></td>
+<td><img src="../materials/media/material-attributes-16.png" alt="media/material-attributes-16.png"></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>原始网格</th>
+<th>简化网格</th>
+<th>简化网格 + 法线贴图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/normal_map_example1.jpg" alt="示例 1"></td>
+<td><img src="media/normal_map_example2.jpg" alt="示例 2"></td>
+<td><img src="media/normal_map_example3.jpg" alt="示例 3"></td>
+</tr>
+<tr>
+<td>400 万三角面</td>
+<td>500 个三角面</td>
+<td>500 个三角面</td>
+</tr>
+</tbody>
+</table>
+<p><em>（图片由 Paolo Cignoni 提供，以 <a href="https://creativecommons.org/licenses/by-sa/1.0/">Attribution-ShareAlike 1.0 Generic (CC BY-SA 1.0)</a> 协议共享）</em></p>
+<p>法线贴图通常表示法线向量（指向表面外部的向量）的细微变化。Stride 采用最常见的约定：X 和 Y 分量跟随表面的切线和副切线，Z 分量跟随表面的法线向量。这意味着值 <code>(0, 0, 1)</code> 与法线向量重合，表示没有变化；而值 <code>(-1, 0, 0)</code> 则向&quot;左&quot;倾斜（即切线（局部）空间中的负 X 值）。</p>
+<p><img src="../materials/media/material-attributes-13.png" alt="media/material-attributes-13.png"></p>
+<h2 id="使用法线贴图">使用法线贴图</h2>
+<ol>
+<li><p>在<strong>资产视图</strong>中，选择要用作法线贴图的纹理。</p>
+<p><img src="media/select-normal-map-texture.png" alt="选择法线贴图纹理"></p>
+</li>
+<li><p>在<strong>属性面板</strong>中，确保<strong>类型</strong>被设为<strong>法线贴图</strong>。</p>
+<p><img src="media/normal-map-expanded-properties.png" alt="法线贴图"></p>
+<p>这意味着 Stride 会假定该纹理处于线性颜色空间，并将其转换为适合法线贴图的格式。</p>
+</li>
+<li><p>在<strong>资产视图</strong>中，选择要使用该法线贴图的材质。</p>
+<p><img src="media/select-material.png" alt="选择材质"></p>
+</li>
+<li><p>在<strong>属性面板</strong>中，在材质的 <strong>Geometry</strong> 属性下展开 <strong>Surface</strong>。</p>
+<p><img src="media/use-normal-map.png" alt="使用法线贴图"></p>
+</li>
+<li><p>在<strong>法线贴图</strong>旁边，单击 <img src="../../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>），并确保选中 <strong>Texture</strong>。</p>
+</li>
+<li><p>在<strong>法线贴图</strong>旁边，单击 <img src="../../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p><img src="media/select-asset-texture.png" alt="选择资产"></p>
+</li>
+<li><p>选择法线贴图纹理并单击<strong>确定</strong>。</p>
+</li>
+</ol>
+<p>关于材质的更多信息，参见 <a href="../materials/index.html">材质</a>。</p>
+<h2 id="法线贴图属性">法线贴图属性</h2>
+<p>法线贴图纹理除了 <a href="index.html">通用纹理属性</a> 之外还有两个属性。</p>
+<p><img src="media/normal-map-texture-properties.png" alt="法线贴图纹理"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenGL 格式（Y+）</td>
+<td>在 Stride 4.5 之前称为 <strong>反转 Y</strong>。让正的 Y 分量（绿色像素）在切线空间中朝上。该选项取决于你创建法线贴图所使用的工具。</td>
+</tr>
+</tbody>
+</table>
+<p>关于材质中法线贴图属性的信息，参见 <a href="../materials/geometry-attributes.html">材质 — 几何属性</a>。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="index.html">纹理</a></li>
+<li><a href="../materials/index.html">材质</a></li>
+<li><a href="http://en.wikipedia.org/wiki/Normal_mapping">维基百科上的法线贴图</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

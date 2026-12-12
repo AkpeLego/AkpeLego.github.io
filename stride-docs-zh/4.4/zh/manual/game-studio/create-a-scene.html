@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>创建并打开场景 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="创建并打开场景 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="创建并打开场景">创建并打开场景</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">关卡设计</span></p>
+<p>新建工程时，Game Studio 会创建一个初始场景，并用灯光、相机和天空盒等基本实体填充它。</p>
+<p>你可以像创建其他资产一样创建场景。由于它们是复杂的资产，所以有专门的编辑器：<strong>场景编辑器</strong>。</p>
+<h2 id="创建场景">创建场景</h2>
+<ol>
+<li><p>在<strong>资产视图</strong>（默认位于底部窗格）中，点击<strong>添加资产</strong>并选择<strong>场景</strong>。</p>
+<p><img src="media/add-scene.png" alt="添加场景"></p>
+</li>
+<li><p>选择合适的<strong>场景模板</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>模板</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空场景</td>
+<td>一个没有实体、也没有预配置渲染管线的空场景</td>
+</tr>
+<tr>
+<td>带 HDR 管线的场景</td>
+<td>一个包含基本实体并预配置为 HDR 渲染的场景</td>
+</tr>
+<tr>
+<td>带 LDR 管线的场景</td>
+<td>一个包含基本实体并预配置为 LDR 渲染的场景</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<h2 id="在场景编辑器中打开场景">在场景编辑器中打开场景</h2>
+<p>在<strong>资产视图</strong>中：</p>
+<p><img src="media/open-scene-from-asset-view.png" alt="在资产视图中选择场景"></p>
+<ul>
+<li>双击场景资产，或</li>
+<li>右键单击资产并选择<strong>编辑资产</strong>，或</li>
+<li>选中资产并按 <strong>Ctrl + Enter</strong></li>
+</ul>
+<div class="TIP">
+<h5>提示</h5>
+<p>你可以同时打开多个场景。</p>
+</div>
+<h2 id="使用场景编辑器">使用场景编辑器</h2>
+<p><img src="media/create-a-scene-default-scene-editor.png" alt="场景编辑器"></p>
+<p><strong>场景编辑器选项卡</strong>（A）显示已打开的场景。你可以使用选项卡在打开的场景之间切换。</p>
+<p><strong>实体树</strong>（B）显示场景中所含实体的层次结构。运行时也会应用相同的实体层次结构。你可以用实体树浏览、选择、重命名和重新组织实体。</p>
+<p>你可以使用<strong>工具栏</strong>（C）修改实体并更改场景编辑器的显示。</p>
+<p><strong>主窗口</strong>（D）显示场景的简化表示，实体就位于其中。对于没有形状的实体（E），Game Studio 会用 <strong>2D gizmo</strong> 表示它们；例如，相机用相机图标表示。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="navigate-in-the-scene-editor.html">在场景编辑器中导航</a></li>
+<li><a href="manage-scenes.html">管理场景</a></li>
+<li><a href="load-scenes.html">加载场景</a></li>
+<li><a href="add-entities.html">添加实体</a></li>
+<li><a href="manage-entities.html">管理实体</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

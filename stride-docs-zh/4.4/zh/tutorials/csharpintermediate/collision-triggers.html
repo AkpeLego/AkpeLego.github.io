@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>碰撞触发器 | Stride 教程 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="碰撞触发器 | Stride 教程 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="碰撞触发器">碰撞触发器</h1>
+
+<p>这篇 C# 进阶教程介绍碰撞触发器的使用。它讲解刚体以及如何在编辑器中设置它们。</p>
+<h2 id="说明">说明</h2>
+<p>刚体决定场景中实体受重力影响的行为、是否与其他对象碰撞，或者在本教程中：在代码中触发碰撞事件。我们的做法是在场景中设置一个碰撞盒，让一个球体从中滚过。触发的事件随后由我们为此编写的脚本处理。</p>
+<div class="embeddedvideo"><iframe src="https://www.youtube-nocookie.com/embed/SIy3pfoXfoQ?rel=0" frameborder="0" allowfullscreen="true"></iframe></div>
+<h2 id="刚体与碰撞">刚体与碰撞</h2>
+<p>下面的代码会查找附加到实体上的刚体组件。刚体组件包含设置触发器所需的全部信息。<code>IsTrigger</code> 属性决定碰撞体不会阻挡其他物理对象，而是会在代码中触发事件（前提是已经设置好）。</p>
+<p>我们生成一个同样带有刚体的球体。这个球体有质量，并受重力影响。它会下落，最终滚过我们的碰撞盒。在更新循环中，我们检查是否发生碰撞。如果有碰撞，就获取发生碰撞的对象，并在屏幕上打印一些文本。当球体离开触发盒后，更新循环会发现不再有碰撞。</p>
+<p>除了使用更新循环，我们也可以使用碰撞事件。</p>
+<pre><code class="lang-csharp" name="collisiontriggerdemo">// Copyright (c) .NET Foundation and Contributors (https://dotnetfoundation.org/ &amp; https://stride3d.net)
+// Distributed under the MIT license. See the LICENSE.md file in the project root for more information.
+using System.Collections.Specialized;
+using Stride.Core.Collections;
+using Stride.Core.Mathematics;
+using Stride.Engine;
+using Stride.Physics;
+
+namespace CSharpIntermediate.Code
+{
+    public class CollisionTriggerDemo : SyncScript
+    {
+        StaticColliderComponent staticCollider;
+        string collisionStatus = &quot;&quot;;
+
+        public override void Start()
+        {
+            // 获取当前实体的物理组件
+            staticCollider = Entity.Get&lt;StaticColliderComponent&gt;();
+
+            // 当 &#x27;CollectionChanged&#x27; 事件发生时，执行 CollisionsChanged 方法
+            staticCollider.Collisions.CollectionChanged += CollisionsChanged;
+        }
+
+        private void CollisionsChanged(object sender, TrackingCollectionChangedEventArgs args)
+        {
+            // 把参数 &#x27;item&#x27; 转换为碰撞对象
+            var collision = (Collision)args.Item;
+
+            // 需要确认哪个碰撞对象不是触发碰撞体
+            // 做一点检查以找到 ballCollider
+            var ballCollider = staticCollider == collision.ColliderA ? collision.ColliderB : collision.ColliderA;
+
+            if (args.Action == NotifyCollectionChangedAction.Add)
+            {
+                // 当碰撞被加入碰撞集合时，说明有对象“进入”了触发器
+                collisionStatus = ballCollider.Entity.Name + &quot; entered &quot; + staticCollider.Entity.Name;
+            }
+            else if (args.Action == NotifyCollectionChangedAction.Remove)
+            {
+                // 当碰撞从集合中被移除时，说明有对象“离开”了触发器
+                collisionStatus = ballCollider.Entity.Name + &quot; left &quot; + staticCollider.Entity.Name;
+            }
+        }
+
+        public override void Update()
+        {
+            // 触发碰撞体在一帧内可能发生 0、1 次或多次碰撞
+            int drawX = 500, drawY = 300;
+            foreach (var collision in staticCollider.Collisions)
+            {
+                DebugText.Print(&quot;ColliderA: &quot; + collision.ColliderA.Entity.Name, new Int2(drawX, drawY += 20));
+                DebugText.Print(&quot;ColliderB: &quot; + collision.ColliderB.Entity.Name, new Int2(drawX, drawY += 20));
+            }
+
+            DebugText.Print(collisionStatus, new Int2(500, 400));
+        }
+    }
+}
+</code></pre>
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

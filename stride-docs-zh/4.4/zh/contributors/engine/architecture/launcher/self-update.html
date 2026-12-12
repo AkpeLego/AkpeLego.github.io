@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>启动器自更新 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="启动器自更新 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="启动器自更新">启动器自更新</h1>
+
+<p><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/Services/SelfUpdater.cs">SelfUpdater.cs</a> 负责让启动器自身保持最新。它在启动时很早就运行，早于用户能与主窗口交互之前，因为某些更新必须在常规 UI 被允许接触 <code>NugetStore</code> 之前完成。</p>
+<h2 id="流程">流程</h2>
+<pre><code>flowchart TD
+    Start[&quot;MainViewModel.FetchOnlineData&quot;]
+    Self[&quot;SelfUpdater.SelfUpdate&quot;]
+    Updates[&quot;store.GetUpdates(Stride.Launcher, currentVersion)&lt;br/&gt;除非选择加入，否则减去预发布版本&quot;]
+    Choose[&quot;所选包：第一个'检查点'，&lt;br/&gt;否则为最新版&quot;]
+    Reinstall[&quot;当前版本低于其&lt;br/&gt;'reinstall-below'？&quot;]
+    DL[&quot;下载其安装程序&lt;br/&gt;（'setup' URL）&quot;]
+    RunInstaller[&quot;释放 launcher.lock，&lt;br/&gt;启动安装程序，&lt;br/&gt;Environment.Exit(0)&quot;]
+    Show[&quot;显示 SelfUpdateWindow&lt;br/&gt;（模态、锁定）&quot;]
+    Install[&quot;store.InstallPackage（启动器包）&quot;]
+    Swap[&quot;把当前文件移到 .old，&lt;br/&gt;从 tools/ 复制新文件&quot;]
+    Restart[&quot;RestartApplication&lt;br/&gt;（追加 /UpdateTargets）&quot;]
+    Skip[&quot;返回，继续正常启动&quot;]
+
+    Start --&gt; Self --&gt; Updates --&gt; Choose
+    Choose -- &quot;无候选&quot; --&gt; Skip
+    Choose --&gt; Reinstall
+    Reinstall -- &quot;是&quot; --&gt; DL --&gt; RunInstaller
+    Reinstall -- &quot;否&quot; --&gt; Show --&gt; Install --&gt; Swap --&gt; Restart
+</code></pre>
+<h2 id="版本探测">版本探测</h2>
+<p><code>SelfUpdater.Version</code> 从程序集的 <code>AssemblyInformationalVersionAttribute</code> 读取一次。包 id 取自 <code>AssemblyProductAttribute.Product</code> —— 让这些 MSBuild 属性与 <code>Stride.Launcher.nuspec</code> 保持同步。</p>
+<p><code>store.GetUpdates</code> 返回比当前版本新的包，包括预发布版本。然后 <code>SelfUpdater.IsUpdateCandidate</code> 会丢弃预发布版本，除非用户选择加入（参见<a href="#%E9%A2%84%E5%8F%91%E5%B8%83%E7%89%88%E6%9C%AC">预发布版本</a>）。</p>
+<h2 id="更新规则">更新规则</h2>
+<p>每个包在其描述的 <code>update:</code> 行中携带自己的规则，由 <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher.Release.targets">Stride.Launcher.Release.targets</a> 填充：</p>
+<pre><code>update: [checkpoint] [reinstall-below=&lt;version&gt;] setup=&lt;url&gt;
+</code></pre>
+<ul>
+<li><strong><code>checkpoint</code></strong>：每个较旧的启动器在任何更新版本中都先更新到这个包，例如一个迁移了后续版本所需内容的版本。用 <code>release-launcher.yml</code> 的 <code>checkpoint</code> 输入设置。</li>
+<li><strong><code>reinstall-below</code></strong>：低于此版本的启动器无法通过替换文件到达这个包，因此它们安装其安装程序。对于这样的发布，在 <code>Stride.Launcher.Release.targets</code> 中设置 <code>StrideLauncherReinstallBelow</code>，并在后续版本中保留它。</li>
+<li><strong><code>setup</code></strong>：此包的安装程序，位于其 GitHub 发布页上。</li>
+</ul>
+<p><code>SelfUpdater.ChooseUpdate</code> 取第一个带 <code>checkpoint</code> 的候选，否则取最新的一个。只有该包的规则生效：如果当前版本低于它的 <code>reinstall-below</code>，启动器会安装其安装程序（仅限 Windows），否则替换其文件。规则只应用于预发布筛选保留下来的候选：一个需要重新安装的预发布版本只会到达选择加入的用户，带着它自己的安装程序。</p>
+<p>未知的单词会被跳过，以便较新的启动器可以添加规则而不破坏较旧的启动器。</p>
+<h3 id="601-之前的启动器">6.0.1 之前的启动器</h3>
+<p>较旧的启动器不读取 <code>update:</code> 行。它们读取两种更旧的机制，包会为它们保留这些机制：</p>
+<ul>
+<li><strong><code>force-reinstall: 5.0.1 &lt;setup&gt;</code></strong>：更新器取带有此行的最新包。低于 5.0.1 的启动器安装其安装程序。每个包都保留这一行并使用 <code>5.0.1</code>，这拯救了 4.x 启动器（5.x 的包指向一个已不存在的 URL）。</li>
+<li><strong><code>-req</code> 版本</strong>：更新器取它之上第一个 <code>-req</code> 版本，优先于其他任何版本。这些启动器没有预发布筛选，因此 NuGet 上的 <code>6.0.1-req</code>（与 6.0.1 相同的 exe）会在它们看到预发布版本之前把它们带到 6.0.1。exe 显示为 6.0.1，因此它们不会再更新一次到 6.0.1。它必须保持列出：更新的版本不会发布 <code>-req</code>。</li>
+</ul>
+<h2 id="预发布版本">预发布版本</h2>
+<p>启动器预发布版本（<code>6.1.0-beta1</code>）带版本后缀构建（参见 <a href="packaging.html#%E7%89%88%E6%9C%AC">packaging.md</a>）。只有用户选择加入的启动器才会更新到它：启动器设置（标题栏的齿轮）中有一个&quot;接收启动器预发布版本&quot;复选框（<code>LauncherSettings.IncludePrereleaseUpdates</code>）。该设置从下次启动起生效；立即勾选可能会与启动时的更新检查同时运行。关闭它不会降级：启动器会停留在它的预发布版本上，直到更新的正式版本发布。</p>
+<p>预发布版启动器（例如从其自己的安装程序安装的）总是先采用其自身版本较新的预发布版本，然后采用其正式版本：<code>6.0.1-beta1</code> 会得到 <code>6.0.1-beta2</code> 和 <code>6.0.1</code>，但只有在设置开启时才会得到 <code>6.0.2-beta1</code>。一旦处于正式版本，只有设置决定。</p>
+<p>6.0.1 之前的启动器没有这种筛选：参见<a href="#601-%E4%B9%8B%E5%89%8D%E7%9A%84%E5%90%AF%E5%8A%A8%E5%99%A8">6.0.1 之前的启动器</a>。</p>
+<p>NuGet 比较时把 <code>beta10</code> 排在 <code>beta2</code> 之前（按文本），因此预发布编号保持在 1 到 9。</p>
+<h2 id="文件替换">文件替换</h2>
+<p>当可以进行就地更新时：</p>
+<ol>
+<li>一个 <code>SelfUpdateWindow</code> 在主窗口之上以模态方式显示；在此期间 <code>LockWindow()</code> 禁用它的关闭按钮。</li>
+<li><code>NugetStore.InstallPackage</code> 下载包。</li>
+<li><code>package.GetFiles()</code> 被筛选为 <code>tools/</code> 下的条目（必须与 <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/Stride.Launcher.nuspec">Stride.Launcher.nuspec</a> 中的布局匹配 —— <code>&lt;file src=&quot;Stride.Launcher.exe&quot; target=&quot;tools&quot; /&gt;</code>）。</li>
+<li>每个目标文件（启动器 exe、它的 <code>.config</code>，以及 <code>tools/</code> 中的所有内容）先被移到 <code>&lt;file&gt;.old</code>，然后被替换。如果任何复制抛异常，所有 <code>.old</code> 都会回滚。正在运行的 exe 的 <code>.old</code> 暂时无法删除：新的启动器会在它自己的更新检查开始时删除它（以及 <code>.config.old</code>）。</li>
+<li><code>store.PurgeCache()</code> 清除 NuGet 的流缓存，使后续启动不会重新打开旧包。</li>
+<li><code>RestartApplication</code> 向 <code>args</code> 添加 <code>/UpdateTargets</code>，释放 <code>Launcher.Mutex</code>，用 <code>UseShellExecute = true</code> 启动一个新进程，并调用 <code>Environment.Exit(0)</code>。</li>
+</ol>
+<h2 id="互斥体释放">互斥体释放</h2>
+<p>重新安装和文件替换两条路径都必须在生成替代进程之前释放 <code>Launcher.Mutex</code> ——否则新启动的启动器会撞上 <code>ServerAlreadyRunning</code> 并退出。<code>SelfUpdater</code> 中每次 <code>Process.Start</code> 调用之前都紧跟着 <code>Launcher.Mutex?.Dispose()</code>。</p>
+<h2 id="失败模式">失败模式</h2>
+<ul>
+<li><strong>重新安装中的 HTTP 失败。</strong> 显示一个带有 <code>Strings.NewVersionDownloadError</code> 的 <code>MessageBox</code>；启动器继续针对旧版本运行。</li>
+<li><strong>部分文件替换。</strong> <code>.old</code> 文件被重命名回去，异常被重新抛出。<code>SelfUpdateWindow.ForceClose()</code> 移除模态窗口，然后 <code>MainViewModel.FetchOnlineData</code> 显示完整错误（带 <code>LogMessages</code>）。</li>
+<li><strong>完全没有网络。</strong> <code>FetchOnlineData</code> 的 catch 吞掉 <code>HttpRequestException</code>，使启动器仍能以离线模式启动。任何其他失败都会调用 <code>Environment.Exit(1)</code> ——产品决策是：针对已知损坏的启动器运行比不运行更糟。</li>
+</ul>
+<h2 id="测试">测试</h2>
+<p>自更新很难端到端测试。对于本地迭代：</p>
+<ol>
+<li>通过 <code>PackageLauncher-Debug.bat</code> 构建一个版本已提高的 <code>Stride.Launcher</code> 包。</li>
+<li>把一个本地 NuGet 源指向输出。</li>
+<li>在 <code>nuget.config</code> 中添加该源并重新启动已安装的启动器。</li>
+</ol>
+<p>对于重新安装，用 <code>UpdateRules=reinstall-below=&lt;version&gt; setup=&lt;url&gt;</code> 打包，并把安装程序托管在本地 HTTP 服务器上。选择本身在 <code>SelfUpdaterTests</code> 中做了单元测试。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

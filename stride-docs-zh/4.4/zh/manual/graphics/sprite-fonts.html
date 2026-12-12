@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>精灵字体 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="精灵字体 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="精灵字体">精灵字体</h1>
+
+<p><span class="badge text-bg-primary">中级</span></p>
+<p><strong>精灵字体</strong>以 TrueType 字体为输入（可以是系统字体，也可以是你指定的文件），然后为你的游戏生成字符（字形）的所有图像（精灵）。</p>
+<p>直接渲染字体通常效率不高。我们通常希望只创建（光栅化）一次，然后每次需要时只渲染某个字母字符（例如 A、a、B、C 等）的图像。这涉及为字符创建一个精灵（面向相机的矩形图像），它作为普通图像显示在屏幕上。一个文本块就是一组以四边形渲染的精灵，这样所有字符都能正确对齐并保持间距。</p>
+<h2 id="离线光栅化精灵字体">离线光栅化精灵字体</h2>
+<p><strong>离线光栅化</strong>精灵字体为某个尺寸创建（光栅化）固定数量的字符（字形），并在为游戏构建资产时把它们烘焙到一张图集纹理中。</p>
+<p>在游戏中，它们只能以该尺寸绘制。只有你指定的字符才能显示。</p>
+<h3 id="何时使用离线光栅化字体">何时使用离线光栅化字体</h3>
+<p>在以下情况使用离线光栅化字体：</p>
+<ul>
+<li><p>你在游戏中使用已知尺寸、已知字符集的字体</p>
+</li>
+<li><p>你需要对字体进行抗锯齿</p>
+</li>
+<li><p>你的 UI 只在全屏模式下使用</p>
+</li>
+</ul>
+<p>在以下情况<strong>不要</strong>使用离线光栅化字体：</p>
+<ul>
+<li><p>你的 UI 作为 3D 世界场景的一部分被渲染</p>
+</li>
+<li><p>你的字号和字符集数量多变或未知</p>
+</li>
+</ul>
+<h3 id="离线光栅化精灵字体属性">离线光栅化精灵字体属性</h3>
+<p><img src="media/fonts-1.png" alt="media/fonts-1.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字体源</td>
+<td>系统（本机已安装）或来自文件。系统字体还可以使用<strong>粗体</strong>和<em>斜体</em>选项。</td>
+</tr>
+<tr>
+<td>字体类型</td>
+<td>Offline Rasterized</td>
+</tr>
+<tr>
+<td>尺寸（像素）</td>
+<td>字体按该尺寸烘焙。无法显示其他字号。</td>
+</tr>
+<tr>
+<td>字符集</td>
+<td>（可选）一个文本文件，包含所有需要烘焙的字符。</td>
+</tr>
+<tr>
+<td>字符区域</td>
+<td>需要烘焙的字符区域代码。例如 (32 - 127) 这一区域足以覆盖 ASCII 字符集。</td>
+</tr>
+<tr>
+<td>抗锯齿</td>
+<td>None、Grayscale 或 <a href="http://alienryderflex.com/sub_pixel/">ClearType</a></td>
+</tr>
+<tr>
+<td>预乘</td>
+<td>是否应预乘 Alpha。默认是，以与引擎管线的其余部分保持一致。</td>
+</tr>
+<tr>
+<td>默认字符</td>
+<td>渲染缺失字符时默认使用该字符。默认代码是 32，即空格。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="运行时光栅化精灵字体">运行时光栅化精灵字体</h2>
+<p><strong>运行时光栅化</strong>精灵字体为任意尺寸创建（光栅化）数量不定的字符（字形），并<strong>按需</strong>把它们烘焙到一张图集纹理中。</p>
+<p>当你更改字号或请求之前未绘制过的字符时，会在运行时调用该功能。</p>
+<p>在底层，运行时光栅化字体使用的图集纹理与离线光栅化字体类似。这意味着如果你有三种不同的字号，它们占用的内存大约是单一字号的 3 倍。字号本身也会被计入。</p>
+<h3 id="何时使用运行时光栅化字体">何时使用运行时光栅化字体</h3>
+<p>在以下情况使用运行时光栅化字体：</p>
+<ul>
+<li><p>你需要多种字号，或不知道需要哪些字符</p>
+</li>
+<li><p>字体中可能的字符数量远多于你在运行时需要显示的字符数量（例如使用数千个字符的日文或中文）</p>
+</li>
+<li><p>你需要对字体进行抗锯齿</p>
+</li>
+<li><p>你的 UI 只在全屏模式下使用</p>
+</li>
+</ul>
+<p>在以下情况<strong>不要</strong>使用运行时光栅化字体：</p>
+<ul>
+<li><p>你的 UI 作为 3D 世界场景的一部分被渲染</p>
+</li>
+<li><p>你只需要一两种已知字号的小字符集</p>
+</li>
+<li><p>你有会缩放的文本（因为运行时光栅化字体会为每一个字号重新创建）</p>
+</li>
+</ul>
+<h3 id="运行时光栅化精灵字体属性">运行时光栅化精灵字体属性</h3>
+<p><img src="media/fonts-2.png" alt="media/fonts-2.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字体源</td>
+<td>系统（本机已安装）或来自文件。系统字体还可以使用<strong>粗体</strong>和<em>斜体</em>选项。</td>
+</tr>
+<tr>
+<td>字体类型</td>
+<td>Runtime Rasterized</td>
+</tr>
+<tr>
+<td>默认尺寸（像素）</td>
+<td>如果未指定尺寸，文本将以该尺寸渲染。</td>
+</tr>
+<tr>
+<td>抗锯齿</td>
+<td>None、Grayscale 或 <a href="http://alienryderflex.com/sub_pixel/">ClearType</a></td>
+</tr>
+<tr>
+<td>默认字符</td>
+<td>渲染缺失字符时默认使用该字符。默认代码是 32，即空格。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="有符号距离场精灵字体">有符号距离场精灵字体</h2>
+<p><strong>有符号距离场</strong>（SDF）字体使用完全不同的技术来渲染字体。它们不在精灵上光栅化字符的颜色，而是输出当前像素到字形最近边缘的距离。</p>
+<p>如果像素在字形边界<strong>内部</strong>，距离为正；如果像素在字形<strong>外部</strong>，距离为负（因此称为&quot;有符号&quot;）。</p>
+<p>渲染时，检查该距离：如果为正或 <code>0</code> 就输出白色像素，如果为负就输出黑色像素。这使得即使在放大时也能渲染出非常锐利干净的边缘（否则传统精灵看起来会有像素感）。</p>
+<p>下图在放大状态下对比了 SDF 字体和离线光栅化字体：</p>
+<p><img src="media/fonts-5.png" alt="media/fonts-5.png"></p>
+<h3 id="何时使用-sdf-字体">何时使用 SDF 字体</h3>
+<p>在以下情况使用 SDF 字体：</p>
+<ul>
+<li><p>你的 UI 作为 3D 世界场景的一部分被渲染，或使用全屏渲染（SDF 在两种情况下都表现良好）</p>
+</li>
+<li><p>你有会缩放的文本，或期望用户能够放大</p>
+</li>
+<li><p>你的字体需要多种字号</p>
+</li>
+<li><p>你有非常大的字号（SDF 比运行时光栅化字体占用更少内存）</p>
+</li>
+</ul>
+<p>在以下情况<strong>不要</strong>使用 SDF 字体：</p>
+<ul>
+<li><p>你需要对字体进行抗锯齿（SDF 字体目前不支持）</p>
+</li>
+<li><p>你只需要一两种已知字号的小字符集（最好使用离线光栅化字体）</p>
+</li>
+<li><p>字体中可能的字符数量远多于你在运行时需要显示的字符数量（例如使用数千个字符的日文或中文）。如果运行时光栅化字体不可行（例如因为需要缩放），请确保烘焙你可能需要的每一个字符，否则它们将无法显示。</p>
+</li>
+</ul>
+<h3 id="sdf-属性">SDF 属性</h3>
+<p><img src="media/fonts-3.png" alt="media/fonts-3.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字体源</td>
+<td>系统（本机已安装）或来自文件。系统字体还可以选择<strong>粗体</strong>和<em>斜体</em>选项。</td>
+</tr>
+<tr>
+<td>字体类型</td>
+<td>Signed Distance Field</td>
+</tr>
+<tr>
+<td>尺寸（像素）</td>
+<td>字体将按该尺寸烘焙。所有字号仍然都可以显示。更大的尺寸通常会带来更好的质量，一般建议保持 20 或以上以避免视觉瑕疵。</td>
+</tr>
+<tr>
+<td>字符集</td>
+<td>（可选）一个文本文件，包含所有需要烘焙的字符。</td>
+</tr>
+<tr>
+<td>字符区域</td>
+<td>需要烘焙的字符区域代码。例如 (32 - 127) 这一区域足以覆盖 ASCII 字符集。</td>
+</tr>
+<tr>
+<td>默认字符</td>
+<td>渲染缺失字符时默认使用该字符。默认代码是 32，即空格。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="不同精灵字体的纹理图集">不同精灵字体的纹理图集</h2>
+<h3 id="离线光栅化">离线光栅化</h3>
+<p><img src="media/fonts-6.png" alt="media/fonts-6.png"></p>
+<p>离线光栅化精灵字体把所有请求的字符一次性烘焙到一张灰度纹理中。如果你放大看，会发现它们有像素感。该字体尺寸固定，不适用于会缩放的文本。</p>
+<h3 id="运行时光栅化">运行时光栅化</h3>
+<p><img src="media/fonts-8.png" alt="media/fonts-8.png"></p>
+<p>运行时光栅化精灵字体只烘焙（光栅化）游戏中绘制到的字符。初始图集纹理故意做得更大，以便在需要调整尺寸之前容纳更多可能不同字号的字符。</p>
+<h3 id="有符号距离场">有符号距离场</h3>
+<p><img src="media/fonts-7.png" alt="media/fonts-7.png"></p>
+<p>与离线光栅化精灵字体一样，有符号距离场精灵字体一次性烘焙所有请求的字符。主要区别在于它编码的是到字符线条的距离而非实际颜色，并且使用了 RGB 三个通道。你仍然可以认出每个字符，但需要特殊的着色器才能正确渲染它们。好处是边缘即使在放大时也能保持锐利。</p>
+<h2 id="延伸阅读">延伸阅读</h2>
+<ul>
+<li><a href="https://dspace.cvut.cz/bitstream/handle/10467/62770/F8-DP-2015-Chlumsky-Viktor-thesis.pdf">关于距离场、特别是多通道距离场工作原理的论文</a></li>
+<li><a href="https://computergraphics.stackexchange.com/questions/306/sharp-corners-with-signed-distance-fields-fonts">Stack Exchange 上概述单通道 SDF 与多通道 SDF 字体差异的帖子</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

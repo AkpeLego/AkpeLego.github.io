@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 EffectInstance | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 EffectInstance | Stride API " name="title"/>
+<meta content="Represents an instance of an Effect, including its values and Graphics Resources to bind (such as s, s, or s)." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Rendering_EffectInstance.md&amp;value=---%0Auid%3A%20Stride.Rendering.EffectInstance%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Rendering.EffectInstance">
+<h1 class="text-break" data-uid="Stride.Rendering.EffectInstance" id="Stride_Rendering_EffectInstance">
+类   EffectInstance  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Rendering/EffectInstance.cs/#L21" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Rendering.html">Rendering</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Graphics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>代表效应的实例，包括其价值和可约束的图形资源(例如：<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>s, (英语).<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>s,或<a class="xref" href="Stride.Graphics.SamplerState.html">SamplerState</a>(第6款)</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class EffectInstance : DisposeBase, IDisposable, IReferencable</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><span class="xref">EffectInstance</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+</dd>
+</dl>
+<dl class="typelist derived">
+<dt>派生</dt>
+<dd>
+<div><a class="xref" href="Stride.Rendering.DynamicEffectInstance.html">DynamicEffectInstance</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Rendering.EffectInstance.#ctor*" id="Stride_Rendering_EffectInstance__ctor_"></a>
+<h3 data-uid="Stride.Rendering.EffectInstance.#ctor(Stride.Graphics.Effect,Stride.Rendering.ParameterCollection)" id="Stride_Rendering_EffectInstance__ctor_Stride_Graphics_Effect_Stride_Rendering_ParameterCollection_">
+  EffectInstance(Effect, ParameterCollection?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Rendering/EffectInstance.cs/#L21" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>代表效应的实例，包括其价值和可约束的图形资源(例如：<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>s, (英语).<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>s,或<a class="xref" href="Stride.Graphics.SamplerState.html">SamplerState</a>(第6款)</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public EffectInstance(Effect effect, ParameterCollection? parameters = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>effect</code> <a class="xref" href="Stride.Graphics.Effect.html">Effect</a></dt>
+<dd><p>效果实例将使用的效果。</p>
+</dd>
+<dt><code>parameters</code> <span class="xref">ParameterCollection</span></dt>
+<dd><p>可选的参数集，用于自定义效果实例。 指定<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>以使用默认参数。</p>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Rendering.EffectInstance.permutationCounter" id="Stride_Rendering_EffectInstance_permutationCounter">
+  permutationCounter
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Rendering/EffectInstance.cs/#L28" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected int permutationCounter</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Rendering.EffectInstance.DescriptorReflection*" id="Stride_Rendering_EffectInstance_DescriptorReflection_"></a>
+<h3 data-uid="Stride.Rendering.EffectInstance.DescriptorReflection" id="Stride_Rendering_EffectInstance_DescriptorReflection">
+  DescriptorReflection
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Rendering/EffectInstance.cs/#L44" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个反射对象来描述此实例所使用的描述器集及其效果的布局。<br/>这包括图形资源的约束，例如：<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>s, (英语).<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>s,和<a class="xref" href="Stride.Graphics.SamplerState.html">SamplerState</a>编号</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public EffectDescriptorSetReflection DescriptorReflection { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.EffectDescriptorSetReflection.html">EffectDescriptorSetReflection</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.EffectInstance.Effect*" id="Stride_Rendering_EffectInstance_Effect_"></a>
+<h3 data-uid="Stride.Rendering.EffectInstance.Effect" id="Stride_Rendering_EffectInstance_Effect">
+  Effect
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Rendering/EffectInstance.cs/#L26" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得此实例目前使用的效果。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Effect Effect { get; protected set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Effect.html">Effect</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.EffectInstance.Parameters*" id="Stride_Rendering_EffectInstance_Parameters_"></a>
+<h3 data-uid="Stride.Rendering.EffectInstance.Parameters" id="Stride_Rendering_EffectInstance_Parameters">
+  Parameters
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Rendering/EffectInstance.cs/#L58" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得此 Effect 实例所使用的参数集合。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ParameterCollection Parameters { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">ParameterCollection</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.EffectInstance.RootSignature*" id="Stride_Rendering_EffectInstance_RootSignature_"></a>
+<h3 data-uid="Stride.Rendering.EffectInstance.RootSignature" id="Stride_Rendering_EffectInstance_RootSignature">
+  RootSignature
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Rendering/EffectInstance.cs/#L53" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取与当前图形管道相关的根签名。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public RootSignature RootSignature { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.RootSignature.html">RootSignature</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Rendering_EffectInstance_RootSignature_remarks">备注</h4>
+<div class="markdown level1 remarks"><p><strong>根签名</strong>用于指定图形资源，如纹理和缓冲，如何与图形管道连接(即如何连接)<a class="xref" href="Stride.Graphics.DescriptorSet.html">DescriptorSet</a>将被捆绑在一起。</p>
+</div>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Rendering.EffectInstance.Apply*" id="Stride_Rendering_EffectInstance_Apply_"></a>
+<h3 data-uid="Stride.Rendering.EffectInstance.Apply(Stride.Graphics.GraphicsContext)" id="Stride_Rendering_EffectInstance_Apply_Stride_Graphics_GraphicsContext_">
+  Apply(GraphicsContext)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Rendering/EffectInstance.cs/#L152" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将当前为此效果实例设定的参数应用到提供的图形上下文，更新绑定的图形资源，上传常数缓冲等。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Apply(GraphicsContext graphicsContext)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>graphicsContext</code> <a class="xref" href="Stride.Graphics.GraphicsContext.html">GraphicsContext</a></dt>
+<dd><p>将应用效果参数的图形上下文。 这种上下文在调用这种方法之前必须有效并初始化。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">graphicsContext</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.EffectInstance.ChooseEffect*" id="Stride_Rendering_EffectInstance_ChooseEffect_"></a>
+<h3 data-uid="Stride.Rendering.EffectInstance.ChooseEffect" id="Stride_Rendering_EffectInstance_ChooseEffect">
+  ChooseEffect()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Rendering/EffectInstance.cs/#L138" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>根据当前参数选择和汇编适当的效果。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void ChooseEffect()</code></pre>
+</div>
+<h4 class="section" id="Stride_Rendering_EffectInstance_ChooseEffect_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>当一个派生类被覆盖时，这种方法应该执行逻辑，根据当前一组参数选择和编译效果，例如使用其中设定的演化参数<a class="xref" href="Stride.Rendering.EffectInstance.html#Stride_Rendering_EffectInstance_Parameters">Parameters</a>以汇编特定版本的效果。</p>
+</div>
+<a data-uid="Stride.Rendering.EffectInstance.Destroy*" id="Stride_Rendering_EffectInstance_Destroy_"></a>
+<h3 data-uid="Stride.Rendering.EffectInstance.Destroy" id="Stride_Rendering_EffectInstance_Destroy">
+  Destroy()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Rendering/EffectInstance.cs/#L62" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>处置对象的资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void Destroy()</code></pre>
+</div>
+<h4 class="section" id="Stride_Rendering_EffectInstance_Destroy_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>覆盖到一个衍生类别中，以实施它特有的处置逻辑。</p>
+<p>此方法在每次呼叫时自动调用<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">Dispose()</a>(或改为)<a class="xref" href="Stride.Core.IReferencable.html#Stride_Core_IReferencable_Release">Release()</a>)将内部引用数降低到零，这意味着没有其它对象(希望)持有这个引用，其资源可以安全释放。</p>
+</div>
+<a data-uid="Stride.Rendering.EffectInstance.UpdateEffect*" id="Stride_Rendering_EffectInstance_UpdateEffect_"></a>
+<h3 data-uid="Stride.Rendering.EffectInstance.UpdateEffect(Stride.Graphics.GraphicsDevice)" id="Stride_Rendering_EffectInstance_UpdateEffect_Stride_Graphics_GraphicsDevice_">
+  UpdateEffect(GraphicsDevice)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Rendering/EffectInstance.cs/#L86" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>更新此实例的相关效果。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool UpdateEffect(GraphicsDevice graphicsDevice)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>graphicsDevice</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>应用效果的图形设备。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果效果得到更新；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Rendering_EffectInstance_UpdateEffect_Stride_Graphics_GraphicsDevice__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法检查是否<a class="xref" href="Stride.Rendering.EffectInstance.html#Stride_Rendering_EffectInstance_Effect">Effect</a>需要根据演化参数或效应源的变化进行更新。 如果需要更新，它将重新初始化效果，更新反射信息，并准备必要的图形资源和数据。</p>
+</div>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Rendering/EffectInstance.cs/#L21">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>使用 Wine 安装编辑器 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="使用 Wine 安装编辑器 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="使用-wine-安装编辑器">使用 Wine 安装编辑器</h1>
+
+<p><span class="badge text-bg-primary">中级</span></p>
+<p>虽然你可以在 Linux 上编译并运行 Stride 游戏，但由于编辑器使用 WPF 作为 UI 框架，它仍然只支持 Windows。不过从 <code>4.4.0-beta5</code> 版本开始，已经可以通过兼容层（例如 Proton）在 Linux 上使用编辑器了。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>编辑器正在重写为跨平台版本。</p>
+</div>
+<div class="WARNING">
+<h5>警告</h5>
+<p>通过兼容层运行 <strong>Game Studio</strong> <strong>不受支持！</strong> 请预期过程中会遇到各种问题。</p>
+</div>
+<h2 id="限制">限制</h2>
+<ul>
+<li>你可能会在编辑器中遇到 <strong>图形故障</strong>。</li>
+<li>对引擎的 <strong>更新</strong> <strong>可能会破坏你现有的配置</strong>。</li>
+<li><strong>从编辑器中构建不起作用。</strong> 你将不得不通过原生构建来测试游戏。</li>
+<li><code>stride studio</code> 命令无法打开编辑器。</li>
+</ul>
+<h2 id="前言">前言</h2>
+<p>虽然可以用 <strong>Wine</strong> 运行 <strong>Game Studio</strong>，但在 <strong>Proton</strong> 上的体验要好得多。在本指南中，我们将使用 <code>ge-proton11-5</code>，它是撰写本文时 <strong>GE-Proton</strong> 的最新版本。</p>
+<p>此外，本指南会给出针对 <strong><a href="https://usebottles.com/">Bottles</a></strong>（一个 Wine/Proton 管理器）的 <strong>详细步骤</strong>。如果你想使用其他 <strong>应用程序</strong>，例如 <a href="https://github.com/Open-Wine-Components/umu-launcher">UMU Launcher</a> 或 <a href="https://heroicgameslauncher.com/">Heroic Game's Launcher</a>，<strong>通用步骤仍然适用</strong>。</p>
+<h2 id="先决条件与准备工作">先决条件与准备工作</h2>
+<p>在开始之前，请确保你的 Linux 系统已就绪。</p>
+<ol>
+<li><p><strong>安装 <em>Bottles</em>。</strong> 你可以从 <a href="https://flathub.org/en/apps/com.usebottles.bottles">flathub</a> 下载它。</p>
+</li>
+<li><p><strong>安装 Linux 先决条件。</strong> 了解更多请访问<a href="setup-and-requirements.html">安装与要求</a>。</p>
+</li>
+<li><p><strong>为 Linux 安装 .NET 10 SDK。</strong> 下载并安装 .NET 的最新长期支持（LTS）版本（目前是 .NET 10）。更多信息请参阅<a href="https://learn.microsoft.com/en-us/dotnet/core/install/linux?WT.mc_id=dotnet-35129-website">在 Linux 上安装 .NET</a>。</p>
+</li>
+<li><p><strong>安装 Stride.CLI。</strong> 这个工具让你可以在不使用启动器的情况下，在 Linux 机器上管理不同版本的引擎。</p>
+<pre><code class="lang-bash">dotnet tool install -g stride.cli # 安装 CLI 工具
+</code></pre>
+<p>关于 Stride CLI 工具的更多信息，请访问 <a href="../../get-started/stride-cli.html">Stride CLI</a></p>
+</li>
+</ol>
+<p>此外，<strong>请下载适用于 Windows 的 .NET 10 SDK 安装程序。</strong> 为了让 Game Studio 正常工作，我们必须通过兼容层安装它。在 <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 下载页</a>上，选择最新 SDK 的 <strong>Windows x64 安装程序</strong>。</p>
+<h2 id="安装步骤">安装步骤</h2>
+<ol>
+<li><p><strong>安装 Proton 运行器。</strong> 打开 <em>Bottles</em>，进入 <strong>菜单（位于右上角）&gt; 首选项 &gt; 运行器</strong> 来安装 <em>Proton</em>。在本指南中我们将使用 <code>ge-proton11-5</code>，但一般建议使用最新版本。</p>
+<p><img src="media/bottles-download-proton.webp" alt=""></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>你之后随时可以更改 Proton/Wine 的版本。</p>
+</div>
+</li>
+<li><p><strong>创建一个新的 prefix。</strong> 在 <em>Bottles</em> 中，你可以通过点击左上角的 <strong>➕ 按钮</strong> 来完成。</p>
+<p><img src="media/bottles-create-bottle.webp" alt=""></p>
+<p>为你的 bottle（prefix）取一个 <strong>名称</strong>，并确保 <strong>选择了正确的 Proton 运行器</strong>。</p>
+<p><img src="media/bottles-create-bottle-properties.webp" alt=""></p>
+<p>bottle 创建完成后，点击它进入。</p>
+<p><img src="media/bottles-enter-bottle.webp" alt=""></p>
+</li>
+<li><p><strong>使用 Proton 运行适用于 Windows 的 .NET 10 SDK 安装程序。</strong> 在 <em>Bottles</em> 中点击 <strong>▶️ 运行可执行文件……</strong> 并选择 SDK 安装程序的 <code>.exe</code> 文件。如果你在<a href="#%E5%85%88%E5%86%B3%E6%9D%A1%E4%BB%B6%E4%B8%8E%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C">先决条件</a>中漏掉了这一步，可以从 <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 下载页</a>获取安装程序。</p>
+<p><img src="media/bottles-run-executable.webp" alt=""></p>
+<p>按屏幕上的说明完成安装。</p>
+<p><img src="media/proton-dotnet-installer.webp" alt=""></p>
+</li>
+<li><p><strong>在你的系统上安装引擎。</strong> <a href="../../get-started/stride-cli.html">Stride CLI</a> 让你可以直接通过命令行管理引擎的安装。我们将用它来下载编辑器应用程序。</p>
+<pre><code class="lang-bash"># 安装最新版本（包括 beta 版）
+stride sdk install --prerelease
+</code></pre>
+</li>
+<li><p><strong>与系统 nuget 缓存建立符号链接。</strong> 编辑器需要访问 nuget 缓存文件夹。在大多数 Linux 发行版中，它位于 <code>~/.nuget</code>。</p>
+<p>对于 <em>Bottles</em>，点击 <strong>浏览 C:/ 盘</strong> 旁边的按钮，找到你的用户文件夹（应在 <code>drive_c/users/&lt;nameOfUser&gt;</code>）。</p>
+<p><img src="media/bottles-find-user-folder.webp" alt=""></p>
+<p>在你的用户文件夹中打开终端，用以下命令创建符号链接：</p>
+<pre><code class="lang-bash">ln -s ../../../path/to/system/user/folder/.nuget .nuget
+</code></pre>
+<div class="WARNING">
+<h5>警告</h5>
+<p>对于 <em>bottles</em> 和所有 <em>flatpak</em> 应用，符号链接必须是 <strong>相对路径！</strong></p>
+</div>
+</li>
+<li><p><strong>安装 Stride 的 Windows 先决条件。</strong> 每个版本的 Game Studio 都附带一个安装程序，用于安装它所需的 Windows 程序（例如 Visual C++ 可再发行组件）。在 <em>Bottles</em> 中点击 <strong>▶️ 运行可执行文件……</strong>，从 <code>drive_c/users/&lt;nameOfUser&gt;/.nuget/packages/stride.gamestudio/&lt;engineVersion&gt;/tools/</code> 中选择 <code>install-prerequisites.exe</code>。</p>
+<p><img src="media/bottles-run-executable.webp" alt=""></p>
+<p>按屏幕上的说明完成安装。</p>
+</li>
+<li><p><strong>安装所需的 nuget 包。</strong> 我们还需要把几个包下载到缓存中。最简单的方式是：</p>
+<ul>
+<li><p>创建一个新的 C# 工程</p>
+<pre><code class="lang-bash">dotnet new classlib -n StrideProtonFix &amp;&amp; cd StrideProtonFix
+</code></pre>
+</li>
+<li><p>编辑 <code>.csproj</code> 文件并添加对这些包的引用</p>
+<pre><code class="lang-xml">&lt;ItemGroup&gt;
+    &lt;PackageReference Include=&quot;runtime.any.System.Runtime&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.any.System.IO&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.win.System.Diagnostics.Debug&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.any.System.Reflection.Primitives&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.any.System.Diagnostics.Tools&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.any.System.Text.Encoding.Extensions&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.any.System.Globalization.Calendars&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.any.System.Globalization&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.win.Microsoft.Win32.Primitives&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.win.System.Net.Primitives&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.win.System.Console&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.any.System.Reflection.Extensions&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.win.System.Runtime.Extensions&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;System.Security.Principal.Windows&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;System.Private.Uri&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.any.System.Text.Encoding&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.any.System.Runtime.Handles&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.any.System.Reflection&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.any.System.Resources.ResourceManager&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.win.System.Net.Sockets&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;System.Net.NameResolution&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.any.System.Threading.Timer&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.any.System.Threading.Tasks&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.any.System.Diagnostics.Tracing&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.any.System.Collections&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.any.System.Runtime.InteropServices&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;System.Security.Claims&quot; Version=&quot;4.3.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;runtime.win.System.IO.FileSystem&quot; Version=&quot;4.3.0&quot; /&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+</li>
+<li><p>构建该工程</p>
+<pre><code class="lang-bash">dotnet build StrideProtonFix.csproj
+</code></pre>
+</li>
+</ul>
+</li>
+<li><p><strong>确保 <code>icu.dll</code> 和 <code>icuuc.dll</code> 使用的是 Windows 版本。</strong> 在编写本指南时，我们注意到 prefix 会尝试使用上述 DLL 的 Linux 版本，这会导致 <strong>Game Studio</strong> 在启动时崩溃。这个问题 <strong>可能只存在于我们当时使用的 Proton 版本</strong>，所以这一步对你来说可能并不需要。</p>
+<p>在 <em>Bottles</em> 中，进入 <strong>设置 &gt; 兼容性 &gt; DLL 覆盖</strong>，把 <code>icu.dll</code> 和 <code>icuuc.dll</code> 加入列表。然后就可以把它们的覆盖设置为 <strong>原生（Windows）</strong>。</p>
+<p><img src="media/bottles-dll-overrides.webp" alt=""></p>
+</li>
+<li><p><strong>启动 Game Studio。</strong> 最后，我们可以用我们的 prefix 启动编辑器了。</p>
+<p>在 <em>Bottles</em> 中点击 <strong>➕ 添加快捷方式……</strong> 按钮，并从 <code>drive_c/users/&lt;nameOfUser&gt;/.nuget/packages/stride.gamestudio/&lt;engineVersion&gt;/tools/net10.0-windows7.0/Stride.GameStudio.exe</code> <strong>选择 Game Studio 可执行文件</strong>。</p>
+<div class="TIP">
+<h5>提示</h5>
+<p>在快捷方式名称中加上引擎版本，以免弄混。</p>
+</div>
+</li>
+</ol>
+<p>现在你应该已经能正常使用了。如果编辑器仍然无法工作，请查看<a href="#%E7%96%91%E9%9A%BE%E8%A7%A3%E7%AD%94">疑难解答</a>。</p>
+<h2 id="疑难解答">疑难解答</h2>
+<p>如前所述，<strong>这种使用引擎的方式不受支持</strong>，所以你可能会遇到一些问题。以下列出其中几个及其解决方案/变通办法：</p>
+<h3 id="有一个隐藏的窗口">有一个隐藏的窗口</h3>
+<p>在使用缩放比例不同的多个显示器时，你可能会遇到这个问题。作为一种变通办法，你可以 <strong>启用虚拟桌面</strong>，它会为该窗口创建一个虚拟的桌面环境。</p>
+<p>在 <em>Bottles</em> 中，你可以进入 <strong>设置 &gt; 显示 &gt; 高级显示设置 &gt; 虚拟桌面</strong> 来完成。这也可以针对每个快捷方式单独调整。</p>
+<h3 id="game-studio-提示要安装-net-runtime">Game Studio 提示要安装 <code>.NET Runtime</code></h3>
+<p>这可能意味着以下几种情况之一：</p>
+<ul>
+<li>你在<a href="#%E5%AE%89%E8%A3%85%E6%AD%A5%E9%AA%A4">安装</a>过程中 <strong>漏掉了某一步</strong>，<strong>没有运行 .NET SDK 安装程序</strong>。</li>
+<li>你需要 <strong>运行更新版本 .NET 的安装程序</strong>。</li>
+<li>由于你使用的 Proton/Wine 版本，Game Studio <strong>没有检测到 .NET</strong>。</li>
+</ul>
+<p>要解决这个问题，你需要 <strong>重新运行 Windows .NET SDK 安装程序</strong>、<strong>尝试安装更新版本的 Windows .NET SDK</strong>，或 <strong>尝试更换 prefix 所使用的运行器</strong>。</p>
+<h3 id="game-studio-启动时崩溃">Game Studio 启动时崩溃</h3>
+<p>导致这种情况的原因可能很多，所以最好从命令行尝试运行 Game Studio。</p>
+<p>在 <em>Bottles</em> 中，进入 <strong>工具 &gt; 命令行</strong>，并用以下命令尝试启动 Game Studio。</p>
+<pre><code class="lang-powershell">dotnet drive_c\users\&lt;nameOfUser&gt;\.nuget\packages\stride.gamestudio\&lt;engineVersion&gt;\tools\net10.0-windows7.0\Stride.GameStudio.dll
+</code></pre>
+<h4 id="cant-recognize-dotnet-as-an-internal-or-external-command"><code>Can't recognize 'dotnet' as an internal or external command</code></h4>
+<p>这意味着你的 prefix 中没有 .NET 10 运行时安装程序。</p>
+<p>要解决这个问题，请按<a href="#%E5%AE%89%E8%A3%85%E6%AD%A5%E9%AA%A4">安装步骤</a>中所示重新运行 <strong>Windows .NET SDK 安装程序</strong>。</p>
+<h4 id="与-dll-文件相关的错误">与 <code>.dll</code> 文件相关的错误</h4>
+<p>这可能是 Game Studio 尝试使用某些库的 Linux 原生版本而不是 Windows 版本导致的。你需要 <strong>覆盖这些 DLL，并显式地让它们使用 Windows 版本</strong>。</p>
+<p>在 <em>Bottles</em> 中，进入 <strong>设置 &gt; 兼容性 &gt; DLL 覆盖</strong>，把出错的 DLL 加入列表。然后就可以把它们的覆盖设置为 <strong>原生（Windows）</strong>。</p>
+<p><img src="media/bottles-dll-overrides.webp" alt=""></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>请确保在再次尝试之前重启终端！</p>
+</div>
+<h4 id="它居然神奇地能用了">它居然神奇地能用了！</h4>
+<p>这意味着 Game Studio 无法检测到 .NET 运行时，很可能是因为你的 prefix 所使用的运行器。尝试换一个版本再试。</p>
+<h3 id="我的问题不在上面">我的问题不在上面</h3>
+<p>那样的话，你可以这样做：</p>
+<ul>
+<li>尝试更换 prefix 所使用的运行器。</li>
+<li>到 <a href="https://discord.gg/f6aerfE">Stride Discord</a> 上寻求帮助——可能有人遇到过同样的问题。</li>
+<li>用一个全新的 prefix 重试本指南。</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>面向 Unity&#174; 开发者的 Stride | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="面向 Unity&#174; 开发者的 Stride | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="面向-unity-开发者的-stride">面向 Unity® 开发者的 Stride</h1>
+
+<p>Stride 和 Unity® 都使用 C#，并且有许多共同概念，但也有几个重要区别。</p>
+<p><img src="media/stride-vs-unity-opening-image.png" alt="面向 Unity® 开发者的 Stride"></p>
+<h2 id="编辑器">编辑器</h2>
+<p>Stride 的编辑器是 <strong>Game Studio</strong>。它相当于 Unity® 编辑器。</p>
+<p><img src="media/stride-vs-unity-unitylayout.webp" alt="Unity® 编辑器布局"></p>
+<p><img src="media/stride-vs-unity-stridelayout.webp" alt="Stride Game Studio 布局"></p>
+<p>你可以像 Visual Studio 那样拖动选项卡来自定义 Game Studio 的布局。</p>
+<p>有关 Game Studio 的更多信息，请参阅 <a href="../game-studio/index.html">Game Studio</a> 页面。</p>
+<h2 id="术语">术语</h2>
+<p>Unity® 和 Stride 使用的大部分术语相同，只有少数差异：</p>
+<table>
+<thead>
+<tr>
+<th>Unity®</th>
+<th>Stride</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>层级窗口</td>
+<td>实体树</td>
+</tr>
+<tr>
+<td>检查器窗口</td>
+<td>属性面板</td>
+</tr>
+<tr>
+<td>工程窗口</td>
+<td>资产视图</td>
+</tr>
+<tr>
+<td>场景视图</td>
+<td>场景编辑器</td>
+</tr>
+<tr>
+<td><a href="https://docs.unity3d.com/ScriptReference/GameObject.html"><code>GameObject</code></a></td>
+<td><a href="xref:Stride.Engine.Entity"><code>Entity</code></a></td>
+</tr>
+<tr>
+<td><a href="https://docs.unity3d.com/ScriptReference/MonoBehaviour.html"><code>MonoBehaviour</code></a></td>
+<td><a href="xref:Stride.Engine.SyncScript"><code>SyncScript</code></a>、<a href="xref:Stride.Engine.AsyncScript"><code>AsyncScript</code></a>、<a href="xref:Stride.Engine.StartupScript"><code>StartupScript</code></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="文件夹与文件">文件夹与文件</h2>
+<p>与 Unity® 一样，Stride 工程存储在一个目录中，其中包含：</p>
+<ul>
+<li>工程的 <code>.slnx</code> 解决方案文件，可以用 Game Studio 或 Visual Studio 等任何 IDE 打开</li>
+<li>一个 <strong>MyGame.Game</strong> 文件夹，包含工程源文件、依赖项、资源、配置和二进制文件</li>
+</ul>
+<p><img src="../files-and-folders/media/file-structure.webp" alt="包文件夹结构"></p>
+<ul>
+<li><strong>Assets</strong> 包含资产配置文件。</li>
+<li><strong>Bin</strong> 包含编译后的二进制文件和数据。构建工程时 Stride 会创建此文件夹，并为每个平台创建子目录。</li>
+<li><strong>MyPackage.Game</strong> 包含你的源代码。
+<ul>
+<li><strong>MyPackage.Platform</strong> 包含工程所支持平台的附加代码。Game Studio 会为每个平台创建文件夹（例如 <em>MyPackage.Windows</em>、<em>MyPackage.Linux</em> 等）。这些文件夹通常很小，只包含程序入口点。</li>
+</ul>
+</li>
+<li><strong>obj</strong> 包含缓存文件。构建工程时 Game Studio 会创建此文件夹。要强制完整重建资产和代码，请删除此文件夹并重新构建工程。</li>
+<li><strong>Resources</strong> 是存储工程源文件（例如纹理、模型和音频文件）的推荐位置。</li>
+</ul>
+<p>Stride 和 Unity® 在以下方面不同：</p>
+<ul>
+<li>把资源文件导入资产时，Stride 不会自动把它们复制到工程文件夹。你必须自己做。我们建议把它们保存在 <strong>Resources</strong> 文件夹中。</li>
+<li>Stride 不要求资源文件和资产文件位于同一个文件夹。如果愿意，可以把资源文件保存在 Assets 文件夹中，但我们建议改存到 <strong>Resources</strong> 文件夹。这能让通过版本控制共享工程更容易。</li>
+</ul>
+<p>有关 Stride 中工程结构的更多信息（包括如何组织和共享文件的建议），请参阅<a href="../files-and-folders/project-structure.html">工程结构</a>页面。</p>
+<h3 id="从-game-studio-打开工程目录">从 Game Studio 打开工程目录</h3>
+<p>你可以在 Game Studio 中通过<strong>工程 &gt; 在资源管理器中显示</strong>打开工程目录。</p>
+<p><img src="media/stride-vs-unity-open-project-in-windows-explorer.png" alt="从 Game Studio 打开工程目录"></p>
+<h2 id="游戏设置">游戏设置</h2>
+<p>Unity® 把全局设置保存在不同的资产中（例如 Graphics Settings、Quality Settings、Audio Manager 等）。</p>
+<p>Stride 把全局设置保存在单个资产中，即 <strong>Game Settings</strong> 资产。你可以配置：</p>
+<ul>
+<li><strong>默认场景</strong></li>
+<li><strong>渲染设置</strong></li>
+<li><strong>编辑器设置</strong></li>
+<li><strong>纹理设置</strong></li>
+<li><strong>物理设置</strong></li>
+<li><strong>覆盖项</strong></li>
+</ul>
+<p>要使用 Game Settings 资产，请在<strong>资产视图</strong>中选择 <strong>GameSettings</strong>，然后在<strong>属性面板</strong>中查看其属性。</p>
+<p><img src="media/game-settings.png" alt="游戏设置"></p>
+<h2 id="场景">场景</h2>
+<p>与 Unity® 一样，在 Stride 中你把所有对象放在一个场景里。Game Studio 会把场景作为独立的 <code>.sdscene</code> 资产存储在工程目录中。</p>
+<h3 id="设置默认场景">设置默认场景</h3>
+<p>工程中可以有多个场景。游戏启动时立即加载的场景称为<em>默认场景</em>。</p>
+<p>要设置默认场景：</p>
+<ol>
+<li><p>在 <strong>GameSettings</strong> 属性中，在<strong>默认场景</strong>旁边，点击 <img src="../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p><img src="media/stride-vs-unity-game-settings-default-scene.png" alt="设置默认场景"></p>
+<p>此时会打开<strong>选择资产</strong>窗口。</p>
+</li>
+<li><p>选择默认场景并点击<strong>确定</strong>。</p>
+</li>
+</ol>
+<p>有关场景的更多信息，请参阅<a href="../game-studio/scenes.html">场景</a>。</p>
+<h2 id="实体与-gameobject">实体与 GameObject</h2>
+<p>在 Unity® 中，场景里的对象称为 <strong>GameObject</strong>。在 Stride 中，它们称为<strong>实体</strong>。</p>
+<p><img src="media/stride-vs-unity-entities.jpg" alt="Stride 中的实体"></p>
+<p>与 GameObject 一样，实体是变换组件、模型组件、音频组件等组件的载体。如果你习惯了在 Unity® 中使用 GameObject，那么在 Game Studio 中使用实体应该不会有问题。</p>
+<h2 id="实体组件">实体组件</h2>
+<p>在 Stride 中，你向实体添加组件，就像在 Unity® 中向 GameObject 添加组件一样。</p>
+<p>要在 Game Studio 中向实体添加组件：</p>
+<ol>
+<li><p>选择要添加组件的实体。</p>
+</li>
+<li><p>在<strong>属性面板</strong>（默认位于右侧）中，点击<strong>添加组件</strong>，然后从下拉列表中选择组件。</p>
+<p><img src="media/stride-vs-unity-add-component-to-entity.png" alt="添加组件"></p>
+</li>
+</ol>
+<h3 id="变换组件">变换组件</h3>
+<p>与 Unity® 中的 GameObject 一样，Stride 中的每个实体都有一个<a href="xref:Stride.Engine.TransformComponent">变换组件</a>，用于设置它在世界中的位置、旋转和缩放。</p>
+<p><img src="media/stride-vs-unity-entity-transform-component.png" alt="变换组件"></p>
+<p>默认情况下，所有实体创建时都会带有变换组件。</p>
+<p>在 Stride 中，变换组件包含 LocalMatrix 和 WorldMatrix，它们会在每个 Update 帧更新。如果需要更早地强制更新，可以视需求使用 <code>TransformComponent.UpdateLocalMatrix()</code>、<code>Transform.UpdateWorldMatrix()</code> 或 <code>Transform.UpdateLocalFromWorld()</code>。</p>
+<h4 id="局部位置旋转缩放">局部位置/旋转/缩放</h4>
+<p>Stride 使用 position、rotation 和 scale 来指代局部位置、旋转和缩放。</p>
+<table>
+<thead>
+<tr>
+<th>Unity®</th>
+<th>Stride</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>transform.localPosition</code></td>
+<td><code>Transform.Position</code></td>
+</tr>
+<tr>
+<td><code>transform.localRotation</code></td>
+<td><code>Transform.Rotation</code></td>
+</tr>
+<tr>
+<td><code>transform.localScale</code></td>
+<td><code>Transform.Scale</code></td>
+</tr>
+<tr>
+<td><code>transform.localEulerAngles</code></td>
+<td><code>Transform.RotationEulerXYZ</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="世界位置旋转缩放">世界位置/旋转/缩放</h4>
+<p>与 Unity 相比，Stride 变换组件中许多与世界位置相关的属性已经移到 <a href="xref:Stride.Engine.TransformComponent.WorldMatrix">WorldMatrix</a>。</p>
+<table>
+<thead>
+<tr>
+<th>Unity®</th>
+<th>Stride</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>transform.position</code></td>
+<td><code>Transform.WorldMatrix.TranslationVector</code></td>
+</tr>
+<tr>
+<td><code>transform.rotation</code></td>
+<td>不适用</td>
+</tr>
+<tr>
+<td><code>transform.scale</code></td>
+<td>不适用</td>
+</tr>
+<tr>
+<td><code>transform.eulerAngles</code></td>
+<td><code>Transform.WorldMatrix.DecomposeXYZ(out Vector3 rotation)</code></td>
+</tr>
+<tr>
+<td><code>transform.scale</code> 和 <code>transform.position</code></td>
+<td><code>Transform.WorldMatrix.Decompose(out Vector3 scale, out Vector3 translation)</code></td>
+</tr>
+<tr>
+<td><code>transform.scale</code>、<code>transform.rotation</code> 和 <code>transform.position</code></td>
+<td><code>Transform.WorldMatrix.Decompose(out Vector3 scale, out Quaternion rotation, out Vector3 translation)</code></td>
+</tr>
+</tbody>
+</table>
+<div class="NOTE">
+<h5>注意</h5>
+<p><code>WorldMatrix</code> 只在整个 Update 循环运行完毕后才会更新，这意味着如果该对象或其父级的位置在上一帧到现在之间发生了变化，你可能读到的是过时的数据。要确保读取的是最新位置和旋转，应在读取之前调用 <code>Transform.UpdateWorldMatrix()</code> 强制更新矩阵。</p>
+</div>
+<h4 id="变换方向">变换方向</h4>
+<p>与 Unity 不同，Stride 提供了 Backward、Left 和 Down 属性。
+注意这些是矩阵属性，因此只设置其中一个不足以正确旋转矩阵。</p>
+<table>
+<thead>
+<tr>
+<th>Unity®</th>
+<th>Stride</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>transform.forward</code></td>
+<td><code>Transform.WorldMatrix.Forward</code></td>
+</tr>
+<tr>
+<td><code>transform.forward * -1</code></td>
+<td><code>Transform.WorldMatrix.Backward</code></td>
+</tr>
+<tr>
+<td><code>transform.right</code></td>
+<td><code>Transform.WorldMatrix.Right</code></td>
+</tr>
+<tr>
+<td><code>transform.right * -1</code></td>
+<td><code>Transform.WorldMatrix.Left</code></td>
+</tr>
+<tr>
+<td><code>transform.up</code></td>
+<td><code>Transform.WorldMatrix.Up</code></td>
+</tr>
+<tr>
+<td><code>transform.up * -1</code></td>
+<td><code>Transform.WorldMatrix.Down</code></td>
+</tr>
+</tbody>
+</table>
+<div class="NOTE">
+<h5>注意</h5>
+<p>请参阅<a href="#%E4%B8%96%E7%95%8C%E4%BD%8D%E7%BD%AE%E6%97%8B%E8%BD%AC%E7%BC%A9%E6%94%BE">世界位置/旋转/缩放</a>中的说明</p>
+</div>
+<h2 id="资产">资产</h2>
+<p>在 Unity® 中，你在<strong>工程浏览器</strong>中选择资产，并在<strong>检查器</strong>选项卡中编辑其属性。</p>
+<p>Stride 类似。你在<strong>资产视图</strong>中选择资产，并在<strong>属性面板</strong>中编辑其属性。</p>
+<p><img src="media/asset-and-properties.png" alt="资产与属性"></p>
+<p>对于某些类型的资产，Game Studio 还提供专用编辑器：</p>
+<ul>
+<li>预制体</li>
+<li>场景</li>
+<li>精灵表</li>
+<li>UI 页面</li>
+<li>UI 库</li>
+<li>脚本</li>
+</ul>
+<p>要打开这些类型资产的专用编辑器：</p>
+<ul>
+<li>双击该资产，或</li>
+<li>右键单击该资产并选择“编辑资产”，或</li>
+<li>选中该资产并按 Ctrl + Enter</li>
+</ul>
+<p>编辑器会在新选项卡中打开。你可以随意排列选项卡，或把它们浮动为独立窗口，就像浏览器中的选项卡一样。</p>
+<p><img src="media/stride-vs-unity-different-editors.png" alt="Stride 专用编辑器"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>在 Game Studio 之外修改资源文件时，对应的资产会在 Game Studio 中自动更新。</p>
+</div>
+<h3 id="可脚本化对象">可脚本化对象</h3>
+<p>请参阅<a href="../scripts/custom-assets.html">自定义资产</a>页面。</p>
+<h3 id="导入资产">导入资产</h3>
+<p>要导入资产，请把它从资源管理器拖到<strong>资产视图</strong>。也可以点击<strong>添加资产</strong>按钮，浏览到所需文件，并指定要导入的资产类型。</p>
+<p>把资产添加到工程后，你就可以在<strong>属性面板</strong>中编辑其属性。</p>
+<p><img src="media/stride-vs-unity-add-asset.png" alt="添加资产"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>与 Unity® 不同，把资源文件导入工程时，Stride 不会自动把它们复制到工程目录。</p>
+</div>
+<h3 id="支持的文件格式">支持的文件格式</h3>
+<p>与 Unity® 一样，Stride 支持以下文件格式：</p>
+<table>
+<thead>
+<tr>
+<th>资产类型</th>
+<th>支持的格式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型、动画、骨骼</td>
+<td><code>.fbx</code>、<code>.dae</code>、<code>.3ds</code>、<code>.obj</code>、<code>.blend</code>、<code>.x</code>、<code>.md2</code>、<code>.md3</code>、<code>.dxf</code></td>
+</tr>
+<tr>
+<td>精灵、纹理、天空盒</td>
+<td><code>.dds</code>、<code>.jpg</code>、<code>.jpeg</code>、<code>.png</code>、<code>.gif</code>、<code>.bmp</code>、<code>.tga</code>、<code>.psd</code>、<code>.tif</code>、<code>.tiff</code></td>
+</tr>
+<tr>
+<td>音频</td>
+<td><code>.wav</code>、<code>.mp3</code>、<code>.ogg</code>、<code>.aac</code>、<code>.aiff</code>、<code>.flac</code>、<code>.m4a</code>、<code>.wma</code>、<code>.mpc</code></td>
+</tr>
+<tr>
+<td>字体</td>
+<td><code>.ttf</code>、<code>.otf</code></td>
+</tr>
+<tr>
+<td>视频</td>
+<td><code>.mp4</code></td>
+</tr>
+</tbody>
+</table>
+<p>有关资产的更多信息，请参阅<a href="../assets/index.html">资产</a>。</p>
+<h2 id="预制体">预制体</h2>
+<p>与 Unity® 一样，Stride 使用预制体。预制体是对象的“主版本”，可以在任何需要的地方复用。修改预制体时，该预制体的每个实例也会随之改变。</p>
+<p><img src="media/stride-vs-unity-prefabs.webp" alt="Stride 中的预制体"></p>
+<p>与 Unity® 一样，在 Stride 中你也可以把预制体添加到其他预制体中。这些称为<strong>嵌套预制体</strong>。如果修改嵌套的预制体，所有依赖它的预制体都会自动继承该更改。</p>
+<p>例如，假设你创建了一个带有加速、刹车、转向等功能的 <em>Vehicle</em> 预制体。然后把 <em>Vehicle</em> 预制体嵌套到不同类型车辆的预制体中：出租车、公交车、卡车等。如果调整 <em>Vehicle</em> 预制体中的某个属性，更改会被所有其他预制体继承。例如，如果提高 <em>Vehicle</em> 预制体中的 Acceleration 属性，出租车、公交车和卡车预制体中的 acceleration 属性也会提高。</p>
+<p>有关在 Stride 中使用预制体的更多信息，请参阅<a href="../game-studio/prefabs/index.html">预制体</a>。</p>
+<h2 id="原型">原型</h2>
+<p><strong>原型</strong>是主资产，控制你从它们<strong>派生</strong>出来的资产的属性。派生资产在需要创建资产的“混音”版本时很有用，这与预制体类似。</p>
+<p>例如，假设我们有三个球体实体，它们共享一个名为 <em>Metal</em> 的材质资产。现在假设我们只想改变<em>一个</em>球体的颜色，同时保持其他属性不变。我们可以复制材质资产、更改其颜色，然后只把新资产应用到一个球体上。但如果以后想在所有球体上更改另一个属性，就必须同时修改两个资产。这既耗时又容易出错。</p>
+<p>更好的做法是从原型派生一个新资产。派生资产继承原型的属性，并允许你在需要的地方覆盖单个属性。例如，我们可以派生球体的材质资产并覆盖其颜色。之后如果更改原型的光泽度，三个球体的光泽度都会改变。</p>
+<p><img src="../game-studio/media/archetypes-three-spheres.png" alt="创建派生资产"></p>
+<p>你可以从原型派生资产，再从该派生资产派生另一个资产。这样你可以创建不同层级的资产，让工程保持有序：</p>
+<pre><code class="lang-cs">原型
+    派生资产
+        派生资产
+</code></pre>
+<p>有关原型的更多信息，请参阅<a href="../assets/archetypes.html">原型</a>。</p>
+<h2 id="对象生命周期">对象生命周期</h2>
+<p>在 Stride 中，实体和组件不会被销毁，它们会从所在的场景中移除，然后由<a href="https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/">垃圾回收器</a>释放。</p>
+<p>这个看似微小的差异会显著改变引擎中对象的管理方式。
+例如，实体可以从一个场景移除，作为引用保留在组件中，然后再添加到另一个场景。
+组件可以从一个实体移除并添加到另一个实体，而不会丢失其内部状态。</p>
+<h2 id="输入">输入</h2>
+<p>Stride 支持多种输入。下面的代码示例展示了 Stride 和 Unity® 输入代码的差异。</p>
+<p>有关 Stride 输入的更多信息，请参阅<a href="../input/index.html">输入</a>。</p>
+<h4 id="unity">Unity®</h4>
+<pre><code class="lang-cs">void Update()
+{
+    // 空格键被按下的那一帧为 true
+    if (Input.GetKeyDown(KeyCode.Space))
+    {
+        // 执行某些操作。
+    }
+
+    // 该手柄按钮被按住期间为 true
+    if (Input.GetButton(&quot;joystick button 0&quot;))
+    {
+        // 执行某些操作。
+    }
+
+    float horiz = Input.GetAxis(&quot;Horizontal&quot;);
+    float vert = Input.GetAxis(&quot;Vertical&quot;);
+    // 执行其他操作。
+}
+</code></pre>
+<h4 id="stride">Stride</h4>
+<pre><code class="lang-cs">public override void Update()
+{
+    // 空格键被按下的那一帧为 true
+    if (Input.IsKeyDown(Keys.Space))
+    {
+        // 执行某些操作。
+    }
+
+    // 该手柄按钮被按住期间为 true
+    if (Input.GameControllers[0].IsButtonDown(0))
+    {
+        // 执行某些操作。
+    }
+
+    float horiz = (Input.IsKeyDown(Keys.Left) ? -1f : 0) + (Input.IsKeyDown(Keys.Right) ? 1f : 0);
+    float vert = (Input.IsKeyDown(Keys.Down) ? -1f : 0) + (Input.IsKeyDown(Keys.Up) ? 1f : 0);
+    // 执行其他操作。
+}
+</code></pre>
+<h2 id="时间">时间</h2>
+<table>
+<thead>
+<tr>
+<th>Unity®</th>
+<th>Stride</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Time.deltaTime</code></td>
+<td><code>Game.UpdateTime.WarpElapsed.TotalSeconds</code></td>
+</tr>
+<tr>
+<td><code>Time.unscaledDeltaTime</code></td>
+<td><code>Game.UpdateTime.Elapsed.TotalSeconds</code></td>
+</tr>
+<tr>
+<td><code>Time.realtimeSinceStartup</code></td>
+<td><code>Game.UpdateTime.Total.TotalSeconds</code></td>
+</tr>
+<tr>
+<td><code>Time.timeScale</code></td>
+<td><code>Game.UpdateTime.Factor</code></td>
+</tr>
+<tr>
+<td><code>Time.fixedDeltaTime</code></td>
+<td><code>myRigidbodyComponent.Simulation.FixedTimeStep</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="物理">物理</h2>
+<p>与 Unity® 一样，Stride 有三种碰撞体：</p>
+<ul>
+<li>静态碰撞体</li>
+<li>刚体</li>
+<li>角色</li>
+</ul>
+<p>它们由脚本控制的方式略有不同。</p>
+<h3 id="运动学刚体">运动学刚体</h3>
+<h4 id="unity-1">Unity®</h4>
+<pre><code class="lang-cs">public class KinematicX : MonoBehaviour
+{
+    public Rigidbody rigidBody;
+
+    void Start()
+    {
+        // 组件的初始化。
+        rigidBody = GetComponent&lt;Rigidbody&gt;();
+    }
+
+    void EnableRagdoll()
+    {
+        rigidBody.isKinematic = false;
+        rigidBody.detectCollisions = true;
+    }
+
+    void DisableRagdoll()
+    {
+        rigidBody.isKinematic = true;
+        rigidBody.detectCollisions = false;
+    }
+}
+</code></pre>
+<h4 id="stride-1">Stride</h4>
+<pre><code class="lang-cs">public class KinematicX : SyncScript
+{
+    public RigidbodyComponent rigidBody;
+
+    public override void Start()
+    {
+        // 组件的初始化。
+        rigidBody = Entity.Get&lt;RigidbodyComponent&gt;();
+    }
+
+    public override void Update()
+    {
+        // 每帧执行更新。
+    }
+
+    void EnableRagdoll()
+    {
+        rigidBody.IsKinematic = false;
+        rigidBody.ProcessCollisions = true;
+    }
+
+    void DisableRagdoll()
+    {
+        rigidBody.IsKinematic = true;
+        rigidBody.ProcessCollisions = false;
+    }
+}
+</code></pre>
+<p>有关 Stride 中刚体的更多信息，请参阅<a href="../physics/rigid-bodies.html">刚体</a>。</p>
+<h3 id="触发器">触发器</h3>
+<h4 id="unity-2">Unity®</h4>
+<pre><code class="lang-cs">// 游戏对象穿过此触发器时发生。
+void OnTriggerEnter(Collider Other)
+{
+    Other.transform.localScale = new Vector3(2.0f, 2.0f, 2.0f);
+}
+
+// 游戏对象移出此触发器时发生。
+void OnTriggerExit(Collider Other)
+{
+    Other.transform.localScale = new Vector3(1.0f, 1.0f, 1.0f);
+}
+</code></pre>
+<h4 id="stride-2">Stride</h4>
+<pre><code class="lang-cs">var trigger = Entity.Get&lt;PhysicsComponent&gt;();
+trigger.ProcessCollisions = true;
+
+// 启动状态机。
+while (Game.IsRunning)
+{
+    // 1. 等待实体与触发器碰撞。
+    Collision firstCollision = await trigger.NewCollision();
+
+    PhysicsComponent otherCollider = trigger == firstCollision.ColliderA
+        ? firstCollision.ColliderB
+        : firstCollision.ColliderA;
+    otherCollider.Entity.Transform.Scale = new Vector3(2.0f, 2.0f, 2.0f);
+
+    // 2. 等待实体离开触发器。
+    Collision collision;
+
+    do
+    {
+        collision = await trigger.CollisionEnded();
+    }
+    while (collision != firstCollision);
+
+    otherCollider.Entity.Transform.Scale = new Vector3(1.0f, 1.0f, 1.0f);
+}
+</code></pre>
+<p>有关 Stride 中触发器的更多信息，请参阅<a href="../physics/triggers.html">触发器</a></p>
+<h3 id="射线检测">射线检测</h3>
+<h4 id="unity-3">Unity®</h4>
+<pre><code class="lang-cs">public static Collider FindGOCameraIsLookingAt()
+{
+    int distance = 50;
+
+    // 发射一条射线，并把它设置为游戏中鼠标光标的位置
+    Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+    RaycastHit hit;
+    if (Physics.Raycast(ray, out hit, distance))
+    {
+        // 绘制不可见的射线/向量
+        Debug.DrawLine(ray.origin, hit.point);
+        // 把命中区域记录到控制台
+        Debug.Log(hit.point);
+        return hit.collider;
+    }
+    return null;
+}
+</code></pre>
+<h4 id="stride-3">Stride</h4>
+<pre><code class="lang-cs">public static bool ScreenPositionToWorldPositionRaycast(Vector2 screenPos, CameraComponent camera, Simulation simulation)
+{
+    Matrix invViewProj = Matrix.Invert(camera.ViewProjectionMatrix);
+
+    Vector3 sPos;
+    sPos.X = screenPos.X * 2f - 1f;
+    sPos.Y = 1f - screenPos.Y * 2f;
+
+    sPos.Z = 0f;
+    Vector4 vectorNear = Vector3.Transform(sPos, invViewProj);
+    vectorNear /= vectorNear.W;
+
+    sPos.Z = 1f;
+    Vector4 vectorFar = Vector3.Transform(sPos, invViewProj);
+    vectorFar /= vectorFar.W;
+
+    HitResult result = simulation.Raycast(vectorNear.XYZ(), vectorFar.XYZ());
+    return result.Succeeded;
+}
+</code></pre>
+<p>有关 Stride 中射线检测的更多信息，请参阅<a href="../physics/raycasting.html">射线检测</a>。</p>
+<h2 id="脚本">脚本</h2>
+<p>Stride 把脚本保存在工程目录 <strong>MyGame.Game</strong> 文件夹的子文件夹中。</p>
+<p>要在 Game Studio 脚本编辑器中打开脚本，请在<strong>资产视图</strong>中双击它。脚本编辑器具有语法高亮、自动补全和实时诊断功能。</p>
+<p><img src="media/stride-vs-unity-script-editor.png" alt="Stride 脚本编辑器"></p>
+<p>你也可以在 Visual Studio 等其他 IDE 中编辑脚本。在外部 IDE 中编辑脚本时，Stride 会自动重新加载它。</p>
+<p>如果在安装 Stride 时安装了 Visual Studio 插件，你可以从 Game Studio 在 Visual Studio 中打开工程。为此，请点击 Game Studio 工具栏中的<strong>在 IDE 中打开</strong>。</p>
+<p><img src="media/stride-vs-unity-open-project-in-visual-studio.png" alt="在 Visual Studio 中打开工程"></p>
+<p>另外，也可以右键单击<strong>资产视图</strong>中的脚本，然后点击<strong>打开资产文件</strong>：</p>
+<p><img src="media/stride-vs-unity-open-asset-file.png" alt="打开资产文件"></p>
+<h3 id="事件函数startupdateexecute-等">事件函数（Start、Update、Execute 等）</h3>
+<p>在 Unity® 中，你使用 Start()、Update() 等方法处理 MonoBehaviour。</p>
+<p>Stride 没有 MonoBehaviour，而是有三种脚本类型：SyncScript、AsyncScript 和 StartupScript。有关更多信息，请参阅<a href="../scripts/types-of-script/index.html">脚本类型</a>。</p>
+<h3 id="unity-monobehaviour">Unity® MonoBehaviour</h3>
+<pre><code class="lang-cs">public class BasicMethods : MonoBehaviour
+{
+    void Start() { }
+    void OnDestroy() { }
+    void Update() { }
+}
+</code></pre>
+<h3 id="stride-syncscript">Stride SyncScript</h3>
+<pre><code class="lang-cs">public class BasicMethods : SyncScript
+{
+    public override void Start() { }
+    public override void Cancel() { }        
+    public override void Update() { }
+}
+</code></pre>
+<h3 id="stride-asyncscript">Stride AsyncScript</h3>
+<pre><code class="lang-cs">public class BasicMethods : AsyncScript
+{
+    // 声明将在 Game Studio 中出现的公共成员字段和属性
+    public override async Task Execute()
+    {
+        while (Game.IsRunning)
+        {
+            // 每个新帧执行操作
+            await Script.NextFrame();
+        }
+    }
+
+    public override void Cancel()
+    {
+        // 脚本的清理
+    }     
+}
+</code></pre>
+<h3 id="stride-startupscript">Stride StartupScript</h3>
+<pre><code class="lang-cs">public class BasicMethods : StartupScript
+{
+    // 声明将在 Game Studio 中出现的公共成员字段和属性
+    public override void Start()
+    {
+        // 脚本的初始化
+    }
+
+    public override void Cancel()
+    {
+        // 脚本的清理
+    }     
+}
+</code></pre>
+<h2 id="脚本组件">脚本组件</h2>
+<p>与 Unity® 一样，在 Stride 中你通过把脚本作为脚本组件添加来将脚本附加到实体。</p>
+<h3 id="创建脚本">创建脚本</h3>
+<p>要创建脚本，请点击<strong>添加资产</strong>按钮并选择<strong>脚本</strong>。</p>
+<p><img src="media/stride-vs-unity-create-script.png" alt="在 Stride 中创建脚本"></p>
+<p>在 Unity® 中，创建 <a href="https://docs.unity3d.com/ScriptReference/MonoBehaviour.html"><code>MonoBehaviour</code></a> 脚本时，它有两个基础函数：<a href="https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html"><code>MonoBehaviour.Start()</code></a> 和 <a href="https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html"><code>MonoBehaviour.Update()</code></a>。Stride 有工作方式类似的 <a href="xref:Stride.Engine.SyncScript"><code>SyncScript</code></a>。与 <a href="https://docs.unity3d.com/ScriptReference/MonoBehaviour.html"><code>MonoBehaviour</code></a> 一样，<a href="xref:Stride.Engine.SyncScript"><code>SyncScript</code></a> 有两个方法：</p>
+<ul>
+<li><a href="xref:Stride.Engine.StartupScript.Start"><code>SyncScript.Start()</code></a> 在脚本加载时调用。</li>
+<li><a href="xref:Stride.Engine.SyncScript.Update"><code>SyncScript.Update()</code></a> 每次更新时调用。</li>
+</ul>
+<p>与 <a href="https://docs.unity3d.com/ScriptReference/MonoBehaviour.html"><code>MonoBehaviour</code></a> 不同，实现 <a href="xref:Stride.Engine.SyncScript.Update"><code>SyncScript.Update()</code></a> 方法不是可选的，因此每个 <a href="xref:Stride.Engine.SyncScript"><code>SyncScript</code></a> 都必须实现它。</p>
+<p>如果希望脚本是启动脚本或异步脚本，请使用相应的脚本类型：</p>
+<ul>
+<li><a href="xref:Stride.Engine.StartupScript"><code>StartupScript</code></a>：此脚本只有一个 <a href="xref:Stride.Engine.StartupScript.Start"><code>StartupScript.Start()</code></a> 方法。它在启动时初始化场景及其内容。</li>
+<li><a href="xref:Stride.Engine.AsyncScript"><code>AsyncScript</code></a>：异步脚本只有一个方法 <a href="xref:Stride.Engine.AsyncScript.Execute"><code>AsyncScript.Execute()</code></a>，你可以在该方法内使用 async/await。异步脚本不会像同步脚本那样逐个加载，而是全部并行加载。</li>
+</ul>
+<h3 id="重新加载程序集">重新加载程序集</h3>
+<p>创建脚本后，可能需要手动重新加载程序集。为此，请点击 Game Studio 工具栏中的<strong>重新加载程序集</strong>。</p>
+<p><img src="media/reload-assemblies.png" alt="重新加载程序集"></p>
+<h3 id="向实体添加脚本">向实体添加脚本</h3>
+<ol>
+<li><p>在<strong>实体树</strong>（默认位于左侧）或场景中，选择要添加脚本的实体。</p>
+<p><img src="../scripts/media/select-entity.png" alt="选择实体"></p>
+</li>
+<li><p>在<strong>属性面板</strong>（默认位于右侧）中，点击<strong>添加组件</strong>并选择要添加的脚本。</p>
+</li>
+</ol>
+<p><img src="../scripts/media/add-script-component.png" alt="添加脚本组件"></p>
+<p>在 Unity® 中，脚本组件分组在<strong>组件 &gt; 脚本</strong>下。在 Stride 中，脚本不分组，Game Studio 会把它们与其他组件一起按字母顺序列出。</p>
+<p>有关在 Stride 中添加脚本的更多信息，请参阅<a href="../scripts/use-a-script.html">使用脚本</a>。</p>
+<h2 id="游戏玩法脚本">游戏玩法脚本</h2>
+<p>Unity® 和 Stride 都使用 C#。不过，在 Stride 中编写游戏玩法脚本与 Unity® 略有不同。</p>
+<h3 id="实例化实体--gameobject">实例化实体 / GameObject</h3>
+<p>在 Unity® 中，你使用 <code>Instantiate</code> 创建新的对象实例。这个函数会复制 <code>UnityEngine.Object</code> 并将其生成到场景中。</p>
+<h4 id="unity-4">Unity®</h4>
+<pre><code class="lang-cs">public GameObject CarPrefab;
+public Vector3 SpawnPosition;
+public Quaternion SpawnRotation;
+
+void Start()
+{
+    GameObject newGameObject = (GameObject)Instantiate(CarPrefab, SpawnPosition, SpawnRotation);
+    newGameObject.name = &quot;NewGameObject1&quot;;
+}
+</code></pre>
+<h4 id="stride-4">Stride</h4>
+<p>在 Stride 中，你可以像实例化 Unity® GameObject 那样实例化<strong>实体</strong>：</p>
+<pre><code class="lang-cs">// 声明将在 Game Studio 属性面板中显示的公共成员字段和属性。
+public Prefab CarPrefab;
+public Vector3 SpawnPosition;
+public Quaternion SpawnRotation;
+
+public override void Start()
+{
+    // 脚本的初始化。
+    List&lt;Entity&gt; car = CarPrefab.Instantiate();
+    SceneSystem.SceneInstance.RootScene.Entities.AddRange(car);
+    car[0].Transform.Position = SpawnPosition;
+    car[0].Transform.Rotation = SpawnRotation;
+    car[0].Name = &quot;MyNewEntity&quot;;
+}
+</code></pre>
+<h3 id="使用默认值">使用默认值</h3>
+<p>Unity® 中的每个类都有特定的默认值。如果不在脚本中覆盖这些属性，就会使用默认值。Stride 中的工作方式相同：</p>
+<h4 id="unity-5">Unity®</h4>
+<pre><code class="lang-cs">public int NewProp = 30;
+public Light MyLightComponent = null;
+
+void Start()
+{
+    // 如果还没有灯光组件，就创建一个。
+    if (MyLightComponent == null)
+    {
+        MyLightComponent = gameObject.AddComponent&lt;Light&gt;();
+        MyLightComponent.intensity = 3;
+    }
+}
+</code></pre>
+<h4 id="stride-5">Stride</h4>
+<pre><code class="lang-cs">// 声明将在 Game Studio 属性面板中显示的公共成员字段和属性。
+public int NewProp = 30;
+public LightComponent MyLightComponent = null;
+
+public override void Start()
+{
+    // 如果还没有灯光组件，就创建一个。
+    if (MyLightComponent == null)
+    {
+        MyLightComponent = new LightComponent();
+        MyLightComponent.Intensity = 3;
+        Entity.Add(MyLightComponent);
+    }
+}
+</code></pre>
+<h3 id="禁用-gameobject实体">禁用 GameObject/实体</h3>
+<h4 id="unity-6">Unity®</h4>
+<pre><code class="lang-cs">MyGameObject.SetActive(false);
+</code></pre>
+<h4 id="stride-6">Stride</h4>
+<pre><code class="lang-cs">Entity.EnableAll(false, true);
+</code></pre>
+<h3 id="从-gameobject实体访问组件">从 GameObject/实体访问组件</h3>
+<h4 id="unity-7">Unity®</h4>
+<pre><code class="lang-cs">Light lightComponent = GetComponent&lt;Light&gt;();
+</code></pre>
+<h4 id="stride-7">Stride</h4>
+<pre><code class="lang-cs">LightComponent lightComponent = Entity.Get&lt;LightComponent&gt;();
+</code></pre>
+<h3 id="从组件访问-gameobject实体">从组件访问 GameObject/实体</h3>
+<h4 id="unity-8">Unity®</h4>
+<pre><code class="lang-cs">GameObject componentGameObject = lightComponent.gameObject;
+</code></pre>
+<h4 id="stride-8">Stride</h4>
+<pre><code class="lang-cs">Entity componentEntity = lightComponent.Entity;
+</code></pre>
+<h2 id="日志输出">日志输出</h2>
+<p>要查看日志输出，请转到 <strong>Game Studio</strong> 工具栏并点击<strong>视图</strong>，然后启用<strong>输出</strong>选项。</p>
+<p><img src="media/enable-output.png" alt="启用输出"></p>
+<p>启用后，<strong>输出</strong>选项卡会出现，通常位于 <strong>Game Studio</strong> 界面底部。</p>
+<p><img src="media/output-tab.png" alt="输出选项卡"></p>
+<h3 id="打印调试消息">打印调试消息</h3>
+<p>从 ScriptComponent 记录日志：</p>
+<pre><code class="lang-cs">public override void Start()
+{
+    // 启用日志记录。如果没有附加调试器，它还会生成一个控制台窗口。
+    // 参数决定哪些类型的消息会被过滤掉，在本例中，优先级低于警告的消息都不会显示
+    Log.ActivateLog(LogMessageType.Warning);
+    // 把此消息记录到控制台或 IDE 输出窗口
+    Log.Warning(&quot;hello&quot;);
+}
+</code></pre>
+<pre><code class="lang-cs">System.Diagnostics.Debug.WriteLine(&quot;hello&quot;);
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>要打印调试消息，必须从 IDE 运行游戏，而不是从 Game Studio 运行。正在运行的游戏无法打印到 Game Studio 的输出窗口。</p>
+</div>
+<h2 id="特性">特性</h2>
+<table>
+<thead>
+<tr>
+<th>Unity®</th>
+<th>Stride</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[Serializable]</code></td>
+<td><code>[DataContract]</code></td>
+</tr>
+<tr>
+<td><code>[SerializeField]</code></td>
+<td><code>[DataMember]</code></td>
+</tr>
+<tr>
+<td><code>[HideInInspector]</code></td>
+<td><code>[DataMemberIgnore]</code></td>
+</tr>
+<tr>
+<td><code>[Range]</code></td>
+<td><code>[DataMemberRange]</code></td>
+</tr>
+<tr>
+<td><code>[Header(&quot;My Header&quot;)]</code></td>
+<td><code>[Display(category: &quot;My Header&quot;)]</code></td>
+</tr>
+<tr>
+<td><code>[Tooltip(&quot;My tooltip&quot;)]</code></td>
+<td><code>/// &lt;userdoc&gt;My tooltip&lt;/userdoc&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<div class="NOTE">
+<h5>注意</h5>
+<p>在 Stride 中无法序列化 <code>private</code> 字段。如果想在编辑器中设置某个字段，但阻止其他脚本写入该字段，应使用 <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/init">init 属性</a></p>
+</div>
+<pre><code class="lang-cs">public float MyProperty { get; init; }
+</code></pre>
+<hr>
+<p>Unity® 是 Unity Technologies 的商标。</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

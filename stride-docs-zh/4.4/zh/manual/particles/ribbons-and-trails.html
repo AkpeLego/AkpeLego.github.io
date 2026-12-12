@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>带状粒子与拖尾 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="带状粒子与拖尾 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="带状粒子与拖尾">带状粒子与拖尾</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>要创建<strong>带状粒子</strong>和<strong>拖尾</strong>，Stride 会把网格数据构建成连接粒子的条带，而不是一个个独立的四边形。带状粒子和拖尾常用于创建挥剑等视觉效果。</p>
+<p><img src="media/ribbons-and-trails.jpg" alt="media/particles-tutorials-ribbons-0.jpg"></p>
+<p>在下图中，几个粒子（用红点表示）被渲染成独立的四边形（蓝色方块）：</p>
+<p><img src="media/particles-diagram-quads.png" alt="示意图：独立四边形"></p>
+<p>在下图中，通过连接粒子并在相邻粒子之间渲染四边形，创建了一个条带：</p>
+<p><img src="media/particles-diagram-strip.png" alt="示意图：粒子条带"></p>
+<h2 id="带状粒子与拖尾的区别">带状粒子与拖尾的区别</h2>
+<p>带状粒子和拖尾都会生成一个平面，这个平面沿着连接相邻粒子的轴线延伸。这条线定义了平面的其中一个轴。区别在于，带状粒子始终面向相机，而拖尾不会。</p>
+<p>下面的 gif 展示了从不同相机角度看，带状粒子（红色）和拖尾（黄色）的不同行为。注意带状粒子不会随相机移动而改变；它固定在空间中。</p>
+<p><img src="media/ribbons-vs-trails.gif" alt="带状粒子与拖尾"></p>
+<h2 id="粒子排序">粒子排序</h2>
+<p>要创建带状粒子和拖尾，通常需要把粒子排成一定顺序。如果不对粒子排序，它们之间的连接会混乱，如下图所示：</p>
+<p><img src="media/particles-diagram-unordered.png" alt="示意图：无序粒子/particles-tutorials-ribbons-2.png"></p>
+<p>下面是未排序粒子在运行时的效果示例：</p>
+<div class="ratio ratio-16x9 mb-3">
+<video autoplay loop class="responsive-video" poster="tutorials/media/sword-slash-2.jpg">
+   <source src="tutorials/media/sword-slash-2.mp4" type="video/mp4">
+</video>
+</div>
+<p>粒子不是按顺序连接，而是杂乱地在粒子之间跳跃。（这和 alpha 混合四边形未正确排序时出现的问题相同。）</p>
+<p>要对粒子排序，请在<strong>粒子系统 &gt; 源 &gt; 发射器</strong>下更改<strong>排序</strong>属性。</p>
+<p><img src="tutorials/media/sort-by-order.png" alt="粒子排序"></p>
+<p>如果你的粒子具有相同的<strong>生命周期</strong>属性，并且每帧最多发射一次（通常每秒 30 个粒子或更少时就是这种情况），可以按年龄排序。</p>
+<p>但是，如果你每秒生成多个粒子，或者粒子的生命周期各不相同，按年龄排序就无法提供一致的顺序，因为排序参数会在帧与帧之间变化。这种情况下，应按顺序排序粒子。为此，需要添加<strong>生成顺序初始化器</strong>。在实体属性的<strong>粒子系统 &gt; 源 &gt; 发射器</strong>下，点击<strong>初始化器</strong>旁边的 <img src="../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>），然后选择<strong>生成顺序</strong>。</p>
+<p><img src="tutorials/media/add-spawn-order-initializer.png" alt="添加生成顺序初始化器"></p>
+<p>这会向发射器添加生成顺序初始化器。它没有任何属性，但会给粒子一个 SpawnID，我们可以按它排序。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>按深度排序在某些特殊情况下可能有效，但它不会保留不同帧之间的顺序。在大多数情况下我们不建议使用它。</p>
+</div>
+<h2 id="纹理坐标">纹理坐标</h2>
+<p>公告板是独立的四边形，而带状粒子和拖尾在所有粒子上只有一个连续表面。要定义纹理如何映射到这个表面，请在<strong>粒子系统 &gt; 源 &gt; 发射器 &gt; 形状</strong>下更改 <strong>UV 坐标</strong>属性。</p>
+<p><img src="media/uv-coords.png" alt="UV 坐标属性"></p>
+<ul>
+<li><p><strong>AsIs</strong>：纹理按段映射，复制同一个四边形拉伸到每两个粒子之间。这有时对逐帧动画很有用（在<a href="materials.html">材质</a>设置中）。</p>
+<p><img src="media/particles-diagram-asis.png" alt="原样纹理映射"></p>
+</li>
+<li><p><strong>Stretched</strong>：纹理在拖尾或带状粒子的第一个和最后一个粒子之间拉伸。<strong>UV 系数</strong>定义纹理在整个拖尾或带状粒子上出现的次数（1 = 一次）。</p>
+<p><img src="media/particles-diagram-stretched.png" alt="拉伸纹理映射"></p>
+</li>
+<li><p><strong>DistanceBased</strong>：纹理根据带状粒子或拖尾的实际世界长度重复，而不是根据粒子数量。<strong>UV 系数</strong>定义纹理重复一次的距离，单位为<a href="../game-studio/world-units.html">世界单位</a>。</p>
+<p><img src="media/particles-diagram-distancebased.png" alt="基于距离的纹理映射"></p>
+</li>
+</ul>
+<h2 id="平滑带状粒子与拖尾">平滑带状粒子与拖尾</h2>
+<p>你可以在相邻粒子之间添加额外的分段，使粒子之间的线条更平滑。为此，请在<strong>粒子系统 &gt; 源 &gt; 发射器 &gt; 形状</strong>下更改<strong>平滑</strong>属性。</p>
+<ul>
+<li><p><strong>无</strong> — 不进行平滑时，两个粒子之间只创建一个分段。这会创建带有尖角的拖尾和带状粒子。</p>
+<p><img src="media/diagram-smoothing-none.png" alt="示意图：粒子平滑"></p>
+</li>
+<li><p><strong>快速</strong> — 使用 <a href="https://en.wikipedia.org/wiki/Centripetal_Catmull%E2%80%93Rom_spline">Catmull-Rom 插值（维基百科）</a>在粒子之间添加额外分段，创建更平滑的效果。你可以用<strong>分段数</strong>属性设置分段数量。</p>
+<p><img src="media/diagram-smoothing-fast.png" alt="示意图：粒子平滑"></p>
+</li>
+<li><p><strong>最佳</strong> — 通常能创建最平滑的效果，但需要更多 CPU。它会沿着控制轴为每三个连续粒子计算一个外接圆，然后在圆上添加额外的控制点，使分段保持弧形。对于第一个和最后一个分段，只有一段圆弧需要遵循；但对于中间部分，来自两个不同圆的两段不同圆弧会重叠；当点接近第二个粒子时，Stride 会从第一段圆弧和第二段圆弧插值出控制点。你可以用<strong>分段数</strong>属性设置每两个粒子之间的分段数量。</p>
+<p><img src="media/diagram-smoothing-best.png" alt="示意图：粒子平滑"></p>
+</li>
+</ul>
+<p>这个视频展示了三种平滑方法的区别。注意最右侧的拖尾（使用<strong>最佳</strong>方法）略呈圆形，更接近挥剑的实际路径。</p>
+<p><img src="media/smoothing-comparison.gif" alt="media/particles-tutorials-ribbons-6.gif"></p>
+<h2 id="示例工程">示例工程</h2>
+<p>要查看使用带状粒子和拖尾的工程示例，请试试 Stride 附带的 <strong>Ribbon Particles Sample</strong>。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="shapes.html">形状</a></li>
+<li><a href="tutorials/create-a-trail.html">教程：创建拖尾</a></li>
+<li><a href="tutorials/lasers-and-lightning.html">教程：激光与闪电</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

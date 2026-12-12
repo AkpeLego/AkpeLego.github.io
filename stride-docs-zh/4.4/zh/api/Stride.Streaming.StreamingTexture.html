@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 StreamingTexture | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 StreamingTexture | Stride API " name="title"/>
+<meta content="Texture streaming object." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Streaming_StreamingTexture.md&amp;value=---%0Auid%3A%20Stride.Streaming.StreamingTexture%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Streaming.StreamingTexture">
+<h1 class="text-break" data-uid="Stride.Streaming.StreamingTexture" id="Stride_Streaming_StreamingTexture">
+类   StreamingTexture  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L19" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Streaming.html">Streaming</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Rendering.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>纹理流纹对象。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class StreamingTexture : StreamableResource, IDisposable, IComponent, IReferencable, ICollectorHolder</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><a class="xref" href="Stride.Streaming.StreamableResource.html">StreamableResource</a></div>
+<div><span class="xref">StreamingTexture</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Streaming.StreamableResource.html#Stride_Streaming_StreamableResource_fileProvider">StreamableResource.fileProvider</a>
+</div>
+<div>
+<a class="xref" href="Stride.Streaming.StreamableResource.html#Stride_Streaming_StreamableResource_cancellationToken">StreamableResource.cancellationToken</a>
+</div>
+<div>
+<a class="xref" href="Stride.Streaming.StreamableResource.html#Stride_Streaming_StreamableResource_Manager">StreamableResource.Manager</a>
+</div>
+<div>
+<a class="xref" href="Stride.Streaming.StreamableResource.html#Stride_Streaming_StreamableResource_Storage">StreamableResource.Storage</a>
+</div>
+<div>
+<a class="xref" href="Stride.Streaming.StreamableResource.html#Stride_Streaming_StreamableResource_TargetResidency">StreamableResource.TargetResidency</a>
+</div>
+<div>
+<a class="xref" href="Stride.Streaming.StreamableResource.html#Stride_Streaming_StreamableResource_IsAllocated">StreamableResource.IsAllocated</a>
+</div>
+<div>
+<a class="xref" href="Stride.Streaming.StreamableResource.html#Stride_Streaming_StreamableResource_StreamingOptions">StreamableResource.StreamingOptions</a>
+</div>
+<div>
+<a class="xref" href="Stride.Streaming.StreamableResource.html#Stride_Streaming_StreamableResource_Init_Stride_Core_IO_IDatabaseFileProviderService_Stride_Core_Streaming_ContentStorage_">StreamableResource.Init(IDatabaseFileProviderService, ContentStorage)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Streaming.StreamableResource.html#Stride_Streaming_StreamableResource_StopStreaming">StreamableResource.StopStreaming()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_OnNameChanged">ComponentBase.OnNameChanged()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_ToString">ComponentBase.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Streaming.StreamingTexture.description" id="Stride_Streaming_StreamingTexture_description">
+  description
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L34" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>实际纹理描述。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected ImageDescription description</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><span class="xref">ImageDescription</span></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Streaming.StreamingTexture.mipInfos" id="Stride_Streaming_StreamingTexture_mipInfos">
+  mipInfos
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L44" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>纹理缓存 mip地图信息。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected StreamingTexture.MipInfo[] mipInfos</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Streaming.StreamingTexture.MipInfo.html">MipInfo</a>[]</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Streaming.StreamingTexture.residentMips" id="Stride_Streaming_StreamingTexture_residentMips">
+  residentMips
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L39" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>居民 mips(上载到GPU)的金额。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected int residentMips</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Streaming.StreamingTexture.texture" id="Stride_Streaming_StreamingTexture_texture">
+  texture
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L24" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>纹为溪。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected Texture texture</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Streaming.StreamingTexture.textureToSync" id="Stride_Streaming_StreamingTexture_textureToSync">
+  textureToSync
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L29" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>要同步的纹理。 创建和准备的背景与流纹理互换。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected Texture textureToSync</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Streaming.StreamingTexture.AllocatedResidency*" id="Stride_Streaming_StreamingTexture_AllocatedResidency_"></a>
+<h3 data-uid="Stride.Streaming.StreamingTexture.AllocatedResidency" id="Stride_Streaming_StreamingTexture_AllocatedResidency">
+  AllocatedResidency
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L129" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得分配的居住水平。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override int AllocatedResidency { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingTexture.ArraySize*" id="Stride_Streaming_StreamingTexture_ArraySize_"></a>
+<h3 data-uid="Stride.Streaming.StreamingTexture.ArraySize" id="Stride_Streaming_StreamingTexture_ArraySize">
+  ArraySize
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L103" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得数组中的纹理数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int ArraySize { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingTexture.CurrentResidency*" id="Stride_Streaming_StreamingTexture_CurrentResidency_"></a>
+<h3 data-uid="Stride.Streaming.StreamingTexture.CurrentResidency" id="Stride_Streaming_StreamingTexture_CurrentResidency">
+  CurrentResidency
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L126" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得当前居住水平。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override int CurrentResidency { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingTexture.Description*" id="Stride_Streaming_StreamingTexture_Description_"></a>
+<h3 data-uid="Stride.Streaming.StreamingTexture.Description" id="Stride_Streaming_StreamingTexture_Description">
+  Description
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L83" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取纹理图像描述(在存储容器中可用).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ImageDescription Description { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">ImageDescription</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingTexture.Format*" id="Stride_Streaming_StreamingTexture_Format_"></a>
+<h3 data-uid="Stride.Streaming.StreamingTexture.Format" id="Stride_Streaming_StreamingTexture_Format">
+  Format
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L114" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取纹理 Texels 格式</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PixelFormat Format { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">PixelFormat</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingTexture.HighestResidentMipIndex*" id="Stride_Streaming_StreamingTexture_HighestResidentMipIndex_"></a>
+<h3 data-uid="Stride.Streaming.StreamingTexture.HighestResidentMipIndex" id="Stride_Streaming_StreamingTexture_HighestResidentMipIndex">
+  HighestResidentMipIndex
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L120" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取最高常住 mip地图的索引( 如果没有上传 mip, 可能等于 MipLevelCount)。 注： mip=0为最高(最高质量)</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int HighestResidentMipIndex { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Mip 指数</p>
+</dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingTexture.IsCubeMap*" id="Stride_Streaming_StreamingTexture_IsCubeMap_"></a>
+<h3 data-uid="Stride.Streaming.StreamingTexture.IsCubeMap" id="Stride_Streaming_StreamingTexture_IsCubeMap">
+  IsCubeMap
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L109" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个值来表示此纹理是否为立方体映射。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsCubeMap { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果这种纹理是立方体地图； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingTexture.MaxResidency*" id="Stride_Streaming_StreamingTexture_MaxResidency_"></a>
+<h3 data-uid="Stride.Streaming.StreamingTexture.MaxResidency" id="Stride_Streaming_StreamingTexture_MaxResidency">
+  MaxResidency
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L132" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得最高居住水平。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override int MaxResidency { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingTexture.Resource*" id="Stride_Streaming_StreamingTexture_Resource_"></a>
+<h3 data-uid="Stride.Streaming.StreamingTexture.Resource" id="Stride_Streaming_StreamingTexture_Resource">
+  Resource
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L123" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取资源对象。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override object Resource { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">object</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingTexture.Texture*" id="Stride_Streaming_StreamingTexture_Texture_"></a>
+<h3 data-uid="Stride.Streaming.StreamingTexture.Texture" id="Stride_Streaming_StreamingTexture_Texture">
+  Texture
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L78" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取纹理对象。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Texture Texture { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingTexture.TotalHeight*" id="Stride_Streaming_StreamingTexture_TotalHeight_"></a>
+<h3 data-uid="Stride.Streaming.StreamingTexture.TotalHeight" id="Stride_Streaming_StreamingTexture_TotalHeight">
+  TotalHeight
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L98" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得最大纹理MIP的高度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int TotalHeight { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingTexture.TotalMipLevels*" id="Stride_Streaming_StreamingTexture_TotalMipLevels_"></a>
+<h3 data-uid="Stride.Streaming.StreamingTexture.TotalMipLevels" id="Stride_Streaming_StreamingTexture_TotalMipLevels">
+  TotalMipLevels
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L88" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得 mip 水平的总量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int TotalMipLevels { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingTexture.TotalWidth*" id="Stride_Streaming_StreamingTexture_TotalWidth_"></a>
+<h3 data-uid="Stride.Streaming.StreamingTexture.TotalWidth" id="Stride_Streaming_StreamingTexture_TotalWidth">
+  TotalWidth
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L93" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得最大纹理米普的宽度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int TotalWidth { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Streaming.StreamingTexture.CalculateRequestedResidency*" id="Stride_Streaming_StreamingTexture_CalculateRequestedResidency_"></a>
+<h3 data-uid="Stride.Streaming.StreamingTexture.CalculateRequestedResidency(System.Int32)" id="Stride_Streaming_StreamingTexture_CalculateRequestedResidency_System_Int32_">
+  CalculateRequestedResidency(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L150" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>根据特定目标居住地计算资源所要求的居住水平。 资源可以控制如何改变其上下居住状态，如果一次或一步地进行，等等。 这使每个资源流都得到更多的控制。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override int CalculateRequestedResidency(int targetResidency)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>targetResidency</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>目标居住。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>申请居留权。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingTexture.CalculateTargetResidency*" id="Stride_Streaming_StreamingTexture_CalculateTargetResidency_"></a>
+<h3 data-uid="Stride.Streaming.StreamingTexture.CalculateTargetResidency(Stride.Streaming.StreamingQuality)" id="Stride_Streaming_StreamingTexture_CalculateTargetResidency_Stride_Streaming_StreamingQuality_">
+  CalculateTargetResidency(StreamingQuality)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L135" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>根据特定的统一质量计算资源的目标居住水平。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override int CalculateTargetResidency(StreamingQuality quality)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>quality</code> <a class="xref" href="Stride.Streaming.StreamingQuality.html">StreamingQuality</a></dt>
+<dd><p>质量</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>目标居住。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingTexture.Destroy*" id="Stride_Streaming_StreamingTexture_Destroy_"></a>
+<h3 data-uid="Stride.Streaming.StreamingTexture.Destroy" id="Stride_Streaming_StreamingTexture_Destroy">
+  Destroy()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L225" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>处置对象的资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void Destroy()</code></pre>
+</div>
+<h4 class="section" id="Stride_Streaming_StreamingTexture_Destroy_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>覆盖到一个衍生类别中，以实施它特有的处置逻辑。</p>
+<p>此方法在每次呼叫时自动调用<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">Dispose()</a>(或改为)<a class="xref" href="Stride.Core.IReferencable.html#Stride_Core_IReferencable_Release">Release()</a>)将内部引用数降低到零，这意味着没有其它对象(希望)持有这个引用，其资源可以安全释放。</p>
+</div>
+<a data-uid="Stride.Streaming.StreamingTexture.StreamAsync*" id="Stride_Streaming_StreamingTexture_StreamAsync_"></a>
+<h3 data-uid="Stride.Streaming.StreamingTexture.StreamAsync(System.Int32)" id="Stride_Streaming_StreamingTexture_StreamAsync_System_Int32_">
+  StreamAsync(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L242" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将资源流到目标居住水平。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override Task StreamAsync(int residency)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>residency</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>目标居住。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingTexture.cs/#L19">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

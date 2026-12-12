@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 NativeLibraryHelper | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 NativeLibraryHelper | Stride API " name="title"/>
+<meta content="Provides helper methods for locating, preloading, registering, and unloading native libraries and executables across different platforms." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_NativeLibraryHelper.md&amp;value=---%0Auid%3A%20Stride.Core.NativeLibraryHelper%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.NativeLibraryHelper">
+<h1 class="text-break" data-uid="Stride.Core.NativeLibraryHelper" id="Stride_Core_NativeLibraryHelper">
+类   NativeLibraryHelper  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Native/NativeLibraryHelper.cs/#L31" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>为不同平台的本地库和可执行文件提供定位、预装、登记和卸载的帮助方法。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static class NativeLibraryHelper</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">NativeLibraryHelper</span></div>
+</dd>
+</dl>
+<h2 id="Stride_Core_NativeLibraryHelper_remarks">备注</h2>
+<div class="markdown level0 remarks"><p><a class="xref" href="Stride.Core.NativeLibraryHelper.html">NativeLibraryHelper</a>旨在支持管理下的集会依赖于平台特定本地二进制的情景，例如，在使用相关的CPU-architecture特定库分发.NET组件时。 它总结了从各种运行时间和环境特定地点查找和装入这些本土图书馆的复杂性，并确保以安全的方式装入和卸载图书馆。</p>
+<p></p>
+<p>本类的方法对于在运行时需要动态解决和管理本土依赖关系的应用程序特别有用，例如插件或跨平台框架。</p>
+</div>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.NativeLibraryHelper.LocateExecutable*" id="Stride_Core_NativeLibraryHelper_LocateExecutable_"></a>
+<h3 data-uid="Stride.Core.NativeLibraryHelper.LocateExecutable(System.String,System.Type)" id="Stride_Core_NativeLibraryHelper_LocateExecutable_System_String_System_Type_">
+  LocateExecutable(string, Type)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Native/NativeLibraryHelper.cs/#L104" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过搜索已知位置和运行时特定目录，定位本地可执行文件的全部路径。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static string LocateExecutable(string executableName, Type ownerType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>executableName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>要定位的可执行文件的名称，包括扩展名。</p>
+</dd>
+<dt><code>ownerType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>用于确定可执行文件运行时特定搜索路径的组装类型。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>位置可执行文件的完整路径。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_NativeLibraryHelper_LocateExecutable_System_String_System_Type__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法通常用于解决管理代码所要求的特定平台本土二进制。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.filenotfoundexception">FileNotFoundException</a></dt>
+<dd><p>如果无法在任何搜索位置找到可执行文件， 则丢弃。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.NativeLibraryHelper.LocateLibrary*" id="Stride_Core_NativeLibraryHelper_LocateLibrary_"></a>
+<h3 data-uid="Stride.Core.NativeLibraryHelper.LocateLibrary(System.String,System.Type)" id="Stride_Core_NativeLibraryHelper_LocateLibrary_System_String_System_Type_">
+  LocateLibrary(string, Type)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Native/NativeLibraryHelper.cs/#L136" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>定位本地图书馆的完整路径， 附加当前平台的图书馆扩展名( N)<code>.dll</code>， (中文).<code>.so</code>, (中文).<code>.dylib</code>改为<code class="paramref">libraryName</code>在搜索之前。 在Linux/macOS上，SONAME的变种(例如，<code>libfoo.so.6</code>或<code>libfoo.6.dylib</code><code>lib</code>前缀在省略时也会尝试， 匹配公约<a class="xref" href="Stride.Core.NativeLibraryHelper.html#Stride_Core_NativeLibraryHelper_PreloadLibrary_System_String_System_Type_">PreloadLibrary(string, Type)</a>用户。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static string LocateLibrary(string libraryName, Type ownerType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>libraryName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>没有扩展的库名称(例如，<code>"libassimp"</code>或<code>"assimp"</code>).</p>
+</dd>
+<dt><code>ownerType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>用于确定库中运行时特定搜索路径的集合类型。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>定位本地图书馆的完整路径。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.filenotfoundexception">FileNotFoundException</a></dt>
+<dd><p>如果无法在搜索地点找到库， 则丢弃。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.NativeLibraryHelper.PreloadLibrary*" id="Stride_Core_NativeLibraryHelper_PreloadLibrary_"></a>
+<h3 data-uid="Stride.Core.NativeLibraryHelper.PreloadLibrary(System.String,System.Type)" id="Stride_Core_NativeLibraryHelper_PreloadLibrary_System_String_System_Type_">
+  PreloadLibrary(string, Type)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Native/NativeLibraryHelper.cs/#L193" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>预加载一个本地库(或返回一个已加载的控件)，因此之后的P/Invoke呼叫使用它而不是触发自己的负载。 返回的OS模块处理器也允许自行解决导出问题的调用者(例如，自带函数点器绑定的库)共享引擎的本地分辨率。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static nint PreloadLibrary(string libraryName, Type ownerType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>libraryName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>图书馆名称，不设扩展。</p>
+</dd>
+<dt><code>ownerType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">类型</a>其集会地点与本地图书馆有关。 这是需要的，因为<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.reflection.assembly.getcallingassembly">呼叫大会( )</a>无法使用，因为优化可能是错误的。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+<dd><p>装入库的OS模块控件。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_NativeLibraryHelper_PreloadLibrary_System_String_System_Type__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>预装本地文库在我们希望有 .NET 组装时会有所帮助<code>AnyCPU</code>，以及相关的 CPU 本地库。</p>
+<p>通过预装本地库，我们保证在任何P/Invoke呼叫之前就装入，所以这些呼叫使用已经装入的库而不是试图再次装入。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.dllnotfoundexception">DllNotFoundException</a></dt>
+<dd><p>有名字的图书馆<code class="paramref">libraryName</code>无法装入。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.NativeLibraryHelper.RegisterDependenciesFrom*" id="Stride_Core_NativeLibraryHelper_RegisterDependenciesFrom_"></a>
+<h3 data-uid="Stride.Core.NativeLibraryHelper.RegisterDependenciesFrom(System.String)" id="Stride_Core_NativeLibraryHelper_RegisterDependenciesFrom_System_String_">
+  RegisterDependenciesFrom(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Native/NativeLibraryHelper.cs/#L483" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>注册当前平台的每个本地库<code class="paramref">directory</code>(单位：千美元)<code>runtimes/&lt;rid&gt;/native</code>文件夹，或目录本身，运行时标识符的构建将它们放在其中)，所以<a class="xref" href="Stride.Core.NativeLibraryHelper.html#Stride_Core_NativeLibraryHelper_PreloadLibrary_System_String_System_Type_">PreloadLibrary(string, Type)</a>和<code>[DllImport]</code>找到它们用于从目录中装入的组件， 而不需要它们自己的文件位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void RegisterDependenciesFrom(string directory)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>directory</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>包根或持有包组装的目录。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.NativeLibraryHelper.RegisterDependency*" id="Stride_Core_NativeLibraryHelper_RegisterDependency_"></a>
+<h3 data-uid="Stride.Core.NativeLibraryHelper.RegisterDependency(System.String)" id="Stride_Core_NativeLibraryHelper_RegisterDependency_System_String_">
+  RegisterDependency(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Native/NativeLibraryHelper.cs/#L437" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将本地图书馆登记为附属图书馆。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void RegisterDependency(string libraryPath)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>libraryPath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>本土图书馆的完整路径。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">libraryPath</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.NativeLibraryHelper.RegisterResolverFor*" id="Stride_Core_NativeLibraryHelper_RegisterResolverFor_"></a>
+<h3 data-uid="Stride.Core.NativeLibraryHelper.RegisterResolverFor(System.Reflection.Assembly)" id="Stride_Core_NativeLibraryHelper_RegisterResolverFor_System_Reflection_Assembly_">
+  RegisterResolverFor(Assembly)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Native/NativeLibraryHelper.cs/#L639" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>让<code>[DllImport]</code>呼吁<code class="paramref">assembly</code>查找这里已知的本地库( 预加载或注册) 当它生活在默认负载上下文之外时， 全局解析器覆盖： 从字节加载的集合会得到它自己负载上下文。 在 Windows 上， 已经用完整路径加载的库无论如何也会再次被命名； 在 Linux 和 macOS 上， 它不是。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void RegisterResolverFor(Assembly assembly)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>assembly</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.reflection.assembly">Assembly</a></dt>
+<dd><p>其负载上下文获得解析器的组件。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.NativeLibraryHelper.Unload*" id="Stride_Core_NativeLibraryHelper_Unload_"></a>
+<h3 data-uid="Stride.Core.NativeLibraryHelper.Unload(System.String)" id="Stride_Core_NativeLibraryHelper_Unload_System_String_">
+  Unload(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Native/NativeLibraryHelper.cs/#L401" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>卸载先前装入的本地库<a class="xref" href="Stride.Core.NativeLibraryHelper.html#Stride_Core_NativeLibraryHelper_PreloadLibrary_System_String_System_Type_">PreloadLibrary(string, Type)</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Unload(string libraryName)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>libraryName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>要卸载的库名。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.NativeLibraryHelper.UnloadAll*" id="Stride_Core_NativeLibraryHelper_UnloadAll_"></a>
+<h3 data-uid="Stride.Core.NativeLibraryHelper.UnloadAll" id="Stride_Core_NativeLibraryHelper_UnloadAll">
+  UnloadAll()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Native/NativeLibraryHelper.cs/#L418" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>卸载以前装入的所有本地库<a class="xref" href="Stride.Core.NativeLibraryHelper.html#Stride_Core_NativeLibraryHelper_PreloadLibrary_System_String_System_Type_">PreloadLibrary(string, Type)</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void UnloadAll()</code></pre>
+</div>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Native/NativeLibraryHelper.cs/#L31">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

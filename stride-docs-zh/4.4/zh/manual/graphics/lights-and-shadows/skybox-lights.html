@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>天空盒光照 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="天空盒光照 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="天空盒光照">天空盒光照</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">设计</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p><strong>天空盒光照</strong>是由<a href="../textures/skyboxes-and-backgrounds.html">天空盒</a>发出的<a href="ambient-lights.html">环境光</a>。Stride 会分析天空盒纹理，并使用<a href="https://en.wikipedia.org/wiki/Image-based_lighting">基于图像的照明（Wikipedia）</a>生成光照。</p>
+<p><img src="media/SkyboxLightOverview.png" alt="media/SkyboxLightOverview.png"></p>
+<p>天空盒光照适合室外场景，也就是能看到天空盒的场景。它对室内场景用处较小，例如在房间里只能透过窗户看到天空盒；由于天空盒光照仍会照亮整个房间，这会产生不自然的效果。</p>
+<h2 id="天空盒如何照亮场景">天空盒如何照亮场景</h2>
+<p>这些图像展示了环境光照明与天空盒光照在两种纯漫反射<a href="../materials/index.html">材质</a>上的差异：</p>
+<table>
+<thead>
+<tr>
+<th>环境光照明</th>
+<th>天空盒光照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/AmbientLight.png" alt="环境光照明"></td>
+<td><img src="media/SkyboxLight-MaterialPureDiffuse.png" alt="天空盒光照.png"></td>
+</tr>
+</tbody>
+</table>
+<p>这些图像展示了天空盒光照对不同金属度和光泽属性材质的影响：</p>
+<table>
+<thead>
+<tr>
+<th>材质 塑料</th>
+<th>金属 100% 光泽 50%</th>
+<th>金属 100% 光泽 100%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/SkyboxLight-MaterialPlastic.png" alt="材质 塑料"></td>
+<td><img src="media/SkyboxLight-MaterialMetal100Gloss50.png" alt="材质 100% 光泽 100%"></td>
+<td><img src="media/SkyboxLight-MaterialMetal100Gloss100.png" alt="金属 100% 光泽 100%"></td>
+</tr>
+</tbody>
+</table>
+<p>注意天空盒纹理的颜色如何被反射出来。</p>
+<h2 id="设置天空盒光照">设置天空盒光照</h2>
+<p>要把天空盒用作光源，你需要先添加天空盒资产，然后在<a href="xref:Stride.Engine.LightComponent">光照组件</a>中选择它。</p>
+<ol>
+<li><p>在<strong>资产视图</strong>中，单击 <img src="media/engine-skybox-add-new-asset-button.png" alt="添加资产"></p>
+</li>
+<li><p>选择<strong>其他</strong> &gt; <strong>天空盒</strong>。</p>
+<p><img src="media/engine-skybox-choose-asset-type.png" alt="选择资产类型"></p>
+<p><strong>选择资产</strong>窗口随即打开。</p>
+</li>
+<li><p>从工程资产中选择一张天空盒纹理并单击<strong>确定</strong>。</p>
+<p><img src="media/engine-skybox-select-skybox-texture.png" alt="选择纹理"></p>
+<p>Game Studio 会添加带有你指定纹理的天空盒资产。</p>
+</li>
+<li><p>选择你要作为天空盒光照的实体。</p>
+</li>
+<li><p>在<strong>属性面板</strong>中（默认位于右侧），单击<strong>添加组件</strong>并选择<a href="xref:Stride.Engine.LightComponent">光照</a>。</p>
+<p><img src="media/skybox-add-light-component.png" alt="背景组件属性"></p>
+</li>
+<li><p>在<strong>光照</strong>组件属性中，在<strong>光照</strong>下选择 <strong>Skybox</strong>。</p>
+<p><img src="media/light-component-property.png" alt="光照组件属性"></p>
+</li>
+<li><p>单击 <img src="../../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）：</p>
+<p><img src="media/no-skybox-asset-selected.png" alt="未选择天空盒资产"></p>
+</li>
+<li><p>选择你要用作光源的天空盒资产并单击<strong>确定</strong>。</p>
+<p><img src="media/select-skybox-asset.png" alt="选择资产"></p>
+</li>
+</ol>
+<p><a href="xref:Stride.Engine.LightComponent">光照组件</a>会使用该天空盒资产照亮场景。</p>
+<h2 id="天空盒资产属性">天空盒资产属性</h2>
+<p>当你把天空盒用作光源时，Stride 既会以压缩形式（<a href="https://en.wikipedia.org/wiki/Spherical_harmonics">球谐函数（Wikipedia）</a>）使用它，也会把它作为纹理来照亮不同类型的材质。你可以在天空盒资产属性中控制两者的细节程度。</p>
+<p><img src="media/skybox-asset-properties.png" alt="天空盒光照属性"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>纹理</td>
+<td>用作天空盒的纹理（例如 cubemap 或全景纹理）</td>
+</tr>
+<tr>
+<td>仅高光</td>
+<td>只把天空盒用于高光光照</td>
+</tr>
+<tr>
+<td>漫反射 SH 阶数</td>
+<td>压缩后天空盒的细节级别，用于漫反射光照（暗淡材质）。<code>Order5</code> 比 <code>Order3</code> 更精细。</td>
+</tr>
+<tr>
+<td>高光 Cubemap 尺寸</td>
+<td>用于高光光照的纹理尺寸。更大的纹理细节更多。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="天空盒光照属性">天空盒光照属性</h2>
+<p><img src="media/SkyboxLightProperties.png" alt="media/SkyboxLightProperties.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>强度</td>
+<td>光照强度</td>
+</tr>
+<tr>
+<td>剔除遮罩</td>
+<td>哪些实体组受该光照影响。默认所有组都受影响</td>
+</tr>
+</tbody>
+</table>
+<h2 id="示例代码">示例代码</h2>
+<p>以下代码更改天空盒光照及其强度：</p>
+<pre><code class="lang-cs">public Skybox skybox;
+public void ChangeSkyboxParameters()
+{
+    // 从实体获取光照组件
+    var light = Entity.Get&lt;LightComponent&gt;();
+
+    // 从光照组件获取天空盒光照设置
+    var skyboxLight = light.Type as LightSkybox;
+
+    // 替换现有的天空盒
+    skyboxLight.Skybox = skybox;
+
+    // 更改天空盒光照强度
+    light.Intensity = 1.5f;
+}
+</code></pre>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="../textures/skyboxes-and-backgrounds.html">天空盒与背景</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

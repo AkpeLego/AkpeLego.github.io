@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 Buffer&lt;T&gt; | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 Buffer&lt;T&gt; | Stride API " name="title"/>
+<meta content="All-in-one GPU buffer that is able to represent many types of Buffers (shader Constant Buffers, Structured Buffers, Raw Buffers, Argument Buffers, etc.), but with typed information." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Graphics_Buffer_1.md&amp;value=---%0Auid%3A%20Stride.Graphics.Buffer%601%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Graphics.Buffer`1">
+<h1 class="text-break" data-uid="Stride.Graphics.Buffer`1" id="Stride_Graphics_Buffer_1">
+类   Buffer&lt;T&gt;  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L960" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Graphics.html">Graphics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Graphics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>能够代表多种类型的缓冲器(阴影常数缓冲器、结构缓冲器、Raw缓冲器、参数缓冲器等)的全进式GPU缓冲器，但带有<strong>输入信息</strong>。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class Buffer&lt;T&gt; : Buffer, IDisposable, IComponent, IReferencable, ICollectorHolder where T : unmanaged</code></pre>
+</div>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>缓冲器元素的类型。</p>
+</dd>
+</dl>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><a class="xref" href="Stride.Graphics.GraphicsResourceBase.html">GraphicsResourceBase</a></div>
+<div><a class="xref" href="Stride.Graphics.GraphicsResource.html">GraphicsResource</a></div>
+<div><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></div>
+<div><span class="xref">Buffer&lt;T&gt;</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_elementCount">Buffer.elementCount</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_Description">Buffer.Description</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_Usage">Buffer.Usage</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_Flags">Buffer.Flags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_SizeInBytes">Buffer.SizeInBytes</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_StructureByteStride">Buffer.StructureByteStride</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_ElementCount">Buffer.ElementCount</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_ViewFlags">Buffer.ViewFlags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_ViewFormat">Buffer.ViewFormat</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_InitialCounterOffset">Buffer.InitialCounterOffset</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_ToStaging">Buffer.ToStaging()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_Clone">Buffer.Clone()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_InitializeFromImpl_Stride_Graphics_BufferDescription__Stride_Graphics_BufferFlags_Stride_Graphics_PixelFormat_System_IntPtr_">Buffer.InitializeFromImpl(ref readonly BufferDescription, BufferFlags, PixelFormat, nint)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList_">Buffer.GetData&lt;TData&gt;(CommandList)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList___0___">Buffer.GetData&lt;TData&gt;(CommandList, TData[])</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList___0__">Buffer.GetData&lt;TData&gt;(CommandList, ref TData)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList_Stride_Graphics_Buffer___0__">Buffer.GetData&lt;TData&gt;(CommandList, Buffer, ref TData)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList_Stride_Graphics_Buffer___0___">Buffer.GetData&lt;TData&gt;(CommandList, Buffer, TData[])</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_GetData_Stride_Graphics_CommandList_Stride_Graphics_Buffer_Stride_Graphics_DataPointer_">Buffer.GetData(CommandList, Buffer, DataPointer)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList_Stride_Graphics_Buffer_System_Span___0__">Buffer.GetData&lt;TData&gt;(CommandList, Buffer, Span&lt;TData&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_SetData__1_Stride_Graphics_CommandList___0__System_Int32_">Buffer.SetData&lt;TData&gt;(CommandList, ref readonly TData, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_SetData__1_Stride_Graphics_CommandList___0___System_Int32_">Buffer.SetData&lt;TData&gt;(CommandList, TData[], int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_SetData_Stride_Graphics_CommandList_Stride_Graphics_DataPointer_System_Int32_">Buffer.SetData(CommandList, DataPointer, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_SetData__1_Stride_Graphics_CommandList_System_ReadOnlySpan___0__System_Int32_">Buffer.SetData&lt;TData&gt;(CommandList, ReadOnlySpan&lt;TData&gt;, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_New_Stride_Graphics_GraphicsDevice_Stride_Graphics_BufferDescription_Stride_Graphics_PixelFormat_">Buffer.New(GraphicsDevice, BufferDescription, PixelFormat)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_New_Stride_Graphics_GraphicsDevice_System_Int32_Stride_Graphics_BufferFlags_Stride_Graphics_GraphicsResourceUsage_">Buffer.New(GraphicsDevice, int, BufferFlags, GraphicsResourceUsage)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_New__1_Stride_Graphics_GraphicsDevice_System_Int32_Stride_Graphics_BufferFlags_Stride_Graphics_GraphicsResourceUsage_">Buffer.New&lt;T&gt;(GraphicsDevice, int, BufferFlags, GraphicsResourceUsage)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_New_Stride_Graphics_GraphicsDevice_System_Int32_Stride_Graphics_BufferFlags_Stride_Graphics_PixelFormat_Stride_Graphics_GraphicsResourceUsage_">Buffer.New(GraphicsDevice, int, BufferFlags, PixelFormat, GraphicsResourceUsage)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_New_Stride_Graphics_GraphicsDevice_System_Int32_System_Int32_Stride_Graphics_BufferFlags_Stride_Graphics_GraphicsResourceUsage_">Buffer.New(GraphicsDevice, int, int, BufferFlags, GraphicsResourceUsage)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_New_Stride_Graphics_GraphicsDevice_System_Int32_System_Int32_Stride_Graphics_BufferFlags_Stride_Graphics_PixelFormat_Stride_Graphics_GraphicsResourceUsage_">Buffer.New(GraphicsDevice, int, int, BufferFlags, PixelFormat, GraphicsResourceUsage)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_New__1_Stride_Graphics_GraphicsDevice___0__Stride_Graphics_BufferFlags_Stride_Graphics_GraphicsResourceUsage_">Buffer.New&lt;T&gt;(GraphicsDevice, ref readonly T, BufferFlags, GraphicsResourceUsage)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_New__1_Stride_Graphics_GraphicsDevice___0__Stride_Graphics_BufferFlags_Stride_Graphics_PixelFormat_Stride_Graphics_GraphicsResourceUsage_">Buffer.New&lt;T&gt;(GraphicsDevice, ref readonly T, BufferFlags, PixelFormat, GraphicsResourceUsage)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_New__1_Stride_Graphics_GraphicsDevice___0___Stride_Graphics_BufferFlags_Stride_Graphics_GraphicsResourceUsage_">Buffer.New&lt;T&gt;(GraphicsDevice, T[], BufferFlags, GraphicsResourceUsage)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_New__1_Stride_Graphics_GraphicsDevice___0___Stride_Graphics_BufferFlags_Stride_Graphics_PixelFormat_Stride_Graphics_GraphicsResourceUsage_">Buffer.New&lt;T&gt;(GraphicsDevice, T[], BufferFlags, PixelFormat, GraphicsResourceUsage)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_New__1_Stride_Graphics_GraphicsDevice_System_ReadOnlySpan___0__Stride_Graphics_BufferFlags_Stride_Graphics_PixelFormat_Stride_Graphics_GraphicsResourceUsage_">Buffer.New&lt;T&gt;(GraphicsDevice, ReadOnlySpan&lt;T&gt;, BufferFlags, PixelFormat, GraphicsResourceUsage)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_New_Stride_Graphics_GraphicsDevice_System_ReadOnlySpan_System_Byte__System_Int32_Stride_Graphics_BufferFlags_Stride_Graphics_PixelFormat_Stride_Graphics_GraphicsResourceUsage_">Buffer.New(GraphicsDevice, ReadOnlySpan&lt;byte&gt;, int, BufferFlags, PixelFormat, GraphicsResourceUsage)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_New_Stride_Graphics_GraphicsDevice_Stride_Graphics_DataPointer_System_Int32_Stride_Graphics_BufferFlags_Stride_Graphics_GraphicsResourceUsage_">Buffer.New(GraphicsDevice, DataPointer, int, BufferFlags, GraphicsResourceUsage)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_New_Stride_Graphics_GraphicsDevice_Stride_Graphics_DataPointer_System_Int32_Stride_Graphics_BufferFlags_Stride_Graphics_PixelFormat_Stride_Graphics_GraphicsResourceUsage_">Buffer.New(GraphicsDevice, DataPointer, int, BufferFlags, PixelFormat, GraphicsResourceUsage)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_Recreate__1___0___">Buffer.Recreate&lt;T&gt;(T[])</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_OnDestroyed_System_Boolean_">Buffer.OnDestroyed(bool)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_Recreate_System_IntPtr_">Buffer.Recreate(nint)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Buffer.html#Stride_Graphics_Buffer_OnNameChanged">Buffer.OnNameChanged()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResource.html#Stride_Graphics_GraphicsResource_NativeShaderResourceView">GraphicsResource.NativeShaderResourceView</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResource.html#Stride_Graphics_GraphicsResource_NativeUnorderedAccessView">GraphicsResource.NativeUnorderedAccessView</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_NativeResource">GraphicsResourceBase.NativeResource</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_NativeDeviceChild">GraphicsResourceBase.NativeDeviceChild</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_UnsetNativeDeviceChild">GraphicsResourceBase.UnsetNativeDeviceChild()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_SetNativeDeviceChild_Silk_NET_Core_Native_ComPtr_Silk_NET_Direct3D11_ID3D11DeviceChild__">GraphicsResourceBase.SetNativeDeviceChild(ComPtr&lt;ID3D11DeviceChild&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_NativeDevice">GraphicsResourceBase.NativeDevice</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_GraphicsDevice">GraphicsResourceBase.GraphicsDevice</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_Destroyed">GraphicsResourceBase.Destroyed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_IsDebugMode">GraphicsResourceBase.IsDebugMode</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_Destroy">GraphicsResourceBase.Destroy()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_ToString">ComponentBase.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Data.GraphicsSerializerExtensions.html#Stride_Graphics_Data_GraphicsSerializerExtensions_GetSerializationData_Stride_Graphics_Buffer_">GraphicsSerializerExtensions.GetSerializationData(Buffer)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Data.GraphicsSerializerExtensions.html#Stride_Graphics_Data_GraphicsSerializerExtensions_SetSerializationData_Stride_Graphics_Buffer_Stride_Graphics_Data_BufferData_">GraphicsSerializerExtensions.SetSerializationData(Buffer, BufferData)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 id="Stride_Graphics_Buffer_1_remarks">备注</h2>
+<div class="markdown level0 remarks"><p><a class="xref" href="Stride.Graphics.Buffer-1.html">Buffer&lt;T&gt;</a>通过指定其所有特性来为创建带有输入信息的新缓冲设置静态方法。</p>
+<p>还要寻找以下静态方法，帮助创建特定类型的缓冲器：<a class="xref" href="Stride.Graphics.Buffer.Argument.html">Buffer.Argument</a>(单位：千美元)<strong>参数缓冲</strong>)，.<a class="xref" href="Stride.Graphics.Buffer.Constant.html">Buffer.Constant</a>(单位：千美元)<strong>恒定缓冲</strong>)，.<a class="xref" href="Stride.Graphics.Buffer.Index.html">Buffer.Index</a>(单位：千美元)<strong>索引缓冲</strong>)，.<a class="xref" href="Stride.Graphics.Buffer.Raw.html">Buffer.Raw</a>(单位：千美元)<strong>原始缓冲</strong>)，.<a class="xref" href="Stride.Graphics.Buffer.Structured.html">Buffer.Structured</a>(单位：千美元)<strong>结构化缓冲</strong>)，.<a class="xref" href="Stride.Graphics.Buffer.Typed.html">Buffer.Typed</a>(单位：千美元)<strong>键入缓冲</strong>)，以及<a class="xref" href="Stride.Graphics.Buffer.Vertex.html">Buffer.Vertex</a>(单位：千美元)<strong>Vertex 缓冲</strong>).</p>
+<p>您也可以检查<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>以最大的灵活性创建缓冲器。</p>
+<p>查看您的图形 API 的文档， 了解每种缓冲的更多信息。</p>
+</div>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Graphics.Buffer`1.#ctor*" id="Stride_Graphics_Buffer_1__ctor_"></a>
+<h3 data-uid="Stride.Graphics.Buffer`1.#ctor(Stride.Graphics.GraphicsDevice,Stride.Graphics.BufferDescription,Stride.Graphics.BufferFlags,Stride.Graphics.PixelFormat,System.IntPtr,System.String)" id="Stride_Graphics_Buffer_1__ctor_Stride_Graphics_GraphicsDevice_Stride_Graphics_BufferDescription_Stride_Graphics_BufferFlags_Stride_Graphics_PixelFormat_System_IntPtr_System_String_">
+  Buffer(GraphicsDevice, BufferDescription, BufferFlags, PixelFormat, nint, string?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L977" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化新类型<a class="xref" href="Stride.Graphics.Buffer-1.html">Buffer&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected Buffer(GraphicsDevice device, BufferDescription description, BufferFlags bufferFlags, PixelFormat viewFormat, nint dataPointer, string? name = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>description</code> <a class="xref" href="Stride.Graphics.BufferDescription.html">BufferDescription</a></dt>
+<dd><p>缓冲者特征描述。</p>
+</dd>
+<dt><code>bufferFlags</code> <a class="xref" href="Stride.Graphics.BufferFlags.html">BufferFlags</a></dt>
+<dd><p>指定缓冲器类型的缓冲旗。</p>
+</dd>
+<dt><code>viewFormat</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>如果缓冲器被用作阴影资源视图， 查看所使用的格式， 或<span class="xref">Stride.Graphics.PixelFormat.None</span>如果不是的话。</p>
+</dd>
+<dt><code>dataPointer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+<dd><p>缓冲器将包含的初始数据的数据指针。</p>
+</dd>
+<dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>缓冲器的名称，用于调试目的。 指定<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>不设置名称，而是使用该类型的名称。</p>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Graphics.Buffer`1.ElementSize" id="Stride_Graphics_Buffer_1_ElementSize">
+  ElementSize
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L992" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>此元素的大小<a class="xref" href="Stride.Graphics.Buffer-1.html">Buffer&lt;T&gt;</a>(即：<code class="typeparamref">T</code>).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly int ElementSize</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Graphics.Buffer`1.GetData*" id="Stride_Graphics_Buffer_1_GetData_"></a>
+<h3 data-uid="Stride.Graphics.Buffer`1.GetData(Stride.Graphics.CommandList)" id="Stride_Graphics_Buffer_1_GetData_Stride_Graphics_CommandList_">
+  GetData(CommandList)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L1006" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取缓冲器作为数据阵列的内容。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public T[] GetData(CommandList commandList)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt>T[]</dt>
+<dd><p>包含缓冲器内容的数组数据。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Buffer_1_GetData_Stride_Graphics_CommandList__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法只有在从访问主线程调用时才有效<a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>。</p>
+<p>这种方法在内部创建了中继资源( 如果<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>、复制到它并映射到记忆中。 使用一种方法，可以指定用于最佳性能的明确的中位资源。</p>
+</div>
+<a data-uid="Stride.Graphics.Buffer`1.SetData*" id="Stride_Graphics_Buffer_1_SetData_"></a>
+<h3 data-uid="Stride.Graphics.Buffer`1.SetData(Stride.Graphics.CommandList,`0@,System.Int32)" id="Stride_Graphics_Buffer_1_SetData_Stride_Graphics_CommandList__0__System_Int32_">
+  SetData(CommandList, ref readonly T, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L1024" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在 GPU 内存中将 CPU 内存上的一系列数据复制到缓冲器中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetData(CommandList commandList, ref readonly T fromData, int offsetInBytes = 0)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>。</p>
+</dd>
+<dt><code>fromData</code> <span class="xref">T</span></dt>
+<dd><p>要复制的数据。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要写入的字节中的偏移。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Buffer_1_SetData_Stride_Graphics_CommandList__0__System_Int32__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32_">MapSubResource(GraphicsResource, int, MapMode, bool, int, int)</a>和<a class="xref" href="Stride.Graphics.GraphicsResource.html">CommandList.UpdateSubResource</a>关于使用和限制的更多信息。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">offsetInBytes</code>仅支持以<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer`1.SetData*" id="Stride_Graphics_Buffer_1_SetData_"></a>
+<h3 data-uid="Stride.Graphics.Buffer`1.SetData(Stride.Graphics.CommandList,`0[],System.Int32)" id="Stride_Graphics_Buffer_1_SetData_Stride_Graphics_CommandList__0___System_Int32_">
+  SetData(CommandList, T[], int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L1042" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将CPU内存上一系列数据的内容复制到GPU内存中的缓冲器中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetData(CommandList commandList, T[] fromData, int offsetInBytes = 0)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>。</p>
+</dd>
+<dt><code>fromData</code> T[]</dt>
+<dd><p>要复制的数据阵列。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从要写入数据的缓冲器开始乘以字节。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Buffer_1_SetData_Stride_Graphics_CommandList__0___System_Int32__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32_">MapSubResource(GraphicsResource, int, MapMode, bool, int, int)</a>和<a class="xref" href="Stride.Graphics.GraphicsResource.html">CommandList.UpdateSubResource</a>关于使用和限制的更多信息。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">offsetInBytes</code>仅支持以<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>。</p>
+</dd>
+</dl>
+<h2 id="seealso">另请参阅</h2>
+<div class="seealso">
+<div><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></div>
+<div><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。<a class="xref" href="Stride.Graphics.Buffer.Argument.html">Argument</a></div>
+<div><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。<a class="xref" href="Stride.Graphics.Buffer.Constant.html">Constant</a></div>
+<div><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。<a class="xref" href="Stride.Graphics.Buffer.Index.html">Index</a></div>
+<div><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。<a class="xref" href="Stride.Graphics.Buffer.Raw.html">Raw</a></div>
+<div><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。<a class="xref" href="Stride.Graphics.Buffer.Structured.html">Structured</a></div>
+<div><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。<a class="xref" href="Stride.Graphics.Buffer.Typed.html">Typed</a></div>
+<div><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。<a class="xref" href="Stride.Graphics.Buffer.Vertex.html">Vertex</a></div>
+</div>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L960">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

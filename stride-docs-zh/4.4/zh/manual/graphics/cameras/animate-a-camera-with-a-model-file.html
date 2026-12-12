@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>用模型文件为相机制作动画 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="用模型文件为相机制作动画 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="用模型文件为相机制作动画">用模型文件为相机制作动画</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">美术</span></p>
+<p>与其他实体一样，你可以使用从 <code>.3ds</code>、<code>.fbx</code> 和 <code>.obj</code> 等 3D 模型文件导入的动画来<a href="../../animation/index.html">为相机设置动画</a>。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>要用模型文件为相机设置动画，首先需要在建模工具（例如 Maya、3ds Max 或 Blender）中烘焙动画。</p>
+<p>Stride 不支持使用目标相机（target camera）设置的动画。</p>
+</div>
+<p>如果相机独立移动，最简单的方法是把相机动画导出为单独的文件，在动画上启用<strong>根运动</strong>选项，然后把相机、动画和动画脚本添加到同一个实体。如果动画包含视野或近/远平面动画，Stride 相机会相应更新。使用这种方法，你不需要模型或骨骼。</p>
+<p>如果你希望相机与另一个动画同步移动——例如相机由带有自己模型、骨骼和动画的摄影师角色拿着——请使用<a href="../../animation/model-node-links.html">模型节点链接</a>组件把相机实体链接到摄影师的动作。</p>
+<h2 id="独立为相机制作动画">独立为相机制作动画</h2>
+<p>为此，工程中需要以下资产：</p>
+<ul>
+<li>一个<a href="../index.html">相机实体</a>，即要设置动画的相机</li>
+<li>一个<a href="../../animation/import-animations.html">动画</a>，用于为相机设置动画（在建模工具中单独导出）</li>
+<li>一个<a href="../../animation/animation-scripts.html">动画脚本</a>，用于播放动画</li>
+</ul>
+<ol>
+<li><p>在<strong>资产视图</strong>中，选择要用于为相机设置动画的动画资产。</p>
+<p><img src="media/select-animation1.png" alt="选择动画资产"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>有关如何导入动画的说明，请参阅<a href="../../animation/import-animations.html">导入动画</a>。</p>
+</div>
+</li>
+<li><p>在<strong>属性面板</strong>中，启用<strong>根运动</strong>。</p>
+<p><img src="media/enable-root-motion.png" alt="启用根运动"></p>
+<p>启用根运动后，Stride 会把<strong>根节点动画</strong>应用到添加动画的实体的 <a href="xref:Stride.Engine.TransformComponent">TransformComponent</a> 上，而不是应用到骨骼上。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果<strong>骨骼</strong>中没有指定骨骼，Stride 始终会把动画应用到 <a href="xref:Stride.Engine.TransformComponent">TransformComponent</a>，即使<strong>根运动</strong>被禁用。</p>
+</div>
+</li>
+<li><p>在<strong>场景编辑器</strong>中，选择包含要设置动画的相机的实体。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>有关如何添加相机的说明，请参阅<a href="index.html">相机</a>。</p>
+</div>
+</li>
+<li><p>在<strong>属性面板</strong>中，点击<strong>添加组件</strong>并选择<strong>动画</strong>。</p>
+<p><img src="media/add-animations-component-to-camera.png" alt="选择实体"></p>
+<p>Game Studio 会向实体添加动画组件。</p>
+<p><img src="media/animation-component-added-to-camera.png" alt="动画组件"></p>
+</li>
+<li><p>在<strong>动画</strong>旁边，点击 <img src="../../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）并输入名称。</p>
+<p><img src="media/animation-name.png" alt="添加动画"></p>
+<p>Game Studio 会向列表添加一个动画。</p>
+<p><img src="media/animation-added.png" alt="已添加动画"></p>
+</li>
+<li><p>在你添加的动画旁边，点击 <img src="../../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p>此时会打开<strong>选择资产</strong>窗口。</p>
+<p><img src="media/select-mycamera-animation.png" alt="选择资产"></p>
+</li>
+<li><p>选择要用于为相机设置动画的动画，然后点击<strong>确定</strong>。</p>
+</li>
+<li><p>点击<strong>添加组件</strong>并选择要用于为相机设置动画的动画脚本。</p>
+<p><img src="media/add-animation-script.png" alt="添加动画脚本"></p>
+<p>Game Studio 会把脚本作为组件添加到实体上。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>有关如何添加动画脚本的说明，请参阅<a href="../../animation/animation-scripts.html">动画脚本</a>。</p>
+</div>
+</li>
+<li><p>在脚本组件下的<strong>动画</strong>旁边，点击 <img src="../../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）。</p>
+<p><img src="../../animation/media/add-animation-to-list.png" alt="向列表添加动画"></p>
+</li>
+<li><p>在<strong>剪辑</strong>旁边，点击 <img src="../../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p>此时会打开<strong>选择资产</strong>窗口。</p>
+<p><img src="media/select-mycamera-animation.png" alt="选择资产"></p>
+</li>
+<li><p>选择要用于为相机设置动画的动画资产，然后点击<strong>确定</strong>。</p>
+</li>
+</ol>
+<p>运行时，相机会使用该动画。如果动画包含视野或近/远平面动画，Stride 相机会相应更新。</p>
+<h2 id="把相机附加到另一个模型的节点上">把相机附加到另一个模型的节点上</h2>
+<p>要让相机与另一个模型同步移动，请为相机创建单独的实体，然后使用<strong>模型节点链接</strong>组件把该实体链接到正确的节点。</p>
+<p>为此，工程中需要以下资产：</p>
+<ul>
+<li>一个<a href="../index.html">相机实体</a>，即要设置动画的相机</li>
+<li>一个<a href="../../animation/index.html">模型</a>，用于附加相机</li>
+<li>一个与模型匹配的<a href="../../animation/index.html">骨骼</a></li>
+<li>一个<a href="../../animation/index.html">动画</a>，用于为模型设置动画</li>
+<li>一个<a href="../../animation/animation-scripts.html">动画脚本</a>，用于播放动画</li>
+</ul>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果使用这种方法，视野和近/远平面动画会被忽略。</p>
+</div>
+<ol>
+<li><p>在<strong>资产视图</strong>中，选择要链接相机的模型。在<strong>骨骼</strong>旁边，确保指定了与该模型匹配的骨骼。</p>
+</li>
+<li><p>确保要附加相机的实体具有为它设置动画所需的模型、动画剪辑和动画脚本组件。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>有关如何添加这些内容的说明，请参阅<a href="../../animation/index.html">动画</a>。</p>
+</div>
+</li>
+<li><p>选中相机实体，在<strong>属性面板</strong>中点击<strong>添加组件</strong>并选择<strong>模型节点链接</strong>。</p>
+<p><img src="../../particles/tutorials/media/add-model-node-link.png" alt="添加组件"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p><a href="xref:Stride.Engine.TransformComponent">TransformComponent</a> 会对模型节点位置施加偏移。如果不想添加偏移，请确保 <a href="xref:Stride.Engine.TransformComponent">TransformComponent</a> 设置为 <code>0,0,0</code>。</p>
+</div>
+<p>Game Studio 会向实体添加模型链接组件。</p>
+<p><img src="../../animation/media/model-node-component.png" alt="模型节点链接组件"></p>
+</li>
+<li><p>在<strong>目标</strong>旁边，点击 <img src="../../game-studio/media/hand-icon.png" alt="手形图标"> 并选择带有要链接相机的模型的实体。</p>
+<p><img src="../../animation/media/select-an-entity-window.png" alt="选择实体"></p>
+<p>另外，也可以把<strong>目标</strong>字段留空。在<strong>实体树</strong>中，把要设置动画的<strong>相机实体</strong>拖到包含模型的实体上。Stride 会把该实体链接到父实体上的模型。</p>
+<p><img src="media/parent-and-child.png" alt="父级与子级"></p>
+</li>
+<li><p>在<strong>节点名称</strong>中，选择要链接相机的节点。</p>
+<p><img src="media/select-node.png" alt="节点链接"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>你要链接到的实体必须具有带骨骼的模型，即使该模型在运行时不可见。</p>
+</div>
+</li>
+</ol>
+<p>运行时，相机会使用该动画。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="index.html">相机</a></li>
+<li><a href="../../animation/model-node-links.html">模型节点链接</a></li>
+<li><a href="../../animation/index.html">动画</a></li>
+<li><a href="../../animation/animation-scripts.html">动画脚本</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

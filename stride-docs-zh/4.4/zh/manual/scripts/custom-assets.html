@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>创建自定义资产 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="创建自定义资产 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="创建自定义资产">创建自定义资产</h1>
+
+<p>Stride 支持创建自定义资产类型，这些资产可以在场景中引用，也可以引用其他资产。
+为此，必须在游戏的 <code>.csproj</code> 中添加对 <code>Stride.Core.Assets</code> 包的引用：
+下面是默认游戏工程中的样子：</p>
+<pre><code class="lang-xml">&lt;Project Sdk=&quot;Microsoft.NET.Sdk&quot;&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;TargetFramework&gt;net10.0&lt;/TargetFramework&gt;
+  &lt;/PropertyGroup&gt;
+
+  &lt;ItemGroup&gt;
+    &lt;PackageReference Include=&quot;Stride.Engine&quot; Version=&quot;4.4.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;Stride.Video&quot; Version=&quot;4.4.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;Stride.Physics&quot; Version=&quot;4.4.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;Stride.Navigation&quot; Version=&quot;4.4.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;Stride.Particles&quot; Version=&quot;4.4.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;Stride.UI&quot; Version=&quot;4.4.0&quot; /&gt;
+    &lt;PackageReference Include=&quot;Stride.AssetCompiler&quot; Version=&quot;4.4.0&quot; IncludeAssets=&quot;build;buildTransitive&quot; /&gt;
+
+    &lt;PackageReference Include=&quot;Stride.Core.Assets&quot; Version=&quot;4.4.0&quot; /&gt;
+  &lt;/ItemGroup&gt;
+&lt;/Project&gt;
+</code></pre>
+<div class="WARNING">
+<h5>警告</h5>
+<p>请确保 <code>TargetFramework</code> 和所有包版本与当前的 Stride 版本一致。上面的示例显示的是 4.4.0 版本，仅供参考。</p>
+</div>
+<p>在同一个工程中，新建一个 csharp 文件，并把它的内容替换为以下内容：</p>
+<pre><code class="lang-cs">using System.Collections.Generic;
+using System.Threading.Tasks;
+using Stride.Core;
+using Stride.Core.Assets;
+using Stride.Core.Assets.Compiler;
+using Stride.Core.BuildEngine;
+using Stride.Core.Serialization;
+using Stride.Core.Serialization.Contents;
+using Stride.Engine;
+using Stride.Engine.Design;
+
+namespace YOUR_GAME_NAMESPACE;
+
+/// &lt;summary&gt;
+/// 资产的运行时表示，也就是你会在脚本中使用的实际类
+/// &lt;/summary&gt;
+[DataContract]
+[ContentSerializer(typeof(DataContentSerializerWithReuse&lt;YOUR_CLASS&gt;))]
+// 当用 ReferenceSerializer&lt;&gt; 指定 DataSerializerGlobal 时，需要 ReferenceSerializer 特性，
+// 这两者一起告诉序列化器此类是运行时资产
+[ReferenceSerializer, DataSerializerGlobal(typeof(ReferenceSerializer&lt;YOUR_CLASS&gt;), Profile = &quot;Content&quot;)]
+// 下面这行确保在实例化预制体时，资产的引用会被复用，而不是为每个新实例克隆
+[DataSerializerGlobal(typeof(CloneSerializer&lt;YOUR_CLASS&gt;), Profile = &quot;Clone&quot;)]
+public class YOUR_CLASS
+{
+    // 把它替换为你希望这个资产在运行时保存的任何内容
+    public List&lt;Prefab&gt; PrefabCollection { get; set; } = new();
+}
+
+/// &lt;summary&gt;
+/// &lt;see cref=&quot;YOUR_CLASS&quot;/&gt; 的设计时和文件表示，你可以在这里添加不会包含在构建中的内容
+/// &lt;/summary&gt;
+[AssetDescription(FileExtension, AllowArchetype = false)]
+[AssetContentType(typeof(YOUR_CLASS))]
+[AssetFormatVersion(nameof(YOUR_GAME_NAMESPACE), CurrentVersion, &quot;1.0.0.0&quot;)]
+public sealed class YOUR_CLASS_ASSET : Asset
+{
+    private const string CurrentVersion = &quot;1.0.0.0&quot;;
+    public const string FileExtension = &quot;.blks&quot;;
+
+    // 把它替换为你希望这个资产在 Game Studio 中拥有的任何内容
+    public List&lt;Prefab&gt; PrefabCollection { get; set; } = new();
+}
+
+/// &lt;summary&gt; 在构建游戏时把 &lt;see cref=&quot;YOUR_CLASS_ASSET&quot;/&gt; 转换为 &lt;see cref=&quot;YOUR_CLASS&quot;/&gt; 的编译器 &lt;/summary&gt;
+[AssetCompiler(typeof(YOUR_CLASS_ASSET), typeof(AssetCompilationContext))]
+public sealed class YOUR_CLASS_COMPILER : AssetCompilerBase
+{
+    protected override void Prepare(AssetCompilerContext context, AssetItem assetItem, string targetUrlInStorage, AssetCompilerResult result)
+    {
+        var asset = (YOUR_CLASS_ASSET)assetItem.Asset;
+
+        // 你可以有多个构建步骤，每个步骤运行一个 AssetCommand
+        result.BuildSteps = new AssetBuildStep(assetItem);
+        result.BuildSteps.Add(new DESIGN_TO_RUNTIME_COMMAND(targetUrlInStorage, asset, assetItem.Package));
+    }
+
+    public override IEnumerable&lt;ObjectUrl&gt; GetInputFiles(AssetItem assetItem)
+    {
+        // 产出必须在此资产构建之前构建的资产，
+        // 这适用于需要读取某个资产的编译版本才能构建此资产的情况。
+        // 注意，通过此方法创建循环引用会在构建时导致死锁
+        // （例如：A 是 B 的输入，同时 B 是 A 的输入）
+
+        // 下面仅作参考，在此上下文中无用
+        var asset = (YOUR_CLASS_ASSET)assetItem.Asset;
+        foreach (var block in asset.PrefabCollection)
+        {
+            var url = AttachedReferenceManager.GetUrl(block);
+
+            if (!string.IsNullOrEmpty(url))
+            {
+                yield return new ObjectUrl(UrlType.Content, url);
+            }
+        }
+    }
+
+    /// &lt;summary&gt;
+    /// 一个把设计时资产转换为运行时资产的 &lt;see cref=&quot;AssetCommand&quot;/&gt;。
+    /// &lt;/summary&gt;
+    public class DESIGN_TO_RUNTIME_COMMAND(string url, YOUR_CLASS_ASSET parameters, IAssetFinder assetFinder)
+        : AssetCommand&lt;YOUR_CLASS_ASSET&gt;(url, parameters, assetFinder)
+    {
+        protected override Task&lt;ResultStatus&gt; DoCommandOverride(ICommandContext commandContext)
+        {
+            var assetManager = new ContentManager(MicrothreadLocalDatabases.ProviderService);
+
+            var runtimeObject = new YOUR_CLASS{ PrefabCollection = Parameters.PrefabCollection };
+            assetManager.Save(Url, runtimeObject);
+
+            commandContext.Logger.Info($&quot;Saving {nameof(YOUR_CLASS)}: {runtimeObject.PrefabCollection}&quot;);
+
+            return Task.FromResult(ResultStatus.Successful);
+        }
+    }
+}
+</code></pre>
+<div class="WARNING">
+<h5>警告</h5>
+<p>对运行时资产所做的每一处改动都会破坏之前构建的资产数据库。更改类之后，请务必清理解决方案，或手动删除 Stride 为资产生成的构建产物（<code>YOUR_PROJECT.Windows/obj/stride</code> 和 <code>bin/db</code>），以确保下次构建时资产数据库被完全重建。</p>
+</div>
+<p>这样就完成了对此资产的支持。你可以在 <code>Assets</code> 目录中创建一个 <code>*.blks</code> 文件并手动填写内容，不过还是通过编辑器来做更方便……</p>
+<h2 id="在编辑器的添加资产菜单中添加一节">在编辑器的“添加资产”菜单中添加一节</h2>
+<p>在游戏目录中创建一个名为 <code>Templates</code> 的新目录，这个目录将用于存储你的模板。
+在该目录中，创建一个以新资产命名、扩展名为 <code>.sdtpl</code> 的新文件。</p>
+<p><img src="media/template-directory-example.png" alt="模板目录示例"></p>
+<p>打开文件，把以下内容粘贴进去：</p>
+<pre><code>!TemplateAssetFactory
+Id: 21CC3354-9F0B-4D1F-8242-62D56454B27C
+AssetTypeName: YOUR_CLASS_ASSET
+Name: THE NAME IN THE EDITOR
+Scope: Asset
+Description: A DESCRIPTIVE DESCRIPTION OF YOUR ASSET
+Group: WHERE THIS WOULD BE CLASSIFIED UNDER IN THE EDITOR
+DefaultOutputName: THE DEFAULT FILE NAME
+</code></pre>
+<p>适当修改各个字段，</p>
+<ul>
+<li><code>Id</code> 必须唯一！如果需要，网上有一些服务可以生成，搜索 <code>generate guid online</code> 即可</li>
+<li><code>AssetTypeName</code> 必须与继承自 <code>Asset</code> 的类的名称匹配（命名空间可以省略）</li>
+</ul>
+<p>现在必须编辑 <code>*.sdpkg</code> 以包含这个新模板，只需在 <code>TemplateFolders:</code> 下面添加以下几行：</p>
+<pre><code>TemplateFolders:
+    - Path: !dir Templates
+      Group: Assets
+      Files:
+        - !file Templates/YOUR_TEMPLATE.sdtpl
+</code></pre>
+<p>下面是把它包含进默认游戏 <code>*.sdpkg</code> 后的样子：</p>
+<pre><code>!Package
+SerializedVersion: {Assets: 3.1.0.0}
+Meta:
+    Name: MyGame21
+    Version: 1.0.0
+    Authors: []
+    Owners: []
+    Dependencies: null
+AssetFolders:
+    -   Path: !dir Assets
+    -   Path: !dir Effects
+ResourceFolders:
+    - !dir Resources
+OutputGroupDirectories: {}
+ExplicitFolders: []
+Bundles: []
+TemplateFolders:
+    - Path: !dir Templates
+      Group: Assets
+      Files:
+        - !file Templates/YOUR_TEMPLATE.sdtpl
+RootAssets: []
+</code></pre>
+<p>终于大功告成，玩得开心！</p>
+<p><img src="media/template-result.png" alt="结果"></p>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

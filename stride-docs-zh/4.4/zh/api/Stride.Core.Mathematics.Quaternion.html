@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>结构体 Quaternion | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="结构体 Quaternion | Stride API " name="title"/>
+<meta content="Represents a four dimensional mathematical quaternion." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Mathematics_Quaternion.md&amp;value=---%0Auid%3A%20Stride.Core.Mathematics.Quaternion%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Mathematics.Quaternion">
+<h1 class="text-break" data-uid="Stride.Core.Mathematics.Quaternion" id="Stride_Core_Mathematics_Quaternion">
+结构体   Quaternion  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L40" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Mathematics.html">Mathematics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.Mathematics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>代表四维数学之四。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataContract("quaternion")]
+[DataStyle(DataStyle.Compact)]
+public struct Quaternion : IEquatable&lt;Quaternion&gt;, ISpanFormattable, IFormattable</code></pre>
+</div>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.ispanformattable">ISpanFormattable</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iformattable">IFormattable</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsPointer__1___0__">UnsafeUtilities.AsPointer&lt;T&gt;(ref T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__System_Int32_">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__System_Int32_">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__2___0__">UnsafeUtilities.As&lt;TFrom, TTo&gt;(ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_BitCast__2___0_">UnsafeUtilities.BitCast&lt;TFrom, TTo&gt;(TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Mathematics.Quaternion.#ctor*" id="Stride_Core_Mathematics_Quaternion__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.#ctor(Stride.Core.Mathematics.Vector2,System.Single,System.Single)" id="Stride_Core_Mathematics_Quaternion__ctor_Stride_Core_Mathematics_Vector2_System_Single_System_Single_">
+  Quaternion(Vector2, float, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L128" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Quaternion(Vector2 value, float z, float w)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a></dt>
+<dd><p>含有初始化 X 和 Y 组件的值的矢量。</p>
+</dd>
+<dt><code>z</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>四角星的 Z 组件的初始值。</p>
+</dd>
+<dt><code>w</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>四角体的W部分的初始值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.#ctor*" id="Stride_Core_Mathematics_Quaternion__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.#ctor(Stride.Core.Mathematics.Vector3,System.Single)" id="Stride_Core_Mathematics_Quaternion__ctor_Stride_Core_Mathematics_Vector3_System_Single_">
+  Quaternion(Vector3, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L114" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Quaternion(Vector3 value, float w)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>含有初始化 X、 Y和 Z 组件的值的矢量。</p>
+</dd>
+<dt><code>w</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>四角体的W部分的初始值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.#ctor*" id="Stride_Core_Mathematics_Quaternion__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.#ctor(Stride.Core.Mathematics.Vector4)" id="Stride_Core_Mathematics_Quaternion__ctor_Stride_Core_Mathematics_Vector4_">
+  Quaternion(Vector4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L101" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Quaternion(Vector4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a></dt>
+<dd><p>含有初始化组件的值的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.#ctor*" id="Stride_Core_Mathematics_Quaternion__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.#ctor(System.Single)" id="Stride_Core_Mathematics_Quaternion__ctor_System_Single_">
+  Quaternion(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L89" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Quaternion(float value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>为所有组件分配的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.#ctor*" id="Stride_Core_Mathematics_Quaternion__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.#ctor(System.Single,System.Single,System.Single,System.Single)" id="Stride_Core_Mathematics_Quaternion__ctor_System_Single_System_Single_System_Single_System_Single_">
+  Quaternion(float, float, float, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L143" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Quaternion(float x, float y, float z, float w)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>四角体X部分的初始值。</p>
+</dd>
+<dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>四角体中Y部分的初始值。</p>
+</dd>
+<dt><code>z</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>四角星的 Z 组件的初始值。</p>
+</dd>
+<dt><code>w</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>四角体的W部分的初始值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.#ctor*" id="Stride_Core_Mathematics_Quaternion__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.#ctor(System.Single[])" id="Stride_Core_Mathematics_Quaternion__ctor_System_Single___">
+  Quaternion(float[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L157" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Quaternion(float[] values)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>[]</dt>
+<dd><p>指定四角星的 X、 Y、 Z 和 W 组件的值。 这必须是一个包含四个元素的阵列。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">values</code>这是<code>null</code>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>丢弃时<code class="paramref">values</code>包含多或少四个元素。</p>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Identity" id="Stride_Core_Mathematics_Quaternion_Identity">
+  Identity
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L63" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>身份<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>(0,0,1).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Quaternion Identity</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.One" id="Stride_Core_Mathematics_Quaternion_One">
+  One
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L58" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>将全部部件设置为一。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Quaternion One</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.SizeInBytes" id="Stride_Core_Mathematics_Quaternion_SizeInBytes">
+  SizeInBytes
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L48" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>面积<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>类型，以字节表示。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly int SizeInBytes</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.W" id="Stride_Core_Mathematics_Quaternion_W">
+  W
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L83" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>四角体的W部分。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public float W</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.X" id="Stride_Core_Mathematics_Quaternion_X">
+  X
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L68" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>之四的X部分。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public float X</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Y" id="Stride_Core_Mathematics_Quaternion_Y">
+  Y
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L73" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>之四的Y部分。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public float Y</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Z" id="Stride_Core_Mathematics_Quaternion_Z">
+  Z
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L78" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>方圆的Z部分。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public float Z</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Zero" id="Stride_Core_Mathematics_Quaternion_Zero">
+  Zero
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L53" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>其所有组件设置为零。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Quaternion Zero</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Angle*" id="Stride_Core_Mathematics_Quaternion_Angle_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Angle" id="Stride_Core_Mathematics_Quaternion_Angle">
+  Angle
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L193" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得四角角。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public float Angle { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>方尼翁的角度。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Axis*" id="Stride_Core_Mathematics_Quaternion_Axis_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Axis" id="Stride_Core_Mathematics_Quaternion_Axis">
+  Axis
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L209" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得四角星的轴构件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Vector3 Axis { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>四角星的轴部分。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.IsIdentity*" id="Stride_Core_Mathematics_Quaternion_IsIdentity_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.IsIdentity" id="Stride_Core_Mathematics_Quaternion_IsIdentity">
+  IsIdentity
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L176" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个显示此实例是否等同于身份之四的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsIdentity { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果这种情况是身份之四；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.IsNormalized*" id="Stride_Core_Mathematics_Quaternion_IsNormalized_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.IsNormalized" id="Stride_Core_Mathematics_Quaternion_IsNormalized">
+  IsNormalized
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L184" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个值， 用于起诉此事件是否正常化。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsNormalized { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Item*" id="Stride_Core_Mathematics_Quaternion_Item_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Item(System.Int32)" id="Stride_Core_Mathematics_Quaternion_Item_System_Int32_">
+  this[int]
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L242" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在指定的索引中获取或设置组件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public float this[int index] { get; set; }</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>访问组件的索引。 0用于X组件，1用于Y组件，2用于Z组件，3用于W组件。</p>
+</dd>
+</dl>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>X,Y,Z或W组件的值取决于指数。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>扔的时候<code class="paramref">index</code>范围 [0, 3]。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.YawPitchRoll*" id="Stride_Core_Mathematics_Quaternion_YawPitchRoll_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.YawPitchRoll" id="Stride_Core_Mathematics_Quaternion_YawPitchRoll">
+  YawPitchRoll
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L225" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得当量于四角的 yaw/pitch/ roll</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Vector3 YawPitchRoll { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Add*" id="Stride_Core_Mathematics_Quaternion_Add_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Add(Stride.Core.Mathematics.Quaternion,Stride.Core.Mathematics.Quaternion)" id="Stride_Core_Mathematics_Quaternion_Add_Stride_Core_Mathematics_Quaternion_Stride_Core_Mathematics_Quaternion_">
+  Add(Quaternion, Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L368" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>增加两个之四。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion Add(Quaternion left, Quaternion right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>初之四释。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>后二四结加。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>二者之总。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Add*" id="Stride_Core_Mathematics_Quaternion_Add_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Add(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_Add_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__">
+  Add(ref readonly Quaternion, ref readonly Quaternion, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L354" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>增加两个之四。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Add(ref readonly Quaternion left, ref readonly Quaternion right, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>初之四释。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>后二四结加。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成时，包含两个之四的总和。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.AngleBetween*" id="Stride_Core_Mathematics_Quaternion_AngleBetween_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.AngleBetween(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_AngleBetween_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__">
+  AngleBetween(in Quaternion, in Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L576" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回弧度的绝对角度<code class="paramref">a</code>和<code class="paramref">b</code></p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float AngleBetween(in Quaternion a, in Quaternion b)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>a</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd></dd>
+<dt><code>b</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Barycentric*" id="Stride_Core_Mathematics_Quaternion_Barycentric_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Barycentric(Stride.Core.Mathematics.Quaternion,Stride.Core.Mathematics.Quaternion,Stride.Core.Mathematics.Quaternion,System.Single,System.Single)" id="Stride_Core_Mathematics_Quaternion_Barycentric_Stride_Core_Mathematics_Quaternion_Stride_Core_Mathematics_Quaternion_Stride_Core_Mathematics_Quaternion_System_Single_System_Single_">
+  Barycentric(Quaternion, Quaternion, Quaternion, float, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L522" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>包含Barycentral坐标中指定的一个点相对于一个2D三角形的4D笛卡尔坐标。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion Barycentric(Quaternion value1, Quaternion value2, Quaternion value3, float amount1, float amount2)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>包含三角形顶点1的4D笛卡尔坐标。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>包含三角形顶点2的4D笛卡尔坐标。</p>
+</dd>
+<dt><code>value3</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>包含三角形顶点3的4D笛卡尔坐标。</p>
+</dd>
+<dt><code>amount1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>Barycentral 坐标b2,表示对顶点2的加权系数(详见<code class="paramref">value2</code>).</p>
+</dd>
+<dt><code>amount2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>Barycentral 坐标b3,表示对顶点3的加权因子(详见<code class="paramref">value3</code>).</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>一个新的<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>包含指定点的4D笛卡尔坐标。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Barycentric*" id="Stride_Core_Mathematics_Quaternion_Barycentric_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Barycentric(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@,System.Single,System.Single,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_Barycentric_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__System_Single_System_Single_Stride_Core_Mathematics_Quaternion__">
+  Barycentric(ref readonly Quaternion, ref readonly Quaternion, ref readonly Quaternion, float, float, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L506" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>包含Barycentral坐标中指定的一个点相对于一个2D三角形的4D笛卡尔坐标。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Barycentric(ref readonly Quaternion value1, ref readonly Quaternion value2, ref readonly Quaternion value3, float amount1, float amount2, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>包含三角形顶点1的4D笛卡尔坐标。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>包含三角形顶点2的4D笛卡尔坐标。</p>
+</dd>
+<dt><code>value3</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>包含三角形顶点3的4D笛卡尔坐标。</p>
+</dd>
+<dt><code>amount1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>Barycentral 坐标b2,表示对顶点2的加权系数(详见<code class="paramref">value2</code>).</p>
+</dd>
+<dt><code>amount2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>Barycentral 坐标b3,表示对顶点3的加权因子(详见<code class="paramref">value3</code>).</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成时，包含一个新的<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>包含指定点的4D笛卡尔坐标。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.BetweenDirections*" id="Stride_Core_Mathematics_Quaternion_BetweenDirections_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.BetweenDirections(Stride.Core.Mathematics.Vector3,Stride.Core.Mathematics.Vector3)" id="Stride_Core_Mathematics_Quaternion_BetweenDirections_Stride_Core_Mathematics_Vector3_Stride_Core_Mathematics_Vector3_">
+  BetweenDirections(Vector3, Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1060" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算与矢量转换旋转相对应的四元<code class="paramref">source</code>到向量<code class="paramref">target</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion BetweenDirections(Vector3 source, Vector3 target)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>变换的源矢量。</p>
+</dd>
+<dt><code>target</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>变形的目标矢量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>由此产生的四角体对应源矢量向目标矢量的转化。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.BetweenDirections*" id="Stride_Core_Mathematics_Quaternion_BetweenDirections_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.BetweenDirections(Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_BetweenDirections_Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Quaternion__">
+  BetweenDirections(ref readonly Vector3, ref readonly Vector3, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1072" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算与矢量转换旋转相对应的四元<code class="paramref">source</code>到向量<code class="paramref">target</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void BetweenDirections(ref readonly Vector3 source, ref readonly Vector3 target, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>变换的源矢量。</p>
+</dd>
+<dt><code>target</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>变形的目标矢量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>由此产生的四角体对应源矢量向目标矢量的转化。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Conjugate*" id="Stride_Core_Mathematics_Quaternion_Conjugate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Conjugate" id="Stride_Core_Mathematics_Quaternion_Conjugate">
+  Conjugate()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L273" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>调伏四谛。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Conjugate()</code></pre>
+</div>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Conjugate*" id="Stride_Core_Mathematics_Quaternion_Conjugate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Conjugate(Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_Conjugate_Stride_Core_Mathematics_Quaternion__">
+  Conjugate(in Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L546" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>共结四义。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion Conjugate(in Quaternion value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>调和之方。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>共结四谛。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Conjugate*" id="Stride_Core_Mathematics_Quaternion_Conjugate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Conjugate(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_Conjugate_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__">
+  Conjugate(ref readonly Quaternion, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L533" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>共结四义。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Conjugate(ref readonly Quaternion value, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>调和之方。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成时，包含交错的四角星。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Dot*" id="Stride_Core_Mathematics_Quaternion_Dot_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Dot(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_Dot_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__">
+  Dot(in Quaternion, in Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L568" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个之四的点产物。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float Dot(in Quaternion left, in Quaternion right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第一来源之四。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第二来源之四。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>两个四角星的圆点产物。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Dot*" id="Stride_Core_Mathematics_Quaternion_Dot_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Dot(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@,System.Single@)" id="Stride_Core_Mathematics_Quaternion_Dot_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__System_Single__">
+  Dot(ref readonly Quaternion, ref readonly Quaternion, out float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L557" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个之四的点产物。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Dot(ref readonly Quaternion left, ref readonly Quaternion right, out float result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第一来源之四。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第二来源之四。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>当方法完成时，包含两个之四的点产物。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Equals*" id="Stride_Core_Mathematics_Quaternion_Equals_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Equals(Stride.Core.Mathematics.Quaternion)" id="Stride_Core_Mathematics_Quaternion_Equals_Stride_Core_Mathematics_Quaternion_">
+  Equals(Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1414" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否指定<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>内<a class="xref" href="Stride.Core.Mathematics.MathUtil.html#Stride_Core_Mathematics_MathUtil_ZeroTolerance">ZeroTolerance</a>为了此实例的平等。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool Equals(Quaternion other)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>other</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>比较一下此实例。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>与这种情况相同或几乎相等；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Equals*" id="Stride_Core_Mathematics_Quaternion_Equals_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Equals(System.Object)" id="Stride_Core_Mathematics_Quaternion_Equals_System_Object_">
+  Equals(object?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1429" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否指定<span class="xref">object</span>内<a class="xref" href="Stride.Core.Mathematics.MathUtil.html#Stride_Core_Mathematics_MathUtil_ZeroTolerance">ZeroTolerance</a>为了此实例的平等。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly bool Equals(object? value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <span class="xref">object</span></dt>
+<dd><p>那个<span class="xref">object</span>比较一下此实例。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定<span class="xref">object</span>与这种情况相同或几乎相等；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.EqualsStrict*" id="Stride_Core_Mathematics_Quaternion_EqualsStrict_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.EqualsStrict(Stride.Core.Mathematics.Quaternion)" id="Stride_Core_Mathematics_Quaternion_EqualsStrict_Stride_Core_Mathematics_Quaternion_">
+  EqualsStrict(Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1402" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否指定<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>与此实例完全相同。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool EqualsStrict(Quaternion other)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>other</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>比较一下此实例。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>与此实例完全相同；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Exponential*" id="Stride_Core_Mathematics_Quaternion_Exponential_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Exponential(Stride.Core.Mathematics.Quaternion)" id="Stride_Core_Mathematics_Quaternion_Exponential_Stride_Core_Mathematics_Quaternion_">
+  Exponential(Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L611" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>表示四义。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion Exponential(Quaternion value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>释义之四。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>释义之四。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Exponential*" id="Stride_Core_Mathematics_Quaternion_Exponential_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Exponential(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_Exponential_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__">
+  Exponential(ref readonly Quaternion, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L586" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>表示四义。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Exponential(ref readonly Quaternion value, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>释义之四。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成时，包含引申之四。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.GetHashCode*" id="Stride_Core_Mathematics_Quaternion_GetHashCode_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.GetHashCode" id="Stride_Core_Mathematics_Quaternion_GetHashCode">
+  GetHashCode()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1390" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回此实例的散列代码。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly int GetHashCode()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>适合用于散列算法的散列代码和像散列表这样的数据结构。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Invert*" id="Stride_Core_Mathematics_Quaternion_Invert_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Invert" id="Stride_Core_Mathematics_Quaternion_Invert">
+  Invert()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L283" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>调和并重新规范四元。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Invert()</code></pre>
+</div>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Invert*" id="Stride_Core_Mathematics_Quaternion_Invert_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Invert(Stride.Core.Mathematics.Quaternion)" id="Stride_Core_Mathematics_Quaternion_Invert_Stride_Core_Mathematics_Quaternion_">
+  Invert(Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L633" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>调和并重新规范四元。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion Invert(Quaternion value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>集合和重新正常化的定理。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>调和复化之四。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Invert*" id="Stride_Core_Mathematics_Quaternion_Invert_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Invert(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_Invert_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__">
+  Invert(ref readonly Quaternion, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L622" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>调和并重新规范四元。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Invert(ref readonly Quaternion value, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>集合和重新正常化的定理。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成时，包含共和态和再态化的四元。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Length*" id="Stride_Core_Mathematics_Quaternion_Length_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Length" id="Stride_Core_Mathematics_Quaternion_Length">
+  Length()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L305" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算四角星的长度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly float Length()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>quater之长短。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Quaternion_Length_remarks">备注</h4>
+<div class="markdown level1 remarks"><p><a class="xref" href="Stride.Core.Mathematics.Quaternion.html#Stride_Core_Mathematics_Quaternion_LengthSquared">LengthSquared()</a>如果只需要相对长度，速度是关键，则可能更可取。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Quaternion.LengthSquared*" id="Stride_Core_Mathematics_Quaternion_LengthSquared_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.LengthSquared" id="Stride_Core_Mathematics_Quaternion_LengthSquared">
+  LengthSquared()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L318" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算四角星的平方长度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly float LengthSquared()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>四角形的平方长度。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Quaternion_LengthSquared_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法可能更可取<a class="xref" href="Stride.Core.Mathematics.Quaternion.html#Stride_Core_Mathematics_Quaternion_Length">Length()</a>当只需要一个相对长度，速度是关键的时候。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Lerp*" id="Stride_Core_Mathematics_Quaternion_Lerp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Lerp(Stride.Core.Mathematics.Quaternion,Stride.Core.Mathematics.Quaternion,System.Single)" id="Stride_Core_Mathematics_Quaternion_Lerp_Stride_Core_Mathematics_Quaternion_Stride_Core_Mathematics_Quaternion_System_Single_">
+  Lerp(Quaternion, Quaternion, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L685" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在两个之四之间进行线性插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion Lerp(Quaternion start, Quaternion end, float amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>开始四角</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>结尾之四。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>两条之四的线性插值。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Quaternion_Lerp_Stride_Core_Mathematics_Quaternion_Stride_Core_Mathematics_Quaternion_System_Single__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法根据以下公式进行线性插值。</p>
+<pre><code class="lang-csharp">start + (end - start) * amount</code></pre>
+<p>通过<code class="paramref">amount</code>0 的值将导致<code class="paramref">start</code>待返回； 值为 1 将导致<code class="paramref">end</code>将返回。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Lerp*" id="Stride_Core_Mathematics_Quaternion_Lerp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Lerp(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@,System.Single,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_Lerp_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__System_Single_Stride_Core_Mathematics_Quaternion__">
+  Lerp(ref readonly Quaternion, ref readonly Quaternion, float, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L651" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行两个之四之间的线性插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Lerp(ref readonly Quaternion start, ref readonly Quaternion end, float amount, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>开始四角</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>结尾之四。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成时，包含两个之四的线性插值。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Quaternion_Lerp_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__System_Single_Stride_Core_Mathematics_Quaternion___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法根据以下公式进行线性插值。</p>
+<pre><code class="lang-csharp">start + (end - start) * amount</code></pre>
+<p>通过<code class="paramref">amount</code>0 的值将导致<code class="paramref">start</code>待返回； 值为 1 将导致<code class="paramref">end</code>将返回。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Logarithm*" id="Stride_Core_Mathematics_Quaternion_Logarithm_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Logarithm(Stride.Core.Mathematics.Quaternion)" id="Stride_Core_Mathematics_Quaternion_Logarithm_Stride_Core_Mathematics_Quaternion_">
+  Logarithm(Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L746" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算指定之四的自然对数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion Logarithm(Quaternion value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>将计算对数的之四。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>四角星的自然对数。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Logarithm*" id="Stride_Core_Mathematics_Quaternion_Logarithm_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Logarithm(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_Logarithm_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__">
+  Logarithm(ref readonly Quaternion, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L714" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算指定之四的自然对数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Logarithm(ref readonly Quaternion value, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>将计算对数的之四。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成时，包含四角星的自然对数。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.LookRotation*" id="Stride_Core_Mathematics_Quaternion_LookRotation_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.LookRotation(Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Vector3@)" id="Stride_Core_Mathematics_Quaternion_LookRotation_Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Vector3__">
+  LookRotation(in Vector3, in Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L695" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回正向方向<code class="paramref">forward</code>并且其上升方向尽可能接近<code class="paramref">up</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion LookRotation(in Vector3 forward, in Vector3 up)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>forward</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd></dd>
+<dt><code>up</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Multiply*" id="Stride_Core_Mathematics_Quaternion_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Multiply(Stride.Core.Mathematics.Quaternion,System.Single)" id="Stride_Core_Mathematics_Quaternion_Multiply_Stride_Core_Mathematics_Quaternion_System_Single_">
+  Multiply(Quaternion, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L420" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放四角星。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion Multiply(Quaternion value, float scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>以四角为尺度。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>缩放之四的金额。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>缩写之四。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Multiply*" id="Stride_Core_Mathematics_Quaternion_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Multiply(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_Multiply_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__">
+  Multiply(in Quaternion, in Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L455" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>由另一个修改一个四角。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion Multiply(in Quaternion left, in Quaternion right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>拟调性的第一个之四。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第二之四应调。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>调性之四。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Multiply*" id="Stride_Core_Mathematics_Quaternion_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Multiply(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_Multiply_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__">
+  Multiply(ref readonly Quaternion, ref readonly Quaternion, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L432" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>由另一个修改一个四角。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Multiply(ref readonly Quaternion left, ref readonly Quaternion right, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>拟调性的第一个之四。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第二之四应调。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当moethod完成时，包含调性四元。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Multiply*" id="Stride_Core_Mathematics_Quaternion_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Multiply(Stride.Core.Mathematics.Quaternion@,System.Single,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_Multiply_Stride_Core_Mathematics_Quaternion__System_Single_Stride_Core_Mathematics_Quaternion__">
+  Multiply(ref readonly Quaternion, float, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L406" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放四角星。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Multiply(ref readonly Quaternion value, float scale, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>以四角为尺度。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>缩放之四的金额。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成时，包含缩放的四角星。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Negate*" id="Stride_Core_Mathematics_Quaternion_Negate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Negate(Stride.Core.Mathematics.Quaternion)" id="Stride_Core_Mathematics_Quaternion_Negate_Stride_Core_Mathematics_Quaternion_">
+  Negate(Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L491" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>反转给定之四的方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion Negate(Quaternion value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>要否定的定律。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>面对相反方向的四角星。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Negate*" id="Stride_Core_Mathematics_Quaternion_Negate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Negate(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_Negate_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__">
+  Negate(ref readonly Quaternion, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L478" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>反转给定之四的方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Negate(ref readonly Quaternion value, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>要否定的定律。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成时，包含一个正向相反方向的四角形。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Normalize*" id="Stride_Core_Mathematics_Quaternion_Normalize_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Normalize" id="Stride_Core_Mathematics_Quaternion_Normalize">
+  Normalize()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L326" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将四元转换为单位四元。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Normalize()</code></pre>
+</div>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Normalize*" id="Stride_Core_Mathematics_Quaternion_Normalize_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Normalize(Stride.Core.Mathematics.Quaternion)" id="Stride_Core_Mathematics_Quaternion_Normalize_Stride_Core_Mathematics_Quaternion_">
+  Normalize(Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L769" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将四元转换为单位四元。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion Normalize(Quaternion value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>归正之方。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>规范化之四。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Normalize*" id="Stride_Core_Mathematics_Quaternion_Normalize_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Normalize(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_Normalize_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__">
+  Normalize(ref readonly Quaternion, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L757" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将四元转换为单位四元。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Normalize(ref readonly Quaternion value, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>归正之方。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成时，包含正态的四元。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Rotate*" id="Stride_Core_Mathematics_Quaternion_Rotate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Rotate(Stride.Core.Mathematics.Vector3@)" id="Stride_Core_Mathematics_Quaternion_Rotate_Stride_Core_Mathematics_Vector3__">
+  Rotate(ref Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L779" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过指定的四角旋转旋转矢量3。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly void Rotate(ref Vector3 vector)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vector</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>向量旋转。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.RotateTowards*" id="Stride_Core_Mathematics_Quaternion_RotateTowards_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.RotateTowards(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@,System.Single)" id="Stride_Core_Mathematics_Quaternion_RotateTowards_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__System_Single_">
+  RotateTowards(in Quaternion, in Quaternion, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1168" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>旋转<code class="paramref">current</code>目标<code class="paramref">target</code>由<code class="paramref">angle</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion RotateTowards(in Quaternion current, in Quaternion target, float angle)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>current</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd></dd>
+<dt><code>target</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd></dd>
+<dt><code>angle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Quaternion_RotateTowards_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__System_Single__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>当角度差异<code class="paramref">current</code>和<code class="paramref">target</code>小于给定的<code class="paramref">angle</code>返回<code class="paramref">target</code>而不是过度射过它。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Quaternion.RotationAxis*" id="Stride_Core_Mathematics_Quaternion_RotationAxis_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.RotationAxis(Stride.Core.Mathematics.Vector3,System.Single)" id="Stride_Core_Mathematics_Quaternion_RotationAxis_Stride_Core_Mathematics_Vector3_System_Single_">
+  RotationAxis(Vector3, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L815" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建给定旋转和轴的四角星。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion RotationAxis(Vector3 axis, float angle)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>axis</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>旋转轴。</p>
+</dd>
+<dt><code>angle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>旋转的角度。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>新建的四角星。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.RotationAxis*" id="Stride_Core_Mathematics_Quaternion_RotationAxis_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.RotationAxis(Stride.Core.Mathematics.Vector3@,System.Single,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_RotationAxis_Stride_Core_Mathematics_Vector3__System_Single_Stride_Core_Mathematics_Quaternion__">
+  RotationAxis(ref readonly Vector3, float, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L795" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建给定旋转和轴的四角星。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void RotationAxis(ref readonly Vector3 axis, float angle, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>axis</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>旋转轴。</p>
+</dd>
+<dt><code>angle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>旋转的角度。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成时，包含新创建的四角星。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.RotationMatrix*" id="Stride_Core_Mathematics_Quaternion_RotationMatrix_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.RotationMatrix(Stride.Core.Mathematics.Matrix)" id="Stride_Core_Mathematics_Quaternion_RotationMatrix_Stride_Core_Mathematics_Matrix_">
+  RotationMatrix(Matrix)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L879" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建给定的旋转矩阵。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion RotationMatrix(Matrix matrix)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>matrix</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>旋转矩阵。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>新建的四角星。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.RotationMatrix*" id="Stride_Core_Mathematics_Quaternion_RotationMatrix_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.RotationMatrix(Stride.Core.Mathematics.Matrix@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_RotationMatrix_Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Quaternion__">
+  RotationMatrix(ref readonly Matrix, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L826" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建给定的旋转矩阵。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void RotationMatrix(ref readonly Matrix matrix, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>matrix</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>旋转矩阵。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成时，包含新创建的四角星。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.RotationX*" id="Stride_Core_Mathematics_Quaternion_RotationX_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.RotationX(System.Single)" id="Stride_Core_Mathematics_Quaternion_RotationX_System_Single_">
+  RotationX(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L901" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建围绕x轴旋转的四角形。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion RotationX(float angle)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>angle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>弧度旋转角度。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>创建的旋转四角形。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.RotationX*" id="Stride_Core_Mathematics_Quaternion_RotationX_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.RotationX(System.Single,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_RotationX_System_Single_Stride_Core_Mathematics_Quaternion__">
+  RotationX(float, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L890" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建围绕x轴旋转的四角形。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void RotationX(float angle, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>angle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>弧度旋转角度。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成时，包含新创建的四角星。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.RotationY*" id="Stride_Core_Mathematics_Quaternion_RotationY_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.RotationY(System.Single)" id="Stride_Core_Mathematics_Quaternion_RotationY_System_Single_">
+  RotationY(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L923" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个围绕Y轴旋转的四角形。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion RotationY(float angle)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>angle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>弧度旋转角度。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>创建的旋转四角形。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.RotationY*" id="Stride_Core_Mathematics_Quaternion_RotationY_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.RotationY(System.Single,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_RotationY_System_Single_Stride_Core_Mathematics_Quaternion__">
+  RotationY(float, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L912" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个围绕Y轴旋转的四角形。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void RotationY(float angle, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>angle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>弧度旋转角度。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成时，包含新创建的四角星。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.RotationYawPitchRoll*" id="Stride_Core_Mathematics_Quaternion_RotationYawPitchRoll_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.RotationYawPitchRoll(Stride.Core.Mathematics.Quaternion@,System.Single@,System.Single@,System.Single@)" id="Stride_Core_Mathematics_Quaternion_RotationYawPitchRoll_Stride_Core_Mathematics_Quaternion__System_Single__System_Single__System_Single__">
+  RotationYawPitchRoll(ref readonly Quaternion, out float, out float, out float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L958" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算 yaw/pitch/ 滚动旋转 等值于 提供的四角。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void RotationYawPitchRoll(ref readonly Quaternion rotation, out float yaw, out float pitch, out float roll)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>rotation</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>输入之四</p>
+</dd>
+<dt><code>yaw</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>弧度的yaw成分。</p>
+</dd>
+<dt><code>pitch</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>弧度的投球组件。</p>
+</dd>
+<dt><code>roll</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>弧度的卷轴组件。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.RotationYawPitchRoll*" id="Stride_Core_Mathematics_Quaternion_RotationYawPitchRoll_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.RotationYawPitchRoll(System.Single,System.Single,System.Single)" id="Stride_Core_Mathematics_Quaternion_RotationYawPitchRoll_System_Single_System_Single_System_Single_">
+  RotationYawPitchRoll(float, float, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1048" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建给定的 raw、 pitch 和 roll 值( 弧度角) 的四角。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion RotationYawPitchRoll(float yaw, float pitch, float roll)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>yaw</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>弧度的旋转</p>
+</dd>
+<dt><code>pitch</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>弧度旋转的投球。</p>
+</dd>
+<dt><code>roll</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>弧度旋转的卷。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>新建的四角星。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.RotationYawPitchRoll*" id="Stride_Core_Mathematics_Quaternion_RotationYawPitchRoll_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.RotationYawPitchRoll(System.Single,System.Single,System.Single,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_RotationYawPitchRoll_System_Single_System_Single_System_Single_Stride_Core_Mathematics_Quaternion__">
+  RotationYawPitchRoll(float, float, float, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1019" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建给定的 raw、 pitch 和 roll 值( 弧度角) 的四角。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void RotationYawPitchRoll(float yaw, float pitch, float roll, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>yaw</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>弧度的旋转</p>
+</dd>
+<dt><code>pitch</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>弧度旋转的投球。</p>
+</dd>
+<dt><code>roll</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>弧度旋转的卷。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成时，包含新创建的四角星。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.RotationZ*" id="Stride_Core_Mathematics_Quaternion_RotationZ_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.RotationZ(System.Single)" id="Stride_Core_Mathematics_Quaternion_RotationZ_System_Single_">
+  RotationZ(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L945" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建绕 Z 轴旋转的四角形。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion RotationZ(float angle)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>angle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>弧度旋转角度。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>创建的旋转四角形。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.RotationZ*" id="Stride_Core_Mathematics_Quaternion_RotationZ_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.RotationZ(System.Single,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_RotationZ_System_Single_Stride_Core_Mathematics_Quaternion__">
+  RotationZ(float, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L934" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建绕 Z 轴旋转的四角形。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void RotationZ(float angle, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>angle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>弧度旋转角度。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成时，包含新创建的四角星。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Slerp*" id="Stride_Core_Mathematics_Quaternion_Slerp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Slerp(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@,System.Single)" id="Stride_Core_Mathematics_Quaternion_Slerp_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__System_Single_">
+  Slerp(in Quaternion, in Quaternion, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1133" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>内插于两个四角之间，使用球形线性内插。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion Slerp(in Quaternion start, in Quaternion end, float amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>开始四角</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>结尾之四。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>两个四角星的球形线性插图。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Slerp*" id="Stride_Core_Mathematics_Quaternion_Slerp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Slerp(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@,System.Single,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_Slerp_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__System_Single_Stride_Core_Mathematics_Quaternion__">
+  Slerp(ref readonly Quaternion, ref readonly Quaternion, float, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1100" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>内插于两个四角之间，使用球形线性内插。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Slerp(ref readonly Quaternion start, ref readonly Quaternion end, float amount, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>开始四角</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>结尾之四。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成后，包含两个四元的球形线性插值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Squad*" id="Stride_Core_Mathematics_Quaternion_Squad_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Squad(Stride.Core.Mathematics.Quaternion,Stride.Core.Mathematics.Quaternion,Stride.Core.Mathematics.Quaternion,Stride.Core.Mathematics.Quaternion,System.Single)" id="Stride_Core_Mathematics_Quaternion_Squad_Stride_Core_Mathematics_Quaternion_Stride_Core_Mathematics_Quaternion_Stride_Core_Mathematics_Quaternion_Stride_Core_Mathematics_Quaternion_System_Single_">
+  Squad(Quaternion, Quaternion, Quaternion, Quaternion, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1199" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>内插于四角之间，使用球形四角插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion Squad(Quaternion value1, Quaternion value2, Quaternion value3, Quaternion value4, float amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第一来源之四。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第二来源之四。</p>
+</dd>
+<dt><code>value3</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>Thrid source quinion. (原始内容存档于2018-09-21).</p>
+</dd>
+<dt><code>value4</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第四个来源之四。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>0到1之间的数值表示插值的重量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>四角体的球形四角插图。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Squad*" id="Stride_Core_Mathematics_Quaternion_Squad_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Squad(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@,System.Single,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_Squad_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__System_Single_Stride_Core_Mathematics_Quaternion__">
+  Squad(ref readonly Quaternion, ref readonly Quaternion, ref readonly Quaternion, ref readonly Quaternion, float, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1183" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>内插于四角之间，使用球形四角插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Squad(ref readonly Quaternion value1, ref readonly Quaternion value2, ref readonly Quaternion value3, ref readonly Quaternion value4, float amount, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第一来源之四。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第二来源之四。</p>
+</dd>
+<dt><code>value3</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>Thrid source quinion. (原始内容存档于2018-09-21).</p>
+</dd>
+<dt><code>value4</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第四个来源之四。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>0到1之间的数值表示插值的重量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成后，包含四角体的球形四角插值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.SquadSetup*" id="Stride_Core_Mathematics_Quaternion_SquadSetup_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.SquadSetup(Stride.Core.Mathematics.Quaternion,Stride.Core.Mathematics.Quaternion,Stride.Core.Mathematics.Quaternion,Stride.Core.Mathematics.Quaternion)" id="Stride_Core_Mathematics_Quaternion_SquadSetup_Stride_Core_Mathematics_Quaternion_Stride_Core_Mathematics_Quaternion_Stride_Core_Mathematics_Quaternion_Stride_Core_Mathematics_Quaternion_">
+  SquadSetup(Quaternion, Quaternion, Quaternion, Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1213" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>为球形四角插座设置控制点。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion[] SquadSetup(Quaternion value1, Quaternion value2, Quaternion value3, Quaternion value4)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第一来源之四。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第二来源之四。</p>
+</dd>
+<dt><code>value3</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第三来源之四。</p>
+</dd>
+<dt><code>value4</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第四个来源之四。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>[]</dt>
+<dd><p>代表球形四角插座控制点的三之四阵列。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Subtract*" id="Stride_Core_Mathematics_Quaternion_Subtract_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Subtract(Stride.Core.Mathematics.Quaternion,Stride.Core.Mathematics.Quaternion)" id="Stride_Core_Mathematics_Quaternion_Subtract_Stride_Core_Mathematics_Quaternion_Stride_Core_Mathematics_Quaternion_">
+  Subtract(Quaternion, Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L394" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>减二之四。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion Subtract(Quaternion left, Quaternion right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>初之四释。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第二之四减。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>二者之别。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.Subtract*" id="Stride_Core_Mathematics_Quaternion_Subtract_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.Subtract(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_Subtract_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__">
+  Subtract(ref readonly Quaternion, ref readonly Quaternion, out Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L380" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>减二之四。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Subtract(ref readonly Quaternion left, ref readonly Quaternion right, out Quaternion result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>初之四释。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第二之四减。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>当方法完成时，包含两个之四的区别。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.ToArray*" id="Stride_Core_Mathematics_Quaternion_ToArray_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.ToArray" id="Stride_Core_Mathematics_Quaternion_ToArray">
+  ToArray()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L343" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建包含四角星元素的数组。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public float[] ToArray()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>[]</dt>
+<dd><p>包含四元元件的四元阵列。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.ToString*" id="Stride_Core_Mathematics_Quaternion_ToString_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.ToString" id="Stride_Core_Mathematics_Quaternion_ToString">
+  ToString()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1345" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>代表此实例。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly string ToString()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">字符串</a>代表此实例。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.ToString*" id="Stride_Core_Mathematics_Quaternion_ToString_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.ToString(System.String,System.IFormatProvider)" id="Stride_Core_Mathematics_Quaternion_ToString_System_String_System_IFormatProvider_">
+  ToString(string?, IFormatProvider?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1355" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>代表此实例。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly string ToString(string? format, IFormatProvider? formatProvider)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>format</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>这个格式</p>
+</dd>
+<dt><code>formatProvider</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iformatprovider">IFormatProvider</a></dt>
+<dd><p>格式提供者。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">字符串</a>代表此实例。</p>
+</dd>
+</dl>
+<h2 class="section" id="operators">运算符</h2>
+<a data-uid="Stride.Core.Mathematics.Quaternion.op_Addition*" id="Stride_Core_Mathematics_Quaternion_op_Addition_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.op_Addition(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_op_Addition_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__">
+  operator +(in Quaternion, in Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1237" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>增加两个之四。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion operator +(in Quaternion left, in Quaternion right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>初之四释。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>后二四结加。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>二者之总。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.op_Equality*" id="Stride_Core_Mathematics_Quaternion_op_Equality_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.op_Equality(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_op_Equality_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__">
+  operator ==(in Quaternion, in Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1322" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>二物平等之验。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator ==(in Quaternion left, in Quaternion right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>比较的第一个值。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第二值相比较。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<code class="paramref">left</code>具有与<code class="paramref">right</code>否则<code>false</code>。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Quaternion_op_Equality_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>比较不严格，区别在于<a class="xref" href="Stride.Core.Mathematics.MathUtil.html#Stride_Core_Mathematics_MathUtil_ZeroTolerance">ZeroTolerance</a>将平等返回。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Quaternion.op_Implicit*" id="Stride_Core_Mathematics_Quaternion_op_Implicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.op_Implicit(Stride.Core.Mathematics.Quaternion)~System.Numerics.Quaternion" id="Stride_Core_Mathematics_Quaternion_op_Implicit_Stride_Core_Mathematics_Quaternion__System_Numerics_Quaternion">
+  implicit operator Quaternion(Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1447" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>斯特里德的铸造品 数学到系统。 数字向量</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static implicit operator Quaternion(Quaternion v)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>v</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>要铸造的值</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.quaternion">Quaternion</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.op_Implicit*" id="Stride_Core_Mathematics_Quaternion_op_Implicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.op_Implicit(System.Numerics.Quaternion)~Stride.Core.Mathematics.Quaternion" id="Stride_Core_Mathematics_Quaternion_op_Implicit_System_Numerics_Quaternion__Stride_Core_Mathematics_Quaternion">
+  implicit operator Quaternion(Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1438" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>系统铸造品 数字到斯特里德。 数学向量</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static implicit operator Quaternion(Quaternion v)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>v</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.quaternion">Quaternion</a></dt>
+<dd><p>要铸造的值</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.op_Inequality*" id="Stride_Core_Mathematics_Quaternion_op_Inequality_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.op_Inequality(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_op_Inequality_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__">
+  operator !=(in Quaternion, in Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1334" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>测试两个对象之间的不平等。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator !=(in Quaternion left, in Quaternion right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>比较的第一个值。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第二值相比较。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<code class="paramref">left</code>具有与<code class="paramref">right</code>否则<code>false</code>。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Quaternion_op_Inequality_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>比较不严格，区别在于<a class="xref" href="Stride.Core.Mathematics.MathUtil.html#Stride_Core_Mathematics_MathUtil_ZeroTolerance">ZeroTolerance</a>将平等返回。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Quaternion.op_Multiply*" id="Stride_Core_Mathematics_Quaternion_op_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.op_Multiply(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_op_Multiply_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__">
+  operator *(in Quaternion, in Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1296" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将一个四音乘以另一个。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion operator *(in Quaternion left, in Quaternion right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>初之四义以增。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>次四颂以增益。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>倍数之四。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.op_Multiply*" id="Stride_Core_Mathematics_Quaternion_op_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.op_Multiply(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Vector3@)" id="Stride_Core_Mathematics_Quaternion_op_Multiply_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Vector3__">
+  operator *(in Quaternion, in Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1308" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回四角旋转的矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Vector3 operator *(in Quaternion left, in Vector3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd></dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Quaternion_op_Multiply_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Vector3___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>缩写为<a class="xref" href="Stride.Core.Mathematics.Quaternion.html#Stride_Core_Mathematics_Quaternion_Rotate_Stride_Core_Mathematics_Vector3__">Rotate(ref Vector3)</a></p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Quaternion.op_Multiply*" id="Stride_Core_Mathematics_Quaternion_op_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.op_Multiply(Stride.Core.Mathematics.Quaternion@,System.Single)" id="Stride_Core_Mathematics_Quaternion_op_Multiply_Stride_Core_Mathematics_Quaternion__System_Single_">
+  operator *(in Quaternion, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1284" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放四角星。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion operator *(in Quaternion value, float scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>以四角为尺度。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>缩放之四的金额。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>缩写之四。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.op_Multiply*" id="Stride_Core_Mathematics_Quaternion_op_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.op_Multiply(System.Single,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_op_Multiply_System_Single_Stride_Core_Mathematics_Quaternion__">
+  operator *(float, in Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1272" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放四角星。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion operator *(float scale, in Quaternion value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>缩放之四的金额。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>以四角为尺度。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>缩写之四。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.op_Subtraction*" id="Stride_Core_Mathematics_Quaternion_op_Subtraction_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.op_Subtraction(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_op_Subtraction_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Quaternion__">
+  operator -(in Quaternion, in Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1249" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>减二之四。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion operator -(in Quaternion left, in Quaternion right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>初之四释。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>第二之四减。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>二者之别。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Quaternion.op_UnaryNegation*" id="Stride_Core_Mathematics_Quaternion_op_UnaryNegation_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Quaternion.op_UnaryNegation(Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Quaternion_op_UnaryNegation_Stride_Core_Mathematics_Quaternion__">
+  operator -(in Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L1260" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>反转给定之四的方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Quaternion operator -(in Quaternion value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>要否定的定律。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>面对相反方向的四角星。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Quaternion.cs/#L40">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Stride CLI | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Stride CLI | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="stride-cli">Stride CLI</h1>
+
+<p><span class="badge text-bg-primary">中级</span></p>
+<p><strong>Stride CLI</strong> 是一个让你通过命令行使用 Stride 的工具。它不是制作游戏的必需品，但对于喜欢使用终端的开发者来说，它是一个有用的工具。</p>
+<p>Stride CLI 功能：</p>
+<ul>
+<li>管理已安装的引擎版本</li>
+<li>创建新工程</li>
+<li>更新工程</li>
+<li>启动 Game Studio</li>
+<li>运行资产编译器</li>
+<li>可以作为 Stride 启动器的替代品</li>
+</ul>
+<div class="WARNING">
+<h5>警告</h5>
+<p>尽管 CLI 工具可以替代启动器，仍建议<a href="../install-and-update/install-stride.html">安装启动器</a>，因为它还包含引擎的先决条件。<code>stride launcher</code> 会安装并启动它。</p>
+</div>
+<h2 id="安装-stride-cli">安装 Stride CLI</h2>
+<p>CLI 工具可通过 nuget 在所有平台上使用，并可直接通过命令行安装。</p>
+<pre><code class="lang-bash">dotnet tool install -g stride.cli
+</code></pre>
+<p>之后，你可能需要打开并关闭终端，<code>stride</code> 命令才会可用。可以通过运行以下命令检查是否正常：</p>
+<pre><code class="lang-bash">stride --version
+</code></pre>
+<div class="WARNING">
+<h5>警告</h5>
+<p>如果命令仍不可用，你可能需要更新系统的 <code>Path</code> 环境变量，加入包含 dotnet 工具的目录。</p>
+</div>
+<h2 id="使用-stride-cli">使用 Stride CLI</h2>
+<p>CLI 包含许多提供不同功能的命令。运行不带任何参数的 <code>stride</code> 即可查看所有命令。</p>
+<pre><code class="lang-bash">stride
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">命令</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>stride sdk</code></td>
+<td style="text-align: left;">管理已安装的 Stride 版本（列出、可用、安装、卸载、更新）。更多信息请访问<a href="#%E7%AE%A1%E7%90%86%E7%89%88%E6%9C%AC">管理版本</a>章节。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stride new</code></td>
+<td style="text-align: left;">从已安装 Stride 版本的模板创建工程。更多信息请访问<a href="#%E5%88%9B%E5%BB%BA%E6%96%B0%E5%B7%A5%E7%A8%8B">创建新工程</a>章节。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stride upgrade</code></td>
+<td style="text-align: left;">把工程升级到已安装的较新 Stride 版本。更多信息请阅读<a href="../install-and-update/update-stride.html#%E4%BD%BF%E7%94%A8-stride-cli-%E6%9B%B4%E6%96%B0%E5%B7%A5%E7%A8%8B">更新 Stride — 使用 Stride CLI 更新工程</a>。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stride studio</code></td>
+<td style="text-align: left;">打开 Game Studio。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stride launcher</code></td>
+<td style="text-align: left;">启动 Stride 启动器；如果尚未安装，则先安装它。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stride crash</code></td>
+<td style="text-align: left;">列出、显示并发送 Stride 无头工具保存的崩溃报告。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stride legacy</code></td>
+<td style="text-align: left;">列出为较旧（4.4 之前）Stride 工程保留的命令。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stride self</code></td>
+<td style="text-align: left;">管理 Stride CLI 本身。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stride version</code></td>
+<td style="text-align: left;">显示 Stride CLI 版本和解析到的 Stride 版本。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stride asset</code></td>
+<td style="text-align: left;">直接运行 Stride 资产编译器（高级用法；参数会原样转发）。</td>
+</tr>
+</tbody>
+</table>
+<p>有关如何使用某个命令的更多信息，请使用 <code>--help</code> 参数。例如：</p>
+<pre><code class="lang-bash">stride sdk --help
+</code></pre>
+<h3 id="创建新工程">创建新工程</h3>
+<p>以下是使用 CLI 在最新版引擎上创建新工程的示例。</p>
+<pre><code class="lang-bash">stride sdk install # 安装最新版本
+stride new game -n ProjectX &amp;&amp; cd ProjectX # 创建新工程并进入其目录
+dotnet run --project ProjectX.Windows # 构建并运行工程
+stride studio # 打开 Game Studio
+</code></pre>
+<p>所有 Stride 模板都可以接受额外参数来改变创建方式。以下是最常用参数的列表：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">参数</th>
+<th style="text-align: left;">值</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>-n</code></td>
+<td style="text-align: left;">文本</td>
+<td style="text-align: left;">工程名称。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--platform</code></td>
+<td style="text-align: left;"><code>host</code>（当前操作系统）、<code>window</code>、<code>linux</code>、<code>macos</code>、<code>android</code>、<code>ios</code></td>
+<td style="text-align: left;">工程要面向的平台，多个平台用 <code>|</code> 字符分隔。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--HDR</code></td>
+<td style="text-align: left;"><code>true</code>、<code>false</code></td>
+<td style="text-align: left;">决定工程是否使用 HDR（要求图形配置文件 &gt;= 10.0）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--graphics-profile</code></td>
+<td style="text-align: left;"><code>9.0</code>、<code>10.0</code>、<code>11.0</code>……</td>
+<td style="text-align: left;">要使用的图形配置文件。之后可以更改。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--orientation</code></td>
+<td style="text-align: left;"><code>Default</code>、<code>LandscapeLeft</code>、<code>LandscapeRight</code>、<code>Portrait</code></td>
+<td style="text-align: left;">游戏在移动设备上的方向。之后可以更改。</td>
+</tr>
+</tbody>
+</table>
+<p>要查看模板的所有可用参数，请使用 <code>--help</code> 参数。</p>
+<p>示例命令：</p>
+<div class="tabGroup" id="tabgroup_1">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_1_powershell" role="tab" aria-controls="tabpanel_1_powershell" data-tab="powershell" tabindex="0" aria-selected="true">Powershell (Windows)</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_bash" role="tab" aria-controls="tabpanel_1_bash" data-tab="bash" tabindex="-1">Bash (Linux)</a>
+</li>
+</ul>
+<section id="tabpanel_1_powershell" role="tabpanel" data-tab="powershell">
+
+<pre><code class="lang-powershell">stride new game -n ProjectX --HDR true --platform windows`|linux
+</code></pre>
+</section>
+<section id="tabpanel_1_bash" role="tabpanel" data-tab="bash" aria-hidden="true" hidden="hidden">
+
+<pre><code class="lang-bash">stride new game -n ProjectX --HDR true --platform windows\|linux
+</code></pre>
+</section>
+</div>
+
+<p>更详细的说明请访问<a href="create-a-project.html#%E4%BD%BF%E7%94%A8-stride-cli-%E5%88%9B%E5%BB%BA%E5%B7%A5%E7%A8%8B">创建工程 — 使用 Stride CLI 创建工程</a>。</p>
+<h3 id="管理版本">管理版本</h3>
+<p>如前所述，Stride CLI 让你可以直接通过命令行完成启动器能做的所有事情。</p>
+<pre><code class="lang-bash">stride sdk available --prerelease # 列出所有可用版本，包括 beta
+stride sdk install # 安装最新版本
+stride sdk update # 把所有已安装版本更新到最新补丁
+stride sdk uninstall 4.3 # 卸载 Stride 4.3
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">命令</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>stride sdk install</code></td>
+<td style="text-align: left;">安装最新版引擎，或安装当前目录中工程解析到的版本。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stride sdk install VERSION</code></td>
+<td style="text-align: left;">安装特定版本的引擎。版本补丁号可选。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stride sdk available</code></td>
+<td style="text-align: left;">列出可用的引擎版本。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stride sdk list</code></td>
+<td style="text-align: left;">列出所有已安装版本。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stride sdk update</code></td>
+<td style="text-align: left;">把所有已安装的引擎版本更新到最新补丁。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stride sdk update VERSION</code></td>
+<td style="text-align: left;">把特定的已安装引擎版本更新到最新补丁。版本补丁号可选。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>stride sdk uninstall VERSION</code></td>
+<td style="text-align: left;">卸载特定版本的引擎。</td>
+</tr>
+</tbody>
+</table>
+<div class="NOTE">
+<h5>注意</h5>
+<p>对许多命令来说，补丁版本可以省略（例如 <code>4.3</code>）。</p>
+</div>
+<div class="TIP">
+<h5>提示</h5>
+<p>除非传入 <code>--prerelease</code> 参数，否则 CLI 会忽略引擎的 beta 版本。</p>
+</div>
+<h3 id="把工程升级到较新版本">把工程升级到较新版本</h3>
+<p>CLI 可以像 Game Studio 一样升级工程。除了更改引擎版本，它还会使用额外工具修改资产和代码，以确保一切正常工作。</p>
+<pre><code class="lang-bash">stride upgrade # 把工程升级到最新版本
+stride upgrade --prerelease # 考虑 beta 版本
+stride upgrade --version 4.4 # 把工程升级到已安装的最新 4.4
+</code></pre>
+<p>更多信息请访问<a href="../install-and-update/update-stride.html#%E4%BD%BF%E7%94%A8-stride-cli-%E6%9B%B4%E6%96%B0%E5%B7%A5%E7%A8%8B">更新 Stride — 使用 Stride CLI 更新工程</a>。</p>
+<h3 id="试用每日构建">试用每日构建</h3>
+<p>每日构建每天从 Stride 的开发分支（引擎的下一个版本）生成。它们让你在正式发布前试用新特性，例如 Stride 4.5 的新 Game Studio，它还可以在 macOS 和 Linux 上运行。它们没有经过完整测试。</p>
+<p>除非传入 <code>--nightly</code>，否则 CLI 永远不会选择每日构建，即使使用了 <code>--prerelease</code>。</p>
+<pre><code class="lang-bash">stride sdk available --nightly # 列出可用版本，包括每日构建
+stride sdk install --nightly # 安装最新的每日构建
+stride new game -n ProjectX --nightly &amp;&amp; cd ProjectX # 基于它创建工程并进入目录
+stride studio # 打开工程对应版本的 Game Studio
+</code></pre>
+<p>每日构建来自它们自己的 NuGet 源：<code>https://packages.stride3d.net/nightly/index.json</code>。<code>stride sdk install --nightly</code> 和 <code>stride sdk update --nightly</code> 会把它加入你的用户 NuGet.config，以便工程能够还原包。</p>
+<p>该源只保留每个版本最新的 14 个构建（大约两周）。要把工程移动到更新的每日构建，请运行 <code>stride sdk update --nightly</code>，然后在工程目录中运行 <code>stride upgrade --nightly</code>。</p>
+<div class="WARNING">
+<h5>警告</h5>
+<p>每日构建的 Game Studio 会升级你用它打开的工程，之后旧版 Stride 将无法打开这些工程。在用每日构建打开工程之前，请先把工程提交到源代码管理，或做好备份。</p>
+</div>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="../install-and-update/manage-versions.html">管理版本</a></li>
+<li><a href="../install-and-update/update-stride.html">更新 Stride</a></li>
+<li><a href="create-a-project.html">创建工程</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

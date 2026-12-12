@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>升级指南 | Stride 升级指南 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="升级指南 | Stride 升级指南 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="升级指南">升级指南</h1>
+
+<p>当你打开一个用旧版 Stride 创建的工程时，Game Studio（或 <code>stride upgrade</code>）会分步升级它。每一步都有一个 ID，例如 <code>Stride-4.5.0-P2</code>：</p>
+<ul>
+<li><code>Stride</code> 是升级器：Stride 本身，或某个插件。</li>
+<li><code>4.5.0</code> 是发生该更改的版本。从更早版本升级的工程会执行该步骤。</li>
+<li>字母表示步骤类型：<code>C</code> 更改你的 C# 代码，<code>P</code> 更改工程文件及其旁边的文件。</li>
+<li>数字是该步骤在该类型、该版本中的顺序。</li>
+</ul>
+<p>日志和 <code>upgrade-report.md</code> 会把每个步骤链接到下面的对应小节。小节说明该步骤做什么，以及当步骤失败或未运行时如何手动完成。</p>
+<h2 id="步骤失败时会发生什么">步骤失败时会发生什么</h2>
+<ul>
+<li>无法修改某个文件的步骤会保持该文件原样，并修改其他文件。升级继续，<code>upgrade-report.md</code>（位于解决方案旁边）会列出需要手动修复的文件。</li>
+<li>整个工程的步骤（工程文件、包引用或整体代码）会停止整个解决方案的升级，使其各工程保持在同一版本。然后 Game Studio 会询问如何处理这些文件：
+<ul>
+<li><strong>还原</strong>（默认）会恢复升级在每个工程中改动的所有文件。各工程保持原版本，下次升级会再次执行所有步骤。升级报告会放入备份文件夹（解决方案旁边的 <code>.stride-backup-&lt;date&gt;</code>），并附上它所说明的文件。</li>
+<li><strong>保留</strong>会把文件保持为升级后的状态，并打开解决方案。每个未完成的工程会记录剩余步骤（其 <code>StridePackageUpgradeRecord</code> 中的 <code>Unfinished</code>），仅因为所引用工程失败而停止的工程也是如此。</li>
+</ul>
+</li>
+<li>留下手动待办项的升级，无论是保留还是已完成，都会保留其备份，并且各工程的记录会指向该备份（其 <code>StridePackageUpgradeRecord</code> 中的 <code>Backup</code>）。之后你可以<a href="#%E8%BF%98%E5%8E%9F%E5%8D%87%E7%BA%A7">还原它</a>。</li>
+<li>没有备份时就没有可恢复的内容：文件始终会被保留。</li>
+<li><code>stride upgrade</code> 默认执行还原。传入 <code>--keep-partial</code> 可保留文件，传入 <code>--report &lt;file&gt;</code> 可把升级所做的事情写入文件。</li>
+</ul>
+<p><img src="media/upgrade-failed.webp" alt="Game Studio 询问还原还是保留升级失败的文件"></p>
+<h2 id="完成未完成的升级">完成未完成的升级</h2>
+<p>升级未完成的工程会按原样打开。升级未完成时，Game Studio 会显示一条横幅：</p>
+<p><img src="media/upgrade-unfinished-banner.webp" alt="未完成升级的横幅"></p>
+<ul>
+<li><strong>打开报告</strong>会打开解决方案的 <code>upgrade-report.md</code>，其中列出剩余步骤。</li>
+<li><strong>重试</strong>会再次执行剩余的工程步骤。没有剩余步骤时升级即完成。代码步骤不会再次运行，因为它们读取的是旧版本的 API：请按 <code>upgrade-report.md</code> 的列出手动完成，然后将升级标记为已完成。只有在剩余步骤可以再次运行时，横幅才会显示 <strong>重试</strong>。</li>
+<li><strong>还原</strong>会把文件恢复到升级前的状态（参见<a href="#%E8%BF%98%E5%8E%9F%E5%8D%87%E7%BA%A7">还原升级</a>）。</li>
+<li><strong>标记为已完成</strong>会记录你已手动完成剩余步骤。</li>
+</ul>
+<p>工程的上一次升级未完成前，不会运行新的升级。当新版 Stride 有适用于它的步骤时，Game Studio 会先就整个解决方案询问：<strong>重试</strong>、<strong>还原</strong>、<strong>标记为已完成</strong>，或<strong>暂不</strong>，后者会按原样打开工程，不执行新升级。</p>
+<p><img src="media/upgrade-unfinished-question.webp" alt="新升级前 Game Studio 询问未完成的升级"></p>
+<p>从命令行：</p>
+<ul>
+<li><code>stride upgrade --retry</code> 会再次执行剩余步骤，没有剩余步骤时完成工程升级。</li>
+<li><code>stride upgrade --mark-finished</code> 会把升级标记为已完成，并升级工程。</li>
+</ul>
+<p>在工程当前已有的版本上，这两者都只完成升级。</p>
+<h2 id="还原升级">还原升级</h2>
+<p>留下手动待办项的升级可以在其备份文件夹仍存在时还原：包括已停止但文件被保留的升级，以及已完成但仍有文件需要手动修复的升级。在 Game Studio 中，<strong>还原</strong>位于横幅上，也位于新升级前的询问中。</p>
+<p>还原会把升级在每个工程中改动的所有文件恢复到升级前的状态。它会先把当前状态的文件复制到备份中的 <code>reverted-&lt;date&gt;</code> 文件夹，因此不会丢失任何内容。开始前，Game Studio 会列出自升级以来发生变化的文件：还原后，这些更改只存在于该文件夹中。未保存在 Game Studio 中的更改会丢失。随后 Game Studio 会再次打开工程并再次升级它。</p>
+<p>在命令行中，<code>stride upgrade --revert</code> 会恢复文件，但不会再次升级。它不接受版本参数，除 <code>--verbose</code> 外不接受其他选项。</p>
+<p>当某些文件无法恢复时，日志会给出其备份文件夹：从那里手动复制，然后再次打开工程。</p>
+<h2 id="升级报告">升级报告</h2>
+<p><code>upgrade-report.md</code> 位于解决方案旁边；如果没有解决方案列出该工程，则位于工程旁边。它为每个升级、还原和标记为已完成的升级各设一节，最新的一节在最上面。没有手动待办项的升级不会创建该文件，但会向已有文件添加自己的小节。</p>
+<p>处理完其中的待办项后，请删除 <code>upgrade-report.md</code>。升级完成后，只要解决方案仍有该文件或上次升级的备份，Game Studio 就会显示一条横幅，提供 <strong>移除报告</strong>、<strong>移除备份</strong>，或 <strong>移除报告和备份</strong>。备份移除后，升级将无法再还原。备份文件夹通常不受版本控制：在另一台计算机上，横幅不会提供 <strong>还原</strong>。</p>
+<p><img src="media/upgrade-report-banner.webp" alt="升级报告的横幅"></p>
+<h2 id="版本">版本</h2>
+<ul>
+<li><a href="4.5.html">Stride 4.5</a></li>
+<li><a href="4.4.html">Stride 4.4</a></li>
+<li><a href="4.3.html">Stride 4.3</a></li>
+<li><a href="4.2.html">Stride 4.2</a></li>
+<li><a href="4.1.html">Stride 4.1</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

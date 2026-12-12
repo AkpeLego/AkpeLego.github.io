@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Xenko 1.5 发行说明 | Stride 发行说明 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Xenko 1.5 发行说明 | Stride 发行说明 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="xenko-15-发行说明">Xenko 1.5 发行说明</h1>
+
+<h2 id="亮点">亮点</h2>
+<h4 id="骨架资产">骨架资产</h4>
+<p>新增了骨架资产（*.xkskel）。现在模型和动画都持有对骨架的引用。这允许在多个资产中复用同一份骨架定义，并将模型和动画重定向到不同骨架。</p>
+<p>骨架可以与其他资产一起创建，例如在导入 FBX 文件或其他模型格式时。</p>
+<img src="media/1.5/SkeletonThumbnail.png" align="center">
+<h4 id="模型相机灯光等的根运动支持">模型、相机、灯光等的根运动支持</h4>
+<p>如果动画没有骨架，或者动画资产上启用了“根运动”属性，动画现在会应用根运动。动画将移动实体本身，而不是骨架的根骨骼。
+这对导入灯光、相机或未蒙皮模型的动画尤其有用，无需将它们绑定到骨架骨骼上。</p>
+<p>FBX 导入器现在还会导入各种相机参数（近平面、远平面、视场角）的动画，并将它们应用到被动画化实体的 CameraComponent 上。未来可能支持更多属性。</p>
+<img src="media/1.5/RootMotionProperty.png" align="center">
+<h4 id="新的动画更新系统">新的动画更新系统</h4>
+<p>动画系统现在内部使用新的 UpdateEngine 来更新对象。这使我们能够为实体的任意属性制作动画，同时以极高效率访问它们。
+这将成为未来 GameStudio 内动画曲线编辑器的基础。</p>
+<p>新的“Animated Properties”示例演示了如何通过脚本为任何属性创建动画。</p>
+<h4 id="简易性能分析系统">简易性能分析系统</h4>
+<p>现在可以直接在正在运行的游戏中可视化所有游戏系统和自定义分析器的性能信息。
+要开始使用，请使用 Game Profiler 内置脚本，把它附加到实体上，游戏运行时按 LCtrl-LShift-P。</p>
+<img src="media/1.5/profiler.png" align="center">
+<h4 id="运行时物理调试形状">运行时物理调试形状</h4>
+<p>现在可以在运行时启用物理碰撞体形状的渲染。
+调试形状是普通实体，必须为每个需要它的物理形状单独启用。
+开始使用此功能的最佳方式是运行 Physics Shapes Render 内置脚本，将该脚本附加到任何具有物理组件的实体上，游戏运行时按 LCtrl-LShift-P。</p>
+<img src="media/1.5/phys-debug.png" align="center">
+<h4 id="资产视图">资产视图</h4>
+<p>资产视图已得到改进，帮助你更好地组织和管理资产。</p>
+<h6 id="新的视图选项菜单">新的“视图选项”菜单</h6>
+<p>视图选项集中到资产视图工具栏中的单个菜单里。</p>
+<img src="media/1.5/AssetViewOptions.png" align="center">
+<p>你可以只显示当前文件夹中的资产、当前文件夹及其子文件夹中的资产。第三个选项可显示资产和子文件夹。</p>
+<p>你还可以按名称、顺序、类型或修改日期对资产排序。</p>
+<h6 id="新的资产筛选栏">新的资产筛选栏</h6>
+<p>借助新的资产筛选栏，你可以按名称、标签、类型或它们的组合筛选资产。每个“筛选标签”都可以通过单击禁用或从活动筛选器中移除。
+<img src="media/1.5/AssetFilterBar.png" align="center"></p>
+<p>要添加筛选器，请在筛选栏中输入，匹配的筛选器会显示出来。单击你想要的筛选器即可将其添加到活动筛选器列表中。
+<img src="media/1.5/AddingAssetFilter.png" align="center"></p>
+<p>只有匹配活动筛选器的资产才会显示在资产视图中。注意，类型筛选是包含性的，而名称和标签筛选是排他性的。</p>
+<h6 id="资产视图中的文件夹支持">资产视图中的文件夹支持</h6>
+<p>如果选择了“所选文件夹中的资产和文件夹”选项，资产视图中将显示第一级子文件夹。你可以将资产拖放到其中。也可以复制/粘贴完整的文件夹结构。
+<img src="media/1.5/FolderSupport.png" align="center"></p>
+<h4 id="连同依赖项一起复制粘贴资产">连同依赖项一起复制粘贴资产</h4>
+<p>现在你可以连同依赖项一起复制资产。为此，请使用资产视图上下文菜单中的新条目“使用依赖项复制”，或按 Ctrl+Shift+C。
+<img src="media/1.5/CopyAssetWithDependencies.png" align="center">
+例如，如果你复制粘贴一个模型及其依赖项，你将得到该模型的副本以及其所有依赖项的副本（骨架、材质、纹理）。</p>
+<h4 id="精灵图编辑器中的边框和中心支持">精灵图编辑器中的边框和中心支持</h4>
+<p>对于“Sprite2D”精灵，你可以通过选择精灵编辑器工具栏中的 <img src="media/1.5/SpriteCenterIcon.png" style="display: inline"> 图标来移动中心位置。抓住十字并移动到所需位置。</p>
+<p>对于“UI”精灵，你可以通过选择精灵编辑器工具栏中的 <img src="media/1.5/SpriteBorderIcon.png" style="display: inline"> 图标来更改边框。然后可以像纹理区域一样，通过抓取并移动其中一条边框来分别调整每条边框（左、上、右、下）。注意，<img src="media/1.5/SpriteBorderLockIcon.png" style="display: inline"> 图标可让你在调整纹理区域大小时“锁定”或“解锁”精灵边框。</p>
+<h4 id="新的内置脚本">新的内置脚本</h4>
+<p>我们在本次发布中又添加了几个内置脚本，例如 FPS 相机脚本和第一人称控制器脚本。要使用它们，只需点击“新建资产”、“脚源代码”，选择所需脚本并附加到合适的实体上。</p>
+<img src="media/1.5/built-in_Scripts.png">
+<h4 id="预编译-sprite-font">预编译 Sprite Font</h4>
+<p>字体授权相当严格，通常只有项目中的部分人有权访问字体文件。这会阻止一些人构建游戏。
+为解决这个问题，我们创建了一种新的资产类型：预编译 Sprite Font。它以图像为输入，包含渲染指定字符集所需的全部字形信息。在游戏中，你可以像使用标准 Sprite Font 一样使用它。
+要生成预编译 Sprite Font，原始字体文件的所有者只需右键单击现有静态字体，然后选择“生成预编译字体”。</p>
+<img src="media/1.5/PrecompiledSpriteFont.png">
+<h2 id="版本-154-beta">版本 1.5.4-beta</h2>
+<p>发布日期：2016/03/03</p>
+<h4 id="已修复的问题">已修复的问题</h4>
+<ul>
+<li>修复 Windows Universal Apps 仍存在的一项认证问题。</li>
+<li>修复 INTEL 显卡上图形配置文件选择的问题。</li>
+</ul>
+<h2 id="版本-153-beta">版本 1.5.3-beta</h2>
+<p>发布日期：2016/02/18</p>
+<h4 id="已修复的问题-1">已修复的问题</h4>
+<ul>
+<li>修复包升级会擦除着色器和特效文件内容的问题。</li>
+<li>修复无效相对路径解析时发生的崩溃，该问题会导致编辑器无法加载工程。</li>
+<li>在 Windows 10 下调整横屏游戏窗口大小时，不再添加黑边，而是重新调整缓冲区大小。</li>
+<li>在示例中用嵌入的免费字体替换 <code>MS Mincho</code> 字体（该字体并非在所有系统上都可用）</li>
+</ul>
+<h2 id="版本-152-beta">版本 1.5.2-beta</h2>
+<p>发布日期：2016/01/15</p>
+<h4 id="已修复的问题-2">已修复的问题</h4>
+<h6 id="资产">资产</h6>
+<ul>
+<li>添加了性能分析系统所需的缺失 XenkoDefaultFont。</li>
+<li>凸包生成现在可与新的骨架资产一起工作。</li>
+</ul>
+<h6 id="引擎">引擎</h6>
+<ul>
+<li>修复调试异步函数时出现的问题（局部变量消失、命名空间被忽略、逐过程执行失效）。</li>
+<li>修复阻止通过 Windows 10 商店认证的问题。</li>
+<li>增加对 Windows Universal Apps 正确调整大小的支持。</li>
+</ul>
+<h6 id="game-studio">Game Studio</h6>
+<ul>
+<li>修复旋转显示值在验证后发生变化的问题。</li>
+</ul>
+<h6 id="ios">iOS</h6>
+<ul>
+<li>修复在 iOS 设备上编译着色器所需的 Connection Router 脚本。</li>
+</ul>
+<h4 id="增强">增强</h4>
+<h6 id="资产-1">资产</h6>
+<ul>
+<li>Skybox 编译不再需要 DX11 GPU。我们添加了 DX10 支持，以确保 GameStudio 在较旧的 GPU 上也能正常工作。</li>
+</ul>
+<h6 id="引擎-1">引擎</h6>
+<ul>
+<li>增加对不支持打包深度模板格式的 OpenGLES 设备的支持。</li>
+</ul>
+<h6 id="game-studio-1">Game Studio</h6>
+<ul>
+<li>增加同时编辑向量 3 个分量的功能。</li>
+</ul>
+<h2 id="版本-151-beta">版本 1.5.1-beta</h2>
+<p>发布日期：2015/12/22</p>
+<h4 id="已修复的问题-3">已修复的问题</h4>
+<h6 id="引擎-2">引擎</h6>
+<ul>
+<li>修复 iOS 发布配置下的 LLVM AOT 编译</li>
+</ul>
+<h6 id="game-studio-2">Game Studio</h6>
+<ul>
+<li>修复在脚本中使用没有基类型的类型时可能发生的崩溃（<a href="https://github.com/SiliconStudio/paradox/issues/342">##342</a>）</li>
+<li>修复资产选择器窗口中双击文件夹的问题</li>
+<li>修复默认 IDE 设置被错误重置为 null 的问题。</li>
+<li>修复修改源文件内容后纹理缩略图不更新的问题。</li>
+<li>现在可以正确撤销使用模板创建资产的操作。（<a href="https://github.com/SiliconStudio/paradox/issues/343">##343</a>）</li>
+</ul>
+<h2 id="版本-150-beta">版本 1.5.0-beta</h2>
+<p>发布日期：2015/12/17</p>
+<h4 id="增强-1">增强</h4>
+<h6 id="启动器">启动器</h6>
+<ul>
+<li>添加“重新连接”按钮，以防启动器以离线模式启动。</li>
+</ul>
+<h6 id="game-studio-3">Game Studio</h6>
+<ul>
+<li>资产创建菜单始终显示所有可创建的资产，并且当当前所选位置对所选资产类型无效时，会切换到合适的位置。</li>
+<li>改进动画缩略图和预览。自动检测并使用对应的模型。</li>
+<li>改进资产视图中的资产筛选。筛选标签可以随时添加、禁用或移除。</li>
+<li>资产视图中显示文件夹。</li>
+<li>资产可按最后修改日期排序。</li>
+<li>增加连同依赖项一起复制/粘贴资产的功能。</li>
+<li>改进精灵图编辑器。调整边框或移动纹理区域时表现正确，尤其是在到达图像边界时。所选纹理区域之外的背景可以变暗。</li>
+<li>编辑精灵图时也可以显示预览。</li>
+<li>更改消息对话框样式。某些确认对话框（例如删除资产）可以在设置中禁用（位于“界面/询问确认”下）。</li>
+</ul>
+<h6 id="游戏">游戏</h6>
+<ul>
+<li>在 Windows 上使用应用程序图标作为窗口图标</li>
+<li>使用 AssemblyProductAttribute.Product 作为窗口标题</li>
+</ul>
+<h6 id="图形">图形</h6>
+<ul>
+<li>增加对 Android 上 Gif 加载和 jpeg 保存的支持</li>
+<li>增加以 sRGB 加载图像和纹理的功能</li>
+<li>在 GraphicDevice 中添加静态字段，以便获取当前图形平台</li>
+<li>在 SpriteBatch 中添加优化过的原生代码</li>
+</ul>
+<h6 id="引擎-3">引擎</h6>
+<ul>
+<li>在精灵组件中使用 Color4 代替 Color。</li>
+<li>在 TransformComponent 上增加根运动支持</li>
+<li>向编辑器公开 AnimationComponent.PlayingAnimations，以便轻松设置实体的初始动画。</li>
+<li>着色器编译与编辑器的连接如果在 5 秒内没有响应，则判定失败</li>
+</ul>
+<h6 id="ui">UI</h6>
+<ul>
+<li>为 UI ImageElement 添加着色</li>
+</ul>
+<h4 id="已修复的问题-4">已修复的问题</h4>
+<h6 id="资产-2">资产</h6>
+<ul>
+<li>修复资产编译耗时超过 5 秒的编译器回归问题</li>
+<li>修复资产编译时显示缺失引用资产名称的日志消息</li>
+<li>修复 Xenko 安装路径包含 '##' 字符时资产编译崩溃的问题。</li>
+<li>修复解决资产命名冲突后残留的影子资产。</li>
+</ul>
+<h6 id="引擎-4">引擎</h6>
+<ul>
+<li>当 ModelComponent 的 Model 属性为 null 时，防止每帧抛出异常。</li>
+<li>使用 GameSettings 中的 ShaderProfile，而不是图形设备级别，因为它更可能是构建时用于编译着色器的配置文件。</li>
+</ul>
+<h6 id="game-studio-4">Game Studio</h6>
+<ul>
+<li>修复尝试获取 null 引用的目标资产时发生的崩溃。</li>
+<li>修复 SpriteFont 属性编辑中阻止正确使用系统字体的错误</li>
+<li>修复使用系统字体时 SpriteFont 的缩略图。</li>
+<li>修复在场景编辑器中复制实体时发生的崩溃。</li>
+<li>修复在场景编辑器中复制实体时的重命名问题。</li>
+<li>修复 HDR 模式下纹理缩略图变暗的问题。</li>
+<li>修复 Gizmo 设置未正确保存/重新加载的问题。</li>
+<li>修复解决方案资源管理器中文件夹的复制/粘贴。</li>
+<li>修复在外部编辑器修改源图像时精灵图编辑器中发生的崩溃。</li>
+<li>修复纹理区域超出图像范围时可能发生的崩溃。</li>
+<li>修复拖放文件时无法在精灵编辑器中创建帧的错误。</li>
+<li>修复无法将资产拖放到空文件夹中的错误。</li>
+<li>尝试从没有动画的模型中导入动画时显示错误。</li>
+<li>修复屏幕分辨率变化后全屏窗口大小不正确的问题。</li>
+<li>修复移除依赖包时的包依赖问题。</li>
+</ul>
+<h6 id="渲染">渲染</h6>
+<ul>
+<li>修复因级联距离计算错误导致阴影消失的问题</li>
+</ul>
+<h2 id="已知问题">已知问题</h2>
+<ul>
+<li>在 ARM64 iPhone 上，iOS 运行几秒后仍有崩溃问题。目前正在调查中。</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

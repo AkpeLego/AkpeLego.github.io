@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>碰撞体形状 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="碰撞体形状 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="碰撞体形状">碰撞体形状</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">设计</span>
+<span class="badge text-bg-secondary">Bullet</span></p>
+<div class="WARNING">
+<h5>警告</h5>
+<p>Bullet Physics 正在被淘汰。随着我们的重点转向 <a href="../physics/index.html">Bepu 物理</a>，我们不再计划支持或扩展其功能。建议迁移到 Bepu 物理，以获取最新更新和持续改进。</p>
+</div>
+<p>要让<a href="colliders.html">碰撞体</a>发生交互，你需要在<strong>属性面板</strong>中设置它们的形状。你可以指定一个几何形状，或使用碰撞体形状资产。</p>
+<p><img src="media/select-collider-shape.png" alt="选择碰撞体形状"></p>
+<p>组件可以有多个相交的形状，即使实体有模型，这些形状也不必与模型匹配。每个形状都有额外的属性，包括尺寸、朝向、偏移等。</p>
+<h2 id="碰撞体形状的类型">碰撞体形状的类型</h2>
+<h3 id="立方体">立方体</h3>
+<p><img src="media/box.png" alt="立方体"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是 2D</td>
+<td>使立方体在一个维度上无限扁平。</td>
+</tr>
+<tr>
+<td>尺寸</td>
+<td>XYZ 值表示的立方体尺寸。</td>
+</tr>
+<tr>
+<td>局部偏移</td>
+<td>立方体相对于其实体的位置。</td>
+</tr>
+<tr>
+<td>局部旋转</td>
+<td>XYZ 值表示的立方体旋转。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="胶囊体">胶囊体</h3>
+<p><img src="media/capsule.png" alt="胶囊体"></p>
+<p>胶囊体形状对角色组件尤其有用，因为它的曲面底部让实体能够移动到更高的平面上（例如爬楼梯时）。</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是 2D</td>
+<td>使胶囊体在一个维度上无限扁平。</td>
+</tr>
+<tr>
+<td>长度</td>
+<td>胶囊体的长度。</td>
+</tr>
+<tr>
+<td>半径</td>
+<td>胶囊体的半径。</td>
+</tr>
+<tr>
+<td>朝向</td>
+<td>形状拉伸所沿的轴（X、Y 或 Z）。</td>
+</tr>
+<tr>
+<td>局部偏移</td>
+<td>胶囊体相对于其实体的位置。</td>
+</tr>
+<tr>
+<td>局部旋转</td>
+<td>XYZ 值表示的胶囊体旋转。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="圆锥体">圆锥体</h3>
+<p><img src="media/cone.png" alt="圆锥体"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高度</td>
+<td>圆锥体的高度。</td>
+</tr>
+<tr>
+<td>半径</td>
+<td>圆锥体底端的半径。</td>
+</tr>
+<tr>
+<td>朝向</td>
+<td>形状拉伸所沿的轴（X、Y 或 Z）。</td>
+</tr>
+<tr>
+<td>局部偏移</td>
+<td>圆锥体相对于其实体的位置。</td>
+</tr>
+<tr>
+<td>局部旋转</td>
+<td>XYZ 值表示的圆锥体旋转。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="圆柱体">圆柱体</h3>
+<p><img src="media/cylinder.png" alt="圆柱体"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高度</td>
+<td>圆柱体的长度。</td>
+</tr>
+<tr>
+<td>半径</td>
+<td>圆柱体的半径。</td>
+</tr>
+<tr>
+<td>朝向</td>
+<td>设置形状拉伸所沿的轴（X、Y 或 Z）。</td>
+</tr>
+<tr>
+<td>局部偏移</td>
+<td>圆柱体相对于其实体的位置。</td>
+</tr>
+<tr>
+<td>局部旋转</td>
+<td>XYZ 值表示的圆柱体旋转。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="球体">球体</h3>
+<p><img src="media/sphere.png" alt="球体"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是 2D</td>
+<td>使球体在一个维度上无限扁平。</td>
+</tr>
+<tr>
+<td>半径</td>
+<td>球体的半径。</td>
+</tr>
+<tr>
+<td>局部偏移</td>
+<td>球体相对于其实体的位置。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="无限平面">无限平面</h3>
+<p><img src="media/infinite-plane.png" alt="无限平面"></p>
+<p>无限平面在一个维度上覆盖无限远的距离。
+可以把它想象成一堵墙或一块地板，向远处无限延伸。
+你可以把多个无限平面组合起来，把用户限制在关卡内，防止他们“穿墙”跑到关卡外面。</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>法线</td>
+<td>哪个向量（X、Y 或 Z）垂直于该平面。例如，要创建无限地板，请将法线属性设置为：<em>X:0, Y:1, Z:0</em>。</td>
+</tr>
+<tr>
+<td>偏移</td>
+<td>平面相对于其实体的位置。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="资产">资产</h3>
+<p>从碰撞体形状资产中指定一个碰撞体形状（请参阅下方的<strong>碰撞体形状资产</strong>）。</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>形状</td>
+<td>用于生成碰撞体形状的碰撞体形状资产。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="碰撞体形状资产">碰撞体形状资产</h2>
+<p>你也可以创建<strong>碰撞体形状资产</strong>并将其用作碰撞体形状。这意味着你可以编辑该碰撞体形状资产，并自动更新所有使用它的实体。</p>
+<h2 id="创建碰撞体形状资产">创建碰撞体形状资产</h2>
+<ol>
+<li><p>在<strong>资产视图</strong>（默认位于底部）中，点击<strong>添加资产</strong>。</p>
+</li>
+<li><p>选择 <strong>Physics</strong>，然后选择要创建的形状。</p>
+<p><img src="media/create-collider-shape-asset.png" alt="创建碰撞体形状资产"></p>
+</li>
+</ol>
+<p>Game Studio 会在 <strong>CollisionMeshes</strong> 文件夹中创建新的碰撞体形状资产。</p>
+<p><img src="media/collider-shape-in-asset-view.png" alt="资产视图中的碰撞体形状资产"></p>
+<h3 id="从模型创建碰撞体形状资产">从模型创建碰撞体形状资产</h3>
+<p>这可用于快速创建与模型匹配的碰撞体形状。</p>
+<ol>
+<li><p>在<strong>资产视图</strong>（默认位于底部）中，点击<strong>添加资产</strong>。</p>
+</li>
+<li><p>选择 <strong>Physics</strong> &gt; <strong>Convex hull</strong>。</p>
+<p>此时会打开<strong>选择资产</strong>窗口。</p>
+<p><img src="media/select-model.png" alt="选择模型"></p>
+</li>
+<li><p>浏览到要从中创建碰撞体形状资产的模型资产，然后点击<strong>确定</strong>。</p>
+</li>
+</ol>
+<p>Game Studio 会从该模型创建碰撞体形状资产。</p>
+<h2 id="使用碰撞体形状资产">使用碰撞体形状资产</h2>
+<ol>
+<li><p>在<strong>静态碰撞体</strong>或<strong>刚体</strong>属性下的<strong>碰撞体形状</strong>下，选择 <strong>Asset</strong>。</p>
+<p><img src="media/select-asset-collider-shape.png" alt="选择碰撞体形状资产"></p>
+</li>
+<li><p>在<strong>形状</strong>旁边，指定要使用的碰撞体形状资产。</p>
+<p><img src="media/select-collider-shape-asset.png" alt="选择碰撞体形状资产"></p>
+<p>为此，请将资产从<strong>资产视图</strong>拖到属性面板中的<strong>形状</strong>字段。或者，点击 <img src="../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）并浏览到该资产。</p>
+</li>
+</ol>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="colliders.html">碰撞体</a></li>
+<li><a href="create-a-bouncing-ball.html">教程：创建弹跳球</a></li>
+<li><a href="script-a-trigger.html">教程：编写触发器脚本</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

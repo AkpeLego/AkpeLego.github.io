@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>刚体 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="刚体 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="刚体">刚体</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">设计</span>
+<span class="badge text-bg-secondary">Bullet</span></p>
+<div class="WARNING">
+<h5>警告</h5>
+<p>Bullet Physics 正在被淘汰。随着我们的重点转向 <a href="../physics/index.html">Bepu 物理</a>，我们不再计划支持或扩展其功能。建议迁移到 Bepu 物理，以获取最新更新和持续改进。</p>
+</div>
+<p><strong>刚体</strong>会根据施加在它们身上的力（例如重力和碰撞）而运动。典型的刚体是箱子、球、家具等——被推、拉、撞来撞去的对象，同时也会对与它们碰撞的其他刚体产生影响。</p>
+<p><img src="media/rigid-bodies-static-and-rigid-body-colliders.png" alt="静态碰撞体与刚体"></p>
+<h2 id="添加刚体碰撞体">添加刚体碰撞体</h2>
+<ol>
+<li><p>选择要设为刚体碰撞体的实体。</p>
+</li>
+<li><p>在<strong>属性面板</strong>中，点击<strong>添加组件</strong>并选择 <strong>Rigidbody</strong>。</p>
+<p><img src="media/physics-tutorials-create-a-bouncing-ball-add-rigitbody-component.png" alt="添加静态碰撞体组件"></p>
+</li>
+<li><p>设置<a href="collider-shapes.html">碰撞体形状</a>以匹配实体。为此，在<strong>属性面板</strong>中展开<strong>刚体组件</strong>以查看其属性。</p>
+</li>
+<li><p>在<strong>碰撞体形状</strong>旁边，点击 <img src="../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）并选择所需形状。</p>
+<p><img src="media/physics-tutorials-create-a-bouncing-ball-rigitbody-shape.png" alt="添加静态碰撞体组件"></p>
+</li>
+</ol>
+<h2 id="组件属性">组件属性</h2>
+<p>你可以在<strong>属性面板</strong>中调整刚体属性。</p>
+<p><img src="media/rigid-body-properties.png" alt="刚体属性"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>碰撞组</td>
+<td>设置对象所属的碰撞组。</td>
+</tr>
+<tr>
+<td>可碰撞对象</td>
+<td>设置对象与哪些组发生碰撞。</td>
+</tr>
+<tr>
+<td>碰撞事件</td>
+<td>启用后，对象会报告碰撞事件，你可以在脚本中使用这些事件。它不影响物理。如果没有脚本使用该对象的碰撞事件，请禁用此选项以节省 CPU 资源。</td>
+</tr>
+<tr>
+<td>可休眠</td>
+<td>启用后，物理引擎不会处理未移动的物理对象。这可以节省 CPU 资源。</td>
+</tr>
+<tr>
+<td>恢复系数</td>
+<td>设置碰撞后损失或获得的动能。典型值介于 0 和 1 之间。如果碰撞实体的恢复系数为 0，实体会损失全部能量并在撞击时立即停止运动。如果恢复系数为 1，它们不会损失能量，并以碰撞时的速度反弹。用它来改变刚体的“弹性”。</td>
+</tr>
+<tr>
+<td>摩擦力</td>
+<td>设置表面摩擦力。</td>
+</tr>
+<tr>
+<td>滚动摩擦</td>
+<td>设置滚动摩擦。</td>
+</tr>
+<tr>
+<td>CCD 运动阈值</td>
+<td>设置连续碰撞检测（CCD）开始接管的速度。CCD 可以防止高速实体（例如子弹）错误地穿过其他实体。</td>
+</tr>
+<tr>
+<td>CCD 扫掠球半径</td>
+<td>设置包围球的半径，该包围球包含连续碰撞检测期间两个物理帧之间的位置。</td>
+</tr>
+<tr>
+<td>是触发器</td>
+<td>切换刚体是否为<a href="triggers.html">触发器</a>。</td>
+</tr>
+<tr>
+<td>是运动学刚体</td>
+<td>切换刚体是否为<a href="kinematic-rigid-bodies.html">运动学刚体</a>，因此只能通过其变换属性移动。</td>
+</tr>
+<tr>
+<td>质量</td>
+<td>设置碰撞体的质量。数值差异较大时请使用点数值；例如写 <em>0.1</em> 或 <em>10</em>，而不是 <em>1</em> 或 <em>100000</em>。</td>
+</tr>
+<tr>
+<td>线性阻尼</td>
+<td>方向力的阻尼量。</td>
+</tr>
+<tr>
+<td>角阻尼</td>
+<td>旋转力的阻尼量。</td>
+</tr>
+<tr>
+<td>覆盖重力</td>
+<td>用 Gravity 中指定的向量覆盖重力。</td>
+</tr>
+<tr>
+<td>重力</td>
+<td>选中“覆盖重力”时应用的自定义重力向量。</td>
+</tr>
+<tr>
+<td>节点名称</td>
+<td>如果碰撞体实体包含骨骼结构，节点名称可以指向某个骨骼节点名称，以链接到该特定骨骼。</td>
+</tr>
+<tr>
+<td>碰撞体形状</td>
+<td>添加<a href="collider-shapes.html">碰撞体形状</a>。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="kinematic-rigid-bodies.html">运动学刚体</a></li>
+<li><a href="static-colliders.html">静态碰撞体</a></li>
+<li><a href="characters.html">角色</a></li>
+<li><a href="collider-shapes.html">碰撞体形状</a></li>
+<li><a href="triggers.html">触发器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

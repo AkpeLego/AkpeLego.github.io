@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 ForwardRenderer | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 ForwardRenderer | Stride API " name="title"/>
+<meta content="Renders your game. It should use current  and ." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Rendering_Compositing_ForwardRenderer.md&amp;value=---%0Auid%3A%20Stride.Rendering.Compositing.ForwardRenderer%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Rendering.Compositing.ForwardRenderer">
+<h1 class="text-break" data-uid="Stride.Rendering.Compositing.ForwardRenderer" id="Stride_Rendering_Compositing_ForwardRenderer">
+类   ForwardRenderer  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.VRUtils.cs/#L10" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Rendering.html">Rendering</a>.<a class="xref" href="Stride.Rendering.Compositing.html">Compositing</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Engine.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>使你的游戏。 它应该使用当前<a class="xref" href="Stride.Rendering.RenderContext.html#Stride_Rendering_RenderContext_RenderView">RenderView</a>和<a class="xref" href="Stride.Rendering.CameraComponentRendererExtensions.html#Stride_Rendering_CameraComponentRendererExtensions_GetCurrentCamera_Stride_Rendering_RenderContext_">GetCurrentCamera(RenderContext)</a>。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Display("Forward renderer", null)]
+public class ForwardRenderer : SceneRendererBase, IComponent, IReferencable, ICollectorHolder, ISceneRenderer, IRenderCollector, IGraphicsRenderer, IGraphicsRendererCore, IDisposable, ISharedRenderer, IIdentifiable, IGraphicsRendererBase</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><a class="xref" href="Stride.Rendering.RendererCoreBase.html">RendererCoreBase</a></div>
+<div><a class="xref" href="Stride.Rendering.Compositing.SceneRendererBase.html">SceneRendererBase</a></div>
+<div><span class="xref">ForwardRenderer</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+<div><a class="xref" href="Stride.Rendering.Compositing.ISceneRenderer.html">ISceneRenderer</a></div>
+<div><a class="xref" href="Stride.Rendering.IRenderCollector.html">IRenderCollector</a></div>
+<div><a class="xref" href="Stride.Rendering.IGraphicsRenderer.html">IGraphicsRenderer</a></div>
+<div><a class="xref" href="Stride.Rendering.IGraphicsRendererCore.html">IGraphicsRendererCore</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Rendering.Compositing.ISharedRenderer.html">ISharedRenderer</a></div>
+<div><a class="xref" href="Stride.Core.IIdentifiable.html">IIdentifiable</a></div>
+<div><a class="xref" href="Stride.Rendering.IGraphicsRendererBase.html">IGraphicsRendererBase</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Rendering.Compositing.SceneRendererBase.html#Stride_Rendering_Compositing_SceneRendererBase_Id">SceneRendererBase.Id</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Compositing.SceneRendererBase.html#Stride_Rendering_Compositing_SceneRendererBase_Collect_Stride_Rendering_RenderContext_">SceneRendererBase.Collect(RenderContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Compositing.SceneRendererBase.html#Stride_Rendering_Compositing_SceneRendererBase_Draw_Stride_Rendering_RenderDrawContext_">SceneRendererBase.Draw(RenderDrawContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Enabled">RendererCoreBase.Enabled</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Profiling">RendererCoreBase.Profiling</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_GPUProfilingKey">RendererCoreBase.GPUProfilingKey</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_CPUProfilingKey">RendererCoreBase.CPUProfilingKey</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Context">RendererCoreBase.Context</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Services">RendererCoreBase.Services</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Content">RendererCoreBase.Content</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_GraphicsDevice">RendererCoreBase.GraphicsDevice</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_EffectSystem">RendererCoreBase.EffectSystem</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Initialized">RendererCoreBase.Initialized</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Initialize_Stride_Rendering_RenderContext_">RendererCoreBase.Initialize(RenderContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Unload">RendererCoreBase.Unload()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_PreDrawCore_Stride_Rendering_RenderDrawContext_">RendererCoreBase.PreDrawCore(RenderDrawContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_PostDrawCore_Stride_Rendering_RenderDrawContext_">RendererCoreBase.PostDrawCore(RenderDrawContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_NewScopedBuffer_Stride_Graphics_BufferDescription_Stride_Graphics_PixelFormat_">RendererCoreBase.NewScopedBuffer(BufferDescription, PixelFormat)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_NewScopedTypedBuffer_System_Int32_Stride_Graphics_PixelFormat_System_Boolean_Stride_Graphics_GraphicsResourceUsage_">RendererCoreBase.NewScopedTypedBuffer(int, PixelFormat, bool, GraphicsResourceUsage)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_PushScopedResource__1___0_">RendererCoreBase.PushScopedResource&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_CheckIsInDrawCore">RendererCoreBase.CheckIsInDrawCore()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_ToLoadAndUnload__1___0_">RendererCoreBase.ToLoadAndUnload&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_PreDrawCoreInternal_Stride_Rendering_RenderDrawContext_">RendererCoreBase.PreDrawCoreInternal(RenderDrawContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_EnsureContext_Stride_Rendering_RenderContext_">RendererCoreBase.EnsureContext(RenderContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_PostDrawCoreInternal_Stride_Rendering_RenderDrawContext_">RendererCoreBase.PostDrawCoreInternal(RenderDrawContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_OnNameChanged">ComponentBase.OnNameChanged()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_ToString">ComponentBase.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.DepthBufferFormat" id="Stride_Rendering_Compositing_ForwardRenderer_DepthBufferFormat">
+  DepthBufferFormat
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L32" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public const PixelFormat DepthBufferFormat = D24_UNorm_S8_UInt</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><span class="xref">PixelFormat</span></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.viewDepthStencil" id="Stride_Rendering_Compositing_ForwardRenderer_viewDepthStencil">
+  viewDepthStencil
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L48" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected Texture viewDepthStencil</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.viewOutputTarget" id="Stride_Rendering_Compositing_ForwardRenderer_viewOutputTarget">
+  viewOutputTarget
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L47" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected Texture viewOutputTarget</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.BindDepthAsResourceDuringTransparentRendering*" id="Stride_Rendering_Compositing_ForwardRenderer_BindDepthAsResourceDuringTransparentRendering_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.BindDepthAsResourceDuringTransparentRendering" id="Stride_Rendering_Compositing_ForwardRenderer_BindDepthAsResourceDuringTransparentRendering">
+  BindDepthAsResourceDuringTransparentRendering
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L121" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>如果为真， 则在<a class="xref" href="Stride.Rendering.Compositing.ForwardRenderer.html#Stride_Rendering_Compositing_ForwardRenderer_OpaqueRenderStage">OpaqueRenderStage</a>将以名为 DepthBase 的阴影资源提供。 深度时速<a class="xref" href="Stride.Rendering.Compositing.ForwardRenderer.html#Stride_Rendering_Compositing_ForwardRenderer_TransparentRenderStage">TransparentRenderStage</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool BindDepthAsResourceDuringTransparentRendering { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Rendering_Compositing_ForwardRenderer_BindDepthAsResourceDuringTransparentRendering_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这需要一些效果，如微粒软边缘。</p>
+<p>在最近可以将深度缓冲绑定为只读的平台上(<a class="xref" href="Stride.Graphics.GraphicsDeviceFeatures.html#Stride_Graphics_GraphicsDeviceFeatures_HasDepthAsReadOnlyRT">HasDepthAsReadOnlyRT</a>)，深度缓冲将一如既往地使用。 否则将生成副本。</p>
+</div>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.BindOpaqueAsResourceDuringTransparentRendering*" id="Stride_Rendering_Compositing_ForwardRenderer_BindOpaqueAsResourceDuringTransparentRendering_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.BindOpaqueAsResourceDuringTransparentRendering" id="Stride_Rendering_Compositing_ForwardRenderer_BindOpaqueAsResourceDuringTransparentRendering">
+  BindOpaqueAsResourceDuringTransparentRendering
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L127" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>如果为真， 则使目标在<a class="xref" href="Stride.Rendering.Compositing.ForwardRenderer.html#Stride_Rendering_Compositing_ForwardRenderer_OpaqueRenderStage">OpaqueRenderStage</a>将会作为一个名为 OpaqueBase 的阴影资源提供。 不透明目标<a class="xref" href="Stride.Rendering.Compositing.ForwardRenderer.html#Stride_Rendering_Compositing_ForwardRenderer_TransparentRenderStage">TransparentRenderStage</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool BindOpaqueAsResourceDuringTransparentRendering { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.Clear*" id="Stride_Rendering_Compositing_ForwardRenderer_Clear_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.Clear" id="Stride_Rendering_Compositing_ForwardRenderer_Clear">
+  Clear
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L54" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ClearRenderer Clear { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Compositing.ClearRenderer.html">ClearRenderer</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.GBufferRenderStage*" id="Stride_Rendering_Compositing_ForwardRenderer_GBufferRenderStage_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.GBufferRenderStage" id="Stride_Rendering_Compositing_ForwardRenderer_GBufferRenderStage">
+  GBufferRenderStage
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L80" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>G-Buffer 渲染阶段使深度缓冲和可能其他一些额外信息成为缓冲(即正常)</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public RenderStage GBufferRenderStage { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.RenderStage.html">RenderStage</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.LightProbes*" id="Stride_Rendering_Compositing_ForwardRenderer_LightProbes_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.LightProbes" id="Stride_Rendering_Compositing_ForwardRenderer_LightProbes">
+  LightProbes
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L59" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>启用光探测器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool LightProbes { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.LightShafts*" id="Stride_Rendering_Compositing_ForwardRenderer_LightShafts_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.LightShafts" id="Stride_Rendering_Compositing_ForwardRenderer_LightShafts">
+  LightShafts
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L90" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>光轴效应</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public LightShafts LightShafts { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Images.LightShafts.html">LightShafts</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.MSAALevel*" id="Stride_Rendering_Compositing_ForwardRenderer_MSAALevel_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.MSAALevel" id="Stride_Rendering_Compositing_ForwardRenderer_MSAALevel">
+  MSAALevel
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L105" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>多采样的水平</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public MultisampleCount MSAALevel { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.MultisampleCount.html">MultisampleCount</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.MSAAResolver*" id="Stride_Rendering_Compositing_ForwardRenderer_MSAAResolver_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.MSAAResolver" id="Stride_Rendering_Compositing_ForwardRenderer_MSAAResolver">
+  MSAAResolver
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L110" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>萨摩亚 解析器用于解析多样本使目标变成正常的解析目标</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public MSAAResolver MSAAResolver { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Compositing.MSAAResolver.html">MSAAResolver</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.OpaqueRenderStage*" id="Stride_Rendering_Compositing_ForwardRenderer_OpaqueRenderStage_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.OpaqueRenderStage" id="Stride_Rendering_Compositing_ForwardRenderer_OpaqueRenderStage">
+  OpaqueRenderStage
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L64" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>不透明几何的主要渲染阶段。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public RenderStage OpaqueRenderStage { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.RenderStage.html">RenderStage</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.PostEffects*" id="Stride_Rendering_Compositing_ForwardRenderer_PostEffects_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.PostEffects" id="Stride_Rendering_Compositing_ForwardRenderer_PostEffects">
+  PostEffects
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L85" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>后效应渲染器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IPostProcessingEffects PostEffects { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Images.IPostProcessingEffects.html">IPostProcessingEffects</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.ShadowMapRenderStages*" id="Stride_Rendering_Compositing_ForwardRenderer_ShadowMapRenderStages_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.ShadowMapRenderStages" id="Stride_Rendering_Compositing_ForwardRenderer_ShadowMapRenderStages">
+  ShadowMapRenderStages
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L74" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>阴影图为阴影铸造者制造阶段。 如果没有阴影渲染，就不会发生。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public List&lt;RenderStage&gt; ShadowMapRenderStages { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Stride.Rendering.RenderStage.html">RenderStage</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.SubsurfaceScatteringBlurEffect*" id="Stride_Rendering_Compositing_ForwardRenderer_SubsurfaceScatteringBlurEffect_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.SubsurfaceScatteringBlurEffect" id="Stride_Rendering_Compositing_ForwardRenderer_SubsurfaceScatteringBlurEffect">
+  SubsurfaceScatteringBlurEffect
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L100" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>可分离的地下散射效应</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public SubsurfaceScatteringBlur SubsurfaceScatteringBlurEffect { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.SubsurfaceScattering.SubsurfaceScatteringBlur.html">SubsurfaceScatteringBlur</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.TransparentRenderStage*" id="Stride_Rendering_Compositing_ForwardRenderer_TransparentRenderStage_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.TransparentRenderStage" id="Stride_Rendering_Compositing_ForwardRenderer_TransparentRenderStage">
+  TransparentRenderStage
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L69" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>透明几何的渲染阶段。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public RenderStage TransparentRenderStage { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.RenderStage.html">RenderStage</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.VRSettings*" id="Stride_Rendering_Compositing_ForwardRenderer_VRSettings_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.VRSettings" id="Stride_Rendering_Compositing_ForwardRenderer_VRSettings">
+  VRSettings
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L95" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>虚拟现实相关设置</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public VRRendererSettings VRSettings { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Compositing.VRRendererSettings.html">VRRendererSettings</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.ViewCount*" id="Stride_Rendering_Compositing_ForwardRenderer_ViewCount_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.ViewCount" id="Stride_Rendering_Compositing_ForwardRenderer_ViewCount">
+  ViewCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L50" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected int ViewCount { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.ViewIndex*" id="Stride_Rendering_Compositing_ForwardRenderer_ViewIndex_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.ViewIndex" id="Stride_Rendering_Compositing_ForwardRenderer_ViewIndex">
+  ViewIndex
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L52" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected int ViewIndex { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.CollectCore*" id="Stride_Rendering_Compositing_ForwardRenderer_CollectCore_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.CollectCore(Stride.Rendering.RenderContext)" id="Stride_Rendering_Compositing_ForwardRenderer_CollectCore_Stride_Rendering_RenderContext_">
+  CollectCore(RenderContext)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L296" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>主收集方法。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void CollectCore(RenderContext context)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>context</code> <a class="xref" href="Stride.Rendering.RenderContext.html">RenderContext</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.CollectStages*" id="Stride_Rendering_Compositing_ForwardRenderer_CollectStages_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.CollectStages(Stride.Rendering.RenderContext)" id="Stride_Rendering_Compositing_ForwardRenderer_CollectStages_Stride_Rendering_RenderContext_">
+  CollectStages(RenderContext)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L225" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void CollectStages(RenderContext context)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>context</code> <a class="xref" href="Stride.Rendering.RenderContext.html">RenderContext</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.CollectView*" id="Stride_Rendering_Compositing_ForwardRenderer_CollectView_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.CollectView(Stride.Rendering.RenderContext)" id="Stride_Rendering_Compositing_ForwardRenderer_CollectView_Stride_Rendering_RenderContext_">
+  CollectView(RenderContext)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L277" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void CollectView(RenderContext context)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>context</code> <a class="xref" href="Stride.Rendering.RenderContext.html">RenderContext</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.ComputeNonMSAADepthFormat*" id="Stride_Rendering_Compositing_ForwardRenderer_ComputeNonMSAADepthFormat_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.ComputeNonMSAADepthFormat(Stride.Graphics.PixelFormat)" id="Stride_Rendering_Compositing_ForwardRenderer_ComputeNonMSAADepthFormat_Stride_Graphics_PixelFormat_">
+  ComputeNonMSAADepthFormat(PixelFormat)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L435" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected static PixelFormat ComputeNonMSAADepthFormat(PixelFormat format)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">PixelFormat</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.Destroy*" id="Stride_Rendering_Compositing_ForwardRenderer_Destroy_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.Destroy" id="Stride_Rendering_Compositing_ForwardRenderer_Destroy">
+  Destroy()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L934" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>处置对象的资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void Destroy()</code></pre>
+</div>
+<h4 class="section" id="Stride_Rendering_Compositing_ForwardRenderer_Destroy_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>覆盖到一个衍生类别中，以实施它特有的处置逻辑。</p>
+<p>此方法在每次呼叫时自动调用<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">Dispose()</a>(或改为)<a class="xref" href="Stride.Core.IReferencable.html#Stride_Core_IReferencable_Release">Release()</a>)将内部引用数降低到零，这意味着没有其它对象(希望)持有这个引用，其资源可以安全释放。</p>
+</div>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.DrawCore*" id="Stride_Rendering_Compositing_ForwardRenderer_DrawCore_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.DrawCore(Stride.Rendering.RenderContext,Stride.Rendering.RenderDrawContext)" id="Stride_Rendering_Compositing_ForwardRenderer_DrawCore_Stride_Rendering_RenderContext_Stride_Rendering_RenderDrawContext_">
+  DrawCore(RenderContext, RenderDrawContext)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L625" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>必须执行的此渲染器的主要绘图方法。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void DrawCore(RenderContext context, RenderDrawContext drawContext)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>context</code> <a class="xref" href="Stride.Rendering.RenderContext.html">RenderContext</a></dt>
+<dd></dd>
+<dt><code>drawContext</code> <a class="xref" href="Stride.Rendering.RenderDrawContext.html">RenderDrawContext</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.DrawView*" id="Stride_Rendering_Compositing_ForwardRenderer_DrawView_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.DrawView(Stride.Rendering.RenderContext,Stride.Rendering.RenderDrawContext,System.Int32,System.Int32)" id="Stride_Rendering_Compositing_ForwardRenderer_DrawView_Stride_Rendering_RenderContext_Stride_Rendering_RenderDrawContext_System_Int32_System_Int32_">
+  DrawView(RenderContext, RenderDrawContext, int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L496" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void DrawView(RenderContext context, RenderDrawContext drawContext, int eyeIndex, int eyeCount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>context</code> <a class="xref" href="Stride.Rendering.RenderContext.html">RenderContext</a></dt>
+<dd></dd>
+<dt><code>drawContext</code> <a class="xref" href="Stride.Rendering.RenderDrawContext.html">RenderDrawContext</a></dt>
+<dd></dd>
+<dt><code>eyeIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+<dt><code>eyeCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.InitializeCore*" id="Stride_Rendering_Compositing_ForwardRenderer_InitializeCore_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.InitializeCore" id="Stride_Rendering_Compositing_ForwardRenderer_InitializeCore">
+  InitializeCore()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L130" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void InitializeCore()</code></pre>
+</div>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.PrepareRenderTargets*" id="Stride_Rendering_Compositing_ForwardRenderer_PrepareRenderTargets_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.PrepareRenderTargets(Stride.Rendering.RenderDrawContext,Stride.Core.Mathematics.Size2)" id="Stride_Rendering_Compositing_ForwardRenderer_PrepareRenderTargets_Stride_Rendering_RenderDrawContext_Stride_Core_Mathematics_Size2_">
+  PrepareRenderTargets(RenderDrawContext, Size2)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L908" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>每帧准备目标，缓存和处理MSAA等。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void PrepareRenderTargets(RenderDrawContext drawContext, Size2 renderTargetsSize)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>drawContext</code> <a class="xref" href="Stride.Rendering.RenderDrawContext.html">RenderDrawContext</a></dt>
+<dd><p>当前绘图背景</p>
+</dd>
+<dt><code>renderTargetsSize</code> <a class="xref" href="Stride.Core.Mathematics.Size2.html">Size2</a></dt>
+<dd><p>渲染目标大小</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Compositing.ForwardRenderer.ValidateOpaqueStageOutput*" id="Stride_Rendering_Compositing_ForwardRenderer_ValidateOpaqueStageOutput_"></a>
+<h3 data-uid="Stride.Rendering.Compositing.ForwardRenderer.ValidateOpaqueStageOutput(Stride.Rendering.Compositing.RenderOutputValidator,Stride.Rendering.RenderContext)" id="Stride_Rendering_Compositing_ForwardRenderer_ValidateOpaqueStageOutput_Stride_Rendering_Compositing_RenderOutputValidator_Stride_Rendering_RenderContext_">
+  ValidateOpaqueStageOutput(RenderOutputValidator, RenderContext)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.cs/#L245" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void ValidateOpaqueStageOutput(RenderOutputValidator renderOutputValidator, RenderContext renderContext)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>renderOutputValidator</code> <a class="xref" href="Stride.Rendering.Compositing.RenderOutputValidator.html">RenderOutputValidator</a></dt>
+<dd></dd>
+<dt><code>renderContext</code> <a class="xref" href="Stride.Rendering.RenderContext.html">RenderContext</a></dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Rendering/Compositing/ForwardRenderer.VRUtils.cs/#L10">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

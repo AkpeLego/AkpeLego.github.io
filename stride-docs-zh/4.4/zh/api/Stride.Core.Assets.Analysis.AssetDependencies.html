@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 AssetDependencies | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 AssetDependencies | Stride API " name="title"/>
+<meta content="Describes dependencies (in/out/broken) for a specific asset." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Assets_Analysis_AssetDependencies.md&amp;value=---%0Auid%3A%20Stride.Core.Assets.Analysis.AssetDependencies%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Assets.Analysis.AssetDependencies">
+<h1 class="text-break" data-uid="Stride.Core.Assets.Analysis.AssetDependencies" id="Stride_Core_Assets_Analysis_AssetDependencies">
+类   AssetDependencies  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L21" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Assets.html">Assets</a>.<a class="xref" href="Stride.Core.Assets.Analysis.html">Analysis</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.Assets.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>说明特定资产的依赖性(在/出/断)。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class AssetDependencies</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">AssetDependencies</span></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 id="Stride_Core_Assets_Analysis_AssetDependencies_remarks">备注</h2>
+<div class="markdown level0 remarks"><p>有三种依赖类型：</p>
+<pre><code>&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;in&lt;/code&gt; dependencies: through the &lt;xref href="Stride.Core.Assets.Analysis.AssetDependencies.LinksIn" data-throw-if-not-resolved="false"&gt;&lt;/xref&gt; property, contains assets
+that are referencing this asset.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;out&lt;/code&gt; dependencies: through the &lt;xref href="Stride.Core.Assets.Analysis.AssetDependencies.LinksOut" data-throw-if-not-resolved="false"&gt;&lt;/xref&gt; property, contains assets
+that are referenced by this asset.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;broken&lt;/code&gt; dependencies: through the &lt;xref href="Stride.Core.Assets.Analysis.AssetDependencies.BrokenLinksOut" data-throw-if-not-resolved="false"&gt;&lt;/xref&gt; property,
+contains output links to assets that are missing.&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+</div>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.#ctor*" id="Stride_Core_Assets_Analysis_AssetDependencies__ctor_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.#ctor(Stride.Core.Assets.Analysis.AssetDependencies)" id="Stride_Core_Assets_Analysis_AssetDependencies__ctor_Stride_Core_Assets_Analysis_AssetDependencies_">
+  AssetDependencies(AssetDependencies)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L33" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AssetDependencies(AssetDependencies set)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>set</code> <a class="xref" href="Stride.Core.Assets.Analysis.AssetDependencies.html">AssetDependencies</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.#ctor*" id="Stride_Core_Assets_Analysis_AssetDependencies__ctor_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.#ctor(Stride.Core.Assets.AssetItem)" id="Stride_Core_Assets_Analysis_AssetDependencies__ctor_Stride_Core_Assets_AssetItem_">
+  AssetDependencies(AssetItem)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L27" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AssetDependencies(AssetItem assetItem)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>assetItem</code> <a class="xref" href="Stride.Core.Assets.AssetItem.html">AssetItem</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.BrokenLinksOut*" id="Stride_Core_Assets_Analysis_AssetDependencies_BrokenLinksOut_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.BrokenLinksOut" id="Stride_Core_Assets_Analysis_AssetDependencies_BrokenLinksOut">
+  BrokenLinksOut
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L91" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>把连接弄出来</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IEnumerable&lt;IContentLink&gt; BrokenLinksOut { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Stride.Core.Assets.Analysis.IContentLink.html">IContentLink</a>&gt;</dt>
+<dd><p>缺失的参考文献。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.HasMissingDependencies*" id="Stride_Core_Assets_Analysis_AssetDependencies_HasMissingDependencies_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.HasMissingDependencies" id="Stride_Core_Assets_Analysis_AssetDependencies_HasMissingDependencies">
+  HasMissingDependencies
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L120" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个显示此实例是否有缺失引用的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool HasMissingDependencies { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果此实例缺少参考文献；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.Id*" id="Stride_Core_Assets_Analysis_AssetDependencies_Id_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.Id" id="Stride_Core_Assets_Analysis_AssetDependencies_Id">
+  Id
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L51" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AssetId Id { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.AssetId.html">AssetId</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.Item*" id="Stride_Core_Assets_Analysis_AssetDependencies_Item_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.Item" id="Stride_Core_Assets_Analysis_AssetDependencies_Item">
+  Item
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L63" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>得到项目参考。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AssetItem Item { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.AssetItem.html">AssetItem</a></dt>
+<dd><p>项引。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.LinksIn*" id="Stride_Core_Assets_Analysis_AssetDependencies_LinksIn_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.LinksIn" id="Stride_Core_Assets_Analysis_AssetDependencies_LinksIn">
+  LinksIn
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L68" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>让链接进入元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IEnumerable&lt;AssetLink&gt; LinksIn { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Stride.Core.Assets.Analysis.AssetLink.html">AssetLink</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.LinksOut*" id="Stride_Core_Assets_Analysis_AssetDependencies_LinksOut_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.LinksOut" id="Stride_Core_Assets_Analysis_AssetDependencies_LinksOut">
+  LinksOut
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L79" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使链接退出元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IEnumerable&lt;AssetLink&gt; LinksOut { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Stride.Core.Assets.Analysis.AssetLink.html">AssetLink</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.MissingDependencyCount*" id="Stride_Core_Assets_Analysis_AssetDependencies_MissingDependencyCount_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.MissingDependencyCount" id="Stride_Core_Assets_Analysis_AssetDependencies_MissingDependencyCount">
+  MissingDependencyCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L131" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取资产缺失的依赖关系数量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int MissingDependencyCount { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.AddBrokenLinkOut*" id="Stride_Core_Assets_Analysis_AssetDependencies_AddBrokenLinkOut_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.AddBrokenLinkOut(Stride.Core.Assets.Analysis.IContentLink)" id="Stride_Core_Assets_Analysis_AssetDependencies_AddBrokenLinkOut_Stride_Core_Assets_Analysis_IContentLink_">
+  AddBrokenLinkOut(IContentLink)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L251" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加断开的链接。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void AddBrokenLinkOut(IContentLink contentLink)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>contentLink</code> <a class="xref" href="Stride.Core.Assets.Analysis.IContentLink.html">IContentLink</a></dt>
+<dd><p>断开的链接</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>已存在此元素的断开链接</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.AddBrokenLinkOut*" id="Stride_Core_Assets_Analysis_AssetDependencies_AddBrokenLinkOut_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.AddBrokenLinkOut(Stride.Core.Serialization.Contents.IReference,Stride.Core.Assets.Analysis.ContentLinkType)" id="Stride_Core_Assets_Analysis_AssetDependencies_AddBrokenLinkOut_Stride_Core_Serialization_Contents_IReference_Stride_Core_Assets_Analysis_ContentLinkType_">
+  AddBrokenLinkOut(IReference, ContentLinkType)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L241" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加断开的链接。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void AddBrokenLinkOut(IReference reference, ContentLinkType contentLinkType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>reference</code> <a class="xref" href="Stride.Core.Serialization.Contents.IReference.html">IReference</a></dt>
+<dd><p>提及缺失的元素</p>
+</dd>
+<dt><code>contentLinkType</code> <a class="xref" href="Stride.Core.Assets.Analysis.ContentLinkType.html">ContentLinkType</a></dt>
+<dd><p>链接类型</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>已存在此元素的断开链接</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.AddLinkIn*" id="Stride_Core_Assets_Analysis_AssetDependencies_AddLinkIn_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.AddLinkIn(Stride.Core.Assets.Analysis.AssetLink)" id="Stride_Core_Assets_Analysis_AssetDependencies_AddLinkIn_Stride_Core_Assets_Analysis_AssetLink_">
+  AddLinkIn(AssetLink)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L155" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加来自所提供元素的链接。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void AddLinkIn(AssetLink contentLink)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>contentLink</code> <a class="xref" href="Stride.Core.Assets.Analysis.AssetLink.html">AssetLink</a></dt>
+<dd><p>链接在</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>此元素的链接已经存在</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.AddLinkIn*" id="Stride_Core_Assets_Analysis_AssetDependencies_AddLinkIn_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.AddLinkIn(Stride.Core.Assets.AssetItem,Stride.Core.Assets.Analysis.ContentLinkType)" id="Stride_Core_Assets_Analysis_AssetDependencies_AddLinkIn_Stride_Core_Assets_AssetItem_Stride_Core_Assets_Analysis_ContentLinkType_">
+  AddLinkIn(AssetItem, ContentLinkType)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L145" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>向元素中添加链接。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void AddLinkIn(AssetItem fromItem, ContentLinkType contentLinkType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>fromItem</code> <a class="xref" href="Stride.Core.Assets.AssetItem.html">AssetItem</a></dt>
+<dd><p>链接的元素来自</p>
+</dd>
+<dt><code>contentLinkType</code> <a class="xref" href="Stride.Core.Assets.Analysis.ContentLinkType.html">ContentLinkType</a></dt>
+<dd><p>链接类型</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>此元素的链接已经存在</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.AddLinkOut*" id="Stride_Core_Assets_Analysis_AssetDependencies_AddLinkOut_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.AddLinkOut(Stride.Core.Assets.Analysis.AssetLink)" id="Stride_Core_Assets_Analysis_AssetDependencies_AddLinkOut_Stride_Core_Assets_Analysis_AssetLink_">
+  AddLinkOut(AssetLink)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L203" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加链接到提供的元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void AddLinkOut(AssetLink contentLink)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>contentLink</code> <a class="xref" href="Stride.Core.Assets.Analysis.AssetLink.html">AssetLink</a></dt>
+<dd><p>连接出去</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>已经存在与此元素的链接</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.AddLinkOut*" id="Stride_Core_Assets_Analysis_AssetDependencies_AddLinkOut_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.AddLinkOut(Stride.Core.Assets.AssetItem,Stride.Core.Assets.Analysis.ContentLinkType)" id="Stride_Core_Assets_Analysis_AssetDependencies_AddLinkOut_Stride_Core_Assets_AssetItem_Stride_Core_Assets_Analysis_ContentLinkType_">
+  AddLinkOut(AssetItem, ContentLinkType)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L193" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加链接到提供的元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void AddLinkOut(AssetItem toItem, ContentLinkType contentLinkType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>toItem</code> <a class="xref" href="Stride.Core.Assets.AssetItem.html">AssetItem</a></dt>
+<dd><p>链接的元素是</p>
+</dd>
+<dt><code>contentLinkType</code> <a class="xref" href="Stride.Core.Assets.Analysis.ContentLinkType.html">ContentLinkType</a></dt>
+<dd><p>链接类型</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>已经存在与此元素的链接</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.GetBrokenLinkOut*" id="Stride_Core_Assets_Analysis_AssetDependencies_GetBrokenLinkOut_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.GetBrokenLinkOut(Stride.Core.Assets.AssetId)" id="Stride_Core_Assets_Analysis_AssetDependencies_GetBrokenLinkOut_Stride_Core_Assets_AssetId_">
+  GetBrokenLinkOut(AssetId)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L263" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取断开的链接到提供的元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IContentLink GetBrokenLinkOut(AssetId id)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>id</code> <a class="xref" href="Stride.Core.Assets.AssetId.html">AssetId</a></dt>
+<dd><p>元素的 ID 链接将</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.Analysis.IContentLink.html">IContentLink</a></dt>
+<dd><p>链接</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>与提供的元素没有关联</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>改为项目</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.GetLinkIn*" id="Stride_Core_Assets_Analysis_AssetDependencies_GetLinkIn_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.GetLinkIn(Stride.Core.Assets.AssetItem)" id="Stride_Core_Assets_Analysis_AssetDependencies_GetLinkIn_Stride_Core_Assets_AssetItem_">
+  GetLinkIn(AssetItem)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L167" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从提供的元素获取链接。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AssetLink GetLinkIn(AssetItem fromItem)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>fromItem</code> <a class="xref" href="Stride.Core.Assets.AssetItem.html">AssetItem</a></dt>
+<dd><p>链接的元素来自</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.Analysis.AssetLink.html">AssetLink</a></dt>
+<dd><p>链接</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>与提供的元素没有关联</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>从项目</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.GetLinkOut*" id="Stride_Core_Assets_Analysis_AssetDependencies_GetLinkOut_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.GetLinkOut(Stride.Core.Assets.AssetItem)" id="Stride_Core_Assets_Analysis_AssetDependencies_GetLinkOut_Stride_Core_Assets_AssetItem_">
+  GetLinkOut(AssetItem)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L215" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取链接到提供的元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AssetLink GetLinkOut(AssetItem toItem)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>toItem</code> <a class="xref" href="Stride.Core.Assets.AssetItem.html">AssetItem</a></dt>
+<dd><p>链接的元素是</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.Analysis.AssetLink.html">AssetLink</a></dt>
+<dd><p>链接</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>与提供的元素没有关联</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>改为项目</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.RemoveBrokenLinkOut*" id="Stride_Core_Assets_Analysis_AssetDependencies_RemoveBrokenLinkOut_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.RemoveBrokenLinkOut(Stride.Core.Assets.AssetId)" id="Stride_Core_Assets_Analysis_AssetDependencies_RemoveBrokenLinkOut_Stride_Core_Assets_AssetId_">
+  RemoveBrokenLinkOut(AssetId)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L274" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除已提供元素的断开链接。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IContentLink RemoveBrokenLinkOut(AssetId id)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>id</code> <a class="xref" href="Stride.Core.Assets.AssetId.html">AssetId</a></dt>
+<dd><p>缺失元素的ID</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.Analysis.IContentLink.html">IContentLink</a></dt>
+<dd><p>删除的链接</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>改为项目</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.RemoveLinkIn*" id="Stride_Core_Assets_Analysis_AssetDependencies_RemoveLinkIn_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.RemoveLinkIn(Stride.Core.Assets.AssetItem)" id="Stride_Core_Assets_Analysis_AssetDependencies_RemoveLinkIn_Stride_Core_Assets_AssetItem_">
+  RemoveLinkIn(AssetItem)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L180" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除来自所提供元素的链接。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AssetLink RemoveLinkIn(AssetItem fromItem)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>fromItem</code> <a class="xref" href="Stride.Core.Assets.AssetItem.html">AssetItem</a></dt>
+<dd><p>链接的元素来自</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.Analysis.AssetLink.html">AssetLink</a></dt>
+<dd><p>删除的链接</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>从项目</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.RemoveLinkOut*" id="Stride_Core_Assets_Analysis_AssetDependencies_RemoveLinkOut_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.RemoveLinkOut(Stride.Core.Assets.AssetItem)" id="Stride_Core_Assets_Analysis_AssetDependencies_RemoveLinkOut_Stride_Core_Assets_AssetItem_">
+  RemoveLinkOut(AssetItem)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L228" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除链接到提供的元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AssetLink RemoveLinkOut(AssetItem toItem)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>toItem</code> <a class="xref" href="Stride.Core.Assets.AssetItem.html">AssetItem</a></dt>
+<dd><p>链接的元素是</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.Analysis.AssetLink.html">AssetLink</a></dt>
+<dd><p>删除的链接</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>改为项目</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Analysis.AssetDependencies.Reset*" id="Stride_Core_Assets_Analysis_AssetDependencies_Reset_"></a>
+<h3 data-uid="Stride.Core.Assets.Analysis.AssetDependencies.Reset(System.Boolean)" id="Stride_Core_Assets_Analysis_AssetDependencies_Reset_System_Boolean_">
+  Reset(bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L106" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>重置此实例并清除所有依赖( 包括缺失)</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Reset(bool keepParents)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>keepParents</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Analysis/AssetDependencies.cs/#L21">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

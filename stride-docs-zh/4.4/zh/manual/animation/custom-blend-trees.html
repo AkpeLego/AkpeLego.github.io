@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>自定义混合树 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="自定义混合树 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="自定义混合树">自定义混合树</h1>
+
+<p><span class="badge text-bg-primary">高级</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p><a href="xref:Stride.Engine.AnimationComponent">AnimationComponent</a> 有 <a href="xref:Stride.Engine.AnimationComponent#Stride_Engine_AnimationComponent_BlendTreeBuilder">AnimationComponent.BlendTreeBuilder</a> 属性。如果你想完全掌控播放哪些动画、它们如何混合以及各自权重是多少，可以编写一个实现 <code>IBlendTreeBuilder</code> 的脚本，并把它赋给动画组件下的 BlendTreeBuilder。</p>
+<p>动画组件更新时，会调用你脚本上的 <code>void BuildBlendTree(FastList&lt;AnimationOperation&gt; animationList)</code>，而不是自己去更新动画。这让你可以自由选择动画剪辑、速度和混合的任意组合，但也更困难，因为所有繁重的工作现在都落在脚本这一侧。</p>
+<p>随 Stride 一起提供的 <em>第一人称射击</em>、<em>第三人称平台跳跃</em> 和 <em>俯视角 RPG</em> 模板就是使用自定义混合树的示例。</p>
+<h2 id="代码示例">代码示例</h2>
+<pre><code class="lang-cs">public class AnimationBlendTree : SyncScript, IBlendTreeBuilder
+{
+    /// &lt;summary&gt;
+    /// 动画组件是必需的
+    /// &lt;/summary&gt;
+    [Display(&quot;Animation Component&quot;)]
+    public AnimationComponent AnimationComponent { get; set; }
+
+    [Display(&quot;Walk&quot;)]
+    public AnimationClip AnimationWalk { get; set; }
+
+    [Display(&quot;Run&quot;)]
+    public AnimationClip AnimationRun { get; set; }
+
+    [Display(&quot;Lerp Factor&quot;)]
+    public float LerpFactor = 0.5f;
+
+    private AnimationClipEvaluator animEvaluatorWalk;
+    private AnimationClipEvaluator animEvaluatorRun;
+    private double currentTime = 0;
+
+    public override void Start()
+    {
+        base.Start();
+
+        // 重要步骤
+        // 通过设置自定义混合树构建器，我们可以覆盖动画系统的默认行为。
+        // 取而代之的是，每帧都会调用 BuildBlendTree(FastList&lt;AnimationOperation&gt; blendStack)。
+        // 我们需要在 Update() 中更新动画状态，然后把新的动画状态
+        //（stack = 混合树）传给动画系统。
+        AnimationComponent.BlendTreeBuilder = this;
+
+        // 由于我们覆盖了动画系统，需要为每个要使用的剪辑创建一个 AnimationClipEvaluator。
+        animEvaluatorWalk = AnimationComponent.Blender.CreateEvaluator(AnimationWalk);
+        animEvaluatorRun = AnimationComponent.Blender.CreateEvaluator(AnimationRun);
+    }
+
+    public override void Cancel()
+    {
+        // 脚本被取消时，别忘了释放在 Start() 中创建的所有动画资源——AnimationClipEvaluators
+        AnimationComponent.Blender.ReleaseEvaluator(animEvaluatorWalk);
+        AnimationComponent.Blender.ReleaseEvaluator(animEvaluatorRun);
+    }
+        
+    public override void Update()
+    {
+        // 使用 DrawTime 而不是 UpdateTime，因为动画只在被绘制时才更新。
+        var time = Game.DrawTime;
+
+        // 这个更新函数考虑了时长不同的动画，
+        // 让当前时间相对于混合后的最大时长保持。
+        long blendedMaxDuration = (long)MathUtil.Lerp(AnimationWalk.Duration.Ticks, AnimationRun.Duration.Ticks, LerpFactor);
+
+        var currentTicks = TimeSpan.FromTicks((long)(currentTime * blendedMaxDuration));
+
+        currentTicks = blendedMaxDuration == 0
+            ? TimeSpan.Zero
+            : TimeSpan.FromTicks((currentTicks.Ticks + (long)(time.Elapsed.Ticks)) % blendedMaxDuration);
+
+        currentTime = ((double)currentTicks.Ticks / (double)blendedMaxDuration);
+    }
+
+    /// 当 AnimationComponent 需要求值时，动画系统每帧都会调用 BuildBlendTree。
+    /// 它通过设置自定义混合树来覆盖 AnimationComponent 的默认行为。
+    public void BuildBlendTree(FastList&lt;AnimationOperation&gt; blendStack)
+    {
+        var timeWalk = TimeSpan.FromTicks((long) (currentTime * AnimationWalk.Duration.Ticks));
+        var timeRun  = TimeSpan.FromTicks((long) (currentTime * AnimationRun.Duration.Ticks));
+
+        // 构建动画混合树（栈）
+        blendStack.Add(AnimationOperation.NewPush(animEvaluatorWalk, timeWalk));    // 把动画状态 PUSH 进栈，将在指定 Time 求值。
+        blendStack.Add(AnimationOperation.NewPush(animEvaluatorRun, timeRun));      // 把另一个动画状态 PUSH 进栈，将在指定 Time 求值。
+        blendStack.Add(AnimationOperation.NewBlend(CoreAnimationOperation.Blend, LerpFactor));   // 把最后两个状态 POP 出来，按系数混合，再把结果 PUSH 回去。
+
+        // 注意
+        // 由于混合操作是按栈组织的，你必须按这种方式打包操作。
+        // 一般来说，深度优先遍历二叉树、并在*离开*已处理的节点时添加操作就足够了。
+        // 对于非二叉树，你还必须正确地给混合系数加权
+
+        // 完成
+        // 现在栈顶包含的就是用于该动画模型的最终状态
+    }
+}
+</code></pre>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="index.html">动画索引</a></li>
+<li><a href="import-animations.html">导入动画</a></li>
+<li><a href="animation-properties.html">动画属性</a></li>
+<li><a href="set-up-animations.html">设置动画</a></li>
+<li><a href="preview-animations.html">预览动画</a></li>
+<li><a href="animation-scripts.html">动画脚本</a></li>
+<li><a href="additive-animation.html">叠加动画</a></li>
+<li><a href="procedural-animation.html">程序化动画</a></li>
+<li><a href="model-node-links.html">模型节点链接</a></li>
+<li><a href="custom-attributes.html">自定义特性</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

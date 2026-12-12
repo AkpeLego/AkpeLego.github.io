@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>重大版本发布流程 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="重大版本发布流程 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="重大版本发布流程">重大版本发布流程</h1>
+
+<p>假设从 <code>4.1</code> 版本过渡到 <code>4.2</code> 版本，并且 Stride 源代码已更新到相应的 .NET 版本，请按照以下步骤操作。请注意，如有需要，某些步骤可以在稍后阶段执行。</p>
+<p>开始之前，从 <code>master</code> 创建 <code>master-4.1</code> 分支：这样当 <code>master</code> 记录 <code>4.2</code> 的文档后，<code>4.1</code> 的文档仍可部署。</p>
+<ol>
+<li>更新 <code>manual\install-and-update\requirements.md</code>，使其反映新的 .NET 版本引用</li>
+<li>创建 <code>release-notes\4.2.md</code>，写入 <code>4.2</code> 版本的发布说明
+<ul>
+<li>在 TeamCity 构建完成后，使用 <a href="https://github.com/stride3d/stride/releases">GitHub Release</a> 生成<strong>变更内容</strong>列表</li>
+<li>之前版本的发布说明保持在原处，<code>4.1.md</code> 无需任何更改</li>
+<li>补丁版本（<code>4.2.1</code> 等）在 <code>4.2.md</code> 顶部的变更日志中添加一行，其显著改动归入现有的亮点或分类中；如果这些改动在 <code>4.2.0</code> 中会单独成为一个亮点，则为其新建一个亮点</li>
+<li>所有版本的发布说明都不按版本区分：它们只从 <code>master</code> 构建和部署（见 <code>versions.json</code> 中的 <code>unversioned</code>），所以对旧版本发布说明的修复只在 <code>master</code> 上进行</li>
+<li>在 <code>4.2</code> 开发期间，<code>4.2.md</code> 以<strong>施工中</strong>提示开头。在 <code>4.2.0</code> 之前移除它，因为 <code>4.2.0</code> 的 GitHub Release 以这些说明作为开头</li>
+<li><code>index.md</code> 会将 <code>/en/release-notes/</code> 重定向到默认显示的发布说明：当 <code>4.2</code> 的说明准备好展示时，把它的 <code>redirect_url</code> 从 <code>4.1.html</code> 改为 <code>4.2.html</code></li>
+</ul>
+</li>
+<li>在 <code>release-notes\toc.yml</code> 顶部添加 <code>name: 4.2 release notes</code> 和 <code>href: 4.2.md</code></li>
+<li>在 <code>en\docfx.json</code> 中
+<ul>
+<li>将两处的 <code>TargetFramework</code> 更新为当前使用的框架版本。请务必要在本地测试这一步</li>
+</ul>
+</li>
+<li>编辑 <code>versions.json</code>
+<ul>
+<li>在 <code>docs</code> 下，在顶部添加新版本，即 <code>{ &quot;url&quot;: &quot;4.2&quot;, &quot;name&quot;: &quot;4.2 (beta)&quot; }</code></li>
+<li>暂时将 <code>latest</code> 保留在已发布的版本 <code>4.1</code> 上</li>
+<li><code>versions.json</code> 中版本号最高的项就是从该分支构建的项</li>
+</ul>
+</li>
+<li>对于 GitHub Actions 部署，更新 <code>.github\workflows\</code> 文件夹中的 <code>*.yml</code> 文件
+<ul>
+<li><code>dotnet-version:</code> 更新为相应的 .NET 版本</li>
+</ul>
+</li>
+<li>从 <code>master</code> 以 <code>staging</code> 槽位运行 <strong>Deploy Stride Docs to Azure Web App</strong>，并检查<a href="https://stride-doc-staging.azurewebsites.net/4.2/en/">staging 环境</a></li>
+<li>⚠️ 再次使用 <code>production</code> 槽位运行。<code>4.2</code> 文件夹会与其他版本并列部署，<code>4.2 (beta)</code> 会出现在版本选择器中，<code>latest</code> 仍提供 <code>4.1</code>，而 Stride Launcher 已经可以加载 <code>4.2</code> 的发布说明</li>
+</ol>
+<p><code>4.2</code> 发布后：</p>
+<ol>
+<li>编辑 <code>versions.json</code>：将 <code>latest</code> 设为 <code>4.2</code>，并把名称从 <code>4.2 (beta)</code> 改为 <code>4.2</code></li>
+<li>从 <code>master</code> 以 <code>production</code> 槽位、<strong>Sections</strong> <code>root</code> 运行 <strong>Deploy Stride Docs to Azure Web App</strong>。现在 <code>/latest/</code> 提供 <code>4.2</code>，无需重建任何内容</li>
+<li>再次使用 <strong>Sections</strong> <code>unversioned</code> 运行，以便未版本化页面的搜索能找到 <code>4.2</code> 的页面</li>
+<li>CDN 刷新可能需要长达 24 小时。最好的办法是联系核心贡献者，请求重置 CDN</li>
+</ol>
+<p>稍后（从 <code>master-4.1</code>）部署 <code>4.1</code> 只会替换 <code>4.1</code> 文件夹，不会更改 <code>versions.json</code>、<code>web.config</code> 或 <code>/latest/</code>。</p>
+<h2 id="其他需要更新的位置">其他需要更新的位置</h2>
+<ol>
+<li>修改 <code>contributors\engine\building-source-windows.md</code>
+<ul>
+<li>更新 SDK 版本引用</li>
+<li>更新 Visual Studio 版本</li>
+</ul>
+</li>
+<li>修改 <code>contributors\engine\building-source-windows-other-ide.md</code>
+<ul>
+<li>更新 Build Tools 路径</li>
+</ul>
+</li>
+<li>修改 <code>contributors\engine\building-source-windows-visual-studio.md</code>
+<ul>
+<li>更新 Visual Studio 版本</li>
+</ul>
+</li>
+<li>修改 <code>manual\troubleshooting\stride-doesnt-run.md</code>
+<ul>
+<li>更新 SDK 和 .NET 版本引用</li>
+<li>更新 Visual Studio 版本</li>
+</ul>
+</li>
+<li>修改 <code>manual\files-and-folders\distribute-a-game.md</code>
+<ul>
+<li>更新 SDK 版本引用</li>
+</ul>
+</li>
+<li>修改 <code>manual\get-started\update-stride.md</code>
+<ul>
+<li>更新 Visual Studio 版本</li>
+</ul>
+</li>
+<li>修改 <code>includes\docs-prerequisites.md</code>
+<ul>
+<li>更新 SDK 和 .NET 版本引用</li>
+<li>更新 Visual Studio 版本</li>
+</ul>
+</li>
+</ol>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

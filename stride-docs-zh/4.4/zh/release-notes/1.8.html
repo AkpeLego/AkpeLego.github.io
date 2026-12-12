@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Xenko 1.8 发行说明 | Stride 发行说明 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Xenko 1.8 发行说明 | Stride 发行说明 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="xenko-18-发行说明">Xenko 1.8 发行说明</h1>
+
+<h2 id="亮点">亮点</h2>
+<p>Xenko 1.8 引入了几项重大新特性，并对现有特性进行了许多相关增强。</p>
+<p>我们很高兴为你带来新的 <strong>UI 编辑器</strong>、通过全新<strong>多线程引擎</strong>与 Vulkan 支持带来的性能增强，以及新的<strong>预制体模型</strong>。</p>
+<p>此外，为了满足前沿渲染需求，我们现在支持 <strong>SSAO</strong> 和<strong>卡通（Toon）着色</strong>！</p>
+<h3 id="ui-编辑器">UI 编辑器</h3>
+<p>本次发布引入了新的 UI 资产以及全新的 UI 编辑器，因此你可以直接在 Game Studio 中创建出色的 UI！</p>
+<p><a href="https://www.youtube.com/watch?v=YlCViinxviI" title="UI 编辑器"><img src="https://img.youtube.com/vi/YlCViinxviI/0.jpg" alt="UI 编辑器"></a></p>
+<p>UI 编辑器提供完整的所见即所得体验。你可以编写 UI 的整个可视化树、编辑每个 UI 元素的属性（例如布局、背景色等），并预览其渲染效果。</p>
+<p>提供两种新资产：</p>
+<ul>
+<li><strong>UI 页面资产</strong>：表示典型的 UI 元素树，可以分配给场景或预制体编辑器中实体的 UI 组件。</li>
+<li><strong>UI 库资产</strong>：表示一组 UI 树（类似预制体），可被其他 UI 页面复用。</li>
+<li>两者都有运行时等价物。UIComponent 现在需要一个 UI 页面。UI 库适合在运行时创建或编辑 UI。</li>
+</ul>
+<p>由于它建立在与原型和预制体相同的系统之上，你可以轻松创建共享的 UI 部件、覆盖某些属性，并让更改自动传播。</p>
+<h3 id="性能">性能</h3>
+<h4 id="多线程">多线程</h4>
+<p>许多计算密集型系统已实现多线程。性能将大幅提升，并能根据游戏规模更好地扩展！到目前为止，在 CPU 密集型场景中，我们观察到帧率最高提升 6 倍（在典型的 4 核 CPU 上）。</p>
+<p><a href="https://www.youtube.com/watch?v=sJ2p982cZFc" title="多线程演示"><img src="https://img.youtube.com/vi/sJ2p982cZFc/0.jpg" alt="多线程演示"></a></p>
+<p>并行化代码包括许多 <code>EntityProcessors</code>，以及我们最近重写的<strong>渲染管线</strong>的几乎每个部分。在 <strong>Vulkan</strong> 和 <strong>Direct3D12</strong> 上，这还包括绘制命令列表的记录，使它们相对于其他 API 更具优势。</p>
+<p><img src="media/1.8/multithreading.jpg" alt="多线程"></p>
+<p>开发者可以在 <code>SiliconStudio.Core.Threading</code> 命名空间中找到并发编程的类和工具，例如 <code>Dispatcher.For()</code>，它们类似于任务并行库，但更轻量，专为游戏更新循环中每帧执行的工作而设计。</p>
+<p>随着时间推移，我们将研究将引擎更多部分多线程化，包括独立子系统，例如 <code>RenderSystem</code> 和 <code>Scripts</code> 的不同阶段。</p>
+<h4 id="预制体模型">预制体模型</h4>
+<p>预制体模型是一种新的模型资产类型，可从预制体生成一个经过优化的、烘焙并合并的单一模型。</p>
+<p>它按材质和顶点布局把网格合并在一起。你可以轻松把数千次绘制调用减少到一两次。</p>
+<p>要使用它，只需在 Game Studio 中创建一个新的预制体模型资产，并为其指定一个预制体。
+请确保基础预制体只包含静态实体，因为只有 <code>ModelComponent</code> 类型会被合并。</p>
+<h3 id="渲染">渲染</h3>
+<h4 id="ssao">SSAO</h4>
+<p>环境光遮蔽已添加到后期处理特效列表中。当前实现采用<a href="https://graphics.cs.williams.edu/papers/SAOHPG12/">可扩展环境遮蔽</a>。它提供多种选项，包括采样次数、强度、采样半径和后台缓冲区大小。</p>
+<p><img src="media/1.8/SAO.jpg" alt="SAO 对比截图"></p>
+<p>目前它是后期特效管线的一部分，之后将移至光照管线以实现更真实的渲染。</p>
+<h4 id="卡通着色">卡通着色</h4>
+<p>卡通着色（或 Toon 着色）现在作为一种渲染模型提供，同时支持漫反射和高光渲染选项。默认实现将光照乘积限制为二值或 3 级离散级别。你还可以引用渐变纹理，以获得更好的美术控制。</p>
+<p><a href="https://www.youtube.com/watch?v=RJDrG1QR3Uo" title="卡通着色"><img src="https://img.youtube.com/vi/RJDrG1QR3Uo/0.jpg" alt="卡通着色"></a></p>
+<h2 id="如何升级">如何升级</h2>
+<h3 id="ui">UI</h3>
+<p>UIComponent 的 <code>RootElement</code> 属性已被 <code>Page</code> 属性取代。它现在需要 <code>UIPage</code> 类型的实例。设置 <code>RootElement</code> 属性的脚本需要更新：</p>
+<pre><code>// 旧代码（无法编译）
+var grid = new Grid();
+var component = Entity.Get&lt;UIComponent&gt;();
+component.RootElement = grid;
+
+// 新代码
+var grid = new Grid();
+var component = Entity.Get&lt;UIComponent&gt;();
+component.Page = new UIPage
+{
+    RootElement = grid
+};
+</code></pre>
+<p>由于 UI 系统的 API 和行为略有变化，你可能需要调整代码的其他部分。例如：</p>
+<pre><code>var text = new TextBlock();
+var canvas = new Canvas();
+canvas.Children.Add(text);
+
+var position = new Vector3(0.0f, 1.0f, 0.0f);
+// 以前设置这个附加属性也会自动把 Canvas.UseAbsolutePositionPropertyKey 设为 false
+text.DependencyProperties.Set(Canvas.RelativePositionPropertyKey, position);
+// 现在需要显式设置
+text.DependencyProperties.Set(Canvas.UseAbsolutePositionPropertyKey, false);
+// 注意，推荐使用扩展方法，它可以用更简洁的方式完成上述所有操作：
+text.SetCanvasRelativePosition(position);
+</code></pre>
+<h2 id="更新日志">更新日志</h2>
+<h3 id="版本-180-beta">版本 1.8.0-Beta</h3>
+<p>发布日期：2016/08/31</p>
+<h4 id="增强">增强</h4>
+<h5 id="通用">通用</h5>
+<ul>
+<li>添加了 <code>DebugConsoleSystem</code>，可在游戏中打印基本调试信息。</li>
+<li>为 <code>Entity</code> 添加了实用方法 <code>FindChild</code> 和 <code>FindRoot</code>。</li>
+<li>现在可以在脚本中创建动画混合树。<code>AnimationBlend</code> 预置脚本展示了如何轻松实现</li>
+<li>将 Roslyn 更新到 1.3.2</li>
+</ul>
+<h5 id="资产">资产</h5>
+<ul>
+<li>Yaml 场景文件现在以更紧凑的方式编码实体和组件引用</li>
+<li>Yaml 序列化顺序现在遵循类声明顺序</li>
+</ul>
+<h5 id="音频">音频</h5>
+<ul>
+<li>Game Studio 端：为压缩比添加了硬限制，现在也使用滑块。</li>
+<li>在 <code>SoundInstance</code> 中添加 <code>SetRange</code>，可设置播放范围，也支持跳转。</li>
+<li>在 <code>SoundInstance</code> 中添加 <code>Position</code> 属性，可获知正在播放实例的时间位置。</li>
+<li>为 <code>AudioEmitterSoundController</code> 添加 <code>PlayAndForget</code>，可快速播放同一声音的多个实例。</li>
+<li>在 AudioSystem 中添加 RequestedAudioDevice，允许游戏代码选择音频设备（目前仅 Windows）。</li>
+<li><code>AudioEmitterComponent</code> 现在包含可从发射器使用的声音字典，这些声音可以直接在 Game Studio 中设置！</li>
+<li>Game Studio 声音预览现在使用内部引擎，这意味着你可以直接预览压缩率！</li>
+</ul>
+<h5 id="图形">图形</h5>
+<ul>
+<li>CommandList 现在可以编译和执行</li>
+<li>常量缓冲区现在上传到单个 GPU 缓冲区，并在支持该模式的平台/API 上通过偏移量设置</li>
+<li>D3D12：减少了 API 调用次数</li>
+</ul>
+<h5 id="game-studio">Game Studio</h5>
+<ul>
+<li>关于页面可通过菜单--&gt;帮助--&gt;关于访问。</li>
+</ul>
+<h5 id="输入">输入</h5>
+<ul>
+<li>通过 <code>Input.SetGamePadVibration</code> 添加了初步的控制器振动支持</li>
+</ul>
+<h5 id="粒子">粒子</h5>
+<ul>
+<li>粒子渲染现在使用改进的多线程管线，显著加快顶点缓冲区构建。</li>
+</ul>
+<h5 id="示例">示例</h5>
+<ul>
+<li>移除了几个示例。粒子和物理示例被大幅缩减并合并为两个，使用户可以通过一个示例检查更多功能。</li>
+</ul>
+<h4 id="已修复的问题">已修复的问题</h4>
+<h5 id="物理">物理</h5>
+<ul>
+<li>程序化模型现在可用作生成凸包形状的源。</li>
+<li>我们现在使用 Bullet Physics 的 github 版本，并与该项目积极合作。</li>
+<li>修复了 ColliderShape 缓存矩阵计算。</li>
+</ul>
+<h5 id="game-studio-1">Game Studio</h5>
+<ul>
+<li>凭据对话框现在会在关闭时保存凭据设置。</li>
+<li>如果你勾选了“不再询问”，凭据对话框将不会出现。</li>
+<li>修复远程启动 Linux 游戏时挂起的问题。</li>
+</ul>
+<h4 id="破坏性变更">破坏性变更</h4>
+<h5 id="ui-1">UI</h5>
+<ul>
+<li>UIComponent 现在需要 UI Page，而不是之前的 Root Element 属性。</li>
+<li>大多数依赖属性已更改为普通 C# 属性，附加属性除外（例如 Grid 的 Column 和 Row 附加属性）。</li>
+<li>在桌面平台上，即使没有按下鼠标按钮，也会触发 TouchMove 事件。</li>
+<li>UI 的默认样式已移除。</li>
+</ul>
+<h5 id="音频-1">音频</h5>
+<ul>
+<li>从 <code>SoundInstance</code> 中移除带布尔参数的 Play，相同的行为现在通过 PlayExtended 或 Play 实现。</li>
+<li>将 <code>IsLooped</code> 重命名为 <code>IsLooping</code>。</li>
+<li>已弃用：<code>GetSoundController</code>、<code>AttachSound</code>、<code>AttachSounds</code>、<code>DetachSound</code>、<code>DetachSounds</code>。现在请从 <code>AudioEmitterComponent</code> 添加声音</li>
+</ul>
+<h5 id="物理-1">物理</h5>
+<ul>
+<li><code>Collision.Contacts</code> 现在是 <code>HashSet</code>，因此无法再按索引访问，请使用 <code>foreach</code> 或迭代它们。</li>
+</ul>
+<h5 id="vr">VR</h5>
+<ul>
+<li>为 Oculus Rift 添加音频、状态和重新居中支持。</li>
+</ul>
+<h5 id="linux">Linux</h5>
+<ul>
+<li>修复 Mono 与新特效编译器（在 1.7.5-Beta 中引入）的问题。不再需要在“包属性”中启用“远程编译器”。</li>
+</ul>
+<h3 id="版本-181-beta">版本 1.8.1-Beta</h3>
+<p>发布日期：2016/09/09</p>
+<h4 id="增强-1">增强</h4>
+<h5 id="game-studio-2">Game Studio</h5>
+<ul>
+<li>当前在 UI 编辑器中的选择可以从上下文菜单更改。这对于选择被其他元素覆盖的元素特别有用。</li>
+<li>在 UI 编辑器中移动或调整元素大小时添加吸附。</li>
+</ul>
+<h4 id="已修复的问题-1">已修复的问题</h4>
+<ul>
+<li>修复使用其他预制体模型的预制体模型编译问题</li>
+<li>修复并改进材质中着色器类节点的泛型和组合节点编辑</li>
+</ul>
+<h5 id="game-studio-3">Game Studio</h5>
+<ul>
+<li>修复在属性面板中验证范围值时可能出现的 NullReferenceException。</li>
+<li>UI 页面或 UI 库不支持创建派生资产（原型），但此前仍允许创建。</li>
+<li>修复消息框在用户选择关闭而不是点击按钮时返回错误值的问题。这可能导致在关闭 Game Studio 时被询问保存工程时数据丢失。</li>
+<li>移除脚本模板中错误的 GPL 头，例如 BasicCameraController（<a href="https://github.com/SiliconStudio/xenko/issues/457">#457</a>）。</li>
+<li>当远程位置不存在时，在凭据对话框中显示错误消息，而不是报告凭据无效。</li>
+</ul>
+<h5 id="linux-1">Linux</h5>
+<ul>
+<li>修复在远程主机上为 Vulkan 后端编译着色器时失败的问题。</li>
+</ul>
+<h5 id="粒子-1">粒子</h5>
+<ul>
+<li>重构了粒子材质，显著提升内存性能。</li>
+</ul>
+<h5 id="示例-1">示例</h5>
+<ul>
+<li>修复示例依赖错误版本的 Xenko。</li>
+</ul>
+<h3 id="版本-182-beta">版本 1.8.2-Beta</h3>
+<p>发布日期：2016/09/21</p>
+<h4 id="增强-2">增强</h4>
+<h5 id="game-studio-4">Game Studio</h5>
+<ul>
+<li>改进 UI 编辑器中移动或调整元素大小时的吸附：移动的元素会像磁铁一样被父容器边界或同级元素“吸引”。这应有助于元素相互对齐。</li>
+<li>移动到父容器的左/右（分别是上/下）边缘时自动调整对齐属性。</li>
+<li>可以移除 UI 页面的单一根元素，并添加新的根元素。</li>
+<li>提高 Game Studio 的响应速度。</li>
+</ul>
+<h4 id="已修复的问题-2">已修复的问题</h4>
+<h5 id="game-studio-5">Game Studio</h5>
+<ul>
+<li>修复魔棒工具在 Sprite 区域内不起作用的问题。</li>
+<li>修复移除 UI 页面单一根元素时的问题。</li>
+<li>修复一些耗时很长的用户操作。</li>
+<li>修复在模型组件中设置材质时发生的崩溃。</li>
+</ul>
+<h5 id="物理-2">物理</h5>
+<ul>
+<li>修复一些内存泄漏。</li>
+</ul>
+<h5 id="示例-2">示例</h5>
+<ul>
+<li>修复一些依赖 C# 6 特性的脚本。</li>
+</ul>
+<h3 id="版本-183-beta">版本 1.8.3-Beta</h3>
+<p>发布日期：2016/10/07</p>
+<h4 id="增强-3">增强</h4>
+<h5 id="编辑器">编辑器</h5>
+<ul>
+<li>从一组实体创建预制体时，将使用第一个实体的名称命名</li>
+<li>找不到资产时现在会显示更相关的消息</li>
+</ul>
+<h5 id="物理-3">物理</h5>
+<ul>
+<li>添加新的 Jump 方法，支持任意跳跃向量。</li>
+<li>为 HitResult 添加 NormalizedDistance。</li>
+<li>添加接受组并相应过滤的 RaycastPenetrating（及形状扫描）版本。</li>
+<li>为凸包形状添加可选偏移。</li>
+<li>弃用 Move 方法，从现在起应使用的新方法是 SetVelocity，它在内部应用模拟固定时间步。</li>
+<li>将角色控制器的最大坡度默认值改为 45 度</li>
+</ul>
+<h4 id="已修复的问题-3">已修复的问题</h4>
+<h5 id="引擎">引擎</h5>
+<ul>
+<li>修复蒙皮网格包围盒的计算。</li>
+<li>修复负缩放网格的剔除模式。</li>
+<li>当 bright-pass 被禁用时，禁用泛光、光线条纹和镜头光晕。</li>
+<li>修复事件系统与调度相关的问题。</li>
+</ul>
+<h5 id="物理-4">物理</h5>
+<ul>
+<li>修复强制移动静态碰撞体时其调试形状渲染问题</li>
+<li>修复启用/禁用实体的调试形状渲染。</li>
+<li>修复跳跃相关的问题</li>
+<li>修复位于骨架中时动态物体的变换传播。</li>
+</ul>
+<h5 id="序列化">序列化</h5>
+<ul>
+<li>修复 SharpYaml 中阻止泛型类型正确序列化的问题。例如，现在可以在脚本中使用 List<string>。</string></li>
+</ul>
+<h2 id="已知问题">已知问题</h2>
+<ul>
+<li>在 Linux 上切换底层图形平台时，渲染将不会发生或失败。删除 Linux 主机上的 cache、local 和 roaming 文件夹并重新启动游戏应可解决此问题。</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

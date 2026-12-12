@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>资产编译 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="资产编译 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="资产编译">资产编译</h1>
+
+<p><span class="badge text-bg-primary">入门</span></p>
+<p>为了优化文件空间并加快加载时间，Stride 会把工程资产转换为包。许多游戏引擎都会这样做，但 <strong>Stride 在确定包含哪些资产方面有独特的方法</strong>。这个过程相当简单，但<strong>熟悉它很重要</strong>，以免产生困惑。</p>
+<h2 id="哪些资产会被编译">哪些资产会被编译</h2>
+<p>Stride 只编译游戏中使用的资产。这意味着，如果某个资产没有被另一个被判定为需要的资产引用，它就会被忽略。</p>
+<p><img src="media/asset-reference-visualization.webp" alt=""></p>
+<h2 id="蓝色绿色和灰色圆点">蓝色、绿色和灰色圆点</h2>
+<p>在 <strong>资产视图</strong>中，每个资产左上角都有一个圆点，表示它将如何被编译。</p>
+<p><img src="../../includes/media/asset-view-indicators.webp" alt=""></p>
+<p>每种颜色代表不同含义：</p>
+<ul>
+<li>🔵 <strong>蓝色</strong>（将被编译） - 该资产被标记为根资产，意味着无论是否被引用，它都会始终编译进游戏。</li>
+<li>🟢 <strong>绿色</strong>（将被编译） - 该资产被游戏中使用的另一个资产引用，因此会被编译。</li>
+<li>🟡 <strong>黄色</strong>（将被编译） - 该资产会包含在构建中，但其内容会被另一个资产替换。更多信息请访问<a href="replacement-assets.html">替换资产</a>。</li>
+<li>⚫ <strong>灰色</strong>（不会被编译） - 该资产没有被游戏中使用的任何其他资产引用，因此不会被编译。</li>
+</ul>
+<h2 id="根资产">根资产</h2>
+<p>🔵 <strong>根资产</strong>是无论是否被引用都会始终编译的资产。</p>
+<p>几点说明：</p>
+<ul>
+<li>根资产可以在其所属的<a href="../files-and-folders/project-packages/index.html">工程包</a>中定义，也可以在任何将其作为<a href="../files-and-folders/project-packages/dependencies.html">依赖项</a>使用的其他<a href="../files-and-folders/project-packages/index.html">工程包</a>中定义。</li>
+<li>只能把单个资产标记为根资产，不能标记文件夹。</li>
+</ul>
+<h3 id="如何把资产标记为根资产">如何把资产标记为根资产</h3>
+<p>你可以在<strong>资产视图</strong>中右键单击资产，然后选择 <strong>🔵 作为根资产包含在构建中</strong>。这会把该项添加到其所属工程包的根资产列表中。</p>
+<p><img src="media/asset-view-include-root.webp" alt=""></p>
+<p>要为其他工程包执行此操作，可以选择 <strong>🔵 作为根资产包含在构建中 &gt; [工程包名称]</strong>。</p>
+<p><img src="media/asset-view-include-root-specific.webp" alt=""></p>
+<h2 id="检查资产">检查资产</h2>
+<p>你可以使用 <a href="xref:Stride.Core.Serialization.Contents.IContentIndexMap"><code>Content.FileProvider.ContentIndexMap</code></a> 检查哪些资产可用。</p>
+<pre><code class="lang-csharp">if (Content.FileProvider.ContentIndexMap.Contains(&quot;Models/Enemy&quot;))
+{
+    // 如果资产存在，则执行代码
+}
+
+var allContent = Content.FileProvider.ContentIndexMap.GetMergedIdMap()
+    .Select(x =&gt; x.Key);
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>内容系统还包含着色器和着色器信息。如果你想使用 <a href="xref:Stride.Core.Serialization.Contents.IContentIndexMap.GetMergedIdMap"><code>GetMergedIdMap</code></a> 检查哪些资产已加载，可以考虑过滤掉以 <code>shaders/</code> 和 <code>__shaders_bytecode__/</code> 开头的路径。</p>
+<pre><code class="lang-csharp">var allAssets = Content.FileProvider.ContentIndexMap.GetMergedIdMap()
+    .Select(x =&gt; x.Key)
+    .Where(x =&gt; !x.StartsWith(&quot;shaders/&quot;) &amp;&amp; !x.StartsWith(&quot;__shaders_bytecode__/&quot;));
+</code></pre>
+</div>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="use-an-asset-in-code.html">在代码中使用资产</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>教程：粒子材质 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="教程：粒子材质 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="教程粒子材质">教程：粒子材质</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>本教程演示如何为粒子系统创建自定义着色器和材质，以提供核心引擎中不具备的功能。本教程侧重于着色器和渲染。关于模拟，请参阅<a href="custom-particles.html">自定义粒子教程</a>。</p>
+<p>如果你不熟悉编辑粒子，请参阅<a href="../create-particles.html">创建粒子</a>。</p>
+<p>首先创建一个新的 <strong>Sample: Particles</strong> 工程。</p>
+<p><img src="media/select-particles-sample-project.png" alt="粒子示例工程"></p>
+<p>这个工程包含四个场景，每个场景演示一种不同的粒子使用方式：<strong>AnimatedParticles</strong>、<strong>ChildParticles</strong>、<strong>CustomMaterials</strong> 和 <strong>CustomParticles</strong>。</p>
+<p>打开 <strong>CustomMaterials</strong> 场景。</p>
+<p>场景中有三个粒子实体：<strong>Rad Particle System</strong>、<strong>Radial Particle System</strong> 和 <strong>Two Textures Particle System</strong>。</p>
+<p><img src="media/particles-samples-material-1.png" alt="media/particles-samples-material-1.png"></p>
+<p>选择其中一个粒子实体，导航到它的源粒子系统，展开其中的发射器及其材质。</p>
+<h2 id="红色粒子系统">红色粒子系统</h2>
+<p><strong>红色粒子系统</strong>的自定义非常简单。由于<a href="../../graphics/materials/material-maps.html">材质贴图</a>已经提供了把着色器用作叶节点输入的选项，我们可以创建一个自定义着色器，并把它指定给那个节点。</p>
+<p>首先，创建一个着色器（<code>ComputeColorRed.sdsl</code>），其中定义一个派生自 <code>ComputeColor</code> 的类：</p>
+<pre><code class="lang-cs">class ComputeColorRed : ComputeColor
+{
+  override float4 Compute()
+  {
+      return float4(1, 0, 0, 1);
+  }
+};
+</code></pre>
+<p>这个着色器所做的只是每次调用 <code>Compute</code> 时返回红色作为像素着色。稍后我们会尝试更困难的内容，但现在先保持简单。</p>
+<p>保存文件，并在 Game Studio 中重新加载脚本。你应该能在<strong>资产视图</strong>中看到新的着色器。</p>
+<p><img src="media/particles-samples-material-2.png" alt="media/particles-samples-material-2.png"></p>
+<p>如果着色器没有出现，请重新加载工程。</p>
+<p>着色器加载后，你可以在粒子的<strong>动态自发光材质</strong>下，在<strong>属性面板</strong>中访问它。选择一种着色器类型，然后从下拉菜单中选择你刚添加到场景中的着色器。</p>
+<p><img src="media/particles-samples-material-3.png" alt="media/particles-samples-material-3.png"></p>
+<p>现在粒子是红色的。在 Game Studio 运行时，编辑并保存 <code>ComputeColorRed.sdsl</code> 让它们变成黄色：</p>
+<pre><code class="lang-cs">class ComputeColorRed : ComputeColor
+{
+  override float4 Compute()
+  {
+      return float4(1, 1, 0, 1);
+  }
+};
+</code></pre>
+<p>由于 Stride 支持动态着色器编译，粒子会立即变成黄色。</p>
+<h3 id="径向粒子系统">径向粒子系统</h3>
+<p>下一个着色器将通过纹理坐标向编辑器暴露任意值。</p>
+<p>查看 <code>ComputeColorRadial.sdsl</code>。</p>
+<pre><code class="lang-cs">class ComputeColorRadial&lt;float4 ColorCenter, float4 ColorEdge&gt; : ComputeColor, Texturing
+{
+  override float4 Compute()
+  {
+      float radialDistance = length(streams.TexCoord - float2(0.5, 0.5)) * 2;
+
+      float4 unclamped = lerp(ColorCenter, ColorEdge, radialDistance);
+
+      // 我们希望允许强度大幅增长，但把 alpha 限制在 1
+      float4 clamped = clamp(unclamped, float4(0, 0, 0, 0), float4(1000, 1000, 1000, 1));
+
+      // 请记住，我们使用预乘 alpha 管线，因此所有颜色值都应该预乘
+      clamped.rgb *= clamped.a;
+
+      return clamped;
+  }
+};
+</code></pre>
+<p>这与 <code>ComputeColorRed</code> 类似，可以用相同的方式编译和加载。</p>
+<p>有几个关键区别。这个着色器现在还继承了 <code>Texturing</code> 着色器基类。这使它可以从流中使用纹理坐标。在 Game Studio 的材质一侧，即使我们不使用纹理动画，也可以强制传入纹理坐标。</p>
+<p>着色器中的输入值 <code>float4 ColorCenter</code> 和 <code>float4 ColorEdge</code> 是置换（permutation）。加载着色器时，属性面板会在<strong>泛型</strong>字典下显示它们。</p>
+<p><img src="media/particles-samples-material-4.png" alt="media/particles-samples-material-4.png"></p>
+<p>我们在这里设置的值会被 <code>ComputeColorRadial</code> 着色器用于粒子。着色器的其余部分只是根据被着色像素与公告板中心的距离计算渐变颜色。</p>
+<h2 id="双纹理粒子系统">双纹理粒子系统</h2>
+<p>这演示了如何为粒子创建自定义材质和效果。<code>DynamicColor</code> 材质只支持一个 RGBA 通道。在我们的示例中，我们会把 RGB 和 A 通道分开，让它们使用不同的纹理坐标动画、不同的纹理和二叉树来计算颜色。</p>
+<h3 id="参数键">参数键</h3>
+<p>参数键用于映射数据并传递给着色器。其中有些是自动生成的，我们也可以定义自己的参数键。</p>
+<p>如果我们在着色器（<code>ParticleCustomShader</code>）中定义更多流，它们会被导出到一个自动生成的类中。试着把以下内容添加到 <code>ParticleCustomShader.sdsl</code>：</p>
+<pre><code class="lang-cs">  // -------------------------------------
+  // 流
+  // -------------------------------------
+  stage float4 SomeRandomKey;
+</code></pre>
+<p>生成的 .cs 文件现在应该包含：</p>
+<pre><code class="lang-cs">namespace Stride.Rendering
+{
+  public static partial class ParticleCustomShaderKeys
+  {
+      public static readonly ParameterKey&lt;Vector4&gt; SomeRandomKey = ParameterKeys.New&lt;Vector4&gt;();
+  }
+}
+</code></pre>
+<p>我们目前不需要这个流，可以把它删掉。</p>
+<p>我们将在 <code>ParticleCustomMaterialKeys.cs</code> 中定义一些额外的键，以便在材质和效果中使用。</p>
+<pre><code class="lang-cs">namespace Stride.Rendering
+{
+  public partial class ParticleCustomShaderKeys
+  {
+      static ParticleCustomShaderKeys()
+      {
+
+      }
+
+      public static readonly ParameterKey&lt;ShaderSource&gt; BaseColor     = ParameterKeys.New&lt;ShaderSource&gt;();
+
+      public static readonly ParameterKey&lt;Texture&gt; EmissiveMap = ParameterKeys.New&lt;Texture&gt;();
+      public static readonly ParameterKey&lt;Color4&gt; EmissiveValue = ParameterKeys.New&lt;Color4&gt;();
+
+
+
+      public static readonly ParameterKey&lt;ShaderSource&gt; BaseIntensity = ParameterKeys.New&lt;ShaderSource&gt;();
+
+      public static readonly ParameterKey&lt;Texture&gt; IntensityMap = ParameterKeys.New&lt;Texture&gt;();
+      public static readonly ParameterKey&lt;float&gt; IntensityValue = ParameterKeys.New&lt;float&gt;();
+  }
+}
+</code></pre>
+<p>如上所示，生成的类名称相同，命名空间是 <code>Stride.Rendering</code>，因此我们必须把自己的类声明为 partial，并匹配这个命名空间。这对当前示例没有影响，但如果着色器代码自动生成了一些键，就会导致编译错误。</p>
+<p>其余代码不言自明。后面生成着色器时会用到这些贴图和值键，我们会把生成的代码分别设置到 <code>BaseColor</code> 和 <code>BaseIntensity</code> 键上，以便着色器使用。</p>
+<h4 id="自定义着色器">自定义着色器</h4>
+<p>来看 <code>ParticleCustomShader.sdsl</code>：</p>
+<pre><code class="lang-cs">
+class ParticleCustomShader : ParticleBase
+{
+  // 这个着色器可以由用户设置，它是一个由较小着色器组成的二叉树
+  compose ComputeColor  baseColor;
+
+  // 这个着色器可以由用户设置，它是一个由较小着色器组成的二叉树
+  compose ComputeColor  baseIntensity;
+
+  // 精灵的着色——我们覆盖基类的 Shading()，它只返回 ColorScale
+  stage override float4 Shading()
+  {
+      // -----------------------------------------------
+      // 粒子基础颜色 RGB
+      // -----------------------------------------------
+      float4 finalColor = base.Shading() * baseColor.Compute();
+
+      // -----------------------------------------------
+      // 粒子基础 alpha
+      // -----------------------------------------------
+      finalColor.a    = baseIntensity.Compute();
+
+      //  别忘了预乘 alpha
+      finalColor.rgb *= finalColor.aaa;
+
+      return finalColor;
+  }
+};
+</code></pre>
+<p>它定义了两个组合着色器 <code>baseColor</code> 和 <code>baseIntensity</code>，我们会分别把生成的 RGB 和 A 着色器接进去。它继承了 <code>ParticleBase</code>，后者已经定义了 <code>VSMain</code>、<code>PSMain</code> 和纹理处理，并使用非常简单的 <code>Shading()</code> 方法。</p>
+<p>通过覆盖 <code>Shading()</code> 方法，我们可以定义自己的行为。由于我们使用的组合着色器派生自 <code>ComputeColor</code>，可以很容易地用 <code>Compute()</code> 求值，它会给出颜色和强度计算树的根节点。</p>
+<h4 id="自定义效果">自定义效果</h4>
+<p>我们的效果描述如何混合和组合着色器。它位于 <code>ParticleCustomEffect.sdfx</code>：</p>
+<pre><code class="lang-cs">namespace Stride.Rendering
+{
+  partial shader ParticleCustomEffect
+  {
+      // 使用游戏引擎中定义的 ParticleBaseKeys 作为常量属性
+      using params ParticleBaseKeys;
+
+      // 使用本工程中定义的 ParticleCustomShaderKeys 作为常量属性
+      using params ParticleCustomShaderKeys;
+
+      // 继承自游戏引擎中定义的 ParticleBaseEffect.sdfx
+      mixin ParticleBaseEffect;
+
+      // 使用本工程中定义的 ParticleCustomShader.sdsl
+      mixin ParticleCustomShader;
+
+      // 如果用户为 baseColor 定义的着色器不为 null，就使用它
+      if (ParticleCustomShaderKeys.BaseColor != null)
+      {
+          mixin compose baseColor = ParticleCustomShaderKeys.BaseColor;
+      }
+
+      // 如果用户为 baseIntensity（alpha）定义的着色器不为 null，就使用它
+      if (ParticleCustomShaderKeys.BaseIntensity != null)
+      {
+          mixin compose baseIntensity = ParticleCustomShaderKeys.BaseIntensity;
+      }
+
+ };
+
+}
+</code></pre>
+<p><code>ParticleBaseKeys</code> 和 <code>ParticleBaseEffect</code> 是我们继承的基础着色器所必需的。</p>
+<p><code>ParticleCustomShaderKeys</code> 提供了我们之前定义的键，用来接入着色器。</p>
+<p>最后，对于两个着色器，我们只需要检查是否有用户定义的代码，然后接进去即可。<code>baseColor</code> 和 <code>baseIntensity</code> 参数来自我们之前创建的着色器。</p>
+<p>最后，我们需要一个材质来设置所有键并使用新创建的效果。</p>
+<h4 id="自定义粒子材质">自定义粒子材质</h4>
+<p>我们将把 @'Stride.Particles.Materials.ParticleMaterialComputeColor' 复制到工程中的 <code>ParticleCustomMaterial.cs</code>，并对其进行自定义，使其使用两个着色器来处理颜色二叉树。</p>
+<pre><code class="lang-cs">      [DataMemberIgnore]
+      protected override string EffectName { get; set; } = &quot;ParticleCustomEffect&quot;;
+</code></pre>
+<p>基类会自动尝试加载 <code>EffectName</code> 指定的效果。我们给它起一个之前创建的效果的名称。</p>
+<pre><code class="lang-cs">      [DataMember(300)]
+      [Display(&quot;Alpha&quot;)]
+      public IComputeScalar ComputeScalar { get; set; } = new ComputeTextureScalar();
+
+      [DataMember(400)]
+      [Display(&quot;TexCoord1&quot;)]
+      public UVBuilder UVBuilder1;
+      private AttributeDescription texCoord1 = new AttributeDescription(&quot;TEXCOORD1&quot;);
+</code></pre>
+<p>除了已有的 @'Stride.Rendering.Materials.IComputeColor'，我们将使用 @'Stride.Rendering.Materials.IComputeScalar' 来处理强度，它返回的是 float，而不是 float4。我们还会再添加一个 @'Stride.Particles.Materials.UVBuilder'，用于第二组纹理坐标动画。</p>
+<pre><code class="lang-cs">  var shaderBaseColor = ComputeColor.GenerateShaderSource(shaderGeneratorContext, new MaterialComputeColorKeys(ParticleCustomShaderKeys.EmissiveMap, ParticleCustomShaderKeys.EmissiveValue, Color.White));
+  shaderGeneratorContext.Parameters.Set(ParticleCustomShaderKeys.BaseColor, shaderBaseColor);
+
+  var shaderBaseScalar = ComputeScalar.GenerateShaderSource(shaderGeneratorContext, new MaterialComputeColorKeys(ParticleCustomShaderKeys.IntensityMap, ParticleCustomShaderKeys.IntensityValue, Color.White));
+  shaderGeneratorContext.Parameters.Set(ParticleCustomShaderKeys.BaseIntensity, shaderBaseScalar);
+</code></pre>
+<p>我们加载两个着色器：一个用于主颜色，一个用于强度。它们与前面两个示例中手写的着色器类似，只是我们这里是直接从 <code>ComputeColor</code> 和 <code>ComputeScalar</code> 属性即时生成的，这些属性可以在属性面板中编辑。生成的代码与我们编写的着色器代码类似，都会调用 <code>Compute()</code> 并返回颜色或标量计算树的最终结果。</p>
+<p>生成着色器代码后，我们把它设置到需要的相应键上。看看 <code>ParticleCustomShaderKeys.cs</code> 中 <code>ParticleCustomShaderKeys.BaseColor</code> 是如何定义的。在效果文件中，我们检查这个键是否被设置，如果是，就把它传入着色器代码中定义的流。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="create-a-trail.html">教程：创建拖尾</a></li>
+<li><a href="custom-particles.html">教程：自定义粒子</a></li>
+<li><a href="inheritance.html">教程：继承</a></li>
+<li><a href="lasers-and-lightning.html">教程：激光与闪电</a></li>
+<li><a href="../index.html">粒子</a></li>
+<li><a href="../create-particles.html">创建粒子</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

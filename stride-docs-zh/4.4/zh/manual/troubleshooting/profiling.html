@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>性能分析 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="性能分析 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="性能分析">性能分析</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>你可以对工程进行 <strong>性能分析（profile）</strong>，以检查其运行时性能并找出问题。可以使用 Stride 的 <strong>Game Profiler</strong> 脚本，或外部性能分析工具（例如 Visual Studio 中的性能探查器）。</p>
+<p><img src="media/profiling.png" alt="性能分析"></p>
+<h2 id="使用-stride-game-profiler-脚本进行性能分析">使用 Stride <strong>Game Profiler</strong> 脚本进行性能分析</h2>
+<p><strong>Game Profiler</strong> 脚本会显示性能开销在运行时的变化情况。这有助于隔离瓶颈并找到其原因。</p>
+<p><img src="media/profiling-profiler-at-runtime.jpg" alt="运行时的探查器"></p>
+<p>要使用该脚本：</p>
+<ol>
+<li><p>在 <strong>资产视图</strong> 中，点击 <img src="media/profiling-add-new-asset-button.png" alt="添加新资产按钮"> 并选择 <strong>脚本 &gt; Game Profiler</strong>。</p>
+<p><img src="media/profiling-add-game-profiler-script.png" alt="添加 Game Profiler 脚本"></p>
+</li>
+<li><p>会打开 <strong>新建脚本对话框</strong>。保留默认信息，点击 <strong>创建脚本</strong>。</p>
+<p><img src="media/create-profiler-script.png" alt="新建脚本"></p>
+<p>Game Studio 会把 GameProfiler 脚本添加到你的工程中。</p>
+</li>
+<li><p>把该脚本添加到一个实体上。操作说明参见<a href="../scripts/use-a-script.html">使用脚本</a>。</p>
+</li>
+<li><p>选中包含 <strong>GameProfiler</strong> 的实体。</p>
+</li>
+<li><p>在 <strong>属性面板</strong> 中（默认在右侧），启用 <strong>Game Profiler</strong> 组件。</p>
+<p><img src="media/enable-profiler-component.png" alt="启用组件"></p>
+<div class="TIP">
+<h5>提示</h5>
+<p>你也可以在运行时用 <strong>左 Ctrl + 左 Shift + P</strong> 启用和禁用探查器。</p>
+</div>
+</li>
+<li><p>运行游戏。</p>
+<p>游戏运行时，Game Profiler 会显示性能分析结果。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>Game Profiler 会禁用 VSync。这样你能得到真实的性能分析数值，忽略同步时间。</p>
+</div>
+</li>
+</ol>
+<h3 id="game-profiler-属性">Game Profiler 属性</h3>
+<p>要更改 Game Profiler 的属性，请选中 <strong>GameProfiler</strong> 实体并使用 <strong>属性面板</strong>。</p>
+<p><img src="media/profiler-properties.png" alt="探查器属性"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>筛选</td>
+<td>探查器显示的信息种类（仅 FPS、CPU 或 GPU）。运行时可用 <strong>F1</strong> 切换。</td>
+</tr>
+<tr>
+<td>排序方式</td>
+<td>按以下方式对结果页排序：<br><p><strong>名称</strong>：性能分析键（被分析的对象）<br><p><strong>时间</strong>：耗时最多的键<br><p>运行时可用 <strong>F2</strong> 切换。</p></td>
+</tr>
+<tr>
+<td>刷新间隔（毫秒）</td>
+<td>探查器获取并显示新结果的频率。运行时用 <strong>- / +</strong> 控制。</td>
+</tr>
+<tr>
+<td>显示页</td>
+<td>显示的结果页。运行时用 <strong>数字键</strong> 跳转到某一页，或用 <strong>F3</strong> 和 <strong>F4</strong> 前后翻页。</td>
+</tr>
+<tr>
+<td>文本颜色</td>
+<td>探查器文本的颜色</td>
+</tr>
+<tr>
+<td>优先级</td>
+<td>参见<a href="../scripts/scheduling-and-priorities.html">调度与优先级</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="理解-game-profiler-的结果">理解 Game Profiler 的结果</h3>
+<p>最上面一行显示基本性能信息。</p>
+<p><img src="media/fps-profiling.png" alt="FPS 性能分析"></p>
+<ul>
+<li><code>Displaying</code>：探查器显示的信息种类（仅 FPS、CPU 或 GPU）</li>
+<li><code>Frame</code>：当前帧</li>
+<li><code>Update</code>：自上次探查器刷新以来，更新游戏所用的平均时间（毫秒）</li>
+<li><code>Draw</code>：自上次探查器刷新以来，渲染帧所用的平均时间（毫秒）</li>
+<li><code>FPS</code>：每秒渲染的平均帧数</li>
+</ul>
+<p>如果你把显示模式选为 <strong>CPU</strong>，探查器会显示：</p>
+<p><img src="media/fps-cpu.png" alt="CPU 性能分析"></p>
+<ul>
+<li><code>Total</code>：当前使用的内存量</li>
+<li><code>Peak</code>：自游戏启动以来的内存使用峰值</li>
+<li><code>Allocations</code>：自上次探查器刷新以来分配或释放的内存量</li>
+<li><code>Gen0</code>、<code>Gen1</code>、<code>Gen1</code>：各对象代别的垃圾回收次数（<code>Gen0</code> 是最新的一代）</li>
+</ul>
+<p>如果你把显示模式选为 <strong>GPU</strong>，探查器会显示：</p>
+<p><img src="media/fps-gpu.png" alt="GPU 性能分析"></p>
+<ul>
+<li><code>Device</code>：图形设备（厂商描述）</li>
+<li><code>Platform</code>：当前使用的后端（Direct3D 或 Vulkan）</li>
+<li><code>Profile</code>：游戏的功能级别，在 <strong>游戏设置 &gt; 渲染</strong> 中设置（参见<a href="../game-studio/game-settings.html">游戏设置</a>）</li>
+<li><code>Resolution</code>：游戏分辨率</li>
+<li><code>Drawn triangles</code>：每帧绘制的三角形数量</li>
+<li><code>Draw calls</code>：每帧的绘制调用次数</li>
+<li><code>Buffer memory</code>：分配给缓冲区的内存量</li>
+<li><code>Texture memory</code>：分配给纹理的内存量</li>
+</ul>
+<p>在 <strong>GPU</strong> 和 <strong>CPU</strong> 模式下，探查器会显示被分析的代码各部分的信息，包括活动的脚本。</p>
+<p><img src="media/profiler-columns.png" alt="探查器列"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>每个数值描述的都是自上次探查器刷新以来每帧发生的事件。</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TOTAL</code></td>
+<td>一帧内执行该代码所花费的总时间</td>
+</tr>
+<tr>
+<td><code>AVG/CALL</code></td>
+<td>单次调用该代码所花费的平均时间</td>
+</tr>
+<tr>
+<td><code>MIN/CALL</code></td>
+<td>单次调用该代码所花费的最短时间</td>
+</tr>
+<tr>
+<td><code>MAX/CALL</code></td>
+<td>单次调用该代码所花费的最长时间</td>
+</tr>
+<tr>
+<td><code>CALLS</code></td>
+<td>一帧内该代码被执行的次数</td>
+</tr>
+<tr>
+<td><code>MARKS</code></td>
+<td>每帧被标记的代码被执行的次数。只有在标记的代码被执行时才会显示此列</td>
+</tr>
+<tr>
+<td><code>PROFILE KEY / EXTRA INFO</code></td>
+<td>被分析的代码部分（例如某个函数或脚本）。此列还会显示额外信息，例如受影响的实体数量。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="game-profiler-的运行时控制">Game Profiler 的运行时控制</h3>
+<p>你可以在运行时用键盘快捷键更改 Game Profiler 的设置。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>控制方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左 Ctrl + 左 Shift + P</td>
+<td>启用/禁用探查器</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>在 CPU、GPU 和仅 FPS 结果之间切换</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>在按性能分析键排序和按时间排序之间切换</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>/ +  | 减慢/加快刷新时间
+F3 / F4 | 向前翻页/向后翻页
+数字键 | 跳转到某一页</li>
+</ul>
+<h3 id="在代码中使用-game-profiler">在代码中使用 Game Profiler</h3>
+<ul>
+<li><p>启用性能分析：</p>
+<pre><code class="lang-cs">GameProfiler.EnableProfiling();
+</code></pre>
+</li>
+<li><p>仅对你指定的探查器键启用性能分析：</p>
+<pre><code class="lang-cs">GameProfiler.EnableProfiling(true, {mykey1,mykey2});
+</code></pre>
+</li>
+<li><p>除你指定的探查器键外，其余全部启用性能分析：</p>
+<pre><code class="lang-cs">GameProfiler.EnableProfiling(false, {mykey1,mykey2});
+</code></pre>
+</li>
+<li><p>要访问脚本的性能分析键，请使用 <a href="xref:Stride.Engine.ScriptComponent.ProfilingKey">ProfilingKey</a>。</p>
+</li>
+</ul>
+<h2 id="使用外部性能分析工具">使用外部性能分析工具</h2>
+<p>除了使用 Stride 的 Game Profiler，你也可以用外部性能分析工具来分析你的工程。</p>
+<table>
+<thead>
+<tr>
+<th>探查器</th>
+<th>类型</th>
+<th>平台</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://msdn.microsoft.com/en-us/library/mt210448.aspx">Visual Studio 探查器</a></td>
+<td>Visual Studio 功能</td>
+<td>桌面和移动设备</td>
+</tr>
+<tr>
+<td><a href="https://www.xamarin.com/profiler">Xamarin Profiler</a></td>
+<td>随 Xamarin Studio 分发的独立工具</td>
+<td>移动设备</td>
+</tr>
+<tr>
+<td><a href="https://renderdoc.org/builds">RenderDoc</a></td>
+<td>独立工具</td>
+<td>桌面和移动设备</td>
+</tr>
+</tbody>
+</table>
+<h3 id="使用-visual-studio-探查器">使用 Visual Studio 探查器</h3>
+<p>Visual Studio 内置了强大的性能分析工具，可以识别常见的性能问题。</p>
+<ol>
+<li><p>在 Visual Studio 中，打开你的工程解决方案（<code>.slnx</code>/<code>.sln</code>）文件。</p>
+</li>
+<li><p>要打开探查器，请按 <strong>Alt + F2</strong>，或在任务栏中点击 <strong>分析 &gt; 性能探查器</strong>。</p>
+<p><img src="media/profiling-profiling-in-visual-studio-start-profiler.png" alt="启动 Visual Studio 探查器"></p>
+</li>
+<li><p>在 <strong>探查器</strong> 窗口中，选择要运行的性能分析工具。</p>
+<p><img src="media/profiling-profiling-in-visual-studio-gpu-cpu-profiling-launch.png" alt="启动 Visual Studio 探查器"></p>
+<p>你可以同时运行多个性能分析工具。</p>
+</li>
+<li><p>要启动探查器，请在性能探查器选项卡底部点击 <strong>开始</strong>。</p>
+<p><img src="media/profiler-start-button.png" alt="探查器开始按钮"></p>
+<p>Visual Studio 会运行你的应用程序并开始性能分析。</p>
+</li>
+</ol>
+<p>关于 Visual Studio 探查器的更多信息，请参阅 <a href="https://msdn.microsoft.com/en-us/library/mt210448.aspx">MSDN 文档</a>。</p>
+<h3 id="使用-renderdoc">使用 RenderDoc</h3>
+<p>RenderDoc 是一款免费的、采用 MIT 许可的独立图形调试器，可以对任何使用 Vulkan、D3D11、OpenGL &amp; OpenGL ES 或 D3D12 的应用程序（跨 Windows、Linux、Android 或 Nintendo Switch™）进行快速简便的单帧捕获和详细内省。</p>
+<ol>
+<li><p>下载 <a href="https://renderdoc.org/builds">RenderDoc</a>。</p>
+</li>
+<li><p>可选：这一步是可选的，仅当你希望渲染通道标记（render pass marker）的名称与图形合成器一致时才需要：</p>
+<p>2.1. 在你的可执行工程（Windows）中，找到 <code>game.Run();</code>，并在其前面插入以下代码：</p>
+<pre><code class="lang-cs">game.GraphicsDeviceManager.DeviceCreationFlags |= DeviceCreationFlags.Debug;
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果你遇到类型为 <code>DXGI_ERROR_SDK_COMPONENT_MISSING</code> 的 <code>SharpDXException</code>，请按照 <a href="https://docs.microsoft.com/en-us/windows/uwp/gaming/use-the-directx-runtime-and-visual-studio-graphics-diagnostic-features">https://docs.microsoft.com/en-us/windows/uwp/gaming/use-the-directx-runtime-and-visual-studio-graphics-diagnostic-features</a> 中的说明操作</p>
+</div>
+<p>2.2. 另外，请确保从你的任意游戏脚本中调用以下代码来启用探查器：</p>
+<pre><code class="lang-cs">GameProfiler.EnableProfiling();
+</code></pre>
+</li>
+<li><p>可选：添加对 <code>Stride.Graphics.RenderDocPlugin</code> 的包引用。</p>
+<p>之后你就可以使用 @'Stride.Graphics.RenderDocManager' 类来触发捕获：</p>
+<pre><code class="lang-cs">var renderDocManager = new RenderDocManager();
+renderDocManager.StartFrameCapture(GraphicsDevice, IntPtr.Zero);
+// 一些渲染代码……
+renderDocManager.EndFrameCapture(GraphicsDevice, IntPtr.Zero);
+</code></pre>
+</li>
+</ol>
+<h2 id="常见瓶颈">常见瓶颈</h2>
+<p>由于 CPU 和 GPU 处理的数据类型不同，通常很容易判断是哪一部分造成了瓶颈。</p>
+<p>大多数 GPU 问题出现在应用程序使用开销较大的渲染技术时，例如后处理效果、光照、阴影和曲面细分。要定位问题，请禁用渲染功能。</p>
+<p>如果看起来是 CPU 瓶颈，则降低场景的复杂度。</p>
+<p>对于图形：</p>
+<ul>
+<li>降低游戏分辨率</li>
+<li>降低<a href="../graphics/post-effects/index.html">后处理效果</a>的质量</li>
+<li>减少光源数量、减小<a href="../graphics/lights-and-shadows/shadows.html">阴影贴图</a>尺寸</li>
+<li>减小阴影贴图尺寸</li>
+<li>使用剔除技术减少渲染的对象和顶点数量</li>
+</ul>
+<p>对于纹理：</p>
+<ul>
+<li>在较慢的设备上使用<a href="../graphics/textures/compression.html">压缩纹理</a></li>
+<li>使用精灵表，而不是单独的图片</li>
+<li>使用纹理图集，而不是分散的纹理</li>
+</ul>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="profiling.html">性能分析</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

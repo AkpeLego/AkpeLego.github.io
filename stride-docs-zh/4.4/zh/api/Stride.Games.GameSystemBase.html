@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 GameSystemBase | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 GameSystemBase | Stride API " name="title"/>
+<meta content="Base class for a Game System." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Games_GameSystemBase.md&amp;value=---%0Auid%3A%20Stride.Games.GameSystemBase%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Games.GameSystemBase">
+<h1 class="text-break" data-uid="Stride.Games.GameSystemBase" id="Stride_Games_GameSystemBase">
+类   GameSystemBase  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L46" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Games.html">Games</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Games.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>a 的基类<strong>游戏系统</strong>。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract class GameSystemBase : ComponentBase, IDisposable, ICollectorHolder, IGameSystemBase, IComponent, IReferencable, IUpdateable, IDrawable, IContentable</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><span class="xref">GameSystemBase</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+<div><a class="xref" href="Stride.Games.IGameSystemBase.html">IGameSystemBase</a></div>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Games.IUpdateable.html">IUpdateable</a></div>
+<div><a class="xref" href="Stride.Games.IDrawable.html">IDrawable</a></div>
+<div><a class="xref" href="Stride.Games.IContentable.html">IContentable</a></div>
+</dd>
+</dl>
+<dl class="typelist derived">
+<dt>派生</dt>
+<dd>
+<div><a class="xref" href="Stride.Engine.GameSystem.html">GameSystem</a></div>
+<div><a class="xref" href="Stride.Engine.InputSystem.html">InputSystem</a></div>
+<div><a class="xref" href="Stride.Engine.Processors.ScriptSystem.html">ScriptSystem</a></div>
+<div><a class="xref" href="Stride.Engine.SceneSystem.html">SceneSystem</a></div>
+<div><a class="xref" href="Stride.Games.GameWindowRenderer.html">GameWindowRenderer</a></div>
+<div><a class="xref" href="Stride.Profiling.DebugTextSystem.html">DebugTextSystem</a></div>
+<div><a class="xref" href="Stride.Profiling.GameProfilingSystem.html">GameProfilingSystem</a></div>
+<div><a class="xref" href="Stride.Rendering.EffectSystem.html">EffectSystem</a></div>
+<div><a class="xref" href="Stride.Rendering.Fonts.GameFontSystem.html">GameFontSystem</a></div>
+<div><a class="xref" href="Stride.Rendering.Sprites.SpriteAnimationSystem.html">SpriteAnimationSystem</a></div>
+<div><a class="xref" href="Stride.Streaming.StreamingManager.html">StreamingManager</a></div>
+<div><a class="xref" href="Stride.VirtualReality.VRDeviceSystem.html">VRDeviceSystem</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Destroy">ComponentBase.Destroy()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_OnNameChanged">ComponentBase.OnNameChanged()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_ToString">ComponentBase.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 id="Stride_Games_GameSystemBase_remarks">备注</h2>
+<div class="markdown level0 remarks"><p>一个游戏系统(A Game System)是一个组件，可用于管理游戏逻辑，资源，或者游戏内部的其他系统。 例如，它可用于管理音频，输入，或其他子系统。</p>
+<p>游戏系统通常添加到<a class="xref" href="Stride.Games.GameBase.html">GameBase</a>类，并在游戏开始时初始化。 如果游戏系统需要更新或绘制，它可以执行<a class="xref" href="Stride.Games.IUpdateable.html">IUpdateable</a>和<a class="xref" href="Stride.Games.IDrawable.html">IDrawable</a>接口。</p>
+</div>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Games.GameSystemBase.#ctor*" id="Stride_Games_GameSystemBase__ctor_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.#ctor(Stride.Core.IServiceRegistry)" id="Stride_Games_GameSystemBase__ctor_Stride_Core_IServiceRegistry_">
+  GameSystemBase(IServiceRegistry)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L63" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Games.GameSystemBase.html">GameSystemBase</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected GameSystemBase(IServiceRegistry registry)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>registry</code> <a class="xref" href="Stride.Core.IServiceRegistry.html">IServiceRegistry</a></dt>
+<dd><p>登记</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Games_GameSystemBase__ctor_Stride_Core_IServiceRegistry__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>GameSystem 期望注册以下服务：<a class="xref" href="Stride.Games.IGame.html">IGame</a>和<a class="xref" href="Stride.Core.Serialization.Contents.IContentManager.html">IContentManager</a>。</p>
+</div>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Games.GameSystemBase.Content*" id="Stride_Games_GameSystemBase_Content_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.Content" id="Stride_Games_GameSystemBase_Content">
+  Content
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L87" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得内容管理器。 此值在模拟环境中可能无效。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected IContentManager? Content { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Serialization.Contents.IContentManager.html">IContentManager</a></dt>
+<dd><p>内容。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GameSystemBase.DrawOrder*" id="Stride_Games_GameSystemBase_DrawOrder_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.DrawOrder" id="Stride_Games_GameSystemBase_DrawOrder">
+  DrawOrder
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L133" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取与其他游戏组件的绘图顺序。<a class="xref" href="Stride.Games.IDrawable.html">IDrawable</a>首先绘制数值较低的组件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int DrawOrder { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameSystemBase.Enabled*" id="Stride_Games_GameSystemBase_Enabled_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.Enabled" id="Stride_Games_GameSystemBase_Enabled">
+  Enabled
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L178" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个表示游戏组件是否应该调用更新方法的值<a class="xref" href="Stride.Games.GameBase.html#Stride_Games_GameBase_Update_Stride_Games_GameTime_">Update(GameTime)</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Enabled { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果启用了更新； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GameSystemBase.Game*" id="Stride_Games_GameSystemBase_Game_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.Game" id="Stride_Games_GameSystemBase_Game">
+  Game
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L74" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_Game">Game</a>与此相关<a class="xref" href="Stride.Games.GameSystemBase.html">GameSystemBase</a>。这个值在模拟环境中可能无效。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public GameBase? Game { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Games.GameBase.html">GameBase</a></dt>
+<dd><p>游戏。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Games_GameSystemBase_Game_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>此值可以是无效的</p>
+</div>
+<a data-uid="Stride.Games.GameSystemBase.GraphicsDevice*" id="Stride_Games_GameSystemBase_GraphicsDevice_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.GraphicsDevice" id="Stride_Games_GameSystemBase_GraphicsDevice">
+  GraphicsDevice
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L93" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取图形设备。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected GraphicsDevice GraphicsDevice { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>图形设备。 这可能是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>如果它还没有初始化。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GameSystemBase.Services*" id="Stride_Games_GameSystemBase_Services_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.Services" id="Stride_Games_GameSystemBase_Services">
+  Services
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L80" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取服务注册。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[NotNull]
+public IServiceRegistry Services { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.IServiceRegistry.html">IServiceRegistry</a></dt>
+<dd><p>服务注册。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GameSystemBase.UpdateOrder*" id="Stride_Games_GameSystemBase_UpdateOrder_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.UpdateOrder" id="Stride_Games_GameSystemBase_UpdateOrder">
+  UpdateOrder
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L191" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取相对于其他游戏组件的更新顺序。 低值首先更新。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int UpdateOrder { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>更新令。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GameSystemBase.Visible*" id="Stride_Games_GameSystemBase_Visible_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.Visible" id="Stride_Games_GameSystemBase_Visible">
+  Visible
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L119" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得显示游戏组件是否的值<a class="xref" href="Stride.Games.IDrawable.html#Stride_Games_IDrawable_Draw_Stride_Games_GameTime_">Draw(GameTime)</a>方法应该由<a class="xref" href="Stride.Games.GameBase.html#Stride_Games_GameBase_Draw_Stride_Games_GameTime_">Draw(GameTime)</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Visible { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果游戏组件可见并应当绘制；否则<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Games.GameSystemBase.BeginDraw*" id="Stride_Games_GameSystemBase_BeginDraw_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.BeginDraw" id="Stride_Games_GameSystemBase_BeginDraw">
+  BeginDraw()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L103" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>开始绘制游戏组件。 它为渲染准备可提取的组件，并确定：<a class="xref" href="Stride.Games.IDrawable.html#Stride_Games_IDrawable_Draw_Stride_Games_GameTime_">Draw(GameTime)</a>和<a class="xref" href="Stride.Games.IDrawable.html#Stride_Games_IDrawable_EndDraw">EndDraw()</a>应该打电话。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual bool BeginDraw()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>若为<a class="xref" href="Stride.Games.IDrawable.html#Stride_Games_IDrawable_Draw_Stride_Games_GameTime_">绘图( GameTime)</a>应征召；<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>否则。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GameSystemBase.Draw*" id="Stride_Games_GameSystemBase_Draw_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.Draw(Stride.Games.GameTime)" id="Stride_Games_GameSystemBase_Draw_Stride_Games_GameTime_">
+  Draw(GameTime)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L109" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>绘制游戏组件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual void Draw(GameTime gameTime)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>gameTime</code> <a class="xref" href="Stride.Games.GameTime.html">GameTime</a></dt>
+<dd><p>目前的时间信息。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GameSystemBase.EndDraw*" id="Stride_Games_GameSystemBase_EndDraw_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.EndDraw" id="Stride_Games_GameSystemBase_EndDraw">
+  EndDraw()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L114" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>结束游戏组件的绘图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual void EndDraw()</code></pre>
+</div>
+<h4 class="section" id="Stride_Games_GameSystemBase_EndDraw_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法必须先于呼叫<a class="xref" href="Stride.Games.IDrawable.html#Stride_Games_IDrawable_Draw_Stride_Games_GameTime_">Draw(GameTime)</a>和<a class="xref" href="Stride.Games.IDrawable.html#Stride_Games_IDrawable_BeginDraw">BeginDraw()</a>。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.GraphicsDeviceException.html">GraphicsDeviceException</a></dt>
+<dd><p>游戏组件用于绘图的游戏设备本身不处于结束绘图的有效状态，或者无法使用。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GameSystemBase.Initialize*" id="Stride_Games_GameSystemBase_Initialize_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.Initialize" id="Stride_Games_GameSystemBase_Initialize">
+  Initialize()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L150" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化游戏系统。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual void Initialize()</code></pre>
+</div>
+<h4 class="section" id="Stride_Games_GameSystemBase_Initialize_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法在组件添加到游戏中时被称为。 这可用于诸如查询组件需要的服务以及设置非图形资源等任务(因为这里的图形设备可能还没有初始化).</p>
+</div>
+<a data-uid="Stride.Games.GameSystemBase.InitializeGraphicsDeviceService*" id="Stride_Games_GameSystemBase_InitializeGraphicsDeviceService_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.InitializeGraphicsDeviceService" id="Stride_Games_GameSystemBase_InitializeGraphicsDeviceService">
+  InitializeGraphicsDeviceService()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L161" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>如果图形设备服务尚未初始化，则初始化。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void InitializeGraphicsDeviceService()</code></pre>
+</div>
+<h4 class="section" id="Stride_Games_GameSystemBase_InitializeGraphicsDeviceService_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>从这种方法返回后<a class="xref" href="Stride.Graphics.IGraphicsDeviceService.html">IGraphicsDeviceService</a>可能可用于获取<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_GraphicsDevice">GraphicsDevice</a>,以使游戏系统在初始化时能够使用。</p>
+</div>
+<a data-uid="Stride.Games.GameSystemBase.LoadContent*" id="Stride_Games_GameSystemBase_LoadContent_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.LoadContent" id="Stride_Games_GameSystemBase_LoadContent">
+  LoadContent()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L253" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void LoadContent()</code></pre>
+</div>
+<a data-uid="Stride.Games.GameSystemBase.OnDrawOrderChanged*" id="Stride_Games_GameSystemBase_OnDrawOrderChanged_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.OnDrawOrderChanged(System.Object,System.EventArgs)" id="Stride_Games_GameSystemBase_OnDrawOrderChanged_System_Object_System_EventArgs_">
+  OnDrawOrderChanged(object, EventArgs)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L212" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用方法<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_DrawOrder">DrawOrder</a>属性变化。 提高<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_DrawOrderChanged">DrawOrderChanged</a>活动。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void OnDrawOrderChanged(object source, EventArgs e)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <span class="xref">object</span></dt>
+<dd><p>事发之源。</p>
+</dd>
+<dt><code>e</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a></dt>
+<dd><p>一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">事件</a>包含事件数据。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GameSystemBase.OnUpdateOrderChanged*" id="Stride_Games_GameSystemBase_OnUpdateOrderChanged_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.OnUpdateOrderChanged(System.Object,System.EventArgs)" id="Stride_Games_GameSystemBase_OnUpdateOrderChanged_System_Object_System_EventArgs_">
+  OnUpdateOrderChanged(object, EventArgs)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L232" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void OnUpdateOrderChanged(object source, EventArgs e)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <span class="xref">object</span></dt>
+<dd></dd>
+<dt><code>e</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameSystemBase.UnloadContent*" id="Stride_Games_GameSystemBase_UnloadContent_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.UnloadContent" id="Stride_Games_GameSystemBase_UnloadContent">
+  UnloadContent()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L257" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void UnloadContent()</code></pre>
+</div>
+<a data-uid="Stride.Games.GameSystemBase.Update*" id="Stride_Games_GameSystemBase_Update_"></a>
+<h3 data-uid="Stride.Games.GameSystemBase.Update(Stride.Games.GameTime)" id="Stride_Games_GameSystemBase_Update_Stride_Games_GameTime_">
+  Update(GameTime)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L174" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>此方法在更新此游戏组件时称为。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual void Update(GameTime gameTime)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>gameTime</code> <a class="xref" href="Stride.Games.GameTime.html">GameTime</a></dt>
+<dd><p>目前时间</p>
+</dd>
+</dl>
+<h2 class="section" id="events">事件</h2>
+<h3 data-uid="Stride.Games.GameSystemBase.DrawOrderChanged" id="Stride_Games_GameSystemBase_DrawOrderChanged">
+  DrawOrderChanged
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L98" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>发生时<a class="xref" href="Stride.Games.IDrawable.html#Stride_Games_IDrawable_DrawOrder">DrawOrder</a>属性变化。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;EventArgs&gt; DrawOrderChanged</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Games.GameSystemBase.EnabledChanged" id="Stride_Games_GameSystemBase_EnabledChanged">
+  EnabledChanged
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L170" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>发生时<a class="xref" href="Stride.Games.IUpdateable.html#Stride_Games_IUpdateable_Enabled">Enabled</a>属性变化。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;EventArgs&gt; EnabledChanged</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Games.GameSystemBase.UpdateOrderChanged" id="Stride_Games_GameSystemBase_UpdateOrderChanged">
+  UpdateOrderChanged
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L172" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>发生时<a class="xref" href="Stride.Games.IUpdateable.html#Stride_Games_IUpdateable_UpdateOrder">UpdateOrder</a>属性变化。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;EventArgs&gt; UpdateOrderChanged</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Games.GameSystemBase.VisibleChanged" id="Stride_Games_GameSystemBase_VisibleChanged">
+  VisibleChanged
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L100" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>发生时<a class="xref" href="Stride.Games.IDrawable.html#Stride_Games_IDrawable_Visible">Visible</a>属性变化。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;EventArgs&gt; VisibleChanged</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameSystemBase.cs/#L46">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>效果语言 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="效果语言 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="效果语言">效果语言</h1>
+
+<h2 id="在-c-中创建着色器">在 C# 中创建着色器</h2>
+<p>你可以在运行时用 @'Stride.Shaders.ShaderSource' 对象创建着色器。着色器有三种类型：</p>
+<ul>
+<li>@'Stride.Shaders.ShaderClassSource' 对应一个唯一的着色器类</li>
+<li>@'Stride.Shaders.ShaderMixinSource' 混合多个 @'Stride.Shaders.ShaderSource'，设置预处理值，定义组合</li>
+<li>@'Stride.Shaders.ShaderArraySource' 用于组合数组</li>
+</ul>
+<p>这种方法在运行时生成着色器。然而，许多平台不支持 HLSL，也无法在运行时编译着色器。此外，这种方式无法受益于混入的可复用性。</p>
+<h2 id="stride-效果sdfx">Stride 效果（SDFX）</h2>
+<p>许多着色器是已有着色器的变体或组合。例如，有些网格投射阴影，有些不投射，还有些需要蒙皮。为了复用代码，最好通过条件（例如&quot;需要蒙皮&quot;）来选择使用哪些部分。这通常通过&quot;超级着色器&quot;（uber shader）解决：由一组预处理参数配置的整体式着色器。</p>
+<p>Stride 提供了同类的控制能力，同时兼顾可扩展性和可复用性。着色器类定义的简单代码块可以由着色器混合器混合在一起。这个过程可以使用更复杂的逻辑，这些逻辑在 Stride 效果（*.sdfx）文件中描述。</p>
+<h3 id="通用语法">通用语法</h3>
+<p>.sdfx 文件是一个用于生成着色器排列的小程序。它接收一组参数（集合中的键和值），并生成一个可直接编译的 <code>ShaderMixinSource</code>。</p>
+<p>一个 .sdfx 文件示例：</p>
+<pre><code class="lang-cs">using Stride.Effects.Data;
+
+namespace StrideEffects
+{
+    params MyParameters
+    {
+        bool EnableSpecular = true;
+    };
+    
+    effect BasicEffect
+    {
+        using params MaterialParameters;
+        using params MyParameters;
+
+        mixin ShaderBase;
+        mixin TransformationWAndVP;
+        mixin NormalVSStream;
+        mixin PositionVSStream;
+        mixin BRDFDiffuseBase;
+        mixin BRDFSpecularBase;
+        mixin LightMultiDirectionalShadingPerPixel&lt;2&gt;;
+        mixin TransparentShading;
+        mixin DiscardTransparent;
+
+        if (MaterialParameters.AlbedoDiffuse != null)
+        {
+            mixin compose DiffuseColor = ComputeBRDFDiffuseLambert;
+            mixin compose albedoDiffuse = MaterialParameters.AlbedoDiffuse;
+        }
+
+        if (MaterialParameters.AlbedoSpecular != null)
+        {
+            mixin compose SpecularColor = ComputeBRDFColorSpecularBlinnPhong;
+            mixin compose albedoSpecular = MaterialParameters.AlbedoSpecular;
+        }
+    };
+}
+</code></pre>
+<h3 id="添加混入">添加混入</h3>
+<p>要添加混入，请使用 <code>mixin &lt;mixin_name&gt;</code>。</p>
+<h3 id="使用参数">使用参数</h3>
+<p>语法与 C# 类似。此外还增加了以下规则：</p>
+<ul>
+<li><p>使用参数键时，请通过 <code>params &lt;shader_name&gt;</code> 引入它们。如果不这样做，键会被当作变量处理。</p>
+</li>
+<li><p>你不需要告诉程序去哪里检查键背后的值。直接使用键即可。</p>
+</li>
+</ul>
+<pre><code class="lang-cs">using params MaterialParameters;
+ 
+if (MaterialParameters.AlbedoDiffuse != null)
+{
+    mixin MaterialParameters.AlbedoDiffuse;
+}
+</code></pre>
+<p>参数的行为与普通变量一样。你可以读写它们的值、比较它们的值，并设置模板参数。由于有些参数存储的是混入，它们也可以用于组合和继承。</p>
+<h3 id="自定义参数">自定义参数</h3>
+<p>你可以使用结构定义语法创建自己的参数集。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>即使它们是在 SDFX 文件中定义的，在使用时也不要忘记 <code>using</code> 语句。</p>
+</div>
+<pre><code class="lang-cs">params MyParameters
+{
+    bool EnableSpecular = true; // true 是默认值
+}
+</code></pre>
+<h3 id="组合">组合</h3>
+<p>要添加组合，请用下面的语法把组合变量赋给你的混入。</p>
+<pre><code class="lang-cs">// albedoSpecular 是混入中组合变量的名称
+mixin compose albedoSpecular = ComputeColorTexture;
+ 
+or
+ 
+mixin compose albedoSpecular = MaterialParameters.AlbedoSpecular;
+</code></pre>
+<h3 id="部分效果">部分效果</h3>
+<p>你也可以用下面的语法把代码拆分为子混入，以便在其他地方复用。</p>
+<pre><code class="lang-cs">partial effect MyPartialEffect
+{
+    mixin ComputeColorMultiply;
+    mixin compose color1 = ComputeColorStream;
+    mixin compose color2 = ComputeColorFixed;
+}
+ 
+// 使用它
+mixin MyPartialEffect;
+mixin compose myComposition = MyPartialEffect;
+</code></pre>
+<p>你可以像使用代码中任何其他混入一样使用 <code>MyPartialEffect</code> 混入。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="shading-language/index.html">着色语言</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

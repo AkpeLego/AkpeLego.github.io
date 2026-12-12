@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>结构体 Relaxed&lt;T&gt; | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="结构体 Relaxed&lt;T&gt; | Stride API " name="title"/>
+<meta content="A semantic extension to allow users to provide non default destination datatypes" name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Graphics_Semantics_Relaxed_1.md&amp;value=---%0Auid%3A%20Stride.Graphics.Semantics.Relaxed%601%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Graphics.Semantics.Relaxed`1">
+<h1 class="text-break" data-uid="Stride.Graphics.Semantics.Relaxed`1" id="Stride_Graphics_Semantics_Relaxed_1">
+结构体   Relaxed&lt;T&gt;  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Semantics/ConcreteSemantics.cs/#L59" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Graphics.html">Graphics</a>.<a class="xref" href="Stride.Graphics.Semantics.html">Semantics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Graphics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>允许用户提供非默认目的数据类型的语义扩展</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public struct Relaxed&lt;T&gt; : IFloat4Semantic, ISemantic&lt;Vector4&gt;, V4V4, IConverter&lt;Vector4, Vector4&gt;, IFloat3Semantic, ISemantic&lt;Vector3&gt;, V3V3, IConverter&lt;Vector3, Vector3&gt;, V3V4, IConverter&lt;Vector3, Vector4&gt;, V4V3, IConverter&lt;Vector4, Vector3&gt;, IFloat2Semantic, ISemantic&lt;Vector2&gt;, V2V2, IConverter&lt;Vector2, Vector2&gt;, V2V3, IConverter&lt;Vector2, Vector3&gt;, V3V2, IConverter&lt;Vector3, Vector2&gt;, V2V4, IConverter&lt;Vector2, Vector4&gt;, V4V2, IConverter&lt;Vector4, Vector2&gt;, IHalf4Semantic, ISemantic&lt;Half4&gt;, H4V2, IConverter&lt;Half4, Vector2&gt;, V2H4, IConverter&lt;Vector2, Half4&gt;, H4V3, IConverter&lt;Half4, Vector3&gt;, V3H4, IConverter&lt;Vector3, Half4&gt;, H4V4, IConverter&lt;Half4, Vector4&gt;, V4H4, IConverter&lt;Vector4, Half4&gt;, H4H4, IConverter&lt;Half4, Half4&gt;, IHalf3Semantic, ISemantic&lt;Half3&gt;, H3V2, IConverter&lt;Half3, Vector2&gt;, V2H3, IConverter&lt;Vector2, Half3&gt;, H3V3, IConverter&lt;Half3, Vector3&gt;, V3H3, IConverter&lt;Vector3, Half3&gt;, H3V4, IConverter&lt;Half3, Vector4&gt;, V4H3, IConverter&lt;Vector4, Half3&gt;, H3H3, IConverter&lt;Half3, Half3&gt;, H3H4, IConverter&lt;Half3, Half4&gt;, H4H3, IConverter&lt;Half4, Half3&gt;, IHalf2Semantic, ISemantic&lt;Half2&gt;, H2V2, IConverter&lt;Half2, Vector2&gt;, V2H2, IConverter&lt;Vector2, Half2&gt;, H2V3, IConverter&lt;Half2, Vector3&gt;, V3H2, IConverter&lt;Vector3, Half2&gt;, H2V4, IConverter&lt;Half2, Vector4&gt;, V4H2, IConverter&lt;Vector4, Half2&gt;, H2H2, IConverter&lt;Half2, Half2&gt;, H2H3, IConverter&lt;Half2, Half3&gt;, H3H2, IConverter&lt;Half3, Half2&gt;, H2H4, IConverter&lt;Half2, Half4&gt;, H4H2, IConverter&lt;Half4, Half2&gt;, IUShort4Semantic, ISemantic&lt;UShort4&gt;, U4V2, IConverter&lt;UShort4, Vector2&gt;, V2U4, IConverter&lt;Vector2, UShort4&gt;, U4V3, IConverter&lt;UShort4, Vector3&gt;, V3U4, IConverter&lt;Vector3, UShort4&gt;, U4V4, IConverter&lt;UShort4, Vector4&gt;, V4U4, IConverter&lt;Vector4, UShort4&gt;, U4U4, IConverter&lt;UShort4, UShort4&gt;, U4H2, IConverter&lt;UShort4, Half2&gt;, H2U4, IConverter&lt;Half2, UShort4&gt;, U4H3, IConverter&lt;UShort4, Half3&gt;, H3U4, IConverter&lt;Half3, UShort4&gt;, U4H4, IConverter&lt;UShort4, Half4&gt;, H4U4, IConverter&lt;Half4, UShort4&gt;, IByte4Semantic, ISemantic&lt;Byte4&gt;, B4V2, IConverter&lt;Byte4, Vector2&gt;, V2B4, IConverter&lt;Vector2, Byte4&gt;, B4V3, IConverter&lt;Byte4, Vector3&gt;, V3B4, IConverter&lt;Vector3, Byte4&gt;, B4V4, IConverter&lt;Byte4, Vector4&gt;, V4B4, IConverter&lt;Vector4, Byte4&gt;, B4B4, IConverter&lt;Byte4, Byte4&gt;, B4U4, IConverter&lt;Byte4, UShort4&gt;, U4B4, IConverter&lt;UShort4, Byte4&gt;, B4H2, IConverter&lt;Byte4, Half2&gt;, H2B4, IConverter&lt;Half2, Byte4&gt;, B4H3, IConverter&lt;Byte4, Half3&gt;, H3B4, IConverter&lt;Half3, Byte4&gt;, B4H4, IConverter&lt;Byte4, Half4&gt;, H4B4, IConverter&lt;Half4, Byte4&gt;, IColorSemantic, ISemantic&lt;Color&gt;, ISemantic, COLORV2, IConverter&lt;Color, Vector2&gt;, V2COLOR, IConverter&lt;Vector2, Color&gt;, COLORV3, IConverter&lt;Color, Vector3&gt;, V3COLOR, IConverter&lt;Vector3, Color&gt;, COLORV4, IConverter&lt;Color, Vector4&gt;, V4COLOR, IConverter&lt;Vector4, Color&gt;, COLORB4, IConverter&lt;Color, Byte4&gt;, B4COLOR, IConverter&lt;Byte4, Color&gt;, COLORU4, IConverter&lt;Color, UShort4&gt;, U4COLOR, IConverter&lt;UShort4, Color&gt;, COLORH2, IConverter&lt;Color, Half2&gt;, H2COLOR, IConverter&lt;Half2, Color&gt;, COLORH3, IConverter&lt;Color, Half3&gt;, H3COLOR, IConverter&lt;Half3, Color&gt;, COLORH4, IConverter&lt;Color, Half4&gt;, H4COLOR, IConverter&lt;Half4, Color&gt;, COLORCOLOR, IConverter&lt;Color, Color&gt; where T : ISemantic</code></pre>
+</div>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>例如实际使用的语义<a class="xref" href="Stride.Graphics.Semantics.PositionSemantic.html">位置语义</a></p>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="Stride.Graphics.Semantics.IFloat4Semantic.html">IFloat4Semantic</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.ISemantic-1.html">ISemantic</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V4V4.html">V4V4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>, <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IFloat3Semantic.html">IFloat3Semantic</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.ISemantic-1.html">ISemantic</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V3V3.html">V3V3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>, <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V3V4.html">V3V4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>, <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V4V3.html">V4V3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>, <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IFloat2Semantic.html">IFloat2Semantic</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.ISemantic-1.html">ISemantic</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V2V2.html">V2V2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>, <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V2V3.html">V2V3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>, <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V3V2.html">V3V2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>, <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V2V4.html">V2V4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>, <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V4V2.html">V4V2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>, <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IHalf4Semantic.html">IHalf4Semantic</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.ISemantic-1.html">ISemantic</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H4V2.html">H4V2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>, <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V2H4.html">V2H4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>, <a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H4V3.html">H4V3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>, <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V3H4.html">V3H4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>, <a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H4V4.html">H4V4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>, <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V4H4.html">V4H4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>, <a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H4H4.html">H4H4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>, <a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IHalf3Semantic.html">IHalf3Semantic</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.ISemantic-1.html">ISemantic</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H3V2.html">H3V2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>, <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V2H3.html">V2H3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>, <a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H3V3.html">H3V3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>, <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V3H3.html">V3H3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>, <a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H3V4.html">H3V4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>, <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V4H3.html">V4H3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>, <a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H3H3.html">H3H3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>, <a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H3H4.html">H3H4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>, <a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H4H3.html">H4H3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>, <a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IHalf2Semantic.html">IHalf2Semantic</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.ISemantic-1.html">ISemantic</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H2V2.html">H2V2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>, <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V2H2.html">V2H2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>, <a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H2V3.html">H2V3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>, <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V3H2.html">V3H2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>, <a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H2V4.html">H2V4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>, <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V4H2.html">V4H2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>, <a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H2H2.html">H2H2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>, <a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H2H3.html">H2H3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>, <a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H3H2.html">H3H2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>, <a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H2H4.html">H2H4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>, <a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H4H2.html">H4H2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>, <a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IUShort4Semantic.html">IUShort4Semantic</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.ISemantic-1.html">ISemantic</a>&lt;<a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.U4V2.html">U4V2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>, <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V2U4.html">V2U4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>, <a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.U4V3.html">U4V3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>, <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V3U4.html">V3U4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>, <a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.U4V4.html">U4V4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>, <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V4U4.html">V4U4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>, <a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.U4U4.html">U4U4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>, <a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.U4H2.html">U4H2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>, <a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H2U4.html">H2U4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>, <a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.U4H3.html">U4H3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>, <a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H3U4.html">H3U4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>, <a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.U4H4.html">U4H4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>, <a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H4U4.html">H4U4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>, <a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IByte4Semantic.html">IByte4Semantic</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.ISemantic-1.html">ISemantic</a>&lt;<a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.B4V2.html">B4V2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>, <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V2B4.html">V2B4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>, <a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.B4V3.html">B4V3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>, <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V3B4.html">V3B4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>, <a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.B4V4.html">B4V4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>, <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V4B4.html">V4B4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>, <a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.B4B4.html">B4B4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>, <a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.B4U4.html">B4U4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>, <a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.U4B4.html">U4B4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>, <a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.B4H2.html">B4H2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>, <a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H2B4.html">H2B4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>, <a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.B4H3.html">B4H3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>, <a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H3B4.html">H3B4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>, <a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.B4H4.html">B4H4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>, <a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H4B4.html">H4B4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>, <a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IColorSemantic.html">IColorSemantic</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.ISemantic-1.html">ISemantic</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.ISemantic.html">ISemantic</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.COLORV2.html">COLORV2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>, <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V2COLOR.html">V2COLOR</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>, <a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.COLORV3.html">COLORV3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>, <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V3COLOR.html">V3COLOR</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>, <a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.COLORV4.html">COLORV4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>, <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.V4COLOR.html">V4COLOR</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>, <a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.COLORB4.html">COLORB4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>, <a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.B4COLOR.html">B4COLOR</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.Byte4.html">Byte4</a>, <a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.COLORU4.html">COLORU4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>, <a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.U4COLOR.html">U4COLOR</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Graphics.Interop.UShort4.html">UShort4</a>, <a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.COLORH2.html">COLORH2</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>, <a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H2COLOR.html">H2COLOR</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half2.html">Half2</a>, <a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.COLORH3.html">COLORH3</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>, <a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H3COLOR.html">H3COLOR</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>, <a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.COLORH4.html">COLORH4</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>, <a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.H4COLOR.html">H4COLOR</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>, <a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Semantics.COLORCOLOR.html">COLORCOLOR</a></div>
+<div><a class="xref" href="Stride.Graphics.Semantics.IConverter-2.html">IConverter</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>, <a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>&gt;</div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.equals">ValueType.Equals(object)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode">ValueType.GetHashCode()</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetype.tostring">ValueType.ToString()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsPointer__1___0__">UnsafeUtilities.AsPointer&lt;T&gt;(ref T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__System_Int32_">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__System_Int32_">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__2___0__">UnsafeUtilities.As&lt;TFrom, TTo&gt;(ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_BitCast__2___0_">UnsafeUtilities.BitCast&lt;TFrom, TTo&gt;(TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 id="Stride_Graphics_Semantics_Relaxed_1_examples">示例</h2>
+<p>将网格的位置读入 Half3 数组</p>
+<pre><code class="lang-csharp">var positions = new Half3[count];
+helper.Read&lt;Relaxed&lt;PositionSemantic&gt;, Half3&gt;(positions);</code></pre>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Graphics.Semantics.Relaxed`1.Name*" id="Stride_Graphics_Semantics_Relaxed_1_Name_"></a>
+<h3 data-uid="Stride.Graphics.Semantics.Relaxed`1.Name" id="Stride_Graphics_Semantics_Relaxed_1_Name">
+  Name
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Semantics/ConcreteSemantics.cs/#L71" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static string Name { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Semantics/ConcreteSemantics.cs/#L59">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

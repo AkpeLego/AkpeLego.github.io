@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>管理场景 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="管理场景 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="管理场景">管理场景</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">程序员</span>
+<span class="badge text-bg-success">设计</span></p>
+<p>场景和实体以层次结构排列，<strong>根场景</strong>位于最顶层。此层次结构显示在场景编辑器左侧的<strong>实体树</strong>中。</p>
+<p><img src="media/scene-hierarchy-tree.png" alt="场景层次树"></p>
+<p>根场景包含游戏中的所有场景和实体。它应包含其他场景和实体使用的公共实体，例如游戏逻辑脚本。</p>
+<p><img src="media/scene-hierarchy-diagram.png" alt="场景层次示意图"></p>
+<p>场景保存在不同的文件夹中。这意味着不同的人可以同时处理它们，而不会覆盖彼此的工作。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>场景在运行时加载时，<strong>其子场景不会自动加载</strong>。你必须在代码中加载子场景。有关更多信息，请参阅<a href="load-scenes.html">加载场景</a>。</p>
+</div>
+<h2 id="设置父场景与子场景">设置父场景与子场景</h2>
+<p>父子场景的关系是在子场景上设置的，而不是在父场景上。换句话说，子场景知道自己的父场景，但父场景不知道自己的子场景。</p>
+<p>有几种方法可以把一个场景设为另一个场景的子场景：</p>
+<ul>
+<li><p>在场景编辑器<strong>实体树</strong>（默认位于左侧）中，把场景拖到要设为其父场景的场景上。</p>
+</li>
+<li><p>把场景从<strong>资产视图</strong>（默认位于底部）拖到<strong>实体树</strong>中要设为其父场景的场景上。</p>
+</li>
+<li><p>在场景<strong>属性面板</strong>（默认位于右侧）的<strong>父级</strong>旁边，指定要作为该场景父级的场景。</p>
+<p><img src="media/properties-parent-scene.png" alt="属性中的父场景"></p>
+</li>
+</ul>
+<h2 id="设置默认场景">设置默认场景</h2>
+<p><strong>默认场景</strong>是 Stride 在运行时加载的场景。你可以在 <a href="game-settings.html">Game Settings</a> 资产中设置它。</p>
+<ol>
+<li><p>在<strong>解决方案资源管理器</strong>（默认位于左下面板）中，选择 <strong>Assets 文件夹</strong>。</p>
+<p><img src="media/select-asset-folder.png" alt="选择 Assets 文件夹资产"></p>
+</li>
+<li><p>在<strong>资产视图</strong>（默认位于底部面板）中，选择 <strong>GameSettings</strong> 资产。</p>
+<p><img src="media/select-game-settings-asset.png" alt="选择 Game Settings 资产"></p>
+</li>
+<li><p>在<strong>属性面板</strong>（默认位于右侧面板）的<strong>默认场景</strong>旁边，点击 <img src="media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p><img src="media/game-settings-default-scene.png" alt="设置默认场景"></p>
+<p>此时会打开<strong>选择资产</strong>窗口。</p>
+</li>
+<li><p>选择默认场景并点击<strong>确定</strong>。</p>
+</li>
+</ol>
+<p>Stride 会在运行时加载此场景。</p>
+<p>有关 Game Settings 资产的更多信息，请参阅<a href="game-settings.html">游戏设置</a>。</p>
+<h2 id="设置活动场景">设置活动场景</h2>
+<p><strong>活动场景</strong>是在场景编辑器中放置实体时，实体被添加到的场景。Game Studio 会把实体作为活动场景的子级添加。</p>
+<p>要设置活动场景，请在<strong>实体树</strong>（默认位于左侧）中右键单击该场景，然后选择<strong>活动场景</strong>。</p>
+<p><img src="media/set-active-scene.png" alt="设置活动场景"></p>
+<p>活动场景对运行时没有影响。</p>
+<h2 id="锁定场景和实体">锁定场景和实体</h2>
+<p>你可以锁定场景和实体，使其无法在主窗口中被选中。当场景中有很多东西时，这很有用。你仍然可以在实体树中选择场景和实体。</p>
+<p>要锁定或解锁场景或实体，请在实体树中点击<strong>挂锁</strong>图标。</p>
+<p><img src="media/lock-scene-or-entity.png" alt="挂锁图标"></p>
+<div class="TIP">
+<h5>提示</h5>
+<p>锁定场景时，其所有子场景和实体也会被锁定。要同时锁定实体及其子实体，请按住 <strong>Ctrl</strong> 并点击挂锁图标。</p>
+</div>
+<p>锁定的项目在实体树中显示为<strong>金色锁定挂锁</strong>图标。</p>
+<p><img src="media/locked-entity.png" alt="锁定的实体"></p>
+<h2 id="在场景编辑器中加载和卸载场景">在场景编辑器中加载和卸载场景</h2>
+<p>你可以在场景编辑器中加载和卸载场景（及其所有子场景和实体）。例如，如果想让编辑视图更清爽或提升编辑器性能，在编辑器中卸载场景很有用。</p>
+<p>下面的截图显示了一个加载和卸载了子场景的根场景。根场景包含所有场景都会使用的实体，包括<a href="../graphics/textures/skyboxes-and-backgrounds.html">天空盒</a>、<a href="../scripts/index.html">脚本</a>、小行星和玩家角色。子场景是关卡的各个部分。</p>
+<p><img src="media/scenes-unloaded.jpg" alt="卸载和加载的场景"></p>
+<p>要加载或卸载场景，请在<strong>场景编辑器</strong>左侧的<strong>实体树</strong>中，点击要加载或卸载的场景旁边的<strong>眼睛图标</strong>。</p>
+<p><img src="media/load-unload-scene-icon.png" alt="加载场景图标"></p>
+<h2 id="移动场景">移动场景</h2>
+<p>由于场景不是实体，它们没有变换组件。不过，你可以使用场景的<strong>偏移</strong>属性来移动它。</p>
+<p><img src="media/scene-offset.png" alt="场景偏移属性"></p>
+<p>要在运行时移动场景，请使用：</p>
+<p><code>myScene.Offset = new Vector3(x, y, z);</code></p>
+<p>把 <code>myScene</code> 替换为场景名称，把 <code>x,y,z</code> 替换为你想把场景移动到的 XYZ 坐标。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="create-a-scene.html">创建并打开场景</a></li>
+<li><a href="navigate-in-the-scene-editor.html">在场景编辑器中导航</a></li>
+<li><a href="load-scenes.html">加载场景</a></li>
+<li><a href="add-entities.html">添加实体</a></li>
+<li><a href="manage-entities.html">管理实体</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

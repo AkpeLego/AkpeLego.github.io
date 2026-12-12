@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Xenko 3.1 发行说明 | Stride 发行说明 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Xenko 3.1 发行说明 | Stride 发行说明 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="xenko-31-发行说明">Xenko 3.1 发行说明</h1>
+
+<p>2019 年 11 月 11 日</p>
+<h2 id="亮点">亮点</h2>
+<h3 id="xenko-31-爱上-nuget">Xenko 3.1 爱上 NuGet！</h3>
+<p>Xenko 一直是 NuGet 的坚定支持者：从第一版开始，Xenko 就以 NuGet 包的形式分发。</p>
+<p>然而，由于各种限制（你好，packages.config 和 project.json！），我们更多是把 NuGet 当成分发媒介，而不是真正的 NuGet 包：Xenko 3.0 仍然是一个庞大的单一包，如果不使用 Xenko 启动器和 Game Studio，在 Visual Studio 中引用它无法开箱即用。</p>
+<p>Xenko 3.0 通过让 Xenko 兼容新的工程系统铺平了道路（游戏工程使用 <code>PackageReference</code> 引用 Xenko）。</p>
+<p><img src="media/3.1/reference-old.png" alt="GitHub"></p>
+<p>今天，Xenko 3.1 以一组更小的 NuGet 包的形式提供 Xenko，每个包只包含一个程序集，并带有正确的依赖关系：</p>
+<p><img src="media/3.1/reference-new.png" alt="GitHub"></p>
+<p>因此，现在可以创建一个只引用所需包的游戏工程。以下是一些“核心”包的例子：</p>
+<ul>
+<li><code>Xenko.Engine</code>：让你使用核心引擎运行时（包括其依赖项）</li>
+<li><code>Xenko.Core.Assets.CompilerApp</code>：在构建时编译资产</li>
+<li><code>Xenko.Core.Mathematics</code> 或 <code>Xenko.Graphics</code>：是的，如果你只想用 Xenko 数学或图形 API 制作一个自定义工程，而不用整个 Xenko 引擎，完全可以！</li>
+<li><code>Xenko.Core.Assets</code>、<code>Xenko.Presentation</code> 或 <code>Xenko.Quantum</code>：这些用于构建 Xenko 工具的技术也可在其他项目中复用。你甚至可以随时生成资产！</li>
+</ul>
+<p>引擎的各个部分则作为<strong>可选</strong>包分发：</p>
+<ul>
+<li><code>Xenko.Physics</code></li>
+<li><code>Xenko.Particles</code></li>
+<li><code>Xenko.UI</code></li>
+<li><code>Xenko.SpriteStudio</code></li>
+<li><code>Xenko.Video</code></li>
+</ul>
+<p>如果不引用这些包，它们也不会打包进你的游戏。在很多情况下，这会得到更小的打包游戏和更短的启动时间。</p>
+<p>此外，你也可以自由地用其他库替换这些功能。</p>
+<h4 id="xenko-资产也作为包的一部分分发">Xenko 资产也作为包的一部分分发</h4>
+<p>NuGet 包中有一个 <code>xenko</code> 文件夹，里面包含 Xenko 资产。因此，用户可以直接在 Visual Studio 中生成包含 Xenko 资产的 NuGet 包，并发布到 NuGet 上供大众使用。</p>
+<h4 id="包布局遵循-nuget-最佳实践">包布局：遵循 NuGet 最佳实践</h4>
+<p>以前，Xenko 引用是通过自定义 targets 添加到工程中的。</p>
+<p>新包现在按照 NuGet/Visual Studio 期望的方式布局，放在 <code>lib/net45</code> 和 <code>lib/monodroid10</code> 这样的文件夹中。</p>
+<p>我们仍保留一些自定义 MSBuild targets，但已减少到最低限度。</p>
+<h4 id="xenko-包现在发布在-nugetorg-上">Xenko 包现在发布在 nuget.org 上</h4>
+<p>有了这些变化，停止在我们的自定义 NuGet 服务器上分发 Xenko，转而使用 <a href="https://nuget.org">nuget.org</a> 是顺理成章的。</p>
+<p>这将极大降低试用 Xenko 的门槛（任何工程在 Visual Studio 中都能开箱即用）。长远来看，这也可能使我们的启动器完全变成可选项。</p>
+<h4 id="xenko-工具使用-nuget-api-动态解析程序集">Xenko 工具使用 NuGet API 动态解析程序集</h4>
+<p>GameStudio 或资产编译器等工具以 NuGet 包形式分发。但是，它们不会捆绑 Xenko 运行时，后者只会被编码为依赖项。</p>
+<p>运行这些工具时，它们会直接在 NuGet 缓存中解析 Xenko 运行时程序集。</p>
+<p>这让这些工具可以以非常小且易于升级的包形式分发，避免文件重复。这与 <code>dotnet-cli</code> 处理 deps 文件的方式类似。</p>
+<p>这带来了许多技术挑战，但应该能让我们在未来更灵活地加载用户工程引用的确切运行时和插件，而不是工具中硬编码的那些。</p>
+<h4 id="未来编辑器插件支持">未来：编辑器插件支持</h4>
+<p>Xenko 3.1 编辑器仍然是单体式的：UI、SpriteStudio、Video 和其他可选模块的编辑器支持都硬编码在其中。</p>
+<p>不过，目标是尽快摆脱它们，并按其本来面目对待：插件。</p>
+<h3 id="全面切换到-net-standard">全面切换到 .NET Standard</h3>
+<p>Xenko 的大部分运行时程序集都支持 .NET Standard。</p>
+<p>Xenko 游戏可以在 Windows 和 Linux 上运行于 .NET Core。</p>
+<h3 id="教程">教程</h3>
+<p>Xenko 现在在文档中有了<a href="https://doc.xenko.com/3.1/en/tutorials/index.html">教程版块</a>！</p>
+<p>第一个工程<a href="https://doc.xenko.com/3.1/en/tutorials/csharpbeginner/index.html">“C# 初学者”</a>演示了 12 个初学者编程概念。</p>
+<p>用户创建新 Xenko 工程时可以选择教程模板，以练习和试验代码。</p>
+<p>此外，工程中使用的代码被新的文档版块直接引用，该版块逐关讲解每个教程。</p>
+<p>从现在起，教程数量以及中级和高级教程都将扩展/增加。</p>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/zGFYFhBfxVs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<h3 id="bulletsharp-更新">BulletSharp 更新</h3>
+<p><a href="https://github.com/eideren">Eideren</a> 致力于更新我们旧的自定义修改版 <a href="https://github.com/Eideren/BulletSharpPInvoke">BulletSharp</a>（我们用于物理引擎的包装库）。</p>
+<p>从现在起，维护工作应该容易得多。</p>
+<h2 id="更新日志">更新日志</h2>
+<p>此版本还包含大量改进、错误修复和新翻译。</p>
+<p>以下是完整的更新日志：</p>
+<p>Alex (1)：</p>
+<ul>
+<li>修复 Quaternion.cs 中的拼写错误 <a href="https://github.com/xenko3d/xenko/commit/805453edde1b0bd36fd305086c12d9d064c7eff5">查看提交</a></li>
+</ul>
+<p>Allan Nordhøy (9)：</p>
+<ul>
+<li>通过 Weblate 添加翻译（挪威语书面语） <a href="https://github.com/xenko3d/xenko/commit/bbe53b4a28619dccb9aee04fd5d16631a2ae3ed7">查看提交</a></li>
+<li>通过 Weblate 添加翻译（挪威语书面语） <a href="https://github.com/xenko3d/xenko/commit/21144b14ebe24034e669796d0bc6d46d37b20a88">查看提交</a></li>
+<li>通过 Weblate 添加翻译（挪威语书面语） <a href="https://github.com/xenko3d/xenko/commit/c2086a20092fa574010a1adfbf01d1a8526a0a14">查看提交</a></li>
+<li>通过 Weblate 添加翻译（挪威语书面语） <a href="https://github.com/xenko3d/xenko/commit/668b190a51dca3918cebc3faad77fbe667a34ff5">查看提交</a></li>
+<li>通过 Weblate 翻译（挪威语书面语） <a href="https://github.com/xenko3d/xenko/commit/2e57bbcf88dd4f29de49c22657b0ab65257ea6d6">查看提交</a></li>
+<li>通过 Weblate 翻译（挪威语书面语） <a href="https://github.com/xenko3d/xenko/commit/92942e739c064c7197783620b609cdcdb03dd944">查看提交</a></li>
+<li>通过 Weblate 翻译（挪威语书面语） <a href="https://github.com/xenko3d/xenko/commit/cc404c5d82bb70b70e21ecce74698e9a389c6d98">查看提交</a></li>
+<li>通过 Weblate 翻译（挪威语书面语） <a href="https://github.com/xenko3d/xenko/commit/b1931aac98bd53458ddcd349ee1df79418986c5e">查看提交</a></li>
+<li>通过 Weblate 翻译（挪威语书面语） <a href="https://github.com/xenko3d/xenko/commit/a4f10055e7d016967290e5aa6fddca5077065053">查看提交</a></li>
+</ul>
+<p>Andrea Aruta (6)：</p>
+<ul>
+<li>通过 Weblate 添加翻译（意大利语） <a href="https://github.com/xenko3d/xenko/commit/77614db7005a057dcd73dc9edeb23287f300adde">查看提交</a></li>
+<li>通过 Weblate 添加翻译（意大利语） <a href="https://github.com/xenko3d/xenko/commit/aa82b474fc82de456d1ddcf5818213560096a01e">查看提交</a></li>
+<li>通过 Weblate 添加翻译（意大利语） <a href="https://github.com/xenko3d/xenko/commit/ec10cfccf42b9e40d90460c9f827a786a391ea75">查看提交</a></li>
+<li>通过 Weblate 翻译（意大利语） <a href="https://github.com/xenko3d/xenko/commit/2774ef8c8c005c14df4c9c18fc116b8cf4283459">查看提交</a></li>
+<li>通过 Weblate 翻译（意大利语） <a href="https://github.com/xenko3d/xenko/commit/ad91bb34aded698f0b4f6ca8ace7f83f6a45421e">查看提交</a></li>
+<li>通过 Weblate 翻译（意大利语） <a href="https://github.com/xenko3d/xenko/commit/d61883c048e34325d2d101bff28c8b08001b2599">查看提交</a></li>
+</ul>
+<p>Charles Woodhill (1)：</p>
+<ul>
+<li>[UI/输入] 公开 mouseOverElement <a href="https://github.com/xenko3d/xenko/commit/21399ae559fe078a9e8ff38a8bc04cf71e43506b">查看提交</a></li>
+</ul>
+<p>Christian Georgiev (2)：</p>
+<ul>
+<li>通过 Weblate 添加翻译（马其顿语） <a href="https://github.com/xenko3d/xenko/commit/290dcbdeebef5bc54142c8169ac6ab114a123bc2">查看提交</a></li>
+<li>通过 Weblate 翻译（马其顿语） <a href="https://github.com/xenko3d/xenko/commit/de63b27794e6df0e5ed6e68d9364473689f381bb">查看提交</a></li>
+</ul>
+<p>Cody Lee (4)：</p>
+<ul>
+<li>添加错误和功能请求的问题模板 (<a href="https://github.com/xenko3d/xenko/issues/327">#327</a>) <a href="https://github.com/xenko3d/xenko/commit/538f915d81dc8f2fefa45d5f5544c3d4140f51a4">查看提交</a></li>
+<li>将 pull_request_template.md 移到正确位置 <a href="https://github.com/xenko3d/xenko/commit/28e8c82df7ddde766e7f181cba36533b0bb0e120">查看提交</a></li>
+<li>为保持一致，移除 question_request.md 中 question 一词的所有复数形式 <a href="https://github.com/xenko3d/xenko/commit/7cb857462a35ca758120ac5f302f86a954f0d158">查看提交</a></li>
+<li>更新 CONTRIBUTING.md 并添加“提交变更”章节 <a href="https://github.com/xenko3d/xenko/commit/b8b5fcd814a4d0e528bd16f9177d0bcb8f457083">查看提交</a></li>
+</ul>
+<p>Daniel Keenan (2)：</p>
+<ul>
+<li>更改 ObjectToTypeName 值转换器，以生成更美观的 C# 名称。(<a href="https://github.com/xenko3d/xenko/issues/400">#400</a>) <a href="https://github.com/xenko3d/xenko/commit/89e92e45368301f11cd884cc3d365ed0caebf014">查看提交</a></li>
+<li>[GameStudio] 改进“添加组件”按钮的易用性。(<a href="https://github.com/xenko3d/xenko/issues/411">#411</a>) <a href="https://github.com/xenko3d/xenko/commit/a569a2056885092736f745838e147dcb4bb685b6">查看提交</a></li>
+</ul>
+<p>Dominik Jančík (6)：</p>
+<ul>
+<li>初步支持 SDL 手指多点触控 <a href="https://github.com/xenko3d/xenko/commit/73dc9ae2f6550de4cc642291f562ae3396e9a74c">查看提交</a></li>
+<li>移除 lastCtrl 字段 <a href="https://github.com/xenko3d/xenko/commit/45d3dd684fe76d12e9cd8d5b53996e46b8188f2e">查看提交</a></li>
+<li>FingerSDL GUID <a href="https://github.com/xenko3d/xenko/commit/479dc95727817132721da05481982d3e1c08f811">查看提交</a></li>
+<li>FingerSDL PointerID 生成器 <a href="https://github.com/xenko3d/xenko/commit/238676ddf8199301d5e1f24823885d76f8a1b1a7">查看提交</a></li>
+<li>将 FingerSDL 重命名为 PointerSDL <a href="https://github.com/xenko3d/xenko/commit/581f8d9da4ab6687daecf1e163258d3e1da2a5ac">查看提交</a></li>
+<li>使用 PointerSDL 时禁用 SDL Touch&gt;Mouse 合成 <a href="https://github.com/xenko3d/xenko/commit/f94602d4b6b6813506fabc01a24c1de5c7d5808e">查看提交</a></li>
+</ul>
+<p>Eideren (55)：</p>
+<ul>
+<li>在 proj 中包含 nuget <a href="https://github.com/xenko3d/xenko/commit/6d4eb5a1bf6ecf3967596167646039279aa90571">查看提交</a></li>
+<li>简单直接的改动 <a href="https://github.com/xenko3d/xenko/commit/adf536642f7f93cca99e218c7b62c7de5e2dd7cf">查看提交</a></li>
+<li>可能有危害的改动 <a href="https://github.com/xenko3d/xenko/commit/fde0242bfd0ee0433b7cf384fd28f9ac5c0d66ae">查看提交</a></li>
+<li>小幅工程更新 <a href="https://github.com/xenko3d/xenko/commit/f8137535c08037539c460bb8a03be9e155de020f">查看提交</a></li>
+<li>修复矩阵转换 <a href="https://github.com/xenko3d/xenko/commit/222b70252d1428ac116c60458789f9101a391ba4">查看提交</a></li>
+<li>主要转换完成，接下来处理 CharacterComponent 的其余部分 <a href="https://github.com/xenko3d/xenko/commit/f23ed4670e18c78469352aec926323c18ceb17b4">查看提交</a></li>
+<li>角色组件，其余部分等待 bullet 包装库 <a href="https://github.com/xenko3d/xenko/commit/09648564fa4edb98b64ea8d2326ab69f75d91571">查看提交</a></li>
+<li>静态网格基础 <a href="https://github.com/xenko3d/xenko/commit/cbcc27dc7848bdd212a1c31e2f679abf88824c69">查看提交</a></li>
+<li>静态网格：更新形状工厂 <a href="https://github.com/xenko3d/xenko/commit/5c11f1f2ac1eb34042a7e767085d2f9c47b42e04">查看提交</a></li>
+<li>[Core] 线程池：关闭空闲线程 (<a href="https://github.com/xenko3d/xenko/issues/302">#302</a>) <a href="https://github.com/xenko3d/xenko/commit/993704f60316615c10f6665e2ace830739fa35b0">查看提交</a></li>
+<li>[示例] 相机控制器杂项修复 (<a href="https://github.com/xenko3d/xenko/issues/359">#359</a>) <a href="https://github.com/xenko3d/xenko/commit/8b24b276c18797c7ec00d4835d60a2a4d12d5188">查看提交</a></li>
+<li>修复 <a href="https://github.com/xenko3d/xenko/issues/422">#422</a> <a href="https://github.com/xenko3d/xenko/commit/9705f84b085b33014cc375a8769fa0a822b93e29">查看提交</a></li>
+<li>还原 nugget <a href="https://github.com/xenko3d/xenko/commit/6e7f70f34a28d97daa2cde8900feebed57aaa34a">查看提交</a></li>
+<li>[Bullet] 更新库 <a href="https://github.com/xenko3d/xenko/commit/06e22b335819f79a05f716ead2c31f30e79ade30">查看提交</a></li>
+<li>[Bullet] 更新工程映射 <a href="https://github.com/xenko3d/xenko/commit/45a89aa6ef98a3d16c686f20d9c751a5e147d52a">查看提交</a></li>
+<li>[Bullet] 移除数学库中的 bullet 引用 <a href="https://github.com/xenko3d/xenko/commit/9b22e548b339764d1690c617dc83b73a17bfaf66">查看提交</a></li>
+<li>将 master 分支合并到 bulletsharp_nuget <a href="https://github.com/xenko3d/xenko/commit/392c86d1d76740fc9c901ebd20635e7f16ef491a">查看提交</a></li>
+<li>[Bullet] 依赖我们的 bullet 进行数学转换 <a href="https://github.com/xenko3d/xenko/commit/635d83914320dc3208a966545c3b5a6fcad769fd">查看提交</a></li>
+<li>[Bullet] 完成高度场映射 <a href="https://github.com/xenko3d/xenko/commit/e975e1fcd11cef5fa3b35b712b0d971195862b01">查看提交</a></li>
+<li>[物理] 移除因内联而未使用的枚举和之前的命名空间导入 <a href="https://github.com/xenko3d/xenko/commit/751b6fccb95b227b40e1935f4815c01791866cb7">查看提交</a></li>
+<li>[Bullet] 将所有平台更新到最新库 <a href="https://github.com/xenko3d/xenko/commit/465a52cdee1581c8fef8ffeb6b400f243e0fa9b3">查看提交</a></li>
+<li>[物理] 减少物理测试中的分配 (<a href="https://github.com/xenko3d/xenko/issues/443">#443</a>)，清理 Simulation <a href="https://github.com/xenko3d/xenko/commit/0d19b3c6cc63cc0401f918f1e90a4992ac7b68f1">查看提交</a></li>
+<li>[物理] 实现忽略两个特定组件之间的碰撞 <a href="https://github.com/xenko3d/xenko/commit/8a7126ab05910a0cfad48bfc62d56a20f4f6a8f1">查看提交</a></li>
+<li>[物理] 编辑器内静态网格碰撞体 <a href="https://github.com/xenko3d/xenko/commit/3a96ee3f0da9c02e5f1221669745316567122e5e">查看提交</a></li>
+<li>[物理] 避免基于模型的碰撞体重复分配 <a href="https://github.com/xenko3d/xenko/commit/b6c9191a0794e317ce9a0aca3ade73f036645e2e">查看提交</a></li>
+<li>[物理] 修复碰撞体初始缩放 <a href="https://github.com/xenko3d/xenko/commit/83c971ce17f037311f51c667f9764d7418b065a2">查看提交</a></li>
+<li>[杂项] 易出错的基础函数 <a href="https://github.com/xenko3d/xenko/commit/e024d327a71369fbcc1151ee145dd9ca18799fd7">查看提交</a></li>
+<li>[变换] 处理 ChildrenCollection 中的 todo <a href="https://github.com/xenko3d/xenko/commit/8b0821cbfe3bff90d9be16500e4556a3934542b3">查看提交</a></li>
+<li>将 master 分支合并到 bulletsharp_nuget <a href="https://github.com/xenko3d/xenko/commit/3be3ca71a6fd925a7bfeeeb3ec86cd63bcd5f92a">查看提交</a></li>
+<li>[物理] 对形状描述使用资产克隆器 <a href="https://github.com/xenko3d/xenko/commit/0cc07bd85873cbcef0beb087774b5ee3e8cb9d60">查看提交</a></li>
+<li>将远程跟踪分支 origin/master 合并到 bulletsharp_nuget <a href="https://github.com/xenko3d/xenko/commit/755810da258037454076782eb19911c8e5a4b63c">查看提交</a></li>
+<li>[物理] 替换 ColliderShapes 的 TrackingCollection <a href="https://github.com/xenko3d/xenko/commit/494b235316e61c2a2b43ea0baed5c69a09bc2743">查看提交</a></li>
+<li>[物理] 替换 Rigidbody 中 hacks 式的委托用法 <a href="https://github.com/xenko3d/xenko/commit/28de8941ebccea0e5c33c96e41dd8e4914a6f2e4">查看提交</a></li>
+<li>[物理] 回滚未使用的序列化变通方案 <a href="https://github.com/xenko3d/xenko/commit/79ef2b1bf199f84d73053bbd5fd4de85d92be6e2">查看提交</a></li>
+<li>[物理] 清理 RigidbodyComponent <a href="https://github.com/xenko3d/xenko/commit/4db7f42f34725e3a4471403ff1fe6bf3dce5ef55">查看提交</a></li>
+<li>[物理] 澄清 StaticMeshColliderShape 中的注释 <a href="https://github.com/xenko3d/xenko/commit/e547ad6b57c7ce58988050a6ef5c394fdd2c2e1e">查看提交</a></li>
+<li>[物理] 修复 <a href="https://github.com/xenko3d/xenko/issues/463">#463</a> <a href="https://github.com/xenko3d/xenko/commit/0241b1571cfee376429649b2bd03180152a7caf4">查看提交</a></li>
+<li>[物理] 修复超大网格抛出异常的问题 <a href="https://github.com/xenko3d/xenko/commit/42f0910775773ca902e2ea393f12dedbe5c3f7af">查看提交</a></li>
+<li>[物理] 公开 Capsule 的只读数据 <a href="https://github.com/xenko3d/xenko/commit/a6c8e901b1b7637eadeaed5f82ea07e40f855c71">查看提交</a></li>
+<li>[物理] 提供对碰撞体形状数据的只读访问 <a href="https://github.com/xenko3d/xenko/commit/0dda0553c3187556a190ac4675806e1c92851886">查看提交</a></li>
+<li>[物理] 将静态网格碰撞体拆分到新的 PR <a href="https://github.com/xenko3d/xenko/commit/05421ae96fb2232e1e94dbc2c4148ea578dc214b">查看提交</a></li>
+<li>[物理] 修复 ShapeSweeps 输出 <a href="https://github.com/xenko3d/xenko/commit/c527b174935ebae7eeaf52387d01f7c3f2f6760c">查看提交</a></li>
+<li>[物理] 公开回调的 recycle 和 buffer <a href="https://github.com/xenko3d/xenko/commit/ae1f4b4fb5e31cca18741af4d409cbe19f40b998">查看提交</a></li>
+<li>[物理] 澄清 bullet 库的用法和来源 <a href="https://github.com/xenko3d/xenko/commit/a09fa7ee09a6d437c5dee485ddd8336db3e13ea8">查看提交</a></li>
+<li>[编辑器] 修复轨道编辑器相机卡顿 <a href="https://github.com/xenko3d/xenko/commit/268a7ed70e93c8433480d68b60e0b638ee913d85">查看提交</a></li>
+<li>[编辑器] 重新排列代码执行顺序 <a href="https://github.com/xenko3d/xenko/commit/0c0ed336b59d558380005b055be85db479f78772">查看提交</a></li>
+<li>[场景管理] 在触发事件前先赋值 Entity.sceneValue <a href="https://github.com/xenko3d/xenko/commit/e8f027284e77d33f0e2963156119e32b5f6c09b2">查看提交</a></li>
+<li>[相机] 修复处理器的 cameraSlotsDirty 在处理后未重置的问题 <a href="https://github.com/xenko3d/xenko/commit/5493c91023ed0cce47e73eea745595485b555713">查看提交</a></li>
+<li>[场景管理] 修复集合被修改时循环跳过项的问题 <a href="https://github.com/xenko3d/xenko/commit/caa44fea8bdbc2cb19f3e9be7161635a4016a644">查看提交</a></li>
+<li>避免不必要的分配 <a href="https://github.com/xenko3d/xenko/commit/2612f987c5408e3a845f6ba7186c61f021e58739">查看提交</a></li>
+<li>处理 Add() 的次优实现 <a href="https://github.com/xenko3d/xenko/commit/50bfc1747870461a05148049ea5462301b75dee7">查看提交</a></li>
+<li>[线程] 线程池重构，减少分配，修复错误参数 <a href="https://github.com/xenko3d/xenko/commit/b6a4833e27e948ad60d131fb7357e574224a87e4">查看提交</a></li>
+<li>将 PooledDelegateHelper 移到锁外 <a href="https://github.com/xenko3d/xenko/commit/55371ea340660e34bcfbbd0f6b97f87064fafcee">查看提交</a></li>
+<li>交换任务工厂 <a href="https://github.com/xenko3d/xenko/commit/b7451e4a8867015f70a1bedf142f815f586bb0f2">查看提交</a></li>
+<li>[游戏系统] 修复移除系统时未从更新和绘制中清除的问题 <a href="https://github.com/xenko3d/xenko/commit/9b4e65fc505856ef0fe79836ead0c68d259d0633">查看提交</a></li>
+</ul>
+<p>Eric Tuvesson (1)：</p>
+<ul>
+<li>资产编译器支持 MSBuild Toolset Version 16.0 (<a href="https://github.com/xenko3d/xenko/issues/421">#421</a>)（修复 <a href="https://github.com/xenko3d/xenko/issues/420">#420</a>） <a href="https://github.com/xenko3d/xenko/commit/60b21cd6d3fe0047b580b54655d186e8e3a42e09">查看提交</a></li>
+</ul>
+<p>Félix Dion-Robidoux (1)：</p>
+<ul>
+<li>更新 BACKERS.md <a href="https://github.com/xenko3d/xenko/commit/e32c91fc557fcc0ead3a0aeb04eeb4042a449fa2">查看提交</a></li>
+</ul>
+<p>Hyperpred (1)：</p>
+<ul>
+<li>移除 AudioSystem 中到 Game 的强制转换 (<a href="https://github.com/xenko3d/xenko/issues/472">#472</a>) <a href="https://github.com/xenko3d/xenko/commit/0a8d7bad749d2d4b08afe34a4cbea0a5aaf49b5a">查看提交</a></li>
+</ul>
+<p>Jarrett Robertson (1)：</p>
+<ul>
+<li>修复场景实例在 for 循环计数中使用错误集合的问题 <a href="https://github.com/xenko3d/xenko/commit/d30763723936d7c89f8856071ba8a495146b1734">查看提交</a></li>
+</ul>
+<p>Louies (10)：</p>
+<ul>
+<li>通过 Weblate 添加翻译（繁体中文） <a href="https://github.com/xenko3d/xenko/commit/14be8bfc7030b7ac427ef50705b0cf2a444136ae">查看提交</a></li>
+<li>通过 Weblate 添加翻译（繁体中文） <a href="https://github.com/xenko3d/xenko/commit/f022a9dc90ef5feabc6c7165bc525be72cf00782">查看提交</a></li>
+<li>通过 Weblate 添加翻译（繁体中文） <a href="https://github.com/xenko3d/xenko/commit/255b77fb76a1d9e852ebf407792bb037be17f67f">查看提交</a></li>
+<li>通过 Weblate 添加翻译（繁体中文） <a href="https://github.com/xenko3d/xenko/commit/3af08fd596bba64308f22bb5e98156fc8607ef45">查看提交</a></li>
+<li>通过 Weblate 翻译（繁体中文） <a href="https://github.com/xenko3d/xenko/commit/f34e9d44af47e34b56e4d50047f3e03d65a29aa4">查看提交</a></li>
+<li>通过 Weblate 翻译（繁体中文） <a href="https://github.com/xenko3d/xenko/commit/2fd9b6a0aa47b4ba943b2c4f359a56dbdc06e7b5">查看提交</a></li>
+<li>通过 Weblate 翻译（繁体中文） <a href="https://github.com/xenko3d/xenko/commit/eb1e7343f6cdca9644987faf1e13f937d83d95cf">查看提交</a></li>
+<li>通过 Weblate 翻译（繁体中文） <a href="https://github.com/xenko3d/xenko/commit/443a21b3f38b559dd7cedfe8cdaa44e77ab419b2">查看提交</a></li>
+<li>通过 Weblate 翻译（繁体中文） <a href="https://github.com/xenko3d/xenko/commit/3c9f7a9605255ce7ede002196f79ceda9551b920">查看提交</a></li>
+<li>通过 Weblate 翻译（繁体中文） <a href="https://github.com/xenko3d/xenko/commit/c4e44ac757542aec85363960caa3df7749c2522f">查看提交</a></li>
+</ul>
+<p>Lucifer (8)：</p>
+<ul>
+<li>通过 Weblate 添加翻译（简体中文） <a href="https://github.com/xenko3d/xenko/commit/711ee3a82fd382ea0457bb23dfd652dce3bffa23">查看提交</a></li>
+<li>通过 Weblate 添加翻译（简体中文） <a href="https://github.com/xenko3d/xenko/commit/bc188d71e3726e834941bff26ec9971d66f3b1e6">查看提交</a></li>
+<li>通过 Weblate 添加翻译（简体中文） <a href="https://github.com/xenko3d/xenko/commit/da76f54a7d63a3dc6eb767d002e5dfca97627588">查看提交</a></li>
+<li>通过 Weblate 添加翻译（简体中文） <a href="https://github.com/xenko3d/xenko/commit/a195e1efa884beccc5639b865b3df4be1b76acf7">查看提交</a></li>
+<li>通过 Weblate 翻译（简体中文） <a href="https://github.com/xenko3d/xenko/commit/e751244fa78a5e796c8f355cc5e2bcb366eb7f64">查看提交</a></li>
+<li>通过 Weblate 翻译（简体中文） <a href="https://github.com/xenko3d/xenko/commit/f7415607e3b6ba7c037efd29998055d1df2f8c01">查看提交</a></li>
+<li>通过 Weblate 翻译（简体中文） <a href="https://github.com/xenko3d/xenko/commit/6a8045b09d44eba245ed0692738d84069281a764">查看提交</a></li>
+<li>通过 Weblate 翻译（简体中文） <a href="https://github.com/xenko3d/xenko/commit/ac41d0231fdac341edb87b5855bd68c03c888b89">查看提交</a></li>
+</ul>
+<p>Mario Guerra (10)：</p>
+<ul>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/ce95c0fe26e70b4c2f8f589bdef23158a6a45804">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/5f23fe46957f043c147497cc9e2b6f219c3e3498">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/56e9efc27f17acb971fcb3ef103900fc1af4bd76">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/ba5f6959e4b32c30693ab21ca859a4d67ab4f509">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/9c5249c7c73b239024bfa70ec8b832bd6b194c0c">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/3847b09a47bbae30ac02d4275683eb5a0be5eb2a">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/29c5914c4c6c5e8d171782a95a929841beb05885">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/981be7251a5e6f4d2fca4b6a8a3f470709fde000">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/58c8349722a9af4d5520e9dc72614d53ab0b9aeb">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/5eb025a71f076b2baab476e4bdddeffd66f5db0c">查看提交</a></li>
+</ul>
+<p>Moustafa khalil (1)：</p>
+<ul>
+<li>更新 README.md <a href="https://github.com/xenko3d/xenko/commit/bb504a798f01af82dc3b8205fa4183e1c90e1f2c">查看提交</a></li>
+</ul>
+<p>Nicolas Musset (10)：</p>
+<ul>
+<li>[本地化] 更新提取脚本 <a href="https://github.com/xenko3d/xenko/commit/b41748068a2b531254a5a155b4d2cb030f94c22f">查看提交</a></li>
+<li>[本地化] 更新已提取的字符串 <a href="https://github.com/xenko3d/xenko/commit/2ea6b431611cc2ccb8fcbdc4f8b1a85ae01c404d">查看提交</a></li>
+<li>[本地化] 更新日语 <a href="https://github.com/xenko3d/xenko/commit/96a876107ceee7944a230f1f971858059aaaf633">查看提交</a></li>
+<li>[本地化] 添加法语 <a href="https://github.com/xenko3d/xenko/commit/b3b800cf5a9528e254b02018f2c59855760de240">查看提交</a></li>
+<li>[构建] 更新解决方案和工程 <a href="https://github.com/xenko3d/xenko/commit/a35cc79ef82838ce702e000d2cd0f06dde8749f2">查看提交</a></li>
+<li>[本地化] 修复路径包含空格时的构建 (<a href="https://github.com/xenko3d/xenko/issues/381">#381</a>) <a href="https://github.com/xenko3d/xenko/commit/7c63ed9989c438f936f3ce018c429e3ec02d3232">查看提交</a></li>
+<li>[呈现] 错误修复/int3 编辑器 (<a href="https://github.com/xenko3d/xenko/issues/387">#387</a>)（修复 <a href="https://github.com/xenko3d/xenko/issues/383">#383</a>） <a href="https://github.com/xenko3d/xenko/commit/51451347e309ea39b9bbe8f38ffb5a90baa70f81">查看提交</a></li>
+<li>[通用] 简化编辑器和呈现工程文件 <a href="https://github.com/xenko3d/xenko/commit/90733ef068b17a90e57de252d87ac35b13c81df1">查看提交</a></li>
+<li>[通用] 修正 .xaml.cs 文件的规则 <a href="https://github.com/xenko3d/xenko/commit/7b863475ac9a3bb326e3a4cc0f0fc55bff2b168f">查看提交</a></li>
+<li>更新 .gitattributes <a href="https://github.com/xenko3d/xenko/commit/c0bad0b4930a1986ea0a6248f933b934b43ba0f9">查看提交</a></li>
+</ul>
+<p>Oscar Sanchez (9)：</p>
+<ul>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/ba99df0f648bcc6c4797e6e952e2e3b7fd8b425d">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/97cf64ba59189418e6b1f1b4865ad99b9bce279b">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/40893b02d4efe19052b4037926983ef49b0214aa">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/27181e881da0804be82a945bbc68f9b98742fa4a">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/08cf01d1f6bc9f54f3b123bf1dcff1d093c9f7b6">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/af19ac0d49b206a46d7e537538a2986c5dac4412">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/71e4bba482b0ce00aff7fcbda685270162645e76">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/70f01c011af426372ce0ba11d12048a166d4fa41">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/8871c1cd1606a91c663e9e35d4381f1ffe3f40ab">查看提交</a></li>
+</ul>
+<p>Phr00t (2)：</p>
+<ul>
+<li>[图形] Vulkan：增加对 R10G10B10A2_UNorm 和 R11G11B10_Float 的支持 <a href="https://github.com/xenko3d/xenko/commit/11059c059d54e2d201b657cd1ab3d2981aaf7c35">查看提交</a></li>
+<li>[输入] 修复鼠标 VirtualButtons <a href="https://github.com/xenko3d/xenko/commit/27e5a8ad22e95710aa7d0689ea3b85f1188a7098">查看提交</a></li>
+</ul>
+<p>Polymo (1)：</p>
+<ul>
+<li>通过 Weblate 翻译（德语） <a href="https://github.com/xenko3d/xenko/commit/5f20b48db9d1a33e8ab04068d5be2de51be367a7">查看提交</a></li>
+</ul>
+<p>Robin Hübner (2)：</p>
+<ul>
+<li>[物理] 修正凸包碰撞体参数的用户文档。(<a href="https://github.com/xenko3d/xenko/issues/382">#382</a>)（修复 <a href="https://github.com/xenko3d/xenko/issues/372">#372</a>） <a href="https://github.com/xenko3d/xenko/commit/f56d4f836098f0c9fd5a39eeebffa2d7ed59a179">查看提交</a></li>
+<li>让 SDL 窗口可由用户调整大小。 <a href="https://github.com/xenko3d/xenko/commit/582915a5b5ade7fcb4ac8b57d0de6f51fd7c978f">查看提交</a></li>
+</ul>
+<p>Rui Mendes (3)：</p>
+<ul>
+<li>通过 Weblate 添加翻译（葡萄牙语） <a href="https://github.com/xenko3d/xenko/commit/a16889306f16c28d56a26a9c61d9ecf5ced71612">查看提交</a></li>
+<li>通过 Weblate 添加翻译（葡萄牙语（巴西）） <a href="https://github.com/xenko3d/xenko/commit/7fa7c670add05f14a9247d4a4930cf465f96a789">查看提交</a></li>
+<li>通过 Weblate 翻译（葡萄牙语） <a href="https://github.com/xenko3d/xenko/commit/1b5ad58fb7f2c326b80ccacf71fa4cfe77e9eb9f">查看提交</a></li>
+</ul>
+<p>Scorp-121 (4)：</p>
+<ul>
+<li>通过 Weblate 添加翻译（俄语） <a href="https://github.com/xenko3d/xenko/commit/f03657e6f32cc449705d647878c72189665e904a">查看提交</a></li>
+<li>通过 Weblate 添加翻译（俄语） <a href="https://github.com/xenko3d/xenko/commit/c19fe25619c3b8f595cdfca86433f1564e090a75">查看提交</a></li>
+<li>通过 Weblate 添加翻译（俄语） <a href="https://github.com/xenko3d/xenko/commit/33b30a5053a9bacc018287aed73d4bc63b4788ef">查看提交</a></li>
+<li>通过 Weblate 添加翻译（俄语） <a href="https://github.com/xenko3d/xenko/commit/792c5dd20b9352c751a79676898a907c7eb2c0c6">查看提交</a></li>
+</ul>
+<p>Scorp121 (10)：</p>
+<ul>
+<li>通过 Weblate 翻译（俄语） <a href="https://github.com/xenko3d/xenko/commit/215f78a6647e8063607de276b365d7a415e655bf">查看提交</a></li>
+<li>通过 Weblate 翻译（俄语） <a href="https://github.com/xenko3d/xenko/commit/601ac16712d758bb4d9488717b112bff5e731165">查看提交</a></li>
+<li>通过 Weblate 翻译（俄语） <a href="https://github.com/xenko3d/xenko/commit/9f53f704ce42482a588065b07df628cae50ccbd2">查看提交</a></li>
+<li>通过 Weblate 翻译（俄语） <a href="https://github.com/xenko3d/xenko/commit/e1906065c2939ef7dcd0db787580bacaefbec1f0">查看提交</a></li>
+<li>通过 Weblate 翻译（俄语） <a href="https://github.com/xenko3d/xenko/commit/5dbfd2602618ec423e71ccdcb915935b1461c522">查看提交</a></li>
+<li>通过 Weblate 翻译（俄语） <a href="https://github.com/xenko3d/xenko/commit/635d3601e0f8f6d470070e3ea7c46bebd96df3d3">查看提交</a></li>
+<li>通过 Weblate 翻译（俄语） <a href="https://github.com/xenko3d/xenko/commit/ef9800de2d4994e379e755cca43773392b262e11">查看提交</a></li>
+<li>通过 Weblate 翻译（俄语） <a href="https://github.com/xenko3d/xenko/commit/5b1831e073ac3ae1b4cc469ba0bc32b83fd3c38c">查看提交</a></li>
+<li>通过 Weblate 翻译（俄语） <a href="https://github.com/xenko3d/xenko/commit/3e847cbd275a5543776e5b83f62f852ece38dbfd">查看提交</a></li>
+<li>通过 Weblate 翻译（俄语） <a href="https://github.com/xenko3d/xenko/commit/7b267f19b1c665bcbff34a079ec67c15c9aceeab">查看提交</a></li>
+</ul>
+<p>SleepyMode (1)：</p>
+<ul>
+<li>[数学] 修复 Color/ColorRGBA 浮点/字节不匹配问题。(<a href="https://github.com/xenko3d/xenko/issues/258">#258</a>)（修复 <a href="https://github.com/xenko3d/xenko/issues/251">#251</a>） <a href="https://github.com/xenko3d/xenko/commit/81331463843bfaf6975a0e418047a208a23a7fe7">查看提交</a></li>
+</ul>
+<p>Swann Martinet (2)：</p>
+<ul>
+<li>通过 Weblate 翻译（法语） <a href="https://github.com/xenko3d/xenko/commit/50a59d5f9d1198ac0baa20bc74691b120d87a6e8">查看提交</a></li>
+<li>通过 Weblate 翻译（法语） <a href="https://github.com/xenko3d/xenko/commit/b6770869d8f44be8fac9dd862c7b1c6427998b43">查看提交</a></li>
+</ul>
+<p>Tebjan Halm (6)：</p>
+<ul>
+<li>按 @xen2 在聊天中的建议快速修复，避免着色器编译器崩溃 (<a href="https://github.com/xenko3d/xenko/issues/343">#343</a>) <a href="https://github.com/xenko3d/xenko/commit/d2b09f9259c2991e3aca05122a430ae8e5f0abf5">查看提交</a></li>
+<li>通过 Weblate 添加翻译（德语） <a href="https://github.com/xenko3d/xenko/commit/5f157d19eb20b94ad179b6cac1b7fa6f97c74a4b">查看提交</a></li>
+<li>通过 Weblate 翻译（德语） <a href="https://github.com/xenko3d/xenko/commit/20f6a80ac7e503282bfd9297e7c98be9ffed1097">查看提交</a></li>
+<li>为多通道材质重置着色器键作用域 (<a href="https://github.com/xenko3d/xenko/issues/456">#456</a>) <a href="https://github.com/xenko3d/xenko/commit/7af2c14ce63e7892d1e87c8b723936a0270eaaa7">查看提交</a></li>
+<li>在 README.md 中添加 xenko-community-project (<a href="https://github.com/xenko3d/xenko/issues/514">#514</a>) <a href="https://github.com/xenko3d/xenko/commit/89f66473be89e8fd7dccd98ff75002f0309e5ce2">查看提交</a></li>
+<li>修复 DataBaseFileProvider 强制转换 (<a href="https://github.com/xenko3d/xenko/issues/538">#538</a>) <a href="https://github.com/xenko3d/xenko/commit/f678f42443a087cc16d1371a6e8119707abafa0a">查看提交</a></li>
+</ul>
+<p>Virgile Bello (510)：</p>
+<ul>
+<li>[设计] VisualStudio.Project 不再需要引用 Solution <a href="https://github.com/xenko3d/xenko/commit/a3bbc24653bd5c64146b0cf384672f496db5069a">查看提交</a></li>
+<li>[资产] 包现在也可以表示 csproj + 包（目前只有新建游戏可用） <a href="https://github.com/xenko3d/xenko/commit/1fd003ca0b7b5953d4a96ceebc50d6094722593d">查看提交</a></li>
+<li>[资产] 移除 AssetItem.SourceProject <a href="https://github.com/xenko3d/xenko/commit/ab5281aed164b7438316fdce9f416d1ae093fa0e">查看提交</a></li>
+<li>[资产] 暂时把资产移到 Assets 文件夹 <a href="https://github.com/xenko3d/xenko/commit/1653165995c724ad16cf8329bf96ac6e7145b0f7">查看提交</a></li>
+<li>[资产] 修复工程加载 <a href="https://github.com/xenko3d/xenko/commit/284cccdd2e351e84ce1000329e1f24162a21b998">查看提交</a></li>
+<li>[资产] 将 Package.Profiles 简化为 Package.Profile <a href="https://github.com/xenko3d/xenko/commit/9f8f407d4d5796fc3dbf562849ec4f8ea37c1e47">查看提交</a></li>
+<li>[资产] 移除 PackageProfile.ProjectReferences <a href="https://github.com/xenko3d/xenko/commit/62266f4a62756f5ddaf1fbfba1d6f85b87b3ed6c">查看提交</a></li>
+<li>[资产] 移除 PackageProfile.Name <a href="https://github.com/xenko3d/xenko/commit/e21932d153708d23c0f8204b9f55734643ce6519">查看提交</a></li>
+<li>[资产] 允许创建示例（只要它们不使用外部包） <a href="https://github.com/xenko3d/xenko/commit/c444d02c5ce5a0a8f86147f3e0a74b6bdcb4ea6e">查看提交</a></li>
+<li>[资产] 添加 Package 容器概念（工程或独立） <a href="https://github.com/xenko3d/xenko/commit/eb15b2caaf37ef0d99c691119fde4345c62f6f81">查看提交</a></li>
+<li>[资产] 将 Session.Packages 改成只读集合 <a href="https://github.com/xenko3d/xenko/commit/b9e915a49cffb02fdf8b70b5be3db3533ebb5074">查看提交</a></li>
+<li>[资产] 正确处理依赖关系图，利用远程信息在下载 NuGet 包前执行包升级 <a href="https://github.com/xenko3d/xenko/commit/1d51c472eb7622005881985916c99ab3af0e0a81">查看提交</a></li>
+<li>[资产] 移除 LocalDependencies 并修复 TemplateSampleGenerator <a href="https://github.com/xenko3d/xenko/commit/5ec594f7a9b7df1b30d24534abaffef959091bd8">查看提交</a></li>
+<li>[资产] 修复平台更新 <a href="https://github.com/xenko3d/xenko/commit/0c12372ab203fab5baa22dc78ce88b255b88f4d5">查看提交</a></li>
+<li>[资产] AssetCompiler 现在可针对 .csproj 工作 <a href="https://github.com/xenko3d/xenko/commit/7761135c50b7dbe9d864a982c782f8a51e61e242">查看提交</a></li>
+<li>[资产] 修复资产编译器的 get-graphics-platform <a href="https://github.com/xenko3d/xenko/commit/afae09c147b784785b0abfafa5b01a5d2e5ddba5">查看提交</a></li>
+<li>[资产] 修复视图模型以允许选择为当前工程 <a href="https://github.com/xenko3d/xenko/commit/0e1ad23e3216247a4d9a0b82c54a360d5786f984">查看提交</a></li>
+<li>[资产] 为示例模板正确重新生成平台 <a href="https://github.com/xenko3d/xenko/commit/ab92536a9daaf98c8327b1ec42ac91286501bea8">查看提交</a></li>
+<li>[资产] 忽略可执行工程中的资产（自动计算） <a href="https://github.com/xenko3d/xenko/commit/64c251e6435eacc476bdb79f744877386ec9ed72">查看提交</a></li>
+<li>[模板] 将模板包资产从 Assets/Shared 移到 Assets <a href="https://github.com/xenko3d/xenko/commit/02488c49f1c948124182322397ce21c1d3c51b27">查看提交</a></li>
+<li>[资产] NewGameTemplateGenerator：资产被加载两次，导致之后克隆 AssetItem 出现问题（修复资产包） <a href="https://github.com/xenko3d/xenko/commit/857b8b2e63d0385125927f68dac86eee355485a2">查看提交</a></li>
+<li>[模板] 简化平台工程 <a href="https://github.com/xenko3d/xenko/commit/c59381347512a9e5327b54e4051ede30a050f72d">查看提交</a></li>
+<li>[模板] 将模板包资产文件夹从 Assets/Shared 移到 Assets，并移除中间解决方案文件夹 <a href="https://github.com/xenko3d/xenko/commit/f11fb59e891963c3b154b5a6d1baecc6eb404c47">查看提交</a></li>
+<li>[资产] 包升级时调整 PackageProfile.ResourceFolders <a href="https://github.com/xenko3d/xenko/commit/42306db7b35351fea49a851a60c4aaabe155dca8">查看提交</a></li>
+<li>[模板] 示例模板现在可用（资产包现在是 ProjectReference，并且在模板生成期间正确复制其资产） <a href="https://github.com/xenko3d/xenko/commit/24bb053badc62769af951f55246354c1c9768aab">查看提交</a></li>
+<li>[资产] 正确从工程获取命名空间 <a href="https://github.com/xenko3d/xenko/commit/fe22dec3f7176a15ed19c236aee3964e942d35c7">查看提交</a></li>
+<li>[资产] 修复 CodeViewModel 以使用 ProjectCodeViewModel <a href="https://github.com/xenko3d/xenko/commit/b894a176aedd55b14afe3b1e5d5f0a0ec8a03e68">查看提交</a></li>
+<li>[资产] 修复平台更新 <a href="https://github.com/xenko3d/xenko/commit/598f4656f7ca7bf16204b17039f61c95c38db0e8">查看提交</a></li>
+<li>[资产] 为新的 xkpkg = csproj 变更重新排列模板（注意：工程删除已损坏） <a href="https://github.com/xenko3d/xenko/commit/bf975595c09efc63fc0d9514c502cc510a7811ef">查看提交</a></li>
+<li>[资产] 通过丢弃默认值正确反序列化 Package.Profile <a href="https://github.com/xenko3d/xenko/commit/8f017b48e11b36766c54c25c189caebc00acc7bc">查看提交</a></li>
+<li>[资产] 移除 PackageProfile.Platform <a href="https://github.com/xenko3d/xenko/commit/68702d5b39b2fc2e94f7a1aa40a00e391b09b465">查看提交</a></li>
+<li>[构建] 确保 Package.Id 与 .sln 中的保持同步 <a href="https://github.com/xenko3d/xenko/commit/0b5ba025c753847d31180f8d1e9307c3a9fcbca0">查看提交</a></li>
+<li>[资产] 移除 Package.Id <a href="https://github.com/xenko3d/xenko/commit/e59316a8d203f8dc97dced255ea631ec99a2cbd5">查看提交</a></li>
+<li>[资产] 移除 PackageProfile <a href="https://github.com/xenko3d/xenko/commit/17d9b2688bb6dc0edbd147c1acc8ef0343031267">查看提交</a></li>
+<li>[资产] 不再在 Package 构造函数中添加默认文件夹 <a href="https://github.com/xenko3d/xenko/commit/f7a8e099f4a4476be0d0ad6e63fcbbf33723527d">查看提交</a></li>
+<li>[资产] 重新统一 ProjectState 和 PackageState <a href="https://github.com/xenko3d/xenko/commit/c5cd46ae0b7bb4800c731e4d96b92858b6cfcefe">查看提交</a></li>
+<li>[资产] 将 Package.Save() 移到 PackageContainer.Save() <a href="https://github.com/xenko3d/xenko/commit/7d43032b698149c41d8d581e7291848b53273ee6">查看提交</a></li>
+<li>[资产] 避免为一开始就没有 .xkpkg 的工程创建它（改用隐式的） <a href="https://github.com/xenko3d/xenko/commit/f375ae16cbe3e8ed0f40b3a257d010d585b39197">查看提交</a></li>
+<li>[资产] 重做包依赖 <a href="https://github.com/xenko3d/xenko/commit/dc4ef281f38037dd96824b4c63c074a3d93118ea">查看提交</a></li>
+<li>[资产] 也支持用新的 csproj Guid 加载 sln <a href="https://github.com/xenko3d/xenko/commit/2f446a3bb1e8f62a1d79ac0eee2c18ffca8253d8">查看提交</a></li>
+<li>[资产] 支持打包和使用包含 Xenko 资产的简单 NuGet 包 <a href="https://github.com/xenko3d/xenko/commit/406a74c3f382756e3b3df172504e51b840dc56d9">查看提交</a></li>
+<li>[资产] 新游戏模板：将当前工程设为 Windows <a href="https://github.com/xenko3d/xenko/commit/56b6774374acd67ecf7f01c985524fbdba976161">查看提交</a></li>
+<li>[资产] 简化 NuGet 包还原（仅在 PreLoadPackageDependencies 期间发生） <a href="https://github.com/xenko3d/xenko/commit/2958cf0b1f38489ca2c64885d797e74699d67de6">查看提交</a></li>
+<li>[资产] 更新代码库模板以与其他模板一致 <a href="https://github.com/xenko3d/xenko/commit/9b1fcf2f7fc4aacdfe60d6520d1f25126cea3d81">查看提交</a></li>
+<li>[目标] 构建期间不再使用 XenkoDir.cache 文件 <a href="https://github.com/xenko3d/xenko/commit/9eec7ceb0797be38a1bc5491f9c5f3b32f7097c8">查看提交</a></li>
+<li>[构建] 升级到 3.1.0.1 <a href="https://github.com/xenko3d/xenko/commit/f933c14fea2aaaea8e98996b753cbf7b8da091f7">查看提交</a></li>
+<li>[资产] 将 pendingPackageUpgrades 存储在 PackageSession 中 <a href="https://github.com/xenko3d/xenko/commit/335b65354de2fdb1a331cc61c4e995c142ceaae1">查看提交</a></li>
+<li>将远程跟踪分支 origin/master 合并到 onecsproj_onexkpkg2 <a href="https://github.com/xenko3d/xenko/commit/f8ca24d1dff7926840acb06f3d0259e02c5eeb4f">查看提交</a></li>
+<li>将 master 分支合并到 onecsproj_onexkpkg2 <a href="https://github.com/xenko3d/xenko/commit/a22b62fae68f67e70fa881372def36194ff7ecb0">查看提交</a></li>
+<li>[资产] 在视图模型中处理 RootAssets 的依赖 <a href="https://github.com/xenko3d/xenko/commit/f608ae5598a32f0d5e9695e2b141c8271706cea0">查看提交</a></li>
+<li>[资产] 让 Yaml 中 !file 和 !directory 标签成为必需，以便依赖分析 <a href="https://github.com/xenko3d/xenko/commit/49240a819316616a230d9165e6daf1c4a8976397">查看提交</a></li>
+<li>[资产] 临时修复根资产和默认场景打开问题 <a href="https://github.com/xenko3d/xenko/commit/e132f1b6f47e91a92bb36fb4ef6fe575d52e5ab0">查看提交</a></li>
+<li>[资产] 使用实际包数据而不是硬编码规则打包资产 <a href="https://github.com/xenko3d/xenko/commit/8b0dba7ee7fd412aeea4d3da31d29d02e392661c">查看提交</a></li>
+<li>[构建] 重组构建系统（WIP） <a href="https://github.com/xenko3d/xenko/commit/5caacef0dc338a5b93c1124278f316c08b42e79b">查看提交</a></li>
+<li>[构建] NuGetAssemblyResolver WIP <a href="https://github.com/xenko3d/xenko/commit/d0c771fe450c5849da21d0715b292eba253cfe0a">查看提交</a></li>
+<li>[引擎] 将默认资产移到各自的程序集，而不是全局 Xenko.xkpkg <a href="https://github.com/xenko3d/xenko/commit/051a8110383946d86c0d1c708d70d38ba0c33f63">查看提交</a></li>
+<li>[资产] 编译器：现在可以正确编译现有工程 <a href="https://github.com/xenko3d/xenko/commit/4c6ca70b399fc77bb0439916bbd0f240350e13f8">查看提交</a></li>
+<li>[启动器] 修复启动器构建 <a href="https://github.com/xenko3d/xenko/commit/0869d45085a86d07a7ecf7f8a553c112755a738b">查看提交</a></li>
+<li>[编辑器] 暂时把 Game Studio 着色器移到 Engine，直到我们有合适的设计时包引用 <a href="https://github.com/xenko3d/xenko/commit/34c504ea5cc0e4bca327d60a38890de0984a06c3">查看提交</a></li>
+<li>将 master-3.0 分支合并到 onecsproj_onexkpkg2 <a href="https://github.com/xenko3d/xenko/commit/3a4e324c89c5574edb23a8a42e6d9853b37f1450">查看提交</a></li>
+<li>[构建] 使用 RuntimeIdentifier 区分图形 API 运行时 <a href="https://github.com/xenko3d/xenko/commit/78b6d2d6090f705f2c9c4e9f22a849a9f4bcbc1f">查看提交</a></li>
+<li>[构建] 改进交叉编译 <a href="https://github.com/xenko3d/xenko/commit/29d24fe0cde9fe6be8eb2bced3250220c4bdf22b">查看提交</a></li>
+<li>[构建] 将 XenkoRuntime 重命名为 XenkoNETRuntime <a href="https://github.com/xenko3d/xenko/commit/3c71596cf7bca49511eb7d3c7458d7742fe2bbd0">查看提交</a></li>
+<li>[构建] 添加 XenkoRuntime 标志 <a href="https://github.com/xenko3d/xenko/commit/79dedb747716f1860c327a040d9f9b46d20e7d99">查看提交</a></li>
+<li>[资产] project.Type 求值需要在包还原之后进行 <a href="https://github.com/xenko3d/xenko/commit/ed826ce2de64990215c51cd5cd84f08193e49120">查看提交</a></li>
+<li>[资产] 重组模板 <a href="https://github.com/xenko3d/xenko/commit/1f269ac8b8ccdaeca0d94c8ba2555a83df90a1d7">查看提交</a></li>
+<li>[资产] 修复包升级器 <a href="https://github.com/xenko3d/xenko/commit/6c82ca5e10727a779bc2f5bbe77e7f5948701b3b">查看提交</a></li>
+<li>[SpriteStudio] 添加模板 <a href="https://github.com/xenko3d/xenko/commit/a88632d9d361002a36933813b411b9645b5a33b9">查看提交</a></li>
+<li>[资产] 正确查找 ffmpeg.exe 和 msdfgen.exe <a href="https://github.com/xenko3d/xenko/commit/b55ab0c7866b655f5ee540c253b0842ee5f36272">查看提交</a></li>
+<li>[资产] 将 VHACD 移到 Assets 程序集并正确捆绑 C# 包装器 <a href="https://github.com/xenko3d/xenko/commit/6cb333fe58eefa479bf1070b0ee60f39cbf3e24c">查看提交</a></li>
+<li>[资产] 编译器：使用线程安全版本的 NuGet（写锁文件时） <a href="https://github.com/xenko3d/xenko/commit/b3c6e1205bd324095122a0dd8115ef95ab0c26fe">查看提交</a></li>
+<li>[依赖] 切换到 NuGet 版 Xceed.Wpf.Toolkit/Datagrid/AvalonDock <a href="https://github.com/xenko3d/xenko/commit/5bfb575d11a8cfed5aa718c286b7d236f8c541b3">查看提交</a></li>
+<li>[构建] 升级到 .NET 4.7.2 <a href="https://github.com/xenko3d/xenko/commit/bc7ff82141756341ebb03dd238ec37dde763ca6e">查看提交</a></li>
+<li>[构建] 针对 4.7.2 变更调整 System 库的绑定 <a href="https://github.com/xenko3d/xenko/commit/3085735c11a809aaa49d26dd6344b1b5efa566fd">查看提交</a></li>
+<li>[依赖] Xenko.Metrics 和 Xenko.CrashReport 现在通过 NuGet 打包 <a href="https://github.com/xenko3d/xenko/commit/e5071464546d294a2e84fa09027448bb532378d8">查看提交</a></li>
+<li>[构建] 针对新 NuGet 解析系统进行大量调整（包括 ConnectionRouter、VS Package 等） <a href="https://github.com/xenko3d/xenko/commit/cee640deef9b3d107f5143875a5762546f25d42b">查看提交</a></li>
+<li>[示例] 将示例从 Xenko.Assets.Presentation 移到专用工程，以加快重建 <a href="https://github.com/xenko3d/xenko/commit/501524287b29a18a84c2a0f9f6e5b4cc76a200a4">查看提交</a></li>
+<li>[资产] 一些改进，使单元测试可以编译 <a href="https://github.com/xenko3d/xenko/commit/4944a4e454169feb424a1413dc21c496940de720">查看提交</a></li>
+<li>[资产] 一些改进，使单元测试可以编译 <a href="https://github.com/xenko3d/xenko/commit/e7084d5bdf39a3ff44707058afab75c07a023160">查看提交</a></li>
+<li>[构建] 移除 XenkoDir 环境变量 <a href="https://github.com/xenko3d/xenko/commit/b7fc19edab35ea9a479c681684fa9d48d44fd6c0">查看提交</a></li>
+<li>[资产] 修复模板，使其具有正确的程序集名称和命名空间 <a href="https://github.com/xenko3d/xenko/commit/63b14a1635b44b5a98c686e4522b1a1160025b26">查看提交</a></li>
+<li>[构建] 重新加入对 UWP 的支持 <a href="https://github.com/xenko3d/xenko/commit/d16b2d23b560bccef44ec9e2aa77bc8e3c09b640">查看提交</a></li>
+<li>[构建] 重新加入对 Android 的支持 <a href="https://github.com/xenko3d/xenko/commit/52728eb895d08bb05015e487dbc40f2c7cfbecbf">查看提交</a></li>
+<li>[构建] 重新加入对 iOS 的支持 <a href="https://github.com/xenko3d/xenko/commit/8f3e11cdb373b6204b639abe653c330c9563ceca">查看提交</a></li>
+<li>[构建] 优化 ProjectReferences <a href="https://github.com/xenko3d/xenko/commit/aab0909e384ee393080177aaea52df929eb70856">查看提交</a></li>
+<li>[构建] 作为构建目标的一部分检查 Visual C++ 运行时是否正确安装 <a href="https://github.com/xenko3d/xenko/commit/47f326f76a4d1cb120f6954c9c134cc393b33544">查看提交</a></li>
+<li>[构建] 将 Xenko.PackageInstaller 加入 Xenko.GameStudio <a href="https://github.com/xenko3d/xenko/commit/785ba220e7bb651a9d8bcc5d117adec6acd27bc2">查看提交</a></li>
+<li>[构建] 使用“XenkoPlatforms”指定要构建哪些平台 <a href="https://github.com/xenko3d/xenko/commit/784b9c988f8970feef94e0fcd74098396d4d169a">查看提交</a></li>
+<li>[NuGet] 升级到 4.9 并使用 RestoreRunner，使第二次运行时的空还原更快 <a href="https://github.com/xenko3d/xenko/commit/9b985d4f134670018726c689638edeb5c0c0fb65">查看提交</a></li>
+<li>[测试] 修复一些测试工程的构建 <a href="https://github.com/xenko3d/xenko/commit/c4e21cc9beb9adbe5225d5f6b1d10a7311ed0959">查看提交</a></li>
+<li>[构建] 包自动部署时也删除 .nupkg.metadata（https://github.com/NuGet/Home/wiki/Nupkg-Metadata-File） <a href="https://github.com/xenko3d/xenko/commit/99d6bfa23f96c9994b15bf34b15eef9c3bfc6a46">查看提交</a></li>
+<li>[构建] 确保始终构建用户工程，以便编译器再次检查资产（直到我们为“快速最新”提供正确的输入/输出） <a href="https://github.com/xenko3d/xenko/commit/764fe201c9d8ac12546e808a70c67aa79f34965f">查看提交</a></li>
+<li>[资产] 在 VS2019 默认启用之前，确保显式为 Xenko.Core 包含其 targets（https://github.com/NuGet/Home/issues/6091#issuecomment-438073285） <a href="https://github.com/xenko3d/xenko/commit/5f5e668711f4a1af454787445e1991f4bcc3128f">查看提交</a></li>
+<li>[资产] 求值工程文件时不要包含包 targets <a href="https://github.com/xenko3d/xenko/commit/15ea5060978a1c78cef840c999197c164d80cbcf">查看提交</a></li>
+<li>[资产] 在解决方案文件 (sln) 中把 Windows 可执行工程排在前面，以便 VS 默认将其用作启动工程 <a href="https://github.com/xenko3d/xenko/commit/b226444233e0fefec0e8868967e5d1ab4b2f27a4">查看提交</a></li>
+<li>[构建] 添加一些与新构建系统相关的文档 <a href="https://github.com/xenko3d/xenko/commit/50412ba3a7dad76e9f3c3147a183932b3f488e9d">查看提交</a></li>
+<li>将远程跟踪分支 origin/master 合并到 onecsproj_onexkpkg2 <a href="https://github.com/xenko3d/xenko/commit/be8bb7ddd8fff36c3f2abbb4404f442848f0ea00">查看提交</a></li>
+<li>[构建] 修复 iOS 解决方案 <a href="https://github.com/xenko3d/xenko/commit/4740daa7263939fafb428d941843c2348c18192b">查看提交</a></li>
+<li>[构建] 将 PackAssets 任务移到 Xenko.Core.Tasks <a href="https://github.com/xenko3d/xenko/commit/76b3c857a63d5ce5a7a1e237eceec620ac982c90">查看提交</a></li>
+<li>[构建] 用 exe 而不是 Task 形式使用 PackAssets，以免 MSBuild 锁定文件（重建时很烦） <a href="https://github.com/xenko3d/xenko/commit/aae4951f4dae45192ed079d3b4810c9a34715057">查看提交</a></li>
+<li>[NuGet] 记录所有内容 <a href="https://github.com/xenko3d/xenko/commit/8e01c197185fce13f9cde3fe9d55fb48bbdf5d28">查看提交</a></li>
+<li>[NuGet] 在程序集解析器中执行还原以避免死锁，并重写日志代码 <a href="https://github.com/xenko3d/xenko/commit/99397c68e73ddb60fd253d8d3e8bdf2ef9833c83">查看提交</a></li>
+<li>[构建] 打开 sln 时只构建默认图形平台，除非显式设置了 XenkoGraphicsApiDependentBuildAll <a href="https://github.com/xenko3d/xenko/commit/a4ced9d064ff3bff2b6a3fc069516a9623257a96">查看提交</a></li>
+<li>[NuGet] 只对入口程序集执行 NuGet 解析 <a href="https://github.com/xenko3d/xenko/commit/0280495034930e4f84d55a6ae5945ae4b6d043c7">查看提交</a></li>
+<li>[资产] 改进工程平台解析（以便自动选择 Windows 工程） <a href="https://github.com/xenko3d/xenko/commit/025f2fedbe1ebf73927fcf89d641593e9879c0bc">查看提交</a></li>
+<li>[构建] 修复选择单个图形 API 时的构建 <a href="https://github.com/xenko3d/xenko/commit/091ddeb2f1de3191058f64381420a7452633d8d2">查看提交</a></li>
+<li>[NuGet] 尝试还原包之前先添加开发商店 <a href="https://github.com/xenko3d/xenko/commit/95f15bd884002a4fe3ade0ac34b33e9489c5d1dd">查看提交</a></li>
+<li>[构建] 移除 Xenko.xkpkg <a href="https://github.com/xenko3d/xenko/commit/0032576a4b45e8309304e4d0409783b9db2d7b31">查看提交</a></li>
+<li>[构建] 将 PackageUpdateVersionTask 移到单独程序集以简化构建 <a href="https://github.com/xenko3d/xenko/commit/75ea086465b4821afc20d1d96d759629d3e40ed3">查看提交</a></li>
+<li>[构建] 将版本管理统一到一个文件中（示例除外，它们将单独版本化） <a href="https://github.com/xenko3d/xenko/commit/a3d3173539631d81a91c11e9af5e3af4f561e997">查看提交</a></li>
+<li>将远程跟踪分支 origin/master-3.0 合并进来 <a href="https://github.com/xenko3d/xenko/commit/59290e7e19a24127f3198d5bf036c4aff3940ed6">查看提交</a></li>
+<li>[构建] 添加包详细信息 <a href="https://github.com/xenko3d/xenko/commit/be22cdf0eab1b07e1c9ded3dcc59f33e7c0fae58">查看提交</a></li>
+<li>[构建] 将 nupkg 输出到 bin\packages <a href="https://github.com/xenko3d/xenko/commit/aea71ef4fb4f254fe992ae4d274d4820e97f5858">查看提交</a></li>
+<li>[构建] Xenko.Samples.Templates：添加缺失的依赖 <a href="https://github.com/xenko3d/xenko/commit/a92d5b806de8921062e06c739d1be688974ac93c">查看提交</a></li>
+<li>[NuGet] 如果还原失败，尝试终止已知的阻塞进程（Connection Router、CompilerApp 等） <a href="https://github.com/xenko3d/xenko/commit/f0341a72d5ee359b36ffcad8dc18d009689ff232">查看提交</a></li>
+<li>[NuGet] 改进还原失败时的日志记录 <a href="https://github.com/xenko3d/xenko/commit/7793e1f757189e811b5692c8ed750ef314548aa5">查看提交</a></li>
+<li>[构建] 从 Xenko.sln 中移除不存在的文件 <a href="https://github.com/xenko3d/xenko/commit/881c97faa32e192088e894e22d473d8c3bed2a37">查看提交</a></li>
+<li>[NuGet] 使用 SourceCacheContext 避免 ArgumentException <a href="https://github.com/xenko3d/xenko/commit/b82520bc82da27d45737b577c64d512e326c2e37">查看提交</a></li>
+<li>[构建] 构建包时对 dll/exe 签名 <a href="https://github.com/xenko3d/xenko/commit/f6761691c7a6234d7cc9b216fa2719d174ebad7e">查看提交</a></li>
+<li>[构建] 也对启动器可执行文件进行签名 <a href="https://github.com/xenko3d/xenko/commit/5e7e804b7227d58f6b23dab86734596c84b12032">查看提交</a></li>
+<li>[构建] 对 XenkoPlatforms 进行转义/反转义，以便把信息从 Xenko.build 正确传递到 targets <a href="https://github.com/xenko3d/xenko/commit/f3b67810b6c507836eb965497ddea3589ebaea38">查看提交</a></li>
+<li>[构建] 包构建改进 <a href="https://github.com/xenko3d/xenko/commit/badb44c405fecc63fae347361b69b8e3327b3ba7">查看提交</a></li>
+<li>[构建] 包构建改进（第二部分） <a href="https://github.com/xenko3d/xenko/commit/32eb5b3dcadb524f6ace77d6a39a672d73e31888">查看提交</a></li>
+<li>[构建] 签名工具被错误地始终启用 <a href="https://github.com/xenko3d/xenko/commit/24799e4e5bc0e48f43f2d8100adbdbf0c27f7d1c">查看提交</a></li>
+<li>[构建] 包构建改进（第三部分） <a href="https://github.com/xenko3d/xenko/commit/15a05d9a3d1a55c396605b7c6afaaa3fc3dbdc2f">查看提交</a></li>
+<li>[安装] 更新到 Advanced Installer 15.5.1 <a href="https://github.com/xenko3d/xenko/commit/7a6b1de0bd20bf295abe2f9bbb4a0586907e7de2">查看提交</a></li>
+<li>[构建] 从 Xenko.build 中移除非法字符 <a href="https://github.com/xenko3d/xenko/commit/d46658b539c179ce64fda5d81726c55871d93d9c">查看提交</a></li>
+<li>[构建] 修复 Linux Vulkan 构建 <a href="https://github.com/xenko3d/xenko/commit/0703befb94b32162d3bfd7e6c5f686ee936f4890">查看提交</a></li>
+<li>[构建] 添加 bin/packages/.gitignore 文件 <a href="https://github.com/xenko3d/xenko/commit/dfb2deb9e018ed785c8d6d25653ad1a8ca3405b8">查看提交</a></li>
+<li>[构建] 修复 Xenko.build 中的还原阶段 <a href="https://github.com/xenko3d/xenko/commit/1fcbd1d3f02cd3bd6f5f30fd498a480f1489ff14">查看提交</a></li>
+<li>[构建] 移除 Xenko.SamplesBootstrapper 并修复 Xenko.Samples.Tests <a href="https://github.com/xenko3d/xenko/commit/53ce6d3433cf02c51921e673afd3430177c2bbcc">查看提交</a></li>
+<li>[示例] 修复 Xenko.Shaders.Tests <a href="https://github.com/xenko3d/xenko/commit/28c1b8238b9f8d2f1304690431cda729ef16261b">查看提交</a></li>
+<li>[构建] 使用当前活动的构建配置，而不是强制使用 Debug <a href="https://github.com/xenko3d/xenko/commit/51b613f7e84c2e0573c2201467af15fd1ab87b0d">查看提交</a></li>
+<li>[构建] 单元测试不再使用 Bin\Windows <a href="https://github.com/xenko3d/xenko/commit/f5b0a52848498fb589e4428d01aef1e09829c362">查看提交</a></li>
+<li>[NuGet] 无法解析 EnvDTE.dll <a href="https://github.com/xenko3d/xenko/commit/13ba08cc9a453934b9a1e5cca20761b2b8691535">查看提交</a></li>
+<li>[资产] 不要尝试把 vcxproj 当作包加载 <a href="https://github.com/xenko3d/xenko/commit/303cf2421482d7b33cd78803e4afecf03532325d">查看提交</a></li>
+<li>[示例] PhysicsSample：针对 Vector3 Gravity 更新 <a href="https://github.com/xenko3d/xenko/commit/31e2160d495ebb7225482727e9eab5187e28eb7b">查看提交</a></li>
+<li>[测试] Xenko.Assets.Tests：不编译资产 <a href="https://github.com/xenko3d/xenko/commit/9f35d82f7e742f422accfac482983c20396b170b">查看提交</a></li>
+<li>[测试] 修复一些单元测试 <a href="https://github.com/xenko3d/xenko/commit/404b6d4ea4f6a99776696e3c4759434be699900d">查看提交</a></li>
+<li>[测试] 修复基准图像文件夹 <a href="https://github.com/xenko3d/xenko/commit/d386ff3c657d0e86e2d3e609775a3acb2371cdd7">查看提交</a></li>
+<li>[启动器] 忽略服务端开发包 <a href="https://github.com/xenko3d/xenko/commit/df6aae5a00f602febbfb1e64fe4a5bbd22112836">查看提交</a></li>
+<li>[资产] 修复 TestBasicPackageCreateSaveLoad <a href="https://github.com/xenko3d/xenko/commit/aa227b3f413ee0f121cfe11fdc6bc3487d5e7323">查看提交</a></li>
+<li>[资产] 包升级现在可用于 3.0 工程 <a href="https://github.com/xenko3d/xenko/commit/c1904fc846dd801426dc9b07eeada6df3db8ab38">查看提交</a></li>
+<li>[NuGet] 更新到 NuGet 4.9.1 <a href="https://github.com/xenko3d/xenko/commit/5580bf789adf83eda621e1d86f17fd38dbeb3005">查看提交</a></li>
+<li>[启动器] 忽略无效的 NuGet 源（404、401 等） <a href="https://github.com/xenko3d/xenko/commit/4941fdab8c25374f31af5442b271cc3654c02849">查看提交</a></li>
+<li>[VSPackage] 修复测试工程的构建 <a href="https://github.com/xenko3d/xenko/commit/109eed72e3f5ce6e495f8f90ca888fc92025c01c">查看提交</a></li>
+<li>[启动器] 升级到 3.0.1 <a href="https://github.com/xenko3d/xenko/commit/e446678a90fc839feba266043f22bbe09bc21cca">查看提交</a></li>
+<li>[资产] 用户现在可以自由创建 GameSettings（如果名称不匹配预期，是否需要显示警告？） <a href="https://github.com/xenko3d/xenko/commit/16eb04e22cefe62c30f1984b12e602ad9c00617f">查看提交</a></li>
+<li>[编译器应用] 移除未使用的 GetGraphicsPlatform 代码 <a href="https://github.com/xenko3d/xenko/commit/d6b6a33fa3174ee1ca29bde3d4167cb28df471e8">查看提交</a></li>
+<li>[构建] 移除过时的目标文件 <a href="https://github.com/xenko3d/xenko/commit/90ce1a0f9c8605ade31504cb7c76eb3905ff1eaf">查看提交</a></li>
+<li>[构建] Xenko.build 现在能正确构建启动器 <a href="https://github.com/xenko3d/xenko/commit/8ab5690bc3ae0dddec39d5089a16523f33bd9f83">查看提交</a></li>
+<li>[构建] 将单元测试切换到新目标 <a href="https://github.com/xenko3d/xenko/commit/79740098ab6fe979bb1eeabad8e03a7b095a92a6">查看提交</a></li>
+<li>[VSPackage] 修复 Xenko.build 目标 <a href="https://github.com/xenko3d/xenko/commit/6005e95fdbd5137a18ced5d0b6ed803e8e88c906">查看提交</a></li>
+<li>[构建] 完整包构建前清理包 <a href="https://github.com/xenko3d/xenko/commit/b498691b12862d3b467875d530554334c90b32b1">查看提交</a></li>
+<li>[GameStudio] 资产编辑器关闭按钮回来了 <a href="https://github.com/xenko3d/xenko/commit/a006a76566cb00a7579dd592a259cc775c2d4e70">查看提交</a></li>
+<li>[图形] 从 RenderingSettings 中移除 PreferredGraphicsPlatform <a href="https://github.com/xenko3d/xenko/commit/fa1acae4e5ebc8eae7342d51b0880c1a29409dd4">查看提交</a></li>
+<li>[VSPackage] 修复使用多个 XenkoPlatforms 时的构建 <a href="https://github.com/xenko3d/xenko/commit/9db1b347eed5b78103a04be024995b3a6bc0fff1">查看提交</a></li>
+<li>[构建] 调整包版本控制，使 NuGetVersion 不包含构建元数据 <a href="https://github.com/xenko3d/xenko/commit/4bd757dffbf8b128b33366f5270e2912853e9a58">查看提交</a></li>
+<li>[原生] 加载原生库时显式要求相关程序集（我们不能使用 GetCallingAssembly，因为优化后它可能不正确） <a href="https://github.com/xenko3d/xenko/commit/f4a5489254dcdf690b3890ad4fcfc256db31565d">查看提交</a></li>
+<li>[原生] PreloadLibrary：使用类型而不是程序集（避免到处使用 GetTypeInfo()） <a href="https://github.com/xenko3d/xenko/commit/23bd86129b3730ded7d7d4d62910d0c7da12e4c9">查看提交</a></li>
+<li>[GameStudio] 关于页面：向包中添加 markdown 文件 <a href="https://github.com/xenko3d/xenko/commit/a47f7f2dc63ff4e55ba9b471cf969b5353bce524">查看提交</a></li>
+<li>[启动器] 做几处修复，使启动器能正确分离 <a href="https://github.com/xenko3d/xenko/commit/2bd13008907d550bcf2a294c301e09719ed201e6">查看提交</a></li>
+<li>[GameStudio] 关于页面：显示带构建元数据的版本 <a href="https://github.com/xenko3d/xenko/commit/6a5ce5ad0fd8dbc5bbb3f9bb47207e41ce1c2c74">查看提交</a></li>
+<li>[构建] 存在多个 RuntimeIdentifiers 时强制跨目标 <a href="https://github.com/xenko3d/xenko/commit/c5ed27a84874d885fa2d0b2e60aafe59b81175db">查看提交</a></li>
+<li>[启动器] 保持与 Xenko 1.x/2.x 兼容 <a href="https://github.com/xenko3d/xenko/commit/ec0771e60f4083bd9b4c4791baebfaacac32dd30">查看提交</a></li>
+<li>[构建] 正确修复每个平台多图形 API 时 RuntimeIdentifier 的使用方式 <a href="https://github.com/xenko3d/xenko/commit/2000eb74fb2a39634b5d3b387556e10a388f0740">查看提交</a></li>
+<li>[资产] 解决方案文件生成时 DefaultVisualStudioVersion 为空 <a href="https://github.com/xenko3d/xenko/commit/a8c35f29e5462e969b4daa5d74307efd8f8ee5f6">查看提交</a></li>
+<li>[OpenTK] 使用 win7 运行时而不是 win <a href="https://github.com/xenko3d/xenko/commit/fa0d1d943fd580d09e1e07899ca558063dbe9f06">查看提交</a></li>
+<li>[资产] 重新将 DefaultVisualStudioVersion 设为 public <a href="https://github.com/xenko3d/xenko/commit/e6ce005ec91ee47d55342a25f59a348fda11c654">查看提交</a></li>
+<li>[构建] 正确转发 XenkoGraphicsApiDependentBuildAll <a href="https://github.com/xenko3d/xenko/commit/89424e04065f9f9e5eb140512ea86b51a1e36fff">查看提交</a></li>
+<li>[构建] 变通方案：从解决方案引用中移除 RuntimeIdentifier（https://github.com/onovotny/MSBuildSdkExtras/issues/139） <a href="https://github.com/xenko3d/xenko/commit/88669a587ceea407551487987dedb4e22b9cd13a">查看提交</a></li>
+<li>[资产] 确保解决方案/工程路径使用反斜杠 <a href="https://github.com/xenko3d/xenko/commit/f6fdfa550d3eed3c12a13874fa9fa616eda5e22f">查看提交</a></li>
+<li>[粒子] 消除数据成员顺序中的歧义 <a href="https://github.com/xenko3d/xenko/commit/053fb654b76e90672406778f9337fdcbb18adf00">查看提交</a></li>
+<li>[资产] 保留解决方案文件夹，只移除包信息 <a href="https://github.com/xenko3d/xenko/commit/703ee5724dd9ee79bfb47347f7323d94e8c89b6d">查看提交</a></li>
+<li>[资产] 没有 ProjectReference 时改进包升级 <a href="https://github.com/xenko3d/xenko/commit/0f827539dd1be57298fe85e5d8fd9eec308686c5">查看提交</a></li>
+<li>[示例] 更新示例 <a href="https://github.com/xenko3d/xenko/commit/3d49f37f9f1de1a9a62acddaa1db3f05592c38e9">查看提交</a></li>
+<li>[示例] 在不需要的地方移除 Xenko.Navigation <a href="https://github.com/xenko3d/xenko/commit/13abf567db8a55d2402bdbb70e0964db5c106412">查看提交</a></li>
+<li>[示例] 在不需要的地方移除 Xenko.Physics <a href="https://github.com/xenko3d/xenko/commit/725264bb6a7578e4c7ab26ce702c5080642fc2f2">查看提交</a></li>
+<li>[资产] 确保加载时隐式包的 IsDirty 设为 false <a href="https://github.com/xenko3d/xenko/commit/fb7296bf7131e47d779a2534f57d612de44756c5">查看提交</a></li>
+<li>[资产] 修复资产升级 <a href="https://github.com/xenko3d/xenko/commit/bea53b99a317851fca271153514b22225d4cdad9">查看提交</a></li>
+<li>[GameStudio] 修复模板示例生成器，使其可用于更新后的工程格式 <a href="https://github.com/xenko3d/xenko/commit/aaf3ce5635dd9e393d9458ef08f886ba4bed3a3a">查看提交</a></li>
+<li>[示例] 随 3.1 更新（第二步） <a href="https://github.com/xenko3d/xenko/commit/794061c497d034d984fc5cad28608fa292b61de4">查看提交</a></li>
+<li>[示例] 暂时保留 Xenko.Particles，直到图形合成器有更好的可扩展性 <a href="https://github.com/xenko3d/xenko/commit/c2b417c8e8998ca1df16ad4101fefae9f0fca44f">查看提交</a></li>
+<li>[资产] 允许某些资产不可被引用（这种情况下允许资产名称冲突，因为它们只在编译时存在）。这用于脚本，否则脚本不能与资产同名。 <a href="https://github.com/xenko3d/xenko/commit/772c37b0ebf0853cc0e121ed2c4538aaeba5ca06">查看提交</a></li>
+<li>[资产] PackAssets：跳过被排除的文件 <a href="https://github.com/xenko3d/xenko/commit/98a908be2ee6134879306972ac05608d2bd11f69">查看提交</a></li>
+<li>[设置] 序列化设置键时移除 !file <a href="https://github.com/xenko3d/xenko/commit/399f5f2b7435777ad909a201372f7d8cd74ee975">查看提交</a></li>
+<li>[构建] 将必要的 WindowsAPICodePack 程序集与 Xenko.Core.Presentation.Dialogs 一起打包 <a href="https://github.com/xenko3d/xenko/commit/fbb99ceaed4b06f38886ecc5893be24973161003">查看提交</a></li>
+<li>[构建] Linux 平台的 XenkoPlatform 未正确设置 <a href="https://github.com/xenko3d/xenko/commit/73f6cab9396d7880cf99d9697fa270e9505d3431">查看提交</a></li>
+<li>[资产] PackageUpgrader：响应多个包名（以支持重命名和/或包拆分为多个部分） <a href="https://github.com/xenko3d/xenko/commit/2e0bbe3f005c20779af718c57adab5a09b6efe12">查看提交</a></li>
+<li>[GameStudio] 改进默认资产选择，使其匹配打开的资产编辑器 <a href="https://github.com/xenko3d/xenko/commit/68add353023da54323eaa6ea1fe9de297dc91efd">查看提交</a></li>
+<li>[资产] 编译器：将默认资产构建路径移到 obj\xenko\assetbuild <a href="https://github.com/xenko3d/xenko/commit/168e038bc76d1ff14198c7c3c3271aa4b1b888fd">查看提交</a></li>
+<li>[构建] 更改开发/测试版版本控制，以允许交错的 dev 和 beta 版本之间升级（betaXX.YYYY 格式，XX = 资产版本，YYYY = git 高度） <a href="https://github.com/xenko3d/xenko/commit/4ab3006e1a12a986184d89fe9f8762545a51741c">查看提交</a></li>
+<li>[构建] 为所有平台生成 ref 文件夹（否则 Android/iOS/UWP 可能会回退到 Linux 的 ref/netstandard2.0） <a href="https://github.com/xenko3d/xenko/commit/7e1adcdc5db0a4a218a12a09c677cfe918e78e4b">查看提交</a></li>
+<li>[构建] 修复因缺少 NuGetRuntimeIdentifier 导致的 Android 构建 <a href="https://github.com/xenko3d/xenko/commit/a2e151a368275f5404919df3e5d95c23c781c68c">查看提交</a></li>
+<li>[模板] 从示例模板中移除 _Game <a href="https://github.com/xenko3d/xenko/commit/5467379f14c53af82f7af9685803f6843c524831">查看提交</a></li>
+<li>[构建] 根据 XenkoOfficialBuild 而不是 XenkoPackageBuild 调整示例模板的 PackageVersion <a href="https://github.com/xenko3d/xenko/commit/916d0741208acb626e8abfa2e5f27422e295f75b">查看提交</a></li>
+<li>更新 BACKERS.md <a href="https://github.com/xenko3d/xenko/commit/2c9e6ebe08e24b74c5b825feb3906b9c3add6ff4">查看提交</a></li>
+<li>[启动器] 在 Tooltip 中显示 Xenko 下载项的来源 <a href="https://github.com/xenko3d/xenko/commit/2eba4659510149fee35030269f1b062a617ede05">查看提交</a></li>
+<li>[VSPackage] 各种修复，使着色器高亮/跳转可用 <a href="https://github.com/xenko3d/xenko/commit/84bad0265a2a74c350bc01bc8ee27efcdcd94168">查看提交</a></li>
+<li>[构建] 更新 UWP 以使用 uap10.0.16299 <a href="https://github.com/xenko3d/xenko/commit/1b076cad683134e9aac8396ff60dff605c28fc91">查看提交</a></li>
+<li>[UWP] 简化一些代码（现在可以使用 Thread 和其他较新的 API） <a href="https://github.com/xenko3d/xenko/commit/48dddcf52dbc0734a588868c3fe66eb4d1e3bd86">查看提交</a></li>
+<li>[构建] 从引用中隐藏 Microsoft.NETCore.UniversalWindowsPlatform 并更新构建文档 <a href="https://github.com/xenko3d/xenko/commit/93fe58ec04a7c2a7df063aea8ef065ebcca62044">查看提交</a></li>
+<li>[构建] 修复 Xenko.Shaders.Tests 名称 <a href="https://github.com/xenko3d/xenko/commit/a8f09bc21acd2b1b67e359ad448cc97608a336a8">查看提交</a></li>
+<li>[资产] 新游戏模板未正确复制资产包文件 <a href="https://github.com/xenko3d/xenko/commit/7c9e3a3969074bc9aa0e91c7c464464e8e53122f">查看提交</a></li>
+<li>[GameStudio] Game Studio 与实际游戏构建使用同一个构建文件夹 <a href="https://github.com/xenko3d/xenko/commit/3b042d9212954224b2bf54b8d9c4ba808411c0c7">查看提交</a></li>
+<li>[模板] 修复 Linux 模板 <a href="https://github.com/xenko3d/xenko/commit/af3c9a957103c2a0fce56460d69d5e64e53a211a">查看提交</a></li>
+<li>[模板] 修复 UWP 模板 <a href="https://github.com/xenko3d/xenko/commit/37ffe2ee40e47f665f7b329f06634fa9c48d569c">查看提交</a></li>
+<li>[构建] 使用 win 而不是 win7 运行时标识符 <a href="https://github.com/xenko3d/xenko/commit/799442a9778a9431f4eee1aadd5a4a69e1aabab9">查看提交</a></li>
+<li>[模板] Linux 模板的额外修复 <a href="https://github.com/xenko3d/xenko/commit/11f3b066cfc91021ef04eeebf8c87c3edd6a1390">查看提交</a></li>
+<li>[模板] Linux：调整默认运行时标识符 <a href="https://github.com/xenko3d/xenko/commit/c681063eeca3eefe7c8eac6dfc3032d4d658652b">查看提交</a></li>
+<li>[启动器] 下载和错误报告的各种修复 <a href="https://github.com/xenko3d/xenko/commit/6c21e9ac03df9a95352fce6ff489d7d25dc5ced4">查看提交</a></li>
+<li>[启动器] 升级到 3.0.4（3.0.3 是用错误的源码改动构建的） <a href="https://github.com/xenko3d/xenko/commit/e2b7b271707b780830256ead6765b7a94013e56e">查看提交</a></li>
+<li>[VSPackage] 修复 NuGet 程序集解析（避免无限循环）并正确处理非 Xenko 解决方案（修复 <a href="https://github.com/xenko3d/xenko/issues/298">#298</a>） <a href="https://github.com/xenko3d/xenko/commit/8e98e23c24e14c41deee8457c811055d6c2dec69">查看提交</a></li>
+<li>[编辑器] 正确把解决方案加载/保存异常报告到日志 <a href="https://github.com/xenko3d/xenko/commit/1844890dcc1fa6135ed9e91cf256df45387f3f0b">查看提交</a></li>
+<li>[反射] 重写部分 AssemblyContainer 以处理延迟加载 <a href="https://github.com/xenko3d/xenko/commit/db83d963a4890e2055445820be23462af234156f">查看提交</a></li>
+<li>[构建] 更新到 MSBuild.Sdk.Extras 1.6.65（兼容 VS2019） <a href="https://github.com/xenko3d/xenko/commit/5a7ed9624b5470c6a32ea319dc99e9a7bfd3d7a4">查看提交</a></li>
+<li>[构建] 使用 $(RoslynTargetsPath) 而不是 $(MSBuildBinPath)\Roslyn（后者在 VS2019 下不工作） <a href="https://github.com/xenko3d/xenko/commit/ee195bacfb8315a170c7a59e59a5bce28fed68d9">查看提交</a></li>
+<li>将聊天链接和徽章从 gitter 改为 discord <a href="https://github.com/xenko3d/xenko/commit/6ac74bb680b17c22249f3c0c76b5b36f13328787">查看提交</a></li>
+<li>[构建] 使用 netstandard2.0 版 OpenTK <a href="https://github.com/xenko3d/xenko/commit/363f0aaf3e33737ffabc30e9a94179b7e7a2299f">查看提交</a></li>
+<li>[构建] 运行时尽可能切换到 netstandard2.0 <a href="https://github.com/xenko3d/xenko/commit/2213f133744fa821d710e343e59d82ba5622f7d7">查看提交</a></li>
+<li>[构建] 游戏工程切换到使用 netstandard2.0 <a href="https://github.com/xenko3d/xenko/commit/ad4a6be79bf857e4187b6fb84de06044fe11281e">查看提交</a></li>
+<li>[构建] 修复 Windows+Linux 构建 <a href="https://github.com/xenko3d/xenko/commit/1b6cc924336fcf5a60b5c060bf515dad5b61f5ea">查看提交</a></li>
+<li>[构建] 从引用中隐藏 Microsoft.NETCore.UniversalWindowsPlatform 并更新构建文档 <a href="https://github.com/xenko3d/xenko/commit/40c54176783fae99fdc045dec81a662009c94ab0">查看提交</a></li>
+<li>[构建] 修复 RenderDocPlugin 的构建 <a href="https://github.com/xenko3d/xenko/commit/574149f757cc3491e3be5a636ff6d14a194e9fda">查看提交</a></li>
+<li>[构建] 针对单一 3D 图形 API 构建模式的额外修复 <a href="https://github.com/xenko3d/xenko/commit/b5f8ea2bd99a9c0cff6618e90521974bb2e50e09">查看提交</a></li>
+<li>[模板] TargetFramework 段的打补丁现在强制使用 netstandard2.0 <a href="https://github.com/xenko3d/xenko/commit/e45f1721b3a202463ef821308ebf5221db079ad2">查看提交</a></li>
+<li>[模板] 切换到最新版 Mono.TextTemplating (t4) 并添加对 netstandard 的引用 <a href="https://github.com/xenko3d/xenko/commit/a9999320f08001c0ae9c6a077411b5c936d8f5cc">查看提交</a></li>
+<li>[构建] .NET Standard 构建的各种修复 <a href="https://github.com/xenko3d/xenko/commit/4780b504bdb6f3277744c96632e2862fc8a55dd6">查看提交</a></li>
+<li>[构建] 将 Android SDK 版本从 5.0 升级到 8.1（Google Play 对新应用的最近要求，且 .NET Standard 2.0 也需要 8.0+） <a href="https://github.com/xenko3d/xenko/commit/8e38e7f907ac32c25846335291e26004b7ea9258">查看提交</a></li>
+<li>[构建] 强制只为直接和显式包引用添加引用 <a href="https://github.com/xenko3d/xenko/commit/be7dcfb571439940cabf8c60fc1590a1bc29b05f">查看提交</a></li>
+<li>[构建] 构建单一图形平台时正确转发 XenkoGraphicsApi <a href="https://github.com/xenko3d/xenko/commit/e1384ebe811fe6aa2e7f3d2c8e3aabb4f79e7d97">查看提交</a></li>
+<li>[构建] 确保覆盖 UWP 上的 RuntimeIdentifiers，否则它会构建所有 CPU 版本并导致写入冲突 <a href="https://github.com/xenko3d/xenko/commit/a86d1de46afa610626e260f8f7c392eb361cb676">查看提交</a></li>
+<li>[构建] 使用 &quot;any&quot; 而不是 &quot;win&quot; <a href="https://github.com/xenko3d/xenko/commit/5a8f870e976487be43412d34f7116debaa6286a1">查看提交</a></li>
+<li>[构建] 构建 netstandard2.0 引用时确保 &quot;win&quot; 是默认值（以确保特定 RID 的工程始终使用 RID） <a href="https://github.com/xenko3d/xenko/commit/1f69960fa376151974703a9f85e4ff291d1f0481">查看提交</a></li>
+<li>[构建] 定义输出路径（否则使用 Platform 可能会覆盖它们） <a href="https://github.com/xenko3d/xenko/commit/b55b9ec84704c736ba09499aa5bb93afefc9b8ce">查看提交</a></li>
+<li>[构建] 如果 RuntimeIdentifier 不是图形 API 专用的，则正确设置它 <a href="https://github.com/xenko3d/xenko/commit/1d59bce041a59622862ff201248444eeb41721f6">查看提交</a></li>
+<li>[构建] 把 Xenko 资产作为 NuGet 打包的一部分 <a href="https://github.com/xenko3d/xenko/commit/23d088ee3aca90a49019ae11b486e57ffc976cbe">查看提交</a></li>
+<li>[构建] 修复 NuGet 发布构建文件 <a href="https://github.com/xenko3d/xenko/commit/3376e62deae026e113e0fc6eb423879ebc061462">查看提交</a></li>
+<li>[构建] 移除不必要的解决方案引用 <a href="https://github.com/xenko3d/xenko/commit/1bf755e20fd9ba26cabee8fe8d1d8a560be4fd74">查看提交</a></li>
+<li>[构建] 为 ProjectReference 正确计算并限制 RuntimeIdentifier <a href="https://github.com/xenko3d/xenko/commit/1bd1525db64ee6956d336f01f3280f62c275c59d">查看提交</a></li>
+<li>[构建] 更好地检测默认 RuntimeIdentifiers <a href="https://github.com/xenko3d/xenko/commit/d6711de18adf9bb06a77a00cc674f66b7b0c1865">查看提交</a></li>
+<li>[构建] 修复图形 API 模式下 RuntimeIdentifiers 的检测 <a href="https://github.com/xenko3d/xenko/commit/f25b105a0765c30dcf277a6dfec749b466a8cff7">查看提交</a></li>
+<li>[构建] 调整 RuntimeIdentifier 和 XenkoPlatform 检测 <a href="https://github.com/xenko3d/xenko/commit/855d27e26b109e9884c916beb6ae1ea1a8262989">查看提交</a></li>
+<li>[启动器] 移除自定义 Http 代码并降低并发（由于我们的包比一般包大，这可能有问题） <a href="https://github.com/xenko3d/xenko/commit/affdb7232c8634c23065db2a7beb7b1aa9c73478">查看提交</a></li>
+<li>[启动器] 从 gitter 切换到 discord <a href="https://github.com/xenko3d/xenko/commit/a38afda0ffc7d941ef8d1973b5d49e6087310820">查看提交</a></li>
+<li>更新 BACKERS.md <a href="https://github.com/xenko3d/xenko/commit/51ff4ead560002119a0d588c659759ef747bf160">查看提交</a></li>
+<li>[启动器] 升级到 3.0.5 <a href="https://github.com/xenko3d/xenko/commit/2b9fbe39afcdc70c760d0aa831091c4028f50817">查看提交</a></li>
+<li>更新 Crowdin 配置文件 <a href="https://github.com/xenko3d/xenko/commit/a9352737ddefbf1ff321a9b6fee25d130052ca98">查看提交</a></li>
+<li>更新 Crowdin 配置文件 <a href="https://github.com/xenko3d/xenko/commit/a528cff46bf93dbf89d66e8b74d37906f800a83c">查看提交</a></li>
+<li>[启动器] 跳过未列出的包，并且不使用缓存 <a href="https://github.com/xenko3d/xenko/commit/a0459e31eee3c0f649097d812f23c09883169199">查看提交</a></li>
+<li>[启动器] PackageInstall.exe 的错误输出也使用普通输出数据 <a href="https://github.com/xenko3d/xenko/commit/8608ff091cae91a2f740e5523e09c0d27b7d6476">查看提交</a></li>
+<li>[物理] 仅在存在 IGraphicsDeviceService 时启用 PhysicsShapesRenderingService <a href="https://github.com/xenko3d/xenko/commit/eba446713da62822a110f9eda5ef3253818233dd">查看提交</a></li>
+<li>更新 BACKERS.md <a href="https://github.com/xenko3d/xenko/commit/b6333f3285d891bda4053146a0e32a19feedaae6">查看提交</a></li>
+<li>将远程跟踪分支 origin/master-3.0 合并进来 <a href="https://github.com/xenko3d/xenko/commit/b54f35afaf7eb520b2897516e64633e4b2c99297">查看提交</a></li>
+<li>[物理] 为 PhysicsShapesRenderingService 的创建添加注释 <a href="https://github.com/xenko3d/xenko/commit/94cb4b1c490ee4fdcce94b29e34f1fc9509dea23">查看提交</a></li>
+<li>[构建] 新增选项 XenkoPublishSkipSamplesTemplates <a href="https://github.com/xenko3d/xenko/commit/dffa6ee4d0887db64304615f8a59a43a4ac588b8">查看提交</a></li>
+<li>[构建] 调整平台检测（多平台时损坏）并为 OSX 做准备 <a href="https://github.com/xenko3d/xenko/commit/9c3fa42f753a619d12d78c8c9d08b3e67e3fe150">查看提交</a></li>
+<li>[构建] 计算运行时标识符的额外修复 <a href="https://github.com/xenko3d/xenko/commit/dcf310f81ddb356f28f5d219e9cd35cd3eee37ed">查看提交</a></li>
+<li>[构建] 计算运行时标识符的进一步修复 <a href="https://github.com/xenko3d/xenko/commit/6542d92acee67b183d8a92c442e8c769d2cdda4c">查看提交</a></li>
+<li>[构建] 仅在 .NET Framework MSBuild 上运行 Visual C++ 检查 <a href="https://github.com/xenko3d/xenko/commit/68bfba4cfce380b4ebc42541dbc70a025716c95e">查看提交</a></li>
+<li>[构建] macOS 构建的额外设置 <a href="https://github.com/xenko3d/xenko/commit/33fea75c991f8974854c37fb7e533fa8008882e7">查看提交</a></li>
+<li>合并 Kryptos-FR/feature/l10n 的拉取请求 <a href="https://github.com/xenko3d/xenko/issues/323">#323</a> <a href="https://github.com/xenko3d/xenko/commit/f719acaecdaf93e52f3e547156ca04158642f7e9">查看提交</a></li>
+<li>[构建] 原生：macOS 只生成 x64（.NET Core 只支持 x64） <a href="https://github.com/xenko3d/xenko/commit/fc6e267cadc795fbb47b961f46696e3134d2f746">查看提交</a></li>
+<li>[图形] 更新到 SDL 2.0.9 <a href="https://github.com/xenko3d/xenko/commit/19f3fdcaec44e2e7a67bc8a4f171ae7a12b9929e">查看提交</a></li>
+<li>[图形] SDL：从正确目录加载 <a href="https://github.com/xenko3d/xenko/commit/ae63fcf683e5ba830ae5318407f5c839c43f07bf">查看提交</a></li>
+<li>[着色器] 添加 macOS 版 glslangValidator <a href="https://github.com/xenko3d/xenko/commit/76cd37b15b0e87324e73e28b8aa6193ae06152d1">查看提交</a></li>
+<li>[着色器] Vulkan：在反射中添加 &quot;NoSampler&quot; <a href="https://github.com/xenko3d/xenko/commit/cd609ad45f10c4e6587ebb87f635d4e6516c6143">查看提交</a></li>
+<li>[Core.IO] 在 macOS 上禁用 LockFile 代码（不受支持） <a href="https://github.com/xenko3d/xenko/commit/661bd8513bb2e6aeae4e141c42322bc33568d8d7">查看提交</a></li>
+<li>[Core] 为更多平台复制原生库，并且仅在 CopyLocalLockFileAssemblies 未设为 false 时复制 <a href="https://github.com/xenko3d/xenko/commit/66ba0cd28404bb4fad91658ae177e119bf820336">查看提交</a></li>
+<li>[构建] macOS：将 NativePath 更新到最新版 <a href="https://github.com/xenko3d/xenko/commit/6e12e806905dbb43e811688de643e78c6db2c3c7">查看提交</a></li>
+<li>[图形] 更新 SharpVulkan（可在 OSX 上工作，且更容易访问 NativeHandle） <a href="https://github.com/xenko3d/xenko/commit/6522836725d9d693634c074969b958f61188442e">查看提交</a></li>
+<li>[图形] macOS：添加 MoltenVK <a href="https://github.com/xenko3d/xenko/commit/897a5ac1e8ec2d4bf7baef041b4b9cecd800d935">查看提交</a></li>
+<li>[GameStudio] 添加 macOS 工程模板 <a href="https://github.com/xenko3d/xenko/commit/6a096b401f85aa3cb1f322addcf8ce36be57cbcd">查看提交</a></li>
+<li>[本地化] 使用 $(RoslynTargetsPath) 而不是 $(MSBuildBinPath)\Roslyn（后者在 VS2019 下不工作） <a href="https://github.com/xenko3d/xenko/commit/6c1a4cd3c66c66ef9facd201136e252b074e3176">查看提交</a></li>
+<li>[示例] 模板：把 Cache 加入忽略文件夹列表（可能是之前 Xenko 版本构建时留下的） <a href="https://github.com/xenko3d/xenko/commit/d47e8cfa77de1ec6a483f2e2e1a52173106cd227">查看提交</a></li>
+<li>[图形] macOS：更新 MoltenVK <a href="https://github.com/xenko3d/xenko/commit/ccc487751a7d5fddad5dda7e2d2a995842d59119">查看提交</a></li>
+<li>[资产] PackAssets：计算资源相对路径时使用正确的资产路径（修复 <a href="https://github.com/xenko3d/xenko/issues/326">#326</a>） <a href="https://github.com/xenko3d/xenko/commit/5109915edbd514e154ebc3e914a49f036f392fee">查看提交</a></li>
+<li>[VSPackage] 升级版本到 3.0.3。添加对 VS2019 的支持。由于 RestoreHelper.cs 已更新，需要新版本（修复 <a href="https://github.com/xenko3d/xenko/issues/324">#324</a>） <a href="https://github.com/xenko3d/xenko/commit/5c7159721ebf65b4a9f8107e1380880c9d8cf4d2">查看提交</a></li>
+<li>将 2019 年的许可证更新 <a href="https://github.com/xenko3d/xenko/commit/c21c5da8d2604a8735ea396556fa40cfb4c5063c">查看提交</a></li>
+<li>更新 BACKERS.md <a href="https://github.com/xenko3d/xenko/commit/307be228f328f25ead2347f840879ca5654bdb09">查看提交</a></li>
+<li>[构建] 使用新 csproj 格式时，从 NuGet 包引用中复制 .xml 和 .pdb <a href="https://github.com/xenko3d/xenko/commit/555b4f433d1392cfc3e964f14696132f4c1eed4c">查看提交</a></li>
+<li>[VSPackage] 仅对 VS2017+ 运行 VSIX 安装程序（修复 <a href="https://github.com/xenko3d/xenko/issues/332">#332</a>） <a href="https://github.com/xenko3d/xenko/commit/07438702b7761d95351773c5d1ca56c06da61b1f">查看提交</a></li>
+<li>[构建] 使用最新版 Windows 10 SDK <a href="https://github.com/xenko3d/xenko/commit/e675185ef18cc8b34be7903115ee2d8a4e630a59">查看提交</a></li>
+<li>[构建] 更新需求 <a href="https://github.com/xenko3d/xenko/commit/e4fd4f0687df1beedf3402710485798a174582c9">查看提交</a></li>
+<li>[构建] 发布未正确复制原生库和已编译资产（修复 <a href="https://github.com/xenko3d/xenko/issues/331">#331</a> 和 <a href="https://github.com/xenko3d/xenko/issues/334">#334</a>）——感谢 jazzay 的初步实现 <a href="https://github.com/xenko3d/xenko/commit/05e746a920cf41b8fc699426cc1e8550ae28c03a">查看提交</a></li>
+<li>[VSPackage] 将 Commands 与 Package 之间的 ProjectReference 设为私有，使其不作为 NuGet 依赖存在 <a href="https://github.com/xenko3d/xenko/commit/76d05a4ab7190c80d8b8b27f7b75255065f01b1b">查看提交</a></li>
+<li>[VSPackage] 为还原日志添加 TODO <a href="https://github.com/xenko3d/xenko/commit/ad0e048637d229e4cac0931ddbeb38e577f23878">查看提交</a></li>
+<li>[构建] 原生：直接使用 vcxproj，以避免 TRK0005：找不到 &quot;link.exe&quot; 或 &quot;cl.exe&quot;（修复 <a href="https://github.com/xenko3d/xenko/issues/337">#337</a>） <a href="https://github.com/xenko3d/xenko/commit/2982d61547ff55c555c2d161f921af87faf87b41">查看提交</a></li>
+<li>[构建] 正确把 install-prerequisites.exe 放在 Xenko.GameStudio packageinstall.exe 旁边 <a href="https://github.com/xenko3d/xenko/commit/59c6713145dcacf86ee4f51c62662acc0f09a8e8">查看提交</a></li>
+<li>[安装] 先决条件安装程序：安装 Visual Studio 或 Build Tools 时改进错误报告和重试（例如未点击 UAC） <a href="https://github.com/xenko3d/xenko/commit/3d29a4f0d3b0e9bbda26e81932a8f7c2e7587176">查看提交</a></li>
+<li>[安装] 先决条件：更新到 VC++ 2017 先决条件 <a href="https://github.com/xenko3d/xenko/commit/b40d2657bd28736b2e0327fdda239ecd13437276">查看提交</a></li>
+<li>[安装] 先决条件：将“.NET Core 2.1 开发工具”加入 Visual Studio 先决条件列表 <a href="https://github.com/xenko3d/xenko/commit/fe85d992f7bb4213ab810c6a971520ed751afee3">查看提交</a></li>
+<li>[安装] 先决条件：改进 Visual Studio 检测/更新机制 <a href="https://github.com/xenko3d/xenko/commit/e435015424568631aabcfbdc9fe409554b1b0fec">查看提交</a></li>
+<li>更新 BACKERS.md <a href="https://github.com/xenko3d/xenko/commit/0dde714bbb370c9c1e41596cdc859984fcaf2a14">查看提交</a></li>
+<li>[GameStudio] 切换到 Roslyn 2.10 <a href="https://github.com/xenko3d/xenko/commit/989469db9e2749ac8e69b8ea8a5bde06451b7c23">查看提交</a></li>
+<li>[资产] PackAssets：正确复制 RootAssets（修复 <a href="https://github.com/xenko3d/xenko/issues/347">#347</a>） <a href="https://github.com/xenko3d/xenko/commit/7144d61795fa6b908443aad1589b9dfac5e17fc5">查看提交</a></li>
+<li>[资产] 升级 PackageProfile 前执行空检查 <a href="https://github.com/xenko3d/xenko/commit/c5164c5939a0ec7b1edf79d231b2107cf130f998">查看提交</a></li>
+<li>[资产] PackageSession：如果未设置 PackageId，则正确回退到 AssemblyName <a href="https://github.com/xenko3d/xenko/commit/aad3c7519457dc7aa9a4061af314b8420810074c">查看提交</a></li>
+<li>[资产] 移除 3.0 之前版本的资产升级器代码 <a href="https://github.com/xenko3d/xenko/commit/0521c0d066d005bde496ffe9ab656374e2a51f33">查看提交</a></li>
+<li>说明如何签署 CLA。 <a href="https://github.com/xenko3d/xenko/commit/233d891767dd78148c2ff99a3706f8909cc48f57">查看提交</a></li>
+<li>更新 BACKERS.md <a href="https://github.com/xenko3d/xenko/commit/55092e25f2afc3f4107a57fe8678161c944bda83">查看提交</a></li>
+<li>[构建] 报告给 TeamCity 的 NuGetVersion 有误 <a href="https://github.com/xenko3d/xenko/commit/fd5c4b0eff9ce683ba09b51e0e91c28667514d10">查看提交</a></li>
+<li>[VR] 修复 UWP 构建 (<a href="https://github.com/xenko3d/xenko/issues/213">#213</a>) <a href="https://github.com/xenko3d/xenko/commit/bdc87cc85e791ef28ab6ea891c531c7a8a6ac1f2">查看提交</a></li>
+<li>[构建] 添加 XenkoBuildDoc 参数，以在未指定时强制 TargetFramework（docfx 使用的旧版 Roslyn 似乎需要） <a href="https://github.com/xenko3d/xenko/commit/35923fa6f570b812fc29c12fddd51710cc51c68f">查看提交</a></li>
+<li>[GameStudio] 在组合上下文中添加缺失的 RoslynPad 程序集 <a href="https://github.com/xenko3d/xenko/commit/434741423ad6fcf8359cf24435ebd7e4a394088c">查看提交</a></li>
+<li>[GameStudio] 允许拖放只读资产（只要不会被修改） <a href="https://github.com/xenko3d/xenko/commit/f542345bb83b0171e53b0716be3a8fd61b6efb8d">查看提交</a></li>
+<li>[GameStudio] CodeLibrary 工程未正确初始化（无法创建资产） <a href="https://github.com/xenko3d/xenko/commit/b41a90143408fb08b63e5a280a42fbcfa9fce091">查看提交</a></li>
+<li>[构建] 对 packageinstall.exe 签名 <a href="https://github.com/xenko3d/xenko/commit/48600c088ef0a4d6e29477a78f85582c316ed6c6">查看提交</a></li>
+<li>[构建] 将 RoslynPad 程序集与 Xenko.Assets.Presentation 包一起包含 <a href="https://github.com/xenko3d/xenko/commit/5470299ed9d8fafb38808cd8f9835f65d180aff4">查看提交</a></li>
+<li>更新 ContributorLicenseAgreement.md <a href="https://github.com/xenko3d/xenko/commit/5d91b9cf56ce416813aff77162f7d6e33a840f52">查看提交</a></li>
+<li>[构建] 解锁 C# 7.3！ <a href="https://github.com/xenko3d/xenko/commit/04fec1d138689e05c3f25c87f46d7064b2205c98">查看提交</a></li>
+<li>[Core.Design] AssemblyContainer：处理 deps.json 文件（修复 <a href="https://github.com/xenko3d/xenko/issues/365">#365</a>、修复 <a href="https://github.com/xenko3d/xenko/issues/342">#342</a>） <a href="https://github.com/xenko3d/xenko/commit/0dcbaafc442caa8b5d56a1f235387783b6c98df2">查看提交</a></li>
+<li>合并 master-3.0 分支 <a href="https://github.com/xenko3d/xenko/commit/2592f84d7b074da875cf0e2350f1a8d592c9d9bd">查看提交</a></li>
+<li>[物理] 修复 ColliderShapeAsset 升级器（此前包含在 XENKO_SUPPORT_BETA_UPGRADE 中） <a href="https://github.com/xenko3d/xenko/commit/2a12c6643ff493b25b85b6e9bd309dd78858bc9f">查看提交</a></li>
+<li>将远程跟踪分支 origin/master-3.0 合并进来 <a href="https://github.com/xenko3d/xenko/commit/762e95559739055993afcb0fe67bc7c4b98acdee">查看提交</a></li>
+<li>将远程跟踪分支 origin/master-3.0 合并进来 <a href="https://github.com/xenko3d/xenko/commit/5f596657e006bfea9ebbf0f04302df5e3f3aed85">查看提交</a></li>
+<li>[构建] 为 nuget push 添加 -NoSymbols 选项 <a href="https://github.com/xenko3d/xenko/commit/464585288f58c214d302db870d9c38406ae5a70c">查看提交</a></li>
+<li>[图形] D3D：增加对使用 typeless 纹理的支持 <a href="https://github.com/xenko3d/xenko/commit/ff28be350deb6dd7492743fe60a208613c4a7a76">查看提交</a></li>
+<li>[反射] AssemblyContainer：如果 AssemblyName 匹配则返回已加载的程序集，而不是加载新的（看起来程序集被请求了多次，因为我们没有在正确的加载上下文中加载） <a href="https://github.com/xenko3d/xenko/commit/feb297a828e051e28e83c15e4132c950ebf2f6d9">查看提交</a></li>
+<li>[构建] runtime.json：修复空格 <a href="https://github.com/xenko3d/xenko/commit/062066d635210894575fb7f6d7f34c2a2930ca46">查看提交</a></li>
+<li>[构建] 向 runtime.json 添加新的 CPU 专用变体 (<a href="https://github.com/xenko3d/xenko/issues/370">#370</a>) <a href="https://github.com/xenko3d/xenko/commit/d52b6ac6a4e01968c211f5f95806b530f3b0aedb">查看提交</a></li>
+<li>[构建] 将 LLVM 升级到 7.0.1 <a href="https://github.com/xenko3d/xenko/commit/06ee9130144ad4da1e3acaeb608e45243a83fa95">查看提交</a></li>
+<li>[渲染] 让 RenderParticleEmitter 与 ECS 解耦 <a href="https://github.com/xenko3d/xenko/commit/abfb0060a4405fe5712bcb57e657e2f3715436a5">查看提交</a></li>
+<li>[渲染] 让 RenderUIElement 与 ECS 解耦 <a href="https://github.com/xenko3d/xenko/commit/fc805ea6b8528d200906102bba59ae5c35ee2820">查看提交</a></li>
+<li>[渲染] 让 RenderMesh 等与 ECS 解耦 <a href="https://github.com/xenko3d/xenko/commit/15ffffd2163468ca4c6540bd3a726fec32ebf4c6">查看提交</a></li>
+<li>[渲染] 移除光照代码对 LightComponent 的各种依赖 <a href="https://github.com/xenko3d/xenko/commit/e7ca9d2c58f45077d13e9ecdd7ad6bd5a794988c">查看提交</a></li>
+<li>[渲染] 移除渲染代码对 SceneInstance 的依赖 <a href="https://github.com/xenko3d/xenko/commit/cc4bd9f071536857bfb9eef5644da6f867dd5c97">查看提交</a></li>
+<li>[渲染] 移除 VisibilityGroup 对 ShadowMapRenderView 的依赖 <a href="https://github.com/xenko3d/xenko/commit/1cd0f982ac1818fdde11624ad4ceada230c25ec6">查看提交</a></li>
+<li>[渲染] LightSkybox：移除过时注释 <a href="https://github.com/xenko3d/xenko/commit/0a519701ce5d1e4ba1e5886b8ccd74d11702db21">查看提交</a></li>
+<li>[渲染] 将 RenderGroup 类移到 Rendering 命名空间 <a href="https://github.com/xenko3d/xenko/commit/25ec89f0391aeedc91616a7a6282aee9a135b3bb">查看提交</a></li>
+<li>[渲染] PostFX：移除对 CameraComponent 的依赖 <a href="https://github.com/xenko3d/xenko/commit/ff279b024d5db2a34754ea4d52c83e071d9fce81">查看提交</a></li>
+<li>[渲染] ShadowMapRenderer：移除未使用的嵌套类 <a href="https://github.com/xenko3d/xenko/commit/20c5f2b4dcd821251115c0cdd70d16c9e1aefef7">查看提交</a></li>
+<li>[渲染] ForceAspectRatioSceneRenderer：把默认宽高比改为局部，以移除对 CameraComponent 的依赖 <a href="https://github.com/xenko3d/xenko/commit/71248f369637397946c9bfb705e6b4bc8e746a8c">查看提交</a></li>
+<li>[引擎] 将 IndexingDictionary 移到 Xenko.Core <a href="https://github.com/xenko3d/xenko/commit/9b116257c66e85c4a62be958e8345c95ae1dc510">查看提交</a></li>
+<li>[渲染] EffectSystem：移除对 Game 类的依赖，并把 EffectCompilationMode 移到同一命名空间 <a href="https://github.com/xenko3d/xenko/commit/0cc21349a0c4c172c53a94ad7fc7f69547708b3e">查看提交</a></li>
+<li>[渲染] EffectSystem：把 CreateEffectCompiler 移到渲染代码之外的独立静态类 <a href="https://github.com/xenko3d/xenko/commit/b07e77909c4d705085a74044453d94d39aacc817">查看提交</a></li>
+<li>[渲染] 让 ForwardLightingRenderFeature 不再依赖 LightProcessor <a href="https://github.com/xenko3d/xenko/commit/9eceed040ce44d73cf42f16509970a5793ea7250">查看提交</a></li>
+<li>[渲染] 让光照探针代码不再依赖 LightProbeProcessor <a href="https://github.com/xenko3d/xenko/commit/921dd9d243379f6bd14dfdfe27ab830cd03139ca">查看提交</a></li>
+<li>[渲染] 让光柱独立于 LightShaftProcessor <a href="https://github.com/xenko3d/xenko/commit/034abed5674cc05bc9373833e5abf1f0a554a705">查看提交</a></li>
+<li>[渲染] 修复 RenderContext.GetCurrentCamera() 的标签所有者 <a href="https://github.com/xenko3d/xenko/commit/c855896753530454e6ed8678ff55817b66724639">查看提交</a></li>
+<li>[流式加载] 移除对 Engine.Game 的依赖 <a href="https://github.com/xenko3d/xenko/commit/500c4e50fc3124534c65bd23d764f5fb559bb0da">查看提交</a></li>
+<li>[渲染] 将大部分底层渲染代码拆分到新的 Xenko.Rendering 程序集 <a href="https://github.com/xenko3d/xenko/commit/2cf773e19acabb86d918d0742af9c9e034b4c250">查看提交</a></li>
+<li>[SpriteStudio] 修复 SpriteStudio 使其再次正常工作 <a href="https://github.com/xenko3d/xenko/commit/c1522239be6e424a3d0362bd726512a3afb69361">查看提交</a></li>
+<li>[渲染] 让 Xenko.Rendering 成为平台专用的 <a href="https://github.com/xenko3d/xenko/commit/50b9525155455e817a07dd834d173e974422a06d">查看提交</a></li>
+<li>[文本模板] T4：使用自定义版 Mono.TextTemplating，包含 <a href="https://github.com/xen2/t4/commit/0d0b6db3ca3aba82fd7597951be2361265043e5e">https://github.com/xen2/t4/commit/0d0b6db3ca3aba82fd7597951be2361265043e5e</a> <a href="https://github.com/xenko3d/xenko/commit/4372725f93774bf37f69575deceb910e58b41e74">查看提交</a></li>
+<li>[序列化] 升级格式版本（渲染拆分） <a href="https://github.com/xenko3d/xenko/commit/a116d28d45d0bf6d0eb445f3226dc64768b7e803">查看提交</a></li>
+<li>[构建] 升级到 beta02 <a href="https://github.com/xenko3d/xenko/commit/cb233fe3eae5cdf13ac8ce07f5a24b6316502371">查看提交</a></li>
+<li>[构建] 修复 .usrdoc 生成与复制（修复 <a href="https://github.com/xenko3d/xenko/issues/377">#377</a>） <a href="https://github.com/xenko3d/xenko/commit/2c3f881b0008fb63dede4664b7b8ba810af3390d">查看提交</a></li>
+<li>[NuGet] 启动时移除已删除的 xenko 源，以避免还原失败（修复 <a href="https://github.com/xenko3d/xenko/issues/338">#338</a>） <a href="https://github.com/xenko3d/xenko/commit/293d60a2bdc4b6d2773a1da914fd802483828288">查看提交</a></li>
+<li>将远程跟踪分支 weblate/master 合并进来 <a href="https://github.com/xenko3d/xenko/commit/734c49d6d02839603d494cd881662089fd6b804c">查看提交</a></li>
+<li>[本地化] 添加俄语作为受支持语言 <a href="https://github.com/xenko3d/xenko/commit/123f45ed89d838b8bf25d5fd53ba84d345b272b8">查看提交</a></li>
+<li>[本地化] 添加一些遗漏的重要翻译（ApplicationCommands 中遗漏的那些） <a href="https://github.com/xenko3d/xenko/commit/0e9c28fe8b2a681a190169e05aff3ecb4f3ba674">查看提交</a></li>
+<li>[崩溃报告] 将崩溃报告升级到 1.0.1（强制 HTTPS），对报告匿名化，并确保它不与 NuGetAssemblyResolver 冲突 <a href="https://github.com/xenko3d/xenko/commit/401496a90cfb05ae84b83a5d9b10e6fb61875290">查看提交</a></li>
+<li>[本地化] 更新 po 文件 <a href="https://github.com/xenko3d/xenko/commit/8842ed8450c2a051f269fc285c49fc269d83ef71">查看提交</a></li>
+<li>[构建] 重新生成 sln（自从添加 Xenko.Rendering 后它们就无效了） <a href="https://github.com/xenko3d/xenko/commit/8ff58adb66baf2f96cb57af4c23a008e552f5ed2">查看提交</a></li>
+<li>[示例] 移除对 RenderContext.SceneInstance 的引用（修复 <a href="https://github.com/xenko3d/xenko/issues/386">#386</a>） <a href="https://github.com/xenko3d/xenko/commit/618f743e1435d59d2a4db6bbc82402d28f278d0a">查看提交</a></li>
+<li>将远程跟踪分支 weblate/master 合并进来 <a href="https://github.com/xenko3d/xenko/commit/c6ae02074bd28789b6eee45e643cc69d2fe3a08c">查看提交</a></li>
+<li>将远程跟踪分支 weblate/master 合并进来 <a href="https://github.com/xenko3d/xenko/commit/30ae84d7a1e87ae51f16a33ff1a933aa9f458996">查看提交</a></li>
+<li>[本地化] 仅在 Release 构建时生成，并在 Xenko.Editor 中添加俄语 <a href="https://github.com/xenko3d/xenko/commit/d145c85c123455acac052b2b95912e1cdb33d124">查看提交</a></li>
+<li>[本地化] 增加对德语和西班牙语的支持 <a href="https://github.com/xenko3d/xenko/commit/f1d652d85d39dfb0e971e7a76aa31962872abca6">查看提交</a></li>
+<li>[本地化] 重新整理 targets，统一本地化代码 <a href="https://github.com/xenko3d/xenko/commit/4ef26603cdd8cba96cc1ad9e42dbc824cbc76588">查看提交</a></li>
+<li>将远程跟踪分支 weblate/master 合并进来 <a href="https://github.com/xenko3d/xenko/commit/def9b2dee260333f9380adac91f61878b7efd781">查看提交</a></li>
+<li>[本地化] 增加对简体中文的支持 <a href="https://github.com/xenko3d/xenko/commit/5edc9a513c6c1128e6817825cc0bc2d113669204">查看提交</a></li>
+<li>[安装] 如果顶级安装文件夹非空，则不要删除它（尤其是误装到包含其他程序的根目录时！） <a href="https://github.com/xenko3d/xenko/commit/2e1f3fe293468ef1def17c64bd319878ef219c1a">查看提交</a></li>
+<li>[启动器] 使用缓存但始终刷新它，即使在安装时也是如此。 <a href="https://github.com/xenko3d/xenko/commit/5a1b80fa2ef620cbb6aef34963ce773a8fcd4f2f">查看提交</a></li>
+<li>[启动器] 将 LauncherApp 设为默认工程 <a href="https://github.com/xenko3d/xenko/commit/8f407f5c4e63f24bfa3ed598388f006ad3fc2177">查看提交</a></li>
+<li>[启动器] 升级到 3.0.6 <a href="https://github.com/xenko3d/xenko/commit/65aa83110182a00922982eb125a3dde32f23d98e">查看提交</a></li>
+<li>[模板] 修复对 Xenko.Samples.Templates 包引用中的版本 <a href="https://github.com/xenko3d/xenko/commit/8227cfdb4a2f200bbfbb44772958bc8a8011b890">查看提交</a></li>
+<li>[渲染] 仅在 Sprite 启用时才将其加入渲染 <a href="https://github.com/xenko3d/xenko/commit/559f0c4d802cc6dca204cf2f508248dc607a1646">查看提交</a></li>
+<li>[渲染] 在 AssemblyRegistry 中正确注册 Xenko.Rendering（修复 <a href="https://github.com/xenko3d/xenko/issues/409">#409</a> 和修复 <a href="https://github.com/xenko3d/xenko/issues/410">#410</a>） <a href="https://github.com/xenko3d/xenko/commit/7be25ab4aceae0a017f133aa495527afa015bdf3">查看提交</a></li>
+<li>更新 BACKERS.md <a href="https://github.com/xenko3d/xenko/commit/ad2c14a852e875628f312c10157dc9c44addf9fa">查看提交</a></li>
+<li>将远程跟踪分支 weblate/master 合并进来 <a href="https://github.com/xenko3d/xenko/commit/e6c7966fc3acca5bad012daeba9fc4c1587fb01f">查看提交</a></li>
+<li>[GameStudio] Material 和 Texture 等类型的快速重载未按预期工作，每次编辑都强制完整重载模型 <a href="https://github.com/xenko3d/xenko/commit/03ebfc8c098746da5e2844f766ecaf246215d8b6">查看提交</a></li>
+<li>[GameStudio] 修复快速重载 <a href="https://github.com/xenko3d/xenko/commit/5cb22fcf0a056001f7a7fa01190adb190194234e">查看提交</a></li>
+<li>[GameStudio] 重写并简化快速重载代码（现在也能正确处理材质层等情况） <a href="https://github.com/xenko3d/xenko/commit/e4bae817dc810d36db68192a9f12292e6abf5b52">查看提交</a></li>
+<li>[GameStudio] AvalonDock：修复 AvalonDock 3.4.0 中的一个 bug：当 LayoutAnchorable 被拖到新的浮动窗口或新面板时，CanClose 会被设为 false。 <a href="https://github.com/xenko3d/xenko/commit/9076b1eb951d2fced51103725f517155d823dad2">查看提交</a></li>
+<li>[物理] CleanContacts 处理的是 previousFrameContacts 而不是 currentFrameContacts，导致出现“Pair not present”警告。感谢 @EternalTamago 提供修复！（修复 <a href="https://github.com/xenko3d/xenko/issues/88">#88</a>） <a href="https://github.com/xenko3d/xenko/commit/93c111a179675384a09a6a7c7a43d0a643f63fce">查看提交</a></li>
+<li>更新 BACKERS.md <a href="https://github.com/xenko3d/xenko/commit/0029ebee92db0458b69e1d3cb3b58126aaff335a">查看提交</a></li>
+<li>[图形] D3D11：由于 Query 的使用方式，Begin/End 不可重入 (<a href="https://github.com/xenko3d/xenko/issues/427">#427</a> <a href="https://github.com/xenko3d/xenko/issues/428">#428</a>) <a href="https://github.com/xenko3d/xenko/commit/f60d8bba0c38704361699fd735beb4205230e160">查看提交</a></li>
+<li>将远程跟踪分支 origin/master-3.0 合并进来 <a href="https://github.com/xenko3d/xenko/commit/41f9389825ed6d5c2e0423cb17e3c56c1c6efad8">查看提交</a></li>
+<li>[音频] 稍微多编码一点以补偿编码延迟（修复 <a href="https://github.com/xenko3d/xenko/issues/350">#350</a>) <a href="https://github.com/xenko3d/xenko/commit/83e0c19f62b164f23d24866f1b0e587686850a6b">查看提交</a></li>
+<li>[构建] 确保 _XenkoGenerateDependencies 在所有情况下都运行（否则单元测试无法工作） <a href="https://github.com/xenko3d/xenko/commit/5837f9181c885427e35ee6f95276334a26aa801e">查看提交</a></li>
+<li>[构建] 确保 _XenkoGenerateDependencies 也为 C++ 工程运行 <a href="https://github.com/xenko3d/xenko/commit/452af9896e0992e7b35e74b4cbfd58974c6616a8">查看提交</a></li>
+<li>[构建] 重新调整 _XenkoGenerateDependenciesAfterBuild 目标/注释 <a href="https://github.com/xenko3d/xenko/commit/643d09572e4b5046767712e9339e3b50f35af382">查看提交</a></li>
+<li>[构建] 单元测试：根据 x86 或 x64 使用正确的 xunit.console.exe <a href="https://github.com/xenko3d/xenko/commit/7fa89cadcf9f1088dc1d996ffea648f54e19a142">查看提交</a></li>
+<li>[测试] 修复示例游戏单元测试 <a href="https://github.com/xenko3d/xenko/commit/d9660087fe00284b22d500d7566489b505232534">查看提交</a></li>
+<li>[示例] 修复 Sprite Studio 演示（缺少对 SpriteStudio 运行时的引用） <a href="https://github.com/xenko3d/xenko/commit/52da39c71844bce88cbf6fbda66b3655270c7dc8">查看提交</a></li>
+<li>[编辑器] Preview View Model 未正确移除事件处理器（修复 <a href="https://github.com/xenko3d/xenko/issues/438">#438</a>） <a href="https://github.com/xenko3d/xenko/commit/be47e4ca32d1c4c444f9c05665fed355c50e21cf">查看提交</a></li>
+<li>[启动器] 改进日志/错误消息，以尝试调查 <a href="https://github.com/xenko3d/xenko/issues/310">#310</a> <a href="https://github.com/xenko3d/xenko/commit/bbb42daa2a7fef9745f1afe27cfad718ef8ecbaf">查看提交</a></li>
+<li>[NuGet] 切换到 NuGet 5.0 <a href="https://github.com/xenko3d/xenko/commit/d552c9780d83c705efa01257672165c527886efc">查看提交</a></li>
+<li>[构建] 要求 VS2019 而不是 VS2017，以利用新的 NuGet buildTransitive 特性 <a href="https://github.com/xenko3d/xenko/commit/105bd5cd007eb490f90e8952932c9cff1d971574">查看提交</a></li>
+<li>[构建] 移除过时的 props 文件 <a href="https://github.com/xenko3d/xenko/commit/47e10426f1ed56aabd2e69f5544fa0b660c88177">查看提交</a></li>
+<li>[构建] 将 NuGet.exe 更新到 5.0 <a href="https://github.com/xenko3d/xenko/commit/230b1acd91e9d5d597e0f148121be26f5962dc15">查看提交</a></li>
+<li>[构建] 更新构建说明 <a href="https://github.com/xenko3d/xenko/commit/c6a35d611ecda67f36d8de52c0049961761fc887">查看提交</a></li>
+<li>[VSPackage] 更新到新的 AsyncPackage，并升级/清理不必要的 PackageReference <a href="https://github.com/xenko3d/xenko/commit/468faa7de46d2cbdc36aef745f15edacc3f841c0">查看提交</a></li>
+<li>[构建] 将 MSBuild.Sdk.Extras 升级到 2.0.24 <a href="https://github.com/xenko3d/xenko/commit/01c81aed9c92a5637900f73e217b68fc1f6681c9">查看提交</a></li>
+<li>将远程跟踪分支 origin/master 合并到 vs2019 <a href="https://github.com/xenko3d/xenko/commit/e8eb8dd42c88e285f1d560b71c570352fd1e0414">查看提交</a></li>
+<li>[AssemblyProcessor] 修复 GetTypeFromHandle() 未调用 ImportReference 的情况。将 Cecil 从自定义版本改为 NuGet 0.10.3。 <a href="https://github.com/xenko3d/xenko/commit/f1183afecbda122c90f1f3f02bdd15738b4c52db">查看提交</a></li>
+<li>[资产] 为 AssetCloner 添加新的 KeepReferences 标志 <a href="https://github.com/xenko3d/xenko/commit/2f396b11a5349f695263d65618b4477f47a4279b">查看提交</a></li>
+<li>[构建] 不再通过文件夹名检测 Android NDK 版本（最新 VS2019 使用的 &quot;ndk-build&quot; 文件夹名不带版本） <a href="https://github.com/xenko3d/xenko/commit/3af4664400c66cc7d4724f516fbc9ab0728fee10">查看提交</a></li>
+<li>[构建] VS2019 现在能理解 WindowsTargetPlatformVersion 设置为 10.0 而不是具体版本。同时将 PlatformToolset 升级到 v142 <a href="https://github.com/xenko3d/xenko/commit/1947227e81d36eb23b97af6e4d3d2fd6f1dffa96">查看提交</a></li>
+<li>[构建] 将一些设计时库转换为 .NET Standard 2.0 <a href="https://github.com/xenko3d/xenko/commit/4438b73c816ab77fc40660afb868f6297ef06db0">查看提交</a></li>
+<li>还原“[AssemblyProcessor] 修复 GetTypeFromHandle() 未调用 ImportReference 的情况。将 Cecil 从自定义版本改为 NuGet 0.10.3。” <a href="https://github.com/xenko3d/xenko/commit/f55404586c9fc6db5e6a0473b71d856d99ab30c0">查看提交</a></li>
+<li>[AssemblyProcessor] 修复 GetTypeFromHandle() 未调用 ImportReference 的情况。 <a href="https://github.com/xenko3d/xenko/commit/e2c44d3d229bea7e895d20094356ce5c37aa37aa">查看提交</a></li>
+<li>[Assimp] 出错时添加错误详情（并检查 scene 是否为 null 以避免 NullReferenceException）。 <a href="https://github.com/xenko3d/xenko/commit/fed4c1c95a2bb5fd8d9055f3010c2baaa722f953">查看提交</a></li>
+<li>将远程跟踪分支 weblate/master 合并进来 <a href="https://github.com/xenko3d/xenko/commit/3b9bce0e88c18404483b23707345372a8419d074">查看提交</a></li>
+<li>[构建] 重新组织 targets，以便更轻松地一次选择多个图形平台。 <a href="https://github.com/xenko3d/xenko/commit/c37855a945278d4462bf24a9ed7ab8d29fee94b8">查看提交</a></li>
+<li>[构建] 将 sln 升级为使用 VS2019+ <a href="https://github.com/xenko3d/xenko/commit/dddd4dd3dcfdb1e9d92d0f67a80eb89303575c1a">查看提交</a></li>
+<li>还原“[构建] 重新组织 targets，以便更轻松地一次选择多个图形平台。” <a href="https://github.com/xenko3d/xenko/commit/5ebf081c342de88223f28c9618664f2d3c869d59">查看提交</a></li>
+<li>[构建] 重新组织 targets，以便更轻松地一次选择多个图形平台。 <a href="https://github.com/xenko3d/xenko/commit/50bcd63e40d4df8112f06f51bc8e8dca9ef28662">查看提交</a></li>
+<li>[构建] 移除已弃用的 Android armeabi CPU 架构（修复 <a href="https://github.com/xenko3d/xenko/issues/461">#461</a>) <a href="https://github.com/xenko3d/xenko/commit/09cadb3d143acb56831b0f69c61beb6db7caf5d9">查看提交</a></li>
+<li>[Vulkan] 后台缓冲区：创建时添加缺失的 ViewType 参数 (2D) <a href="https://github.com/xenko3d/xenko/commit/40b92cb2fbcb5ebde2858ee06c5364db7f2c0a4d">查看提交</a></li>
+<li>[构建] Android：将 TargetSdkVersion 提升到 API 级别 27（与 VS2019 安装和 csproj 中设置的 TargetFrameworkVersion 一致） <a href="https://github.com/xenko3d/xenko/commit/89936b1e8163062c7136010171f8a42abd10976c">查看提交</a></li>
+<li>[启动器] NuGet：超时改为 1 小时而不是 100 秒，作为 <a href="https://github.com/NuGet/Home/issues/8120">https://github.com/NuGet/Home/issues/8120</a> 的变通方案（修复 <a href="https://github.com/xenko3d/xenko/issues/310">#310</a>） <a href="https://github.com/xenko3d/xenko/commit/6723f0cd54feb5e8e786e486da4b8cda16cd5b97">查看提交</a></li>
+<li>[启动器] 升级到 3.0.8 <a href="https://github.com/xenko3d/xenko/commit/fa4f92e1795cad839d9b174b0151c6c9826c75bf">查看提交</a></li>
+<li>还原“[Assimp] 将 assimp 更新到官方 4.1.0 并更新工程中的引用（关闭 <a href="https://github.com/xenko3d/xenko/issues/458">#458</a>)” <a href="https://github.com/xenko3d/xenko/commit/4f6f3fa1a29a7a5403612c5b42be456e9547ea3c">查看提交</a></li>
+<li>[构建] 移除 armeabi 库以彻底修复 <a href="https://github.com/xenko3d/xenko/issues/461">#461</a>（修复 <a href="https://github.com/xenko3d/xenko/issues/470">#470</a>） <a href="https://github.com/xenko3d/xenko/commit/79d7d75895e81890de1945b09e4fe7bd235c27d1">查看提交</a></li>
+<li>[构建] Android：统一所有 minSdkVersion 为 16、targetSdkVersion 为 27（修复 <a href="https://github.com/xenko3d/xenko/issues/469">#469</a>） <a href="https://github.com/xenko3d/xenko/commit/d19585fe7afafa3df713f939bb2e338f1c3d8e8c">查看提交</a></li>
+<li>[VSPackage] 升级到 3.0.5 <a href="https://github.com/xenko3d/xenko/commit/b2a449162b50bb2cbbf478c5de1f5e7082d66d0f">查看提交</a></li>
+<li>[物理] 将 NewShapeFromDesc 重命名为 CreateShape <a href="https://github.com/xenko3d/xenko/commit/d65a7f20d60555a05d42be418f9fbea10e2ce63d">查看提交</a></li>
+<li>[启动器] 允许选择 Xenko 版本 <a href="https://github.com/xenko3d/xenko/commit/f4d406cede1875f23886a110d64e14fef21f0566">查看提交</a></li>
+<li>[构建] 将 Cecil 从自定义版本改为 NuGet 0.10.4。 <a href="https://github.com/xenko3d/xenko/commit/2079a316301cba76185cbeaf1b53fa2ddcc7b84a">查看提交</a></li>
+<li>[物理] 用新的 BulletSharpPInvoke 仓库位置更新 README.md <a href="https://github.com/xenko3d/xenko/commit/58e4e12d084a2f03beae105efaf806393b85e47f">查看提交</a></li>
+<li>合并 Eideren/bulletsharp_nuget 的拉取请求 <a href="https://github.com/xenko3d/xenko/issues/289">#289</a> <a href="https://github.com/xenko3d/xenko/commit/5cee86cd3d8807c39446c07d0481348afd7c4131">查看提交</a></li>
+<li>[物理] 修复 PhysicsEngineFlags.ContinuosCollisionDetection 中的拼写错误（修复 <a href="https://github.com/xenko3d/xenko/issues/152">#152</a>） <a href="https://github.com/xenko3d/xenko/commit/5bb43aabbc3568e5793928f63903bdccb48907f8">查看提交</a></li>
+<li>[构建] 对 C++ 工程正确把 IntDir/OutDir 拷回 IntermediateOutputPath/OutputPath <a href="https://github.com/xenko3d/xenko/commit/fb6a53c1fb7a512dff5ef2a37ddb66dcea8e5155">查看提交</a></li>
+<li>[输入] 修复 0 和 1 的 SDL 键映射 <a href="https://github.com/xenko3d/xenko/commit/4ef9581f8d48637542d0c0ae0c8a773d123c4d1c">查看提交</a></li>
+<li>[构建] 更新 editorconfig，加入 VS2019 默认样式（我们在 Xenko 中使用） <a href="https://github.com/xenko3d/xenko/commit/8f5f1b8f4c7d2d234375b3c4cfd4b73ed550891a">查看提交</a></li>
+<li>[构建] XenkoContent：不要在 NuGet 包中作为 Content 包含 <a href="https://github.com/xenko3d/xenko/commit/66d869addaac2feeae11010d93fd8a042d494989">查看提交</a></li>
+<li>[图形] 比较元素前先比较 InputElements 的长度 <a href="https://github.com/xenko3d/xenko/commit/76dbcc023f8eb9cafd58115ad4c859b5f36d8e9b">查看提交</a></li>
+<li>[图形] 移除不必要的 GraphicsDevice.ThreadCount <a href="https://github.com/xenko3d/xenko/commit/f03a77dae6f340bced56cf71b297f14e65ee6054">查看提交</a></li>
+<li>[SDL] AppActivated 和 AppDeactivated 被还原 <a href="https://github.com/xenko3d/xenko/commit/224035d5a3aad33caebf2ea80cc0b46871d9bc4e">查看提交</a></li>
+<li>[Vulkan] 修复纹理上传的验证问题 <a href="https://github.com/xenko3d/xenko/commit/5eef1bc988e22753b728bb0036e50ee67a8e45f0">查看提交</a></li>
+<li>[Vulkan] 将 glslang 更新到 7.11.3214（2019 年 5 月） <a href="https://github.com/xenko3d/xenko/commit/04f62331be646cbbdc9cd1d517e8bf2ae4b83d21">查看提交</a></li>
+<li>[Vulkan] PipelineState：入口点名称可能在使用前被 GC <a href="https://github.com/xenko3d/xenko/commit/7f293fad43028ced8ffc01e196ffab57bb53a55b">查看提交</a></li>
+<li>[Vulkan] PipelineState：正确设置 PrimitiveRestartEnable <a href="https://github.com/xenko3d/xenko/commit/7c4be8d30a3f760eed82c571b36c2805fa34232d">查看提交</a></li>
+<li>还原“[图形] Vulkan：增加对 R10G10B10A2_UNorm 和 R11G11B10_Float 的支持” <a href="https://github.com/xenko3d/xenko/commit/2201148377b079cee72547988bc323b238b75951">查看提交</a></li>
+<li>[Vulkan] 修复 Clear 函数的内存屏障 <a href="https://github.com/xenko3d/xenko/commit/4e1bd31226784600412c6bdf89ccb101a26393db">查看提交</a></li>
+<li>[Vulkan] UpdateSubresource：修复内存屏障 <a href="https://github.com/xenko3d/xenko/commit/ab96eab76ef8168fe5855938a05d9a18515a1d35">查看提交</a></li>
+<li>[Vulkan] 修复 Clear DSV 和 RT 的混淆 <a href="https://github.com/xenko3d/xenko/commit/f70d74cb15ff731c5e7ddf870e04c0d4979ee576">查看提交</a></li>
+<li>[构建] Android：更新到 NDK r19（带正确的版本检查），并移除我们自定义的 libc++abi（<a href="https://github.com/xenko3d/xenko/issues/460">#460</a> 和 <a href="https://github.com/xenko3d/xenko/issues/379">#379</a> 的第一步） <a href="https://github.com/xenko3d/xenko/commit/abe058e2c25e2976bfcc96c379156c3ed1e77554">查看提交</a></li>
+<li>[构建] Android：避免最新版 Xamarin.Android 下的“error MSB4044: The &quot;FilterAssemblies&quot; task was not given a value for the required parameter &quot;DesignTimeBuild&quot;.” <a href="https://github.com/xenko3d/xenko/commit/7edf54f3b8dd4c60662663e1b5e060572d0534fb">查看提交</a></li>
+<li>[音频] Android：更新 OpenSLES 头文件（此前与 arm64 不兼容，因为 SLuint32 映射为 long 而不是 int）（修复 <a href="https://github.com/xenko3d/xenko/issues/379">#379</a>）（修复 <a href="https://github.com/xenko3d/xenko/issues/460">#460</a>） <a href="https://github.com/xenko3d/xenko/commit/71e6437e698c65ff5191a803eb9df367edbcd804">查看提交</a></li>
+<li>[安装] 将 Visual C++ 先决条件升级到最新 VS2019 版本 <a href="https://github.com/xenko3d/xenko/commit/b506c73e895a29d0e9a3dfe3d233ecdfbb2cb876">查看提交</a></li>
+<li>[Assimp] 正确复制 Xenko.Assimp.*.dll（修复 <a href="https://github.com/xenko3d/xenko/issues/465">#465</a>） <a href="https://github.com/xenko3d/xenko/commit/8ee49829fb530ff23da0f541cbb465fd9cf6a191">查看提交</a></li>
+<li>将远程跟踪分支 weblate/master 合并进来 <a href="https://github.com/xenko3d/xenko/commit/bfc47b2ded670066bfafaf9976d5778d6bc75cac">查看提交</a></li>
+<li>[构建] Android：针对 <a href="https://github.com/onovotny/MSBuildSdkExtras/issues/174">https://github.com/onovotny/MSBuildSdkExtras/issues/174</a> 的变通方案 <a href="https://github.com/xenko3d/xenko/commit/a91440e963d80edb3679c097924d2896e765fd74">查看提交</a></li>
+<li>[构建] 将 Xenko.Core.BuildEngine 转换为 .NET Standard 程序集 <a href="https://github.com/xenko3d/xenko/commit/382953c7639a0f767894d5fa72d5d7aa2e0dc06d">查看提交</a></li>
+<li>[构建] NETStandard：从 AssemblyBuilder.DefineDynamicAssembly 切换 <a href="https://github.com/xenko3d/xenko/commit/c291dac0ac88fa3d7493599fa312fa3c6ed5680b">查看提交</a></li>
+<li>[构建] NETStandard：移除不必要的 using <a href="https://github.com/xenko3d/xenko/commit/a726144a9b0e61fac24a76df3dcb930d076c291d">查看提交</a></li>
+<li>[Quantum] 将 Index 重命名为 NodeIndex，以避免与未来的 System.Index 冲突 <a href="https://github.com/xenko3d/xenko/commit/593754598191c6bc29995478be98962ad959452a">查看提交</a></li>
+<li>[构建] NETStandard：移除不必要的 using <a href="https://github.com/xenko3d/xenko/commit/f61d50d1e88f1023121e651f34817703501ec405">查看提交</a></li>
+<li>[资产] 必要时从隐式工程切换为显式工程（修复 <a href="https://github.com/xenko3d/xenko/issues/442">#442</a>） <a href="https://github.com/xenko3d/xenko/commit/1813edc0e306670f14d8b07ae3381e832ad87144">查看提交</a></li>
+<li>[构建] 切换到 MSBuild.Sdk.Extras 2.0.41 版本 <a href="https://github.com/xenko3d/xenko/commit/0f1ff64ea68fdb8b18b9bed8ce37d0266ef30197">查看提交</a></li>
+<li>[构建] 文档：在 ref 文件夹中复制 .xml 文件 <a href="https://github.com/xenko3d/xenko/commit/a4c7c1a748c8a576d5464559c5460b73b3f6ca87">查看提交</a></li>
+<li>还原“[构建] 切换到 MSBuild.Sdk.Extras 2.0.41 版本” <a href="https://github.com/xenko3d/xenko/commit/86344617032260a3935050c00ebcea09684fb1a8">查看提交</a></li>
+<li>[构建] 将 Microsoft.NETCore.Platforms 引用从 Xenko.Graphics 移到 Xenko.Core（否则像只用 win-x64 引用 Xenko.Core 的场景无法工作） <a href="https://github.com/xenko3d/xenko/commit/e01b748fabe82b11ea8c9ff58cf30fc3832a3fe9">查看提交</a></li>
+<li>[VSPackage] 语法高亮服务未正确异步注册（修复 <a href="https://github.com/xenko3d/xenko/issues/651651">#651651</a>） <a href="https://github.com/xenko3d/xenko/commit/285e1a4fefbd38b5b8345a631baf1ce446b7c9ce">查看提交</a></li>
+<li>[VSPackage] 修复 Xenko 检测 <a href="https://github.com/xenko3d/xenko/commit/94d82c3c951f1368fc190171d006e2ba8d87dffe">查看提交</a></li>
+<li>[VSPackage] 版本升级到 3.0.6 <a href="https://github.com/xenko3d/xenko/commit/e0b7fc68d60dea8e240f17cb95b0d5c74df420ad">查看提交</a></li>
+<li>[构建] 对着色器/特效把 <none include=".."> 替换为 <none update=".."> <a href="https://github.com/xenko3d/xenko/commit/6553d51fbb0455710a56790d6dccf757309bc0e3">查看提交</a></none></none></li>
+<li>[VSPackage] 添加带适当参数的 launchSettings.json，便于调试 <a href="https://github.com/xenko3d/xenko/commit/40d728016005183cdfda11ca6e69491135b182dc">查看提交</a></li>
+<li>[输入] SDL：修复 OemPlus/Minus 映射（感谢 nes） <a href="https://github.com/xenko3d/xenko/commit/b431e3d680757f756e64ad545f578f44f28e7dee">查看提交</a></li>
+<li>[UI] 修复注释 <a href="https://github.com/xenko3d/xenko/commit/05eba03187cfc18baa674d070abddc82fcb602e2">查看提交</a></li>
+<li>[Vulkan] 修复 CommandList.Copy 和 CopyRegion 中的一些内存屏障 <a href="https://github.com/xenko3d/xenko/commit/4249625313e1cd12d67fab6750ce87dbb8f7320b">查看提交</a></li>
+<li>[Vulkan] CommandList：不要在 DescriptorImageInfo 中使用 ImageView.Null <a href="https://github.com/xenko3d/xenko/commit/b5b645029db1b29bedf1ec06d2b78bfbf5820f4c">查看提交</a></li>
+<li>[流式加载] 为流式纹理加载几个初始 Mipmap（否则它们一开始完全未初始化：不利于渲染，并会在 Vulkan 上导致崩溃） <a href="https://github.com/xenko3d/xenko/commit/1ca201f6f689f954f38b2ce17dfd90534e54d3fb">查看提交</a></li>
+<li>[着色器] 修复预编译着色器代码生成 <a href="https://github.com/xenko3d/xenko/commit/76ca6716699a1f95034558d345ed493fbbdf9594">查看提交</a></li>
+<li>[着色器] 在缓冲区/纹理的反射中添加 ElementType 信息 <a href="https://github.com/xenko3d/xenko/commit/ae24533c7e79d536e73ccf3d0d28e610c1f5d144">查看提交</a></li>
+<li>[Vulkan] 正确存储 texel 缓冲区需要整数还是浮点数的信息。 <a href="https://github.com/xenko3d/xenko/commit/cb9b3178ed563a9483c9e3cc9e086785825e32c2">查看提交</a></li>
+<li>[着色器] 计算资源组列表前确保添加 NoSampler（否则它最终没有 location 属性） <a href="https://github.com/xenko3d/xenko/commit/f98890115e4c3d0d80e7768eb3c98797151a0151">查看提交</a></li>
+<li>[输入] 修复版权声明 <a href="https://github.com/xenko3d/xenko/commit/2e3591546db05cb0faa8f0ca747296cc15eed86a">查看提交</a></li>
+<li>[VSPackage] 修复 Xenko 版本检测，使其不仅适用于 NuGet 包，也适用于解决方案工程，从而可用于 Xenko 解决方案本身。 <a href="https://github.com/xenko3d/xenko/commit/964ef5e68c4fa555d890f94c648e871f7e1bb067">查看提交</a></li>
+<li>将远程跟踪分支 weblate/master 合并进来 <a href="https://github.com/xenko3d/xenko/commit/8c97d5d7753185b5111ecb781f45d2b76f05fb90">查看提交</a></li>
+<li>[本地化] 添加意大利语 <a href="https://github.com/xenko3d/xenko/commit/c70f07f449c7e4020a92f16c81f161ea7af7a4b5">查看提交</a></li>
+<li>[本地化] 在文档中添加如何翻译和添加新语言的信息。 <a href="https://github.com/xenko3d/xenko/commit/48692b4baee5b586a4ea5e7e391fe5a73587a287">查看提交</a></li>
+<li>[构建] 移除 -beta02 版本后缀 <a href="https://github.com/xenko3d/xenko/commit/8787a1959ff4dcd1ca9219615463a6dba7b14e56">查看提交</a></li>
+<li>[着色器] D3D：按阶段复制资源绑定时正确复制 ElementType（修复 <a href="https://github.com/xenko3d/xenko/issues/515">#515</a>） <a href="https://github.com/xenko3d/xenko/commit/4e7826874d4b8d4e12222b21f9d2bcf57768f675">查看提交</a></li>
+<li>[示例] 更新到 3.1.0.1 <a href="https://github.com/xenko3d/xenko/commit/3f3158783ec94c9f4705e3afd50e671b05b2ed15">查看提交</a></li>
+<li>[安装] PackageInstall：检查 VS Installer 是否需要更新，如果需要则尝试自动更新 <a href="https://github.com/xenko3d/xenko/commit/aa48bc6479c39f8732d11bb84b2960ff1a1cd593">查看提交</a></li>
+<li>[构建] 针对 .NET Core 3.0 新运行时标识符系统的临时变通方案（功劳归于找到此修复的 Solr） <a href="https://github.com/xenko3d/xenko/commit/4a624c6cd8d6f3af95a5586e7190e431b14d2886">查看提交</a></li>
+<li>[NuGet] 重写程序集解析器对 NuGet 包中找到的程序集的排序方式（之前有 bug，可能选择 net46 而不是 net461，导致崩溃） <a href="https://github.com/xenko3d/xenko/commit/7ca99e767ab19c2c20fece865c3263706488fc56">查看提交</a></li>
+<li>[构建] 将 Xenko.Samples.Templates 版本移到单一统一位置，以简化未来维护 <a href="https://github.com/xenko3d/xenko/commit/46bcd063df35ee48dd6edde062ed4b9ac7451da3">查看提交</a></li>
+<li>[安装] PackageInstall：如果需要安装任何工作负载，则检查 VS Installer 更新（会弹两次 UAC，但可能比报错和额外步骤好） <a href="https://github.com/xenko3d/xenko/commit/fb99c6a35de199b32b5cd999e64b05740054a7d2">查看提交</a></li>
+<li>[构建] 将 MSBuild.Sdk.Extras 升级到 2.0.54 <a href="https://github.com/xenko3d/xenko/commit/339d9e8389b4c44eef0f24bf996235bdb3018397">查看提交</a></li>
+<li>[构建] 更新代码签名证书 <a href="https://github.com/xenko3d/xenko/commit/006ad132109aefb2c580c938634bd265b2262d27">查看提交</a></li>
+<li>[构建] Android：Resource 类使用 AssemblyName 而不是 RootNamespace，否则某些程序集之间可能冲突（即 Xenko 和 Xenko.Engine） --&gt; <a href="https://github.com/xenko3d/xenko/commit/b6075c7d75407f7d5daf0e52ff0215c9b8d3dbf9">查看提交</a></li>
+<li>还原“[构建] 移除 -beta02 版本后缀”并相应升级示例 <a href="https://github.com/xenko3d/xenko/commit/238a431e3f6fe10f0e7d9900d16c3cfa365fb9df">查看提交</a></li>
+<li>[构建] 默认 GraphicsApi 使用默认 RuntimeIdentifier，这样即使我们自定义的 RuntimeIdentifier 未正确合并，一切仍能工作。 <a href="https://github.com/xenko3d/xenko/commit/7d3a9f8a99fd070f90d22300fe3a8f6c424a8e43">查看提交</a></li>
+<li>[构建] 移除此前针对 <a href="https://github.com/NuGet/Home/issues/7351">https://github.com/NuGet/Home/issues/7351</a> 的变通方案 <a href="https://github.com/xenko3d/xenko/commit/1f6216fbbe568686e2511ec884caf96280137e16">查看提交</a></li>
+<li>[构建] 将 NuGet.exe 升级到 5.3.0 <a href="https://github.com/xenko3d/xenko/commit/7ab69c724a11cc904bdf1aecd39e6ee4c45689b7">查看提交</a></li>
+<li>[构建] 改进 XenkoGraphicsApiDependentBuildAll 的行为 <a href="https://github.com/xenko3d/xenko/commit/98a2a7aaed83326e495e2cca8eb858746aee5f18">查看提交</a></li>
+<li>将 runtimeid_fixes 分支合并到 master-3.1 <a href="https://github.com/xenko3d/xenko/commit/297d239cc89ddee88d4cc52448336b35fa93080d">查看提交</a></li>
+<li>[构建] Android：修复 NDB 平台版本 <a href="https://github.com/xenko3d/xenko/commit/c5c2a6402fc480baf45f06225157c213bf7b927a">查看提交</a></li>
+<li>[图形] 将 SharpDX 更新到 4.2.0 <a href="https://github.com/xenko3d/xenko/commit/d1f18836d6221acc8f79ac38075c95078e53b214">查看提交</a></li>
+<li>[UpdateEngine] AssemblyProcessor 为虚拟/接口调用生成了无效的 ldftn（导致 .NET Core 3 崩溃）。对于那些调用改用 ldvirtftn。 <a href="https://github.com/xenko3d/xenko/commit/e42121aec7db46aab6ce64b58f24df96b05ed720">查看提交</a></li>
+<li>[图形] 将 D3D12 代码更新到 SharpDX 4.2.0 <a href="https://github.com/xenko3d/xenko/commit/f5bc7a62af343c082bb7c5ce20222d1c7e30f81d">查看提交</a></li>
+<li>[构建] AssemblyProcessor 任务需要在每次更改时改变 identity，否则会遇到 <a href="https://github.com/microsoft/msbuild/issues/663#issuecomment-310530046">https://github.com/microsoft/msbuild/issues/663#issuecomment-310530046</a> <a href="https://github.com/xenko3d/xenko/commit/e2c2eb19fcd6c8f9a2d49945170966cb38a12642">查看提交</a></li>
+<li>[图形] 流式压缩纹理的最终纹理大小可能不是 4 的倍数，导致运行时加载出错。目前跳过这些情况。 <a href="https://github.com/xenko3d/xenko/commit/e8c8e4aff1a2fdd610b9f16929fe4104093fe641">查看提交</a></li>
+<li>[字体] 修复矩阵计算方式，并根据实际请求的 fontSize 计算 realVirtualResolutionRatio（修复 <a href="https://github.com/xenko3d/xenko/issues/314">#314</a>）（修复 <a href="https://github.com/xenko3d/xenko/issues/364">#364</a>） <a href="https://github.com/xenko3d/xenko/commit/eafa92f99d5978316b9394f4c3d4e25ae8a1b5d0">查看提交</a></li>
+<li>[字体] 动态字体：使用虚拟分辨率（否则每次相机移动时实际大小都会变化并请求新字符，尤其是 UI 在 3D 中时） <a href="https://github.com/xenko3d/xenko/commit/22271fb90375a28740e99b3900b5325e4934e6c4">查看提交</a></li>
+<li>[字体] 不要修改 fontSize <a href="https://github.com/xenko3d/xenko/commit/1a9bfd6e775e3cf4d721cbe060299a8dba84a35c">查看提交</a></li>
+<li>[字体] 将各种内部参数从 ref 改为 in（C# 7.2） <a href="https://github.com/xenko3d/xenko/commit/f1513b93984b2581c13a8adb35bdfee20d6e3817">查看提交</a></li>
+<li>[字体] 将各种内部参数从 ref 改为 in（C# 7.2）（缺失文件） <a href="https://github.com/xenko3d/xenko/commit/aaaa975d63bf2014d5ce48fe334f8f6d8636cbff">查看提交</a></li>
+<li>[构建] 在 PackageOutputPath 末尾添加斜杠（可能是最新 VS2019 之后必需的？） <a href="https://github.com/xenko3d/xenko/commit/f63685447a53dc5cc1b91b43d9eae7bbda1ec7e3">查看提交</a></li>
+<li>还原“[构建] 添加 XenkoBuildDoc 参数，以在未指定时强制 TargetFramework（docfx 使用的旧版 Roslyn 似乎需要）” <a href="https://github.com/xenko3d/xenko/commit/6c4dfce0191419e6350e0a21cd3c2b533d561124">查看提交</a></li>
+<li>[构建] 将 XenkoGraphicsApis 拆分为每个平台一个列表（否则我们无法真正控制，并可能用空值覆盖某个平台）（修复 <a href="https://github.com/xenko3d/xenko/issues/544">#544</a>） <a href="https://github.com/xenko3d/xenko/commit/d1cb7a553857f27b8a5610dfd39cad2b6cb78f41">查看提交</a></li>
+<li>[构建] 移除 GetSolutionConfigurationContents hack（这是 WinStore/WinPhone 移植所必需的）（这允许 Android/iOS 命令行构建 <a href="https://github.com/xenko3d/xenko/issues/543">#543</a>） <a href="https://github.com/xenko3d/xenko/commit/12094ae9a1e72fcf09bca3e8b121159426cb9d66">查看提交</a></li>
+<li>[构建] 移除 -beta02 版本后缀并相应升级示例 <a href="https://github.com/xenko3d/xenko/commit/7419012e054d765dc9434f5beb2442a0db25d7b9">查看提交</a></li>
+<li>更新 BACKERS.md <a href="https://github.com/xenko3d/xenko/commit/12df753f9549bdf964991d2d4c250d6c11e17630">查看提交</a></li>
+</ul>
+<p>WaldiS (3)：</p>
+<ul>
+<li>通过 Weblate 添加翻译（波兰语） <a href="https://github.com/xenko3d/xenko/commit/6ac1950ec85942ac2fc8f54fcc33d6e290ede4bc">查看提交</a></li>
+<li>通过 Weblate 翻译（波兰语） <a href="https://github.com/xenko3d/xenko/commit/86ab22d454d03da980d5b6f8e0b7244e7e4ec677">查看提交</a></li>
+<li>通过 Weblate 翻译（波兰语） <a href="https://github.com/xenko3d/xenko/commit/89bef757a76aa87c5370f58826a4daf02e31c85a">查看提交</a></li>
+</ul>
+<p>WhyPenguins (1)：</p>
+<ul>
+<li>添加输出合并器 UAV 绑定。 (<a href="https://github.com/xenko3d/xenko/issues/478">#478</a>) <a href="https://github.com/xenko3d/xenko/commit/a503e9013938388024b26a0efbab2da54a2f73b4">查看提交</a></li>
+</ul>
+<p>Yuuki terumi (5)：</p>
+<ul>
+<li>通过 Weblate 添加翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/98fe76f78970af70d443398b6d649ce110ece7e9">查看提交</a></li>
+<li>通过 Weblate 添加翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/80b0993254e50b73eabf67df6bbe01d2b1a3be82">查看提交</a></li>
+<li>通过 Weblate 添加翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/a47ecf538fc734b4fac9cb2fcfbbe70a41ace909">查看提交</a></li>
+<li>通过 Weblate 添加翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/24ef81b8733766ee28fb98a1e5db57615db739cb">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/679a3e0bab06e9b61470bd40029b6570de569947">查看提交</a></li>
+</ul>
+<p>dfkeenan (5)：</p>
+<ul>
+<li>构建 LauncherApp 工程时允许 TargetDir 中包含空格。 <a href="https://github.com/xenko3d/xenko/commit/88811c9cef84073a5fa7a692f57f115673f72350">查看提交</a></li>
+<li>将 Roadmap 链接更新为 GitHub 项目。 <a href="https://github.com/xenko3d/xenko/commit/24ccfd8bdc29d48cbc0f6b02192cb8e930aa629d">查看提交</a></li>
+<li>为链接按钮添加 Tooltip 状态文本。 <a href="https://github.com/xenko3d/xenko/commit/aa9577605fa5269c96a2430bf20148d322a9676c">查看提交</a></li>
+<li>在启动器中添加 Patreon 链接。 <a href="https://github.com/xenko3d/xenko/commit/70ccdfb760c6cd7324027ea529e019caba7144e4">查看提交</a></li>
+<li>从启动器中移除 AnswerHub 链接。 <a href="https://github.com/xenko3d/xenko/commit/a29c49d08a6e71602436a22192276d0d800c160e">查看提交</a></li>
+</ul>
+<p>ioc (1)：</p>
+<ul>
+<li>修复 ReadMe 中指向 Teamcity Android 构建的断链 <a href="https://github.com/xenko3d/xenko/commit/c894473a4d45f4fbb474274b47eba4a43dbbec78">查看提交</a></li>
+</ul>
+<p>joreg (1)：</p>
+<ul>
+<li>VR 追踪器支持 (<a href="https://github.com/xenko3d/xenko/issues/213">#213</a>) <a href="https://github.com/xenko3d/xenko/commit/7e41209357c9abeb45cdba1ff212409e74730d49">查看提交</a></li>
+</ul>
+<p>meriaizen86 (3)：</p>
+<ul>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/5568199b1d09ed65ee8fb1c0d89ccbe97cc179ca">查看提交</a></li>
+<li>通过 Weblate 翻译（西班牙语） <a href="https://github.com/xenko3d/xenko/commit/a22fd25eba4dc2c4be834bd65f88ed4a3e7918cd">查看提交</a></li>
+<li>更新 XenkoDefaultSplashScreen.xktex <a href="https://github.com/xenko3d/xenko/commit/976fae86f8460472f504a57f13a1bf815cf760e7">查看提交</a></li>
+</ul>
+<p>pansan (1)：</p>
+<ul>
+<li>通过 Weblate 翻译（简体中文） <a href="https://github.com/xenko3d/xenko/commit/98495281053db1686e14fd5285fd24dc9024ef9f">查看提交</a></li>
+</ul>
+<p>phr00t (2)：</p>
+<ul>
+<li>让 Color4 中的 alpha 可选 <a href="https://github.com/xenko3d/xenko/commit/fdad9d838a6c52afb8e3aa6a58c83263d2ebd35a">查看提交</a></li>
+<li>[UI] 设置为相同内容时不让文本 UI 失效 <a href="https://github.com/xenko3d/xenko/commit/0c5a67c0b4e36489c01f0014465457ebc12b8074">查看提交</a></li>
+</ul>
+<p>rgawry (1)：</p>
+<ul>
+<li>通过 Weblate 翻译（波兰语） <a href="https://github.com/xenko3d/xenko/commit/b1909383c11e22e4488d9740dc42ce3eaf32b361">查看提交</a></li>
+</ul>
+<p>ssantos (1)：</p>
+<ul>
+<li>通过 Weblate 翻译（德语） <a href="https://github.com/xenko3d/xenko/commit/b3b1eed9da91cb87a0e05a9d6fccbbbac08be79b">查看提交</a></li>
+</ul>
+<p>tebjan (4)：</p>
+<ul>
+<li>[Assimp] 将 assimp 更新到官方 4.1.0 并更新工程中的引用（关闭 <a href="https://github.com/xenko3d/xenko/issues/458">#458</a>） <a href="https://github.com/xenko3d/xenko/commit/abef0e89ab20628bae8d5411173f9dfe8d032623">查看提交</a></li>
+<li>[Assimp] 将 assimp 更新到官方 4.1.0 并更新工程中的引用（关闭 <a href="https://github.com/xenko3d/xenko/issues/458">#458</a>） <a href="https://github.com/xenko3d/xenko/commit/9cdd43c0091991fca36f81842be0fe2259be60e7">查看提交</a></li>
+<li>修复渲染特性中的空指针异常 <a href="https://github.com/xenko3d/xenko/commit/e3c698465e6d4c1fd1d6b80fcb5131a877c7b7a5">查看提交</a></li>
+<li>移除包时未触发事件，导致所有相关资产仍留在依赖管理器中 <a href="https://github.com/xenko3d/xenko/commit/e822a0411c885af88fcae37727d2d50d741b22e6">查看提交</a></li>
+</ul>
+<p>xwellingtonx (1)：</p>
+<ul>
+<li>修复编辑器调整大小，并插入自动隐藏最小尺寸（修复 <a href="https://github.com/xenko3d/xenko/issues/189">#189</a> 和 <a href="https://github.com/xenko3d/xenko/issues/190">#190</a>） <a href="https://github.com/xenko3d/xenko/commit/3aac63f7e580dc36399936c8ffc393fcd81d5b5d">查看提交</a></li>
+</ul>
+<p>陈宇航 (1)：</p>
+<ul>
+<li>通过 Weblate 翻译（简体中文） <a href="https://github.com/xenko3d/xenko/commit/72700e4fa4f32b4e21844f1eef8141cb0b86b19f">查看提交</a></li>
+</ul>
+<p>生成方式：</p>
+<pre><code>git shortlog origin/master-3.0..origin/master-3.1 -w0,0,0 --pretty=format:&quot;* %s [view commit](https://github.com/xenko3d/xenko/commit/%H)&quot; | sed -r &quot;s/#([[:digit:]]*)/[#\1](https:\/\/github.com\/xenko3d\/xenko\/issues\/\1)/g&quot;
+</code></pre>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

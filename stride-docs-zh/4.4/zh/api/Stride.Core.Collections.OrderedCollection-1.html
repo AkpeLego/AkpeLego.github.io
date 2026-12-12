@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 OrderedCollection&lt;T&gt; | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 OrderedCollection&lt;T&gt; | Stride API " name="title"/>
+<meta content="A collection that maintains the order of the elements  and lightter implementation of  with value types enumerators to avoid allocation in foreach loops, and various helper functions." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Collections_OrderedCollection_1.md&amp;value=---%0Auid%3A%20Stride.Core.Collections.OrderedCollection%601%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Collections.OrderedCollection`1">
+<h1 class="text-break" data-uid="Stride.Core.Collections.OrderedCollection`1" id="Stride_Core_Collections_OrderedCollection_1">
+类   OrderedCollection&lt;T&gt;  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L16" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Collections.html">Collections</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>保持要素顺序并更轻度执行<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.objectmodel.collection-1">Collection&lt;T&gt;</a>包含数值类型计数器，以避免在每一个循环中分配，以及各种帮助函数。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataSerializer(typeof(ListAllSerializer&lt;,&gt;), Mode = DataSerializerGenericMode.TypeAndGenericArguments)]
+public class OrderedCollection&lt;T&gt; : ICollection&lt;T&gt;, IEnumerable&lt;T&gt;, IEnumerable</code></pre>
+</div>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>此收藏的元素类型</p>
+</dd>
+</dl>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">OrderedCollection&lt;T&gt;</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;T&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerable">IEnumerable</a></div>
+</dd>
+</dl>
+<dl class="typelist derived">
+<dt>派生</dt>
+<dd>
+<div><a class="xref" href="Stride.Engine.EntityProcessorCollection.html">EntityProcessorCollection</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.Extensions.ArrayExtensions.html#Stride_Core_Extensions_ArrayExtensions_ComputeHash__1_System_Collections_Generic_ICollection___0__System_Collections_Generic_IEqualityComparer___0__">ArrayExtensions.ComputeHash&lt;T&gt;(ICollection&lt;T&gt;, IEqualityComparer&lt;T&gt;?)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_ForEach__1_System_Collections_Generic_IEnumerable___0__System_Action___0__">EnumerableExtensions.ForEach&lt;T&gt;(IEnumerable&lt;T&gt;, Action&lt;T&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_IndexOf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__">EnumerableExtensions.IndexOf&lt;T&gt;(IEnumerable&lt;T&gt;, Func&lt;T, bool&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_LastIndexOf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__">EnumerableExtensions.LastIndexOf&lt;T&gt;(IEnumerable&lt;T&gt;, Func&lt;T, bool&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_ForEach__1_System_Collections_IEnumerable_System_Action___0__">EnumerableExtensions.ForEach&lt;T&gt;(IEnumerable, Action&lt;T&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_IsNullOrEmpty_System_Collections_IEnumerable_">EnumerableExtensions.IsNullOrEmpty(IEnumerable?)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.#ctor*" id="Stride_Core_Collections_OrderedCollection_1__ctor_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.#ctor(System.Collections.Generic.IComparer{`0})" id="Stride_Core_Collections_OrderedCollection_1__ctor_System_Collections_Generic_IComparer__0__">
+  OrderedCollection(IComparer&lt;T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L31" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Collections.OrderedCollection-1.html">OrderedCollection&lt;T&gt;</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public OrderedCollection(IComparer&lt;T&gt; comparer)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>comparer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icomparer-1">IComparer</a>&lt;T&gt;</dt>
+<dd><p>提供元素间顺序信息的比较器。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>如果比较器无效</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.#ctor*" id="Stride_Core_Collections_OrderedCollection_1__ctor_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.#ctor(System.Collections.Generic.IComparer{`0},System.Int32)" id="Stride_Core_Collections_OrderedCollection_1__ctor_System_Collections_Generic_IComparer__0__System_Int32_">
+  OrderedCollection(IComparer&lt;T&gt;, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L42" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Collections.OrderedCollection-1.html">OrderedCollection&lt;T&gt;</a>具有默认容量的类。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public OrderedCollection(IComparer&lt;T&gt; comparer, int capacity)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>comparer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icomparer-1">IComparer</a>&lt;T&gt;</dt>
+<dd><p>比较者。</p>
+</dd>
+<dt><code>capacity</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>容量。</p>
+</dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.Capacity*" id="Stride_Core_Collections_OrderedCollection_1_Capacity_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.Capacity" id="Stride_Core_Collections_OrderedCollection_1_Capacity">
+  Capacity
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L47" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int Capacity { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.Count*" id="Stride_Core_Collections_OrderedCollection_1_Count_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.Count" id="Stride_Core_Collections_OrderedCollection_1_Count">
+  Count
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L71" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取该<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int Count { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>《公约》所载要素的数目<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.IsReadOnly*" id="Stride_Core_Collections_OrderedCollection_1_IsReadOnly_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.IsReadOnly" id="Stride_Core_Collections_OrderedCollection_1_IsReadOnly">
+  IsReadOnly
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L225" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个表示是否为<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>仅读。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsReadOnly { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.Item*" id="Stride_Core_Collections_OrderedCollection_1_Item_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.Item(System.Int32)" id="Stride_Core_Collections_OrderedCollection_1_Item_System_Int32_">
+  this[int]
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L79" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取元素<code class="typeparamref">T</code>在指定的索引中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public T this[int index] { get; }</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>索引</p>
+</dd>
+</dl>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>指定索引中的元素</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>如果索引超出范围</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.Add*" id="Stride_Core_Collections_OrderedCollection_1_Add_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.Add(`0)" id="Stride_Core_Collections_OrderedCollection_1_Add__0_">
+  Add(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L88" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将项目添加到<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Add(T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd><p>要添加的对象<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.AddItem*" id="Stride_Core_Collections_OrderedCollection_1_AddItem_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.AddItem(`0)" id="Stride_Core_Collections_OrderedCollection_1_AddItem__0_">
+  AddItem(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L165" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将项目添加到此收藏中。 可以被推翻。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void AddItem(T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd><p>此项。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.AddRange*" id="Stride_Core_Collections_OrderedCollection_1_AddRange_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.AddRange``1(``0)" id="Stride_Core_Collections_OrderedCollection_1_AddRange__1___0_">
+  AddRange&lt;TE&gt;(TE)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L208" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将指定源的元素添加到<a class="xref" href="Stride.Core.Collections.FastCollection-1.html">FastCollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void AddRange&lt;TE&gt;(TE itemsArgs) where TE : IEnumerable&lt;T&gt;</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>itemsArgs</code> <span class="xref">TE</span></dt>
+<dd><p>要添加到此收藏的项目。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TE</code></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.Clear*" id="Stride_Core_Collections_OrderedCollection_1_Clear_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.Clear" id="Stride_Core_Collections_OrderedCollection_1_Clear">
+  Clear()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L93" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除全部项目<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Clear()</code></pre>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.ClearItems*" id="Stride_Core_Collections_OrderedCollection_1_ClearItems_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.ClearItems" id="Stride_Core_Collections_OrderedCollection_1_ClearItems">
+  ClearItems()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L152" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>清除此收藏中的所有项目。 可以被推翻。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void ClearItems()</code></pre>
+</div>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.Contains*" id="Stride_Core_Collections_OrderedCollection_1_Contains_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.Contains(`0)" id="Stride_Core_Collections_OrderedCollection_1_Contains__0_">
+  Contains(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L98" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>包含特定值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Contains(T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd><p>位于<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>若为<code class="paramref">item</code>可见于<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>否则<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.CopyTo*" id="Stride_Core_Collections_OrderedCollection_1_CopyTo_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.CopyTo(`0[],System.Int32)" id="Stride_Core_Collections_OrderedCollection_1_CopyTo__0___System_Int32_">
+  CopyTo(T[], int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L122" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>复制本摘要的要点<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>改为：<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.array">Array</a>,从特定的开始<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.array">Array</a>索引。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void CopyTo(T[] array, int arrayIndex)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>array</code> T[]</dt>
+<dd><p>一维<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.array">阵列</a>是从<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>编辑<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.array">阵列</a>必须有基于零的索引。</p>
+</dd>
+<dt><code>arrayIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>零基指数<code class="paramref">array</code>复制开始。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">array</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">arrayIndex</code>低于 0。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>来源中的元素数量<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>大于可用空间<code class="paramref">arrayIndex</code>目的地<code class="paramref">array</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.EnsureCapacity*" id="Stride_Core_Collections_OrderedCollection_1_EnsureCapacity_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.EnsureCapacity(System.Int32)" id="Stride_Core_Collections_OrderedCollection_1_EnsureCapacity_System_Int32_">
+  EnsureCapacity(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L227" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void EnsureCapacity(int min)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>min</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.GetEnumerator*" id="Stride_Core_Collections_OrderedCollection_1_GetEnumerator_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.GetEnumerator" id="Stride_Core_Collections_OrderedCollection_1_GetEnumerator">
+  GetEnumerator()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L220" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>直接由Foreach使用的内置数字。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public OrderedCollection&lt;T&gt;.Enumerator GetEnumerator()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.OrderedCollection-1.html">OrderedCollection</a>&lt;T&gt;.<a class="xref" href="Stride.Core.Collections.OrderedCollection-1.Enumerator.html">Enumerator</a></dt>
+<dd><p>此收藏的清点器</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.IndexOf*" id="Stride_Core_Collections_OrderedCollection_1_IndexOf_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.IndexOf(`0)" id="Stride_Core_Collections_OrderedCollection_1_IndexOf__0_">
+  IndexOf(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L127" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int IndexOf(T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.RemoteItem*" id="Stride_Core_Collections_OrderedCollection_1_RemoteItem_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.RemoteItem(System.Int32)" id="Stride_Core_Collections_OrderedCollection_1_RemoteItem_System_Int32_">
+  RemoteItem(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L184" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void RemoteItem(int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.Remove*" id="Stride_Core_Collections_OrderedCollection_1_Remove_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.Remove(`0)" id="Stride_Core_Collections_OrderedCollection_1_Remove__0_">
+  Remove(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L132" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除特定对象的首次发生<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Remove(T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd><p>删除对象<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>若为<code class="paramref">item</code>已成功删除<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>否则<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。这种方法也返回<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>若为<code class="paramref">item</code>在原始文件中找不到<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.OrderedCollection`1.RemoveAt*" id="Stride_Core_Collections_OrderedCollection_1_RemoveAt_"></a>
+<h3 data-uid="Stride.Core.Collections.OrderedCollection`1.RemoveAt(System.Int32)" id="Stride_Core_Collections_OrderedCollection_1_RemoveAt_System_Int32_">
+  RemoveAt(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L143" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void RemoveAt(int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/OrderedCollection.cs/#L16">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

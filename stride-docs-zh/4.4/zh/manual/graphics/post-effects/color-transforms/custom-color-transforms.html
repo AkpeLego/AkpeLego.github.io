@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>自定义颜色变换 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="自定义颜色变换 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="自定义颜色变换">自定义颜色变换</h1>
+
+<p><span class="badge text-bg-primary">高级</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>你可以编写自己的<strong>自定义颜色变换</strong>效果。例如，你可以创建：</p>
+<ul>
+<li>相机上的水滴</li>
+<li>屏幕过渡（例如淡入和淡出）</li>
+<li>模拟疼痛或醉酒的效果（例如通过叠加色调或其他效果）</li>
+<li>物体描边</li>
+</ul>
+<p>要创建自定义颜色变换，你需要编写两个文件：一个效果着色器（包含效果本身）和一个 C# 类（使该效果可以在 Game Studio 中访问）。</p>
+<h2 id="1-创建着色器">1. 创建着色器</h2>
+<ol>
+<li><p>确保你已安装 <a href="../../../get-started/visual-studio-extension.html">Stride Visual Studio 扩展</a>。这是把着色器文件从 SDSL（<a href="../../effects-and-shaders/shading-language/index.html">Stride 着色语言</a>）转换为 <code>.cs</code> 文件所必需的。</p>
+</li>
+<li><p>在 Game Studio 的工具栏中，单击 <img src="../../../get-started/media/launch-your-game-IDE-icon.webp" alt="在 IDE 中打开">（<strong>在 IDE 中打开</strong>）以在 Visual Studio 中打开工程。</p>
+</li>
+<li><p>在 Visual Studio 的<strong>解决方案资源管理器</strong>中，右键单击工程（例如 <em>MyGame.Game</em>）并选择<strong>新建项</strong>。</p>
+<p><img src="../../effects-and-shaders/media/new-item.png" alt="新建项"></p>
+</li>
+<li><p>选择<strong>类</strong>。</p>
+<p><img src="../../effects-and-shaders/media/select-class.png" alt="选择类"></p>
+</li>
+<li><p>在<strong>名称</strong>字段中，指定带 <strong>.sdsl</strong> 扩展名的名称（例如 <em>MyColorTransformShader.sdsl</em>），然后单击<strong>添加</strong>。</p>
+<p><img src="media/create-post-effect.png" alt="创建后期效果"></p>
+<p>Stride Visual Studio 扩展会自动从 <code>.sdsl</code> 文件生成 <code>.cs</code> 文件。解决方案资源管理器会把它列为 <code>.sdsl</code> 文件的子项。</p>
+<p><img src="media/my-post-effect.png" alt="我的后期效果"></p>
+</li>
+<li><p>打开 <code>.sdsl</code> 文件，删除已有的行，然后编写你的着色器。</p>
+<p>着色器用 Stride 着色语言（SDSL）编写，它基于 HLSL。更多信息，参见<a href="../../effects-and-shaders/shading-language/index.html">着色语言</a>。</p>
+<p>例如，下面的着色器会把图像颜色乘以 <code>MyColor</code> 参数：</p>
+<pre><code class="lang-cs">shader MyColorTransformShader : ColorTransformShader
+{
+    [Color]
+    float4 MyColor;
+
+    override float4 Compute(float4 color)
+    {
+        return color * MyColor;
+    }
+};
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>请确保文件中的着色器名称（例如上面代码中的 <code>MyColorTransformShader</code>）与文件名（例如 <em>MyColorTransformShader.sdsl</em>）一致。</p>
+</div>
+</li>
+</ol>
+<h2 id="2-创建-c-类">2. 创建 C# 类</h2>
+<ol>
+<li><p>在 Visual Studio 的<strong>解决方案资源管理器</strong>中，右键单击工程（例如 <em>MyGame.Game</em>）并选择<strong>添加 &gt; 新建项</strong>。</p>
+<p><img src="../../effects-and-shaders/media/new-item.png" alt="新建项"></p>
+</li>
+<li><p>选择<strong>类</strong>，指定<strong>名称</strong>（例如 <em>MyColorTransform.cs</em>），然后单击<strong>添加</strong>。</p>
+<p><img src="media/add-script.png" alt="添加脚本"></p>
+<p>打开该文件并编写类。</p>
+<p>例如，下面的代码创建类 <code>MyColorTransform</code>，它使用该着色器并为颜色 <code>MyColor</code>（在着色器中定义）提供值。</p>
+<pre><code class="lang-cs">using Stride.Core;
+using Stride.Core.Mathematics;
+using Stride.Rendering;
+using Stride.Rendering.Images;
+
+namespace MyGame
+{
+    [DataContract(&quot;MyColorTransform&quot;)]
+    public class MyColorTransform : ColorTransform
+    {
+        /// &lt;inheritdoc /&gt;
+        public MyColorTransform() 
+            : base(&quot;MyColorTransformShader&quot;)
+        {
+        }
+
+        public Color4 MyColor { get; set; }
+
+        public override void UpdateParameters(ColorTransformContext context)
+        {
+            Parameters.Set(MyColorTransformShaderKeys.MyColor, MyColor);
+
+            // 把参数复制到父级
+            base.UpdateParameters(context);
+        }
+    }
+}
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>请确保文件中的类名（例如上面类中的 <code>MyColorTransform</code>）与文件名（例如 <em>MyColorTransform.cs</em>）一致。</p>
+</div>
+</li>
+<li><p>保存解决方案中的所有文件（<strong>文件 &gt; 全部保存</strong>）。</p>
+</li>
+<li><p>在 Game Studio 中重新加载程序集。</p>
+<p><img src="../../../particles/tutorials/media/reload-assemblies.png" alt="重新加载程序集"></p>
+<p><strong>资产视图</strong>会把该类与效果着色器列在与你的脚本相同的目录中（例如 <strong>MyGame.Game</strong>）。</p>
+<p><img src="media/post-effect-shader.png" alt="资产视图中的着色器"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>在某些情况下，Game Studio 会错误地把着色器识别为脚本，如下方截图所示：</p>
+<p><img src="media/broken-script-icon.png" alt="着色器被识别为脚本"></p>
+<p>如果出现这种情况，请重启 Game Studio（<strong>文件 &gt; 重新加载工程</strong>）。</p>
+</div>
+</li>
+</ol>
+<h2 id="3-使用自定义颜色变换">3. 使用自定义颜色变换</h2>
+<ol>
+<li><p>在<strong>资产视图</strong>中（默认位于底部窗格），双击<strong>图形合成器</strong>资产。</p>
+<p><img src="../../graphics-compositor/media/graphics-compositor-asset.png" alt="图形合成器资产"></p>
+<p><strong>图形合成器编辑器</strong>随即打开。</p>
+<p><img src="../../graphics-compositor/media/graphics-compositor-editor.png" alt="图形合成器编辑器"></p>
+</li>
+<li><p>选择<strong>后处理效果</strong>节点。</p>
+</li>
+<li><p>在<strong>属性面板</strong>中，在<strong>颜色变换</strong>下单击 <img src="../../../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>更改</strong>）并选择你的颜色变换（例如 <strong>MyColorTransform</strong>）。</p>
+<p><img src="media/add-script-in-properties.png" alt="添加脚本"></p>
+</li>
+</ol>
+<ul>
+<li><p>要启用和禁用该效果，请使用该项旁边的复选框。</p>
+<p><img src="media/enable-disable-custom-post-effect.png" alt="启用和禁用自定义后期效果"></p>
+</li>
+<li><p>要编辑你在类中指定的公共属性，请展开该项。</p>
+<p><img src="media/view-custom-post-fx-properties.png" alt="展开项"></p>
+<p>当你调整属性时，Game Studio 会自动更新该效果。</p>
+</li>
+</ul>
+<div class="WARNING">
+<h5>警告</h5>
+<p>遗憾的是，Game Studio 的这部分存在内存泄漏问题。每次你在图形合成器中更改一个值，它就会占用 60MB 内存。为防止 Game Studio 占用过多内存，建议你在更改过几次属性后重启它。这是已知问题。</p>
+</div>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="../../effects-and-shaders/shading-language/index.html">着色语言</a></li>
+<li><a href="../../effects-and-shaders/custom-shaders.html">自定义着色器</a></li>
+<li><a href="../../graphics-compositor/index.html">图形合成器</a></li>
+<li><a href="../index.html">后期效果</a></li>
+<li><a href="index.html">颜色变换</a></li>
+<li><a href="../../../get-started/visual-studio-extension.html">Stride Visual Studio 扩展</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

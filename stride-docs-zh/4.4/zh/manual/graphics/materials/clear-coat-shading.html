@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>清漆着色 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="清漆着色 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="清漆着色">清漆着色</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p><strong>清漆着色</strong>使用基于物理的渲染来模拟车漆。</p>
+<p><img src="media/clear-coat-2.jpg" alt="清漆"></p>
+<p>真实车辆的漆面通常有三层，如下图所示：</p>
+<p><img src="media/paint-layers.png" alt="示意图"></p>
+<p>为了保持着色简单，Stride 只模拟<strong>底漆</strong>（包括可选的金属闪光片）和<strong>清漆</strong>这两层。Stride 会根据相机与材质的距离来混合这两层。这可以减少由金属闪光片法线贴图造成的视觉瑕疵（相机离材质越远，该贴图越明显）。</p>
+<p>与用<a href="material-layers.html">材质层</a>手动实现该效果相比，清漆着色有几个优势：</p>
+<ul>
+<li>各层按距离混合</li>
+<li>性能更高</li>
+<li>可视化效果更好</li>
+</ul>
+<h2 id="添加清漆材质">添加清漆材质</h2>
+<p>Stride 内置了清漆材质模板。要添加它，请在<strong>资产视图</strong>中单击<strong>添加资产</strong>并选择<strong>材质 &gt; PBR 材质：清漆</strong>。</p>
+<p><img src="media/add-clear-coat.png" alt="添加清漆"></p>
+<p>或者，自行设置清漆属性：</p>
+<ol>
+<li><p>选择你要使用清漆着色的材质。</p>
+</li>
+<li><p>在属性面板中，在<strong>其他</strong>属性下，在<strong>清漆</strong>旁边单击 <img src="../../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>）并选择<strong>清漆</strong>。</p>
+<p><img src="media/select-clear-coat.png" alt="选择清漆"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>要让清漆着色正常工作，请确保在材质的<strong>着色</strong>属性下启用 <strong>Diffuse</strong>、<strong>Specular</strong> 和 <strong>Specular model</strong>。</p>
+<p><img src="media/enable-shading-options.png" alt="着色选项"></p>
+</div>
+</li>
+</ol>
+<h2 id="属性">属性</h2>
+<p>你可以在<strong>其他 &gt; 清漆</strong>下访问清漆着色器的属性。它们分为三部分：<strong>底漆</strong>和可选的<strong>金属闪光片</strong>属性模拟底涂层，<strong>清漆</strong>属性模拟清漆层。</p>
+<p>金属闪光片属性模拟金属漆效果。要禁用该效果，请移除金属闪光片法线贴图。</p>
+<p><img src="media/clear-coat-properties.png" alt="添加清漆"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>底漆漫反射贴图</td>
+<td>底漆层（最底层）使用的<a href="shading-attributes.html">漫反射贴图</a>。它决定该层的颜色。</td>
+</tr>
+<tr>
+<td>底漆光泽贴图</td>
+<td>底漆层使用的<a href="geometry-attributes.html">光泽贴图</a>。为获得协调的结果，请把<strong>金属闪光片法线贴图</strong>用作遮罩。</td>
+</tr>
+<tr>
+<td>金属闪光片漫反射贴图</td>
+<td>金属闪光片层（底漆之上的层）使用的<a href="shading-attributes.html">漫反射贴图</a>。为获得协调的结果，请使用接近底漆值的数值。</td>
+</tr>
+<tr>
+<td>金属闪光片光泽贴图</td>
+<td>金属闪光片层使用的<a href="geometry-attributes.html">光泽贴图</a>。为获得协调的结果，请把<strong>金属闪光片法线贴图</strong>用作遮罩。</td>
+</tr>
+<tr>
+<td>金属闪光片金属度贴图</td>
+<td>金属闪光片层使用的<a href="shading-attributes.html">金属度贴图</a>。为获得最佳结果，请使用较高的值。</td>
+</tr>
+<tr>
+<td>金属闪光片法线贴图</td>
+<td>金属闪光片层使用的<a href="../textures/normal-maps.html">法线贴图</a>。它塑造闪光片的几何形状。Stride 资产包中包含一张金属闪光片法线贴图（<strong>StrideClearCoatMetalFlakesNM</strong>）。如果纹理的 UV 缩放较大，请启用下方的<strong>使用随机纹理坐标</strong>以减少平铺效果。要禁用金属闪光片效果，请移除该法线贴图。</td>
+</tr>
+<tr>
+<td>涂层光泽贴图</td>
+<td>清漆层使用的<a href="geometry-attributes.html">光泽贴图</a>。更改该值可模拟不同种类的漆（例如哑光）。</td>
+</tr>
+<tr>
+<td>清漆金属度贴图</td>
+<td>清漆层使用的<a href="shading-attributes.html">金属度贴图</a></td>
+</tr>
+<tr>
+<td>橘皮法线贴图</td>
+<td>清漆层使用的<a href="../textures/normal-maps.html">法线贴图</a>，用于产生&quot;橘皮&quot;效果。它从不同角度反射光线，模拟漆面的不平整，使表面看起来像橘子皮一样凹凸不平。Stride 资产包中包含一张橘皮法线贴图（<strong>StrideClearCoatOrangePeelNM</strong>）。</td>
+</tr>
+<tr>
+<td>层过渡距离</td>
+<td>底漆层过渡到金属闪光片层的距离（以米计）。这有助于消除由金属闪光片法线贴图造成的视觉瑕疵（相机离材质越远，该贴图越明显）。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="减少平铺与瑕疵">减少平铺与瑕疵</h2>
+<p>使用二元运算符的属性应使用<strong>归一化数值</strong>（即介于 <code>0.0</code> 和 <code>1.0</code> 之间）。例如，在下方的截图中，<strong>左侧</strong>运算符使用的值是 <code>0.5</code>。</p>
+<p><img src="media/clear-coat-binary-operator.png" alt="二元运算符"></p>
+<p>超过 <code>1.0</code> 的值可能产生平铺瑕疵，如下图所示（注意网格图案）：</p>
+<p><img src="media/clear-coat-artifact1.jpg" alt="瑕疵"></p>
+<h3 id="strideclearcoatmetalflakesnm">StrideClearCoatMetalFlakesNM</h3>
+<p>Stride 资产包中的金属闪光片法线贴图（<strong>StrideClearCoatMetalFlakesNM</strong>）里的闪光片相当大。因此，我们建议你：</p>
+<ul>
+<li><p>使用较高的 <strong>UV 缩放因子</strong>，让纹理平铺（从而让闪光片变小）</p>
+</li>
+<li><p>启用<strong>使用随机纹理坐标</strong>，以避免明显的平铺效果</p>
+<p><img src="media/use-random-texture-coordinates.png" alt="使用随机纹理坐标"></p>
+</li>
+</ul>
+<div class="NOTE">
+<h5>注意</h5>
+<p><strong>使用随机纹理坐标</strong>选项开销较大，因此不建议在移动平台上使用。</p>
+</div>
+<p>另一种做法是使用一张闪光片更小、密度更高的法线贴图。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="material-maps.html">材质贴图</a></li>
+<li><a href="material-attributes.html">材质属性</a>
+<ul>
+<li><a href="geometry-attributes.html">几何属性</a></li>
+<li><a href="shading-attributes.html">着色属性</a></li>
+<li><a href="misc-attributes.html">其他属性</a></li>
+</ul>
+</li>
+<li><a href="material-layers.html">材质层</a></li>
+<li><a href="material-slots.html">材质槽位</a></li>
+<li><a href="materials-for-developers.html">面向开发者的材质</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

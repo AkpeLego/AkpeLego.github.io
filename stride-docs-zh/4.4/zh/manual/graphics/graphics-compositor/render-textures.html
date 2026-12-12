@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>渲染纹理 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="渲染纹理 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="渲染纹理">渲染纹理</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">设计</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>借助<strong>渲染纹理</strong>，你可以把相机的视图输出到一张纹理，并在场景中的对象上使用这张纹理。例如，你可以用它把场景的一部分显示在同一场景中的电视屏幕上，比如监控摄像头的画面。</p>
+<p>关于 API 细节，参见 <a href="../low-level-api/textures-and-render-textures.html">纹理与渲染纹理</a>。</p>
+<h2 id="1-创建一个额外的相机槽位">1. 创建一个额外的相机槽位</h2>
+<p>相机槽位把图形合成器与场景中的相机连接起来。你需要为新相机添加一个可用的相机槽位。关于相机槽位的更多信息，参见 <a href="../cameras/camera-slots.html">相机槽位</a>。</p>
+<ol>
+<li><p>在<strong>资产视图</strong>中（默认位于底部窗格），双击<strong>图形合成器</strong>资产。</p>
+<p><img src="media/graphics-compositor-asset.png" alt="图形合成器资产"></p>
+<p>图形合成器编辑器随即打开。</p>
+<p><img src="media/graphics-compositor-editor.png" alt="图形合成器编辑器"></p>
+</li>
+<li><p>在左侧的<strong>相机槽位</strong>下，单击 <img src="../../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）。</p>
+<p><img src="media/graphics-compositor-camera-slots.png" alt="相机槽位"></p>
+<p>Game Studio 会添加一个新的相机槽位。</p>
+<div class="TIP">
+<h5>提示</h5>
+<p>要重命名相机槽位，请在列表中双击它并输入新名称。
+<img src="media/name-camera-slot.png" alt="为相机槽位命名"></p>
+</div>
+</li>
+</ol>
+<h2 id="2-创建相机并把它绑定到槽位">2. 创建相机并把它绑定到槽位</h2>
+<ol>
+<li><p>在场景中，为你想要作为相机的实体添加一个<strong>相机组件</strong>。</p>
+<p><img src="media/add-camera-component.png" alt="添加相机组件"></p>
+</li>
+<li><p>调整实体的位置，让相机拍摄到你想要渲染到纹理的场景区域。</p>
+</li>
+<li><p>在实体的<strong>属性面板</strong>中，用复选框启用<strong>相机</strong>组件。</p>
+<p><img src="media/enable-camera-component.png" alt="启用相机组件"></p>
+</li>
+<li><p>在<strong>相机</strong>组件属性中，在<strong>槽位</strong>下选择你在上一步创建的槽位。</p>
+<p><img src="media/graphics-compositor-overview-2.png" alt="选择相机槽位"></p>
+</li>
+</ol>
+<h2 id="3-创建渲染目标纹理">3. 创建渲染目标纹理</h2>
+<p>在<strong>资产视图</strong>中，单击<strong>添加资产</strong>并选择<strong>纹理</strong> &gt; <strong>渲染目标</strong>。</p>
+<p><img src="media/add-render-target.png" alt="添加渲染目标"></p>
+<p>Game Studio 会向你的工程资产中添加一个<strong>渲染目标</strong>纹理。</p>
+<p><img src="media/render-target-texture-in-asset-view.png" alt="渲染纹理"></p>
+<h2 id="4-把渲染目标纹理放入场景">4. 把渲染目标纹理放入场景</h2>
+<p>你可以用多种方式使用渲染目标纹理。</p>
+<h3 id="示例-1在材质中使用渲染目标纹理">示例 1：在材质中使用渲染目标纹理</h3>
+<ol>
+<li><p>在材质属性中，在<strong>着色</strong>下，在<strong>漫反射贴图</strong>旁边单击 <img src="../../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>）并选择 <strong>Texture</strong>。</p>
+<p><img src="media/select-texture.png" alt="选择纹理"></p>
+</li>
+<li><p>单击 <img src="../../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+</li>
+<li><p>选择<strong>渲染纹理</strong>资产并单击<strong>确定</strong>。</p>
+<p><img src="media/select-render-frame.png" alt="选择渲染帧"></p>
+</li>
+</ol>
+<h3 id="示例-2在精灵组件中使用渲染目标纹理">示例 2：在精灵组件中使用渲染目标纹理</h3>
+<ol>
+<li><p>创建一个实体，并把它放到你想要显示该纹理的位置。</p>
+</li>
+<li><p>在选中该实体的情况下，在<strong>属性面板</strong>中单击<strong>添加组件</strong>并添加一个<strong>精灵</strong>组件。</p>
+<p><img src="media/add-sprite-component.png" alt="添加精灵组件"></p>
+</li>
+<li><p>在精灵组件属性中，在<strong>源</strong>旁边单击 <img src="../../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>）并选择 <strong>Texture</strong>。</p>
+<p><img src="media/sprite-source-texture.png" alt="选择精灵源"></p>
+</li>
+<li><p>单击 <img src="../../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p><strong>选择资产</strong>窗口随即打开。</p>
+</li>
+<li><p>选择<strong>渲染纹理</strong>资产并单击<strong>确定</strong>。</p>
+<p><img src="media/select-render-frame.png" alt="选择渲染帧"></p>
+</li>
+<li><p>如果你不希望该纹理呈半透明，请在<strong>源</strong>属性下清除<strong>是否透明</strong>复选框。</p>
+<p><img src="media/clear-is-transparent.png" alt="清除是否透明"></p>
+</li>
+</ol>
+<h2 id="5-设置图形合成器">5. 设置图形合成器</h2>
+<p>要在场景中显示渲染纹理，你至少需要两个渲染器：</p>
+<ul>
+<li>一个用于渲染你的主相机</li>
+<li>一个用于把第二个相机渲染到渲染纹理</li>
+</ul>
+<p>本页介绍从头开始实现这一效果的最简单方式，使用两个相机和两个渲染器。根据你的管线不同，你可能需要搭建不同的设置。</p>
+<div class="WARNING">
+<h5>警告</h5>
+<p>这些步骤会删除游戏入口点现有的渲染器。你可能需要备份工程，以便之后恢复原来的管线。</p>
+</div>
+<ol>
+<li><p>在图形合成器编辑器中，选择<strong>入口点</strong>节点。</p>
+<p><img src="media/entry-points-node.png" alt="入口点节点"></p>
+</li>
+<li><p>在右侧的<strong>属性面板</strong>中，在 <strong>Game renderer</strong> 旁边单击 <img src="../../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>）并选择 <strong>None</strong>，以删除现有的渲染器。</p>
+<p><img src="media/game-renderers-cleared.png" alt="已清除的游戏渲染器"></p>
+</li>
+<li><p>单击 <img src="../../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>）并选择<strong>场景渲染器集合</strong>。</p>
+<p><img src="media/select-scene-renderer-collection.png" alt="选择场景渲染器集合"></p>
+<p>这让你可以为游戏入口点设置多个渲染器。</p>
+</li>
+</ol>
+<h3 id="1-渲染主相机">1. 渲染主相机</h3>
+<ol>
+<li><p>在 <strong>Game renderer</strong> 下，在<strong>子级</strong>旁边单击 <img src="../../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）并选择<strong>相机渲染器</strong>。</p>
+<p><img src="media/select-render-camera.png" alt="选择相机渲染器"></p>
+</li>
+<li><p>在<strong>相机</strong>旁边单击 <img src="../../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>）并选择你的主游戏相机。</p>
+<p><img src="media/select-main-camera.png" alt="选择主相机"></p>
+</li>
+<li><p>在<strong>子级</strong>旁边，为你的主游戏相机选择渲染器（例如<strong>前向渲染器</strong>）。</p>
+<p><img src="media/select-main-camera-forward-renderer.png" alt="选择前向渲染器"></p>
+</li>
+</ol>
+<h3 id="2-渲染纹理">2. 渲染纹理</h3>
+<ol>
+<li><p>在 <strong>Game renderer</strong> 下，在<strong>添加到子级</strong>旁边单击 <img src="../../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）并选择<strong>相机渲染器</strong>。</p>
+<p><img src="media/select-render-camera2.png" alt="选择相机渲染器"></p>
+<p>Game Studio 会向子级列表中添加一个相机渲染器。</p>
+<p><img src="media/added-camera-renderer.png" alt="第二个相机渲染器"></p>
+</li>
+<li><p>展开第二个<strong>相机渲染器</strong>。</p>
+<p><img src="media/expand-second-camera-renderer.png" alt="展开第二个渲染器"></p>
+</li>
+<li><p>在<strong>相机</strong>旁边单击 <img src="../../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>）并选择你想要渲染到纹理的相机。</p>
+<p><img src="media/select-texture-camera.png" alt="选择纹理相机"></p>
+</li>
+<li><p>在<strong>子级</strong>旁边单击 <img src="../../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>）并选择 <strong>RenderTextureSceneRenderer</strong>。</p>
+<p><img src="media/render-texture-scene-renderer.png" alt="选择渲染纹理场景渲染器"></p>
+</li>
+<li><p>在 <strong>RenderTextureSceneRenderer</strong> 下，在<strong>子级</strong>旁边单击 <img src="../../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>）并选择你的主游戏相机的渲染器（例如<strong>前向渲染器</strong>）。</p>
+<p><img src="media/select-forward-renderer2.png" alt="选择前向渲染器"></p>
+</li>
+<li><p>在<strong>渲染纹理</strong>旁边单击 <img src="../../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p><strong>选择资产</strong>窗口随即打开。</p>
+</li>
+<li><p>选择<strong>渲染纹理</strong>并单击<strong>确定</strong>。</p>
+<p><img src="media/select-render-frame.png" alt="选择渲染纹理"></p>
+<p>Game Studio 会把渲染纹理添加到该渲染器。</p>
+<p><img src="media/render-texture-added.png" alt="已添加渲染纹理"></p>
+</li>
+</ol>
+<p>现在你的游戏已经可以把相机渲染到场景中的纹理上了。</p>
+<h2 id="设置渲染遮罩">设置渲染遮罩</h2>
+<p>你可以用<strong>渲染遮罩</strong>筛选在渲染纹理中渲染哪些组。</p>
+<p>在<strong>渲染遮罩</strong>旁边，单击<strong>更改值</strong>并选择你希望该相机渲染的渲染组。</p>
+<p><img src="media/change-render-mask.png" alt="渲染遮罩"></p>
+<p>更多信息，参见 <a href="render-groups-and-masks.html">渲染组与遮罩</a>。</p>
+<h2 id="示例">示例</h2>
+<p>关于在工程中渲染到纹理的示例，参见 Stride 自带的 <strong>Animation</strong> 示例。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="../cameras/index.html">相机</a></li>
+<li><a href="../cameras/camera-slots.html">相机槽位</a></li>
+<li><a href="../low-level-api/textures-and-render-textures.html">低级 API – 纹理与渲染纹理</a></li>
+<li><a href="render-groups-and-masks.html">渲染组与遮罩</a></li>
+<li><a href="index.html">图形合成器</a></li>
+<li><a href="scene-renderers.html">场景渲染器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

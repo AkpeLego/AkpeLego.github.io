@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>动画基础 | Stride 教程 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="动画基础 | Stride 教程 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="动画基础">动画基础</h1>
+
+<p>这篇 C# 进阶教程介绍 Stride 动画的基础知识。</p>
+<h2 id="说明">说明</h2>
+<p>所有动画在工程中都以动画剪辑资产的形式存在。从那里开始，我们可以使用 Stride 的动画组件启动、暂停和淡入淡出动画。</p>
+<div class="embeddedvideo"><iframe src="https://www.youtube-nocookie.com/embed/o924grDYDjU?rel=0" frameborder="0" allowfullscreen="true"></iframe></div>
+<h2 id="代码">代码</h2>
+<pre><code class="lang-csharp" name="AnimationBasics">// Copyright (c) .NET Foundation and Contributors (https://dotnetfoundation.org/ &amp; https://stride3d.net)
+// Distributed under the MIT license. See the LICENSE.md file in the project root for more information.
+using System;
+using Stride.Animations;
+using Stride.Core.Mathematics;
+using Stride.Engine;
+using Stride.Input;
+
+namespace CSharpIntermediate.Code
+{
+    public class AnimationBasics : SyncScript
+    {
+        public float AnimationSpeed = 1.0f;
+        private AnimationComponent animation;
+        private PlayingAnimation latestAnimation;
+
+        public override void Start()
+        {
+            animation = Entity.Get&lt;AnimationComponent&gt;();
+
+            // 设置默认动画
+            latestAnimation = animation.Play(&quot;Idle&quot;);
+        }
+
+        public override void Update()
+        {
+            int drawX = 800, drawY = 600;
+
+            StopOrResumeAnimations(drawX, drawY += 20);
+
+            AdjustAnimationSpeed(drawX, drawY += 20);
+
+            DebugText.Print(&quot;I to start playing Idle&quot;, new Int2(drawX, drawY += 20));
+            if (Input.IsKeyPressed(Keys.I))
+            {
+                latestAnimation = animation.Play(&quot;Idle&quot;);
+                latestAnimation.TimeFactor = AnimationSpeed;
+            }
+
+            DebugText.Print(&quot;R to crossfade to Run&quot;, new Int2(drawX, drawY += 20));
+            if (Input.IsKeyPressed(Keys.R))
+            {
+                latestAnimation = animation.Crossfade(&quot;Run&quot;, TimeSpan.FromSeconds(0.5));
+                latestAnimation.TimeFactor = AnimationSpeed;
+            }
+
+            // 可以交叉淡入淡出到出拳动画，但前提是该动画尚未播放
+            DebugText.Print(&quot;P to crossfade to Punch and play it once&quot;, new Int2(drawX, drawY += 20));
+            if (Input.IsKeyPressed(Keys.P) &amp;&amp; !animation.IsPlaying(&quot;Punch&quot;))
+            {
+                latestAnimation = animation.Crossfade(&quot;Punch&quot;, TimeSpan.FromSeconds(0.1));
+                latestAnimation.RepeatMode = AnimationRepeatMode.PlayOnce;
+                latestAnimation.TimeFactor = AnimationSpeed;
+            }
+
+            // 当出拳动画是最新动画但已不再播放时，设置新动画
+            if (latestAnimation.Name == &quot;Punch&quot; &amp;&amp; !animation.IsPlaying(&quot;Punch&quot;))
+            {
+                latestAnimation = animation.Play(&quot;Idle&quot;);
+                latestAnimation.RepeatMode = AnimationRepeatMode.LoopInfinite;
+                latestAnimation.TimeFactor = AnimationSpeed;
+            }
+        }
+
+        private void StopOrResumeAnimations(int drawX, int drawY)
+        {
+            DebugText.Print($&quot;S to pause or resume animations&quot;, new Int2(drawX, drawY));
+            if (Input.IsKeyPressed(Keys.S))
+            {
+                foreach (var playingAnimation in animation.PlayingAnimations)
+                {
+                    playingAnimation.Enabled = !playingAnimation.Enabled;
+                }
+            }
+        }
+
+        private void AdjustAnimationSpeed(int drawX, int drawY)
+        {
+            DebugText.Print($&quot;Q and E for speed {AnimationSpeed:0.0}&quot;, new Int2(drawX, drawY));
+            if (Input.IsKeyPressed(Keys.E))
+            {
+                AnimationSpeed += 0.1f;
+                latestAnimation.TimeFactor = AnimationSpeed;
+            }
+            if (Input.IsKeyPressed(Keys.Q))
+            {
+                AnimationSpeed -= 0.1f;
+                latestAnimation.TimeFactor = AnimationSpeed;
+            }
+        }
+    }
+}
+</code></pre>
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

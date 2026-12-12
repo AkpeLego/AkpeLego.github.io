@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>在运行时加载和卸载场景 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="在运行时加载和卸载场景 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="在运行时加载和卸载场景">在运行时加载和卸载场景</h1>
+
+<h2 id="加载场景">加载场景</h2>
+<p>你可以在脚本中使用 <code>UrlReference&lt;Scene&gt;</code> 属性来指定<strong>场景</strong>资产，然后通过代码加载：</p>
+<pre><code class="lang-cs">public UrlReference&lt;Scene&gt; ChildSceneUrl { get; set; }
+
+// ...
+var childScene = Content.Load(ChildSceneUrl);
+
+parentScene.Children.Add(childScene);
+</code></pre>
+<p>或者，你也可以按名称加载场景。下面的代码加载三个场景并把它们添加为子场景：</p>
+<pre><code class="lang-cs">var myChildScene0 = Content.Load&lt;Scene&gt;(url0);
+var myChildScene1 = Content.Load&lt;Scene&gt;(url1);
+var myChildScene2 = Content.Load&lt;Scene&gt;(url2);
+
+myParentScene.Children.Add(myChildScene0);
+myParentScene.Children.Add(myChildScene1);
+myChildScene1.Add(myChildScene2);
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果没有使用 <code>UrlReference</code>，请确保要加载的所有场景都作为<strong>根资产</strong>包含在构建中（在<strong>资产视图</strong>中以蓝色图标表示）。</p>
+<p><img src="media/scenes-included-in-root.png" alt="包含在根资产中的场景"></p>
+<p>要把场景包含在构建中，请在<strong>资产视图</strong>中右键单击场景资产，然后选择<strong>作为根资产包含在构建中</strong>。</p>
+<p>有关把资产包含在构建中的更多信息，请参阅<a href="../assets/asset-compilation.html">资产编译</a>。</p>
+</div>
+<p>有关场景层次结构的更多信息，请参阅<a href="manage-scenes.html">管理场景</a>。</p>
+<h2 id="卸载场景">卸载场景</h2>
+<p>卸载场景之前，先把它从场景层次结构中移除：</p>
+<pre><code class="lang-cs">parentScene.Children.Remove(childScene);
+
+// 或者
+childScene.Parent = null;
+</code></pre>
+<p>当不再需要该场景资产后，请务必卸载它：</p>
+<pre><code class="lang-cs">Content.Unload(childScene);
+</code></pre>
+<h2 id="场景流式加载脚本">场景流式加载脚本</h2>
+<p>Stride 还包含一个使用<a href="../physics/triggers.html">触发器</a>加载场景的场景流式加载脚本。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>场景流式加载脚本只作为示例提供。它并不总是加载场景最合适的方式。你可以随意按需修改它。</p>
+</div>
+<h3 id="添加场景流式加载脚本">添加场景流式加载脚本</h3>
+<p>要添加场景流式加载脚本，请在<strong>资产视图</strong>（默认位于底部窗格）中点击<strong>添加资产</strong>，然后选择<strong>脚本 &gt; 场景流式加载</strong>。</p>
+<p><img src="media/scene-streaming-script.png" alt="场景流式加载脚本"></p>
+<p>Game Studio 会向工程资产添加场景流式加载脚本。</p>
+<h3 id="使用场景流式加载脚本">使用场景流式加载脚本</h3>
+<ol>
+<li><p>创建一个触发器实体。运行时触发它时，Stride 会加载场景。有关创建触发器的更多信息，请参阅<a href="../physics/triggers.html">触发器</a>。</p>
+<p>实体的触发方式在碰撞体属性中定义。有关更多信息，请参阅<a href="../physics/colliders.html">碰撞体</a>。</p>
+</li>
+<li><p>创建一个实体，并把它放在你希望场景加载的位置。</p>
+</li>
+<li><p>选中该实体，在<strong>属性面板</strong>（默认位于右侧）中点击<strong>添加组件</strong>，然后选择<strong>场景流式加载</strong>脚本。</p>
+<p><img src="media/add-scene-streaming-script.png" alt="添加脚本"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果场景流式加载脚本没有出现在组件列表中，请重新加载程序集。</p>
+</div>
+<p>Game Studio 会把脚本作为组件添加到实体上。</p>
+<p><img src="media/scene-streaming-script-properties.png" alt="场景流式加载属性"></p>
+</li>
+<li><p>在 <strong>Url</strong> 下，指定要加载的场景资产。</p>
+</li>
+<li><p>在 <strong>Trigger</strong> 下，指定你在第 1 步创建的实体。</p>
+</li>
+</ol>
+<p>运行时，当你在第 1 步创建的触发器被触发时，Stride 会加载你在第 4 步指定的场景。</p>
+<h3 id="场景流式加载脚本属性">场景流式加载脚本属性</h3>
+<p><img src="media/scene-streaming-script-properties.png" alt="场景流式加载属性"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预加载深度</td>
+<td>场景开始加载的位置（以<a href="world-units.html">世界单位</a>计）。例如，如果为 <em>2.5</em>，则玩家进入触发区域 2.5 个单位时场景开始加载</td>
+</tr>
+<tr>
+<td>加载深度</td>
+<td>如果场景尚未加载完成，游戏会在此位置（以<a href="world-units.html">世界单位</a>计）冻结以完成加载。例如，如果为 <em>5</em>，则玩家进入触发区域 5 个单位时游戏冻结</td>
+</tr>
+<tr>
+<td>优先级</td>
+<td>脚本优先级。有关更多信息，请参阅<a href="../scripts/scheduling-and-priorities.html">调度与优先级</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="../physics/colliders.html">碰撞体</a></li>
+<li><a href="../physics/triggers.html">触发器</a></li>
+<li><a href="create-a-scene.html">创建并打开场景</a></li>
+<li><a href="navigate-in-the-scene-editor.html">在场景编辑器中导航</a></li>
+<li><a href="manage-scenes.html">管理场景</a></li>
+<li><a href="add-entities.html">添加实体</a></li>
+<li><a href="manage-entities.html">管理实体</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

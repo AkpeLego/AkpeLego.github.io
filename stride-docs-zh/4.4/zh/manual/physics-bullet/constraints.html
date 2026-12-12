@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>约束 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="约束 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="约束">约束</h1>
+
+<div class="WARNING">
+<h5>警告</h5>
+<p>Bullet Physics 正在被淘汰。随着我们的重点转向 <a href="../physics/index.html">Bepu 物理</a>，我们不再计划支持或扩展其功能。建议迁移到 Bepu 物理，以获取最新更新和持续改进。</p>
+</div>
+<div class="WARNING">
+<h5>警告</h5>
+<p>本文档仍在编写中。</p>
+</div>
+
+<p><span class="badge text-bg-primary">高级</span>
+<span class="badge text-bg-success">程序员</span>
+<span class="badge text-bg-secondary">Bullet</span></p>
+<p><strong>约束</strong>将刚体限制为特定的运动模式。例如，逼真的膝关节只能沿一个轴运动，而且不能向前弯曲。</p>
+<p>约束可以将两个刚体链接在一起，也可以将单个刚体链接到世界中的某个点。它们允许刚体之间产生交互和依赖。</p>
+<p>共有六种<a href="xref:Stride.Physics.ConstraintTypes">约束类型</a>：</p>
+<ul>
+<li>铰链</li>
+<li>齿轮</li>
+<li>滑块</li>
+<li>圆锥（扭转和转动）</li>
+<li>点对点（两个碰撞体之间保持固定距离）</li>
+<li>六自由度</li>
+</ul>
+<p>要查看不同约束的演示，请加载 <strong>PhysicsSample</strong> 示例工程。</p>
+<h2 id="创建约束">创建约束</h2>
+<div class="NOTE">
+<h5>注意</h5>
+<p>目前只能通过脚本使用约束。</p>
+</div>
+<p>要创建约束，请使用 <a href="xref:Stride.Physics.Simulation">Simulation</a> 的静态方法 <a href="xref:Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)">CreateConstraint</a>：</p>
+<pre><code class="lang-cs">CreateConstraint(ConstraintTypes type, RigidbodyComponent rigidBodyA, Matrix frameA, bool useReferenceFrameA);
+</code></pre>
+<p>这会将 <a href="xref:Stride.Physics.Constraint.RigidBodyA">RigidBodyA</a> 链接到其当前位置的世界。
+布尔值 <a href="xref:Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)">useReferenceFrameA</a> 指定限制条件应用到哪个坐标系（<a href="xref:Stride.Physics.Constraint.RigidBodyA">RigidBodyA</a> 或世界）。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<ul>
+<li>对于 <a href="xref:Stride.Physics.ConstraintTypes">ConstraintTypes.Point2Point</a>，frame 表示 A 中的一个轴心。只考虑平移向量。<a href="xref:Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)">useReferenceFrameA</a> 会被忽略。</li>
+<li>对于 <a href="xref:Stride.Physics.ConstraintTypes">ConstraintTypes.Hinge</a>，frame 表示 A 中的轴心和 A 中的轴。这是因为铰链只允许刚体与世界之间存在有限的角度旋转。</li>
+<li>对于 <a href="xref:Stride.Physics.ConstraintTypes">ConstraintTypes.ConeTwist</a>，<a href="xref:Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)">useReferenceFrameA</a> 会被忽略。</li>
+<li><a href="xref:Stride.Physics.ConstraintTypes">ConstraintTypes.Gear</a> 需要两个刚体才能创建。此函数会抛出异常。</li>
+</ul>
+</div>
+<pre><code class="lang-cs">CreateConstraint(ConstraintTypes type, RigidbodyComponent rigidBodyA, RigidbodyComponent rigidBodyB, Matrix frameA, Matrix frameB, bool useReferenceFrameA)
+</code></pre>
+<p>此方法将 <a href="xref:Stride.Physics.Constraint.RigidBodyA">RigidBodyA</a> 链接到 <a href="xref:Stride.Physics.Constraint.RigidBodyB">RigidBodyB</a>。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<ul>
+<li>对于 <a href="xref:Stride.Physics.ConstraintTypes">ConstraintTypes.Point2Point</a>，frame 表示 A 或 B 中的一个轴心。只考虑平移向量。<a href="xref:Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)">useReferenceFrameA</a> 会被忽略。</li>
+<li>对于 <a href="xref:Stride.Physics.ConstraintTypes">ConstraintTypes.Hinge</a>，frame 表示 A/B 中的轴心和 A/B 中的轴。这是因为在这种情况下，铰链只允许刚体与世界之间存在有限的角度旋转。</li>
+<li>对于 <a href="xref:Stride.Physics.ConstraintTypes">ConstraintTypes.ConeTwist</a>，<a href="xref:Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)">useReferenceFrameA</a> 会被忽略。</li>
+<li>对于 <a href="xref:Stride.Physics.ConstraintTypes">ConstraintTypes.Gear</a>，<a href="xref:Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)">useReferenceFrameA</a> 会被忽略。frame 只表示 A 或 B 中的轴；只使用平移向量（其中应包含该轴）。</li>
+</ul>
+</div>
+<p>布尔值 <a href="xref:Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)">useReferenceFrameA</a> 决定限制条件应用到哪个坐标系（<a href="xref:Stride.Physics.Constraint.RigidBodyA">RigidBodyA</a> 或 <a href="xref:Stride.Physics.Constraint.RigidBodyB">RigidBodyB</a>）。</p>
+<h2 id="将约束添加到模拟中">将约束添加到模拟中</h2>
+<p>创建约束后，在脚本中调用下面的方法将其添加到模拟中：</p>
+<pre><code class="lang-cs">this.GetSimulation().AddConstraint(constraint);
+</code></pre>
+<p>或者：</p>
+<pre><code class="lang-cs">var disableCollisionsBetweenLinkedBodies = true;
+this.GetSimulation().AddConstraint(constraint, disableCollisionsBetweenLinkedBodies);
+</code></pre>
+<p>参数 <a href="xref:Stride.Physics.Simulation.AddConstraint(Stride.Physics.Constraint,System.Boolean)">disableCollisionsBetweenLinkedBodies</a> 会阻止被链接的刚体互相碰撞。</p>
+<p>同样，要从模拟中移除约束：</p>
+<pre><code class="lang-cs">this.GetSimulation().RemoveConstraint(constraint);
+</code></pre>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="colliders.html">碰撞体</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

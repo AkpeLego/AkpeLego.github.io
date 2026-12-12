@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>用代码创建模型 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="用代码创建模型 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="用代码创建模型">用代码创建模型</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>你可以在运行时用脚本创建模型。有多种不同的方法，包括：</p>
+<ul>
+<li>从资产创建模型</li>
+<li>使用内置的几何图元（例如球体或立方体）创建程序化模型</li>
+<li>实例化一个包含模型的预制体（请参阅<a href="../game-studio/prefabs/use-prefabs.html">使用预制体</a>）</li>
+</ul>
+<h2 id="从资产创建模型">从资产创建模型</h2>
+<ol>
+<li><p>新建一个空的同步脚本。完整说明请参阅<a href="create-a-script.html">创建脚本</a>。</p>
+<p><img src="media/create-a-script-script-asset-selection.png" alt="创建脚本"></p>
+</li>
+<li><p>在脚本中，使用模型的资产 URL 加载它。例如：</p>
+<pre><code class="lang-cs">// 创建一个新实体并把它添加到场景中。
+var entity = new Entity();
+SceneSystem.SceneInstance.RootScene.Entities.Add(entity);
+
+// 添加游戏文件中包含的模型。
+var modelComponent = entity.GetOrCreate&lt;ModelComponent&gt;();
+modelComponent.Model = Content.Load&lt;Model&gt;(&quot;MyFolder/MyModel&quot;);
+</code></pre>
+<div class="TIP">
+<h5>提示</h5>
+<p>要查找模型的资产 URL，请在<strong>资产视图</strong>中把鼠标移到模型上。</p>
+<p><img src="media/get-asset-url.png" alt="(获取资产 URL"></p>
+</div>
+</li>
+<li><p>把脚本作为<strong>脚本组件</strong>添加到场景中的任意实体。使用哪个实体都无所谓。操作说明请参阅<a href="use-a-script.html">使用脚本</a>。</p>
+<p><img src="media/create-model-from-code-add-script-component.png" alt="向实体添加脚本组件"></p>
+</li>
+<li><p>在<strong>资产视图</strong>中，右键单击要在运行时创建的模型，并选择<strong>作为根资产包含在构建中</strong>。</p>
+<p><img src="media/create-model-from-code-include-in-build-as-root-asset.png" alt="作为根资产包含在构建中"></p>
+<p>这可确保资产在运行时可供脚本使用。有关更多信息，请参阅<a href="../assets/asset-compilation.html">资产编译</a>。</p>
+</li>
+</ol>
+<h2 id="创建程序化模型">创建程序化模型</h2>
+<ol>
+<li><p>新建一个空的同步脚本。完整说明请参阅<a href="create-a-script.html">创建脚本</a>。</p>
+<p><img src="media/create-model-from-code-add-new-script.gif" alt="添加新脚本"></p>
+</li>
+<li><p>把脚本作为<strong>脚本组件</strong>添加到场景中的任意实体。使用哪个实体都无所谓。操作说明请参阅<a href="use-a-script.html">使用脚本</a>。</p>
+<p><img src="media/create-model-from-code-add-script-component.png" alt="向实体添加脚本组件"></p>
+</li>
+<li><p>在脚本中，实例化一个空实体和一个空模型。例如：</p>
+<pre><code class="lang-cs">// 创建一个实体并把它添加到场景中。
+var entity = new Entity();
+SceneSystem.SceneInstance.RootScene.Entities.Add(entity);
+
+// 创建一个模型并把它赋给模型组件。
+var model = new Model();
+entity.GetOrCreate&lt;ModelComponent&gt;().Model = model;  
+</code></pre>
+</li>
+<li><p>在脚本中，使用内置的几何图元（例如球体或立方体）创建程序化模型。例如：</p>
+<pre><code class="lang-cs">// 使用几何图元（例如球体或立方体）添加一个或多个网格。
+var meshDraw = GeometricPrimitive.Sphere.New(GraphicsDevice).ToMeshDraw();
+
+var mesh = new Mesh { Draw = meshDraw }; 
+model.Meshes.Add(mesh);
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>要使用上面的代码，请确保在脚本顶部添加 <code>using Stride.Extensions</code>。</p>
+</div>
+<p>另外，也可以使用自己的顶点和索引缓冲区创建网格。例如：</p>
+<pre><code class="lang-cs">// 使用自己的顶点和索引缓冲区创建网格。
+
+mesh = new Mesh { Draw = new MeshDraw { /* 顶点缓冲区和索引缓冲区设置 */ } };
+model.Meshes.Add(mesh);
+</code></pre>
+</li>
+<li><p>下面是一个绘制自定义三角形的更完整示例。</p>
+<pre><code class="lang-cs">var vertices = new VertexPositionTexture[3];
+vertices[0].Position = new Vector3(0f,0f,1f);            
+vertices[1].Position = new Vector3(0f,1f,0f);
+vertices[2].Position = new Vector3(0f,1f,1f);
+var vertexBuffer = Stride.Graphics.Buffer.Vertex.New(GraphicsDevice, vertices,
+                                                     GraphicsResourceUsage.Dynamic);
+int[] indices = { 0, 2, 1 };
+var indexBuffer = Stride.Graphics.Buffer.Index.New(GraphicsDevice, indices);
+
+var customMesh = new Stride.Rendering.Mesh
+{ 
+    Draw = new Stride.Rendering.MeshDraw
+    { 
+        /* 顶点缓冲区和索引缓冲区设置 */ 
+        PrimitiveType = Stride.Graphics.PrimitiveType.TriangleList,
+        DrawCount = indices.Length,
+        IndexBuffer = new IndexBufferBinding(indexBuffer, true, indices.Length),
+        VertexBuffers = new[] { new VertexBufferBinding(vertexBuffer, 
+                                  VertexPositionTexture.Layout, vertexBuffer.ElementCount) },
+    }
+};            
+// 把网格添加到模型中
+model.Meshes.Add(customMesh);
+</code></pre>
+</li>
+</ol>
+<div class="NOTE">
+<h5>注意</h5>
+<p>有关如何设置顶点和索引缓冲区的更多信息，请参阅<a href="../graphics/low-level-api/draw-vertices.html">绘制顶点</a>。</p>
+</div>
+<p>最后，需要为模型指定一个或多个材质。有两种方法。</p>
+<h3 id="方案一在代码中加载材质">方案一：在代码中加载材质</h3>
+<ol>
+<li><p>在代码中加载一个或多个材质，并把它们添加到模型中。由于模型可以使用多个材质（模型中的每个网格一个），请使用 <a href="xref:Stride.Rendering.Mesh.MaterialIndex">Mesh.MaterialIndex</a> 指定列表中的哪个材质用于哪个网格。</p>
+<p>例如：</p>
+<pre><code class="lang-cs">// 添加一个或多个材质。由于模型可能需要多个材质（每个网格一个），Mesh.MaterialIndex 指定列表中哪个材质用于哪个网格。
+
+Material material = Content.Load&lt;Material&gt;(&quot;MyFolder/MyMaterial&quot;);
+model.Materials.Add(material);
+</code></pre>
+</li>
+<li><p>在<strong>资产视图</strong>中，右键单击脚本使用的每个材质资产，并选择 <code>Include in build as root asset</code>。</p>
+<p><img src="media/create-model-from-code-include-material-in-build-as-root-asset.png" alt="作为根资产包含在构建中"></p>
+<p>这可确保资产在运行时可供脚本使用。有关更多信息，请参阅<a href="../assets/use-an-asset-in-code.html">在代码中使用资产</a>。</p>
+</li>
+</ol>
+<h3 id="方案二在代码中创建新材质">方案二：在代码中创建新材质</h3>
+<p>例如：</p>
+<pre><code class="lang-cs">// 创建材质（例如带红色漫反射颜色的材质）。
+var materialDescription = new MaterialDescriptor
+{
+    Attributes =
+    {
+        DiffuseModel = new MaterialDiffuseLambertModelFeature(),
+        Diffuse = new MaterialDiffuseMapFeature(new ComputeColor { Key = MaterialKeys.DiffuseValue })
+    }
+};
+var material = Material.New(GraphicsDevice, materialDescription);
+material.Passes[0].Parameters.Set(MaterialKeys.DiffuseValue, Color.Red);
+model.Materials.Add(0, material);
+</code></pre>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="create-a-script.html">创建脚本</a></li>
+<li><a href="use-a-script.html">使用脚本</a></li>
+<li><a href="../game-studio/prefabs/use-prefabs.html">使用预制体</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

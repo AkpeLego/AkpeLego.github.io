@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Xenko 2.1 发行说明 | Stride 发行说明 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Xenko 2.1 发行说明 | Stride 发行说明 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="xenko-21-发行说明">Xenko 2.1 发行说明</h1>
+
+<p>2017 年 9 月 12 日</p>
+<h2 id="亮点">亮点</h2>
+<h3 id="局部反射">局部反射</h3>
+<p>Xenko 2.1 引入<strong>局部反射</strong>。启用这个后期特效后，场景会反射到光泽材质上。</p>
+<p><img src="media/2.1/local-reflections.jpg" alt="局部反射"></p>
+<p>你可以在图形合成器的<strong>后期特效</strong>属性中启用并自定义局部反射。</p>
+<p><img src="media/2.1/enable-local-reflections.png" alt="启用局部反射"></p>
+<p>详情请参见<a href="../manual/graphics/post-effects/local-reflections.html">局部反射</a>。</p>
+<h3 id="清漆着色">清漆着色</h3>
+<p>Xenko 2.1 提供一个使用基于物理的渲染来模拟汽车车漆的<strong>清漆材质</strong>模板。</p>
+<p><img src="media/2.1/clear-coat-2.jpg" alt="清漆"></p>
+<p>与使用材质层手动创建效果相比，清漆着色有几个优点：</p>
+<ul>
+<li>图层根据距离混合</li>
+<li>性能更高</li>
+<li>可视化效果更好</li>
+</ul>
+<p>你可以从<strong>资产视图</strong>中的<strong>添加资产 &gt; 材质</strong>添加预定义的<strong>清漆</strong>材质。</p>
+<p><img src="media/2.1/add-clear-coat.png" alt="添加清漆"></p>
+<p>详情请参见<a href="../manual/graphics/materials/clear-coat-shading.html">清漆着色</a>。</p>
+<h3 id="薄玻璃材质">薄玻璃材质</h3>
+<p>现在可以渲染挡风玻璃等薄玻璃材质。漫反射颜色控制玻璃的色调以及阻挡多少光线（颜色越深，阻挡的光线越多）。</p>
+<p><img src="media/2.1/glass-materials.webp" alt="玻璃材质"></p>
+<p>你可以从<strong>资产视图</strong>中的<strong>添加资产 &gt; 材质</strong>添加预定义的 <strong>Glass</strong> 材质。</p>
+<p><img src="media/2.1/select-thin-glass-material.png" alt="选择薄玻璃材质"></p>
+<h3 id="改进的光柱">改进的光柱</h3>
+<p>现在<strong>光柱</strong>可用于任何投射阴影的光源（即点光源、方向光或聚光灯）。你还可以将它们与多个阴影级联一起使用。</p>
+<p>此外，Game Studio 现在会在场景编辑器中显示光柱的包围体积，方便你查看光柱生成的区域。要显示或隐藏光柱包围体积，请在<strong>场景编辑器工具栏</strong>中打开 <strong>Gizmo 选项</strong>菜单，然后勾选<strong>光柱包围体积</strong>。</p>
+<p><img src="media/2.1/show-or-hide-light-shaft-bounding-volume.png" alt="显示光柱包围体积"></p>
+<p><code>LightShaftComponent</code> 的设置已简化，现在提供控制质量和性能的选项。</p>
+<p>详情请参见<a href="../manual/graphics/lights-and-shadows/light-shafts.html">光柱</a>。</p>
+<h3 id="纹理流式加载">纹理流式加载</h3>
+<p>Xenko 现在支持纹理流式加载。这显著缩短了加载游戏或场景所需的时间，占用更少内存，并让游戏更容易扩展。</p>
+<p>纹理默认启用流式加载。你可以在纹理属性的<strong>格式</strong>下找到该选项。</p>
+<p><img src="media/2.1/enable-streaming.png" alt="启用流式加载"></p>
+<p>你也可以在<strong>游戏设置</strong>中设置全局<strong>流式加载</strong>选项。</p>
+<p><img src="media/2.1/streaming-settings.png" alt="流式加载设置"></p>
+<p>详情请参见<a href="../manual/graphics/textures/streaming.html">流式加载</a>。</p>
+<h3 id="渲染掩码">渲染掩码</h3>
+<p>现在你可以在<strong>图形合成器 &gt; 入口点 &gt; 渲染掩码</strong>中设置相机渲染哪些渲染组。例如，你可以让某个模型对相机 A 可见，而对相机 B 不可见。</p>
+<p><img src="media/2.1/change-render-mask.png" alt="渲染掩码"></p>
+<p>详情请参见<a href="../manual/graphics/graphics-compositor/render-groups-and-masks.html">渲染组和掩码</a>。</p>
+<h3 id="改进的性能分析器">改进的性能分析器</h3>
+<p><strong>Game Profiler</strong> 脚本现在显示更多信息，也更易于使用。</p>
+<p><img src="media/2.1/profiling-profiler-at-runtime.jpg" alt="运行时的性能分析器"></p>
+<p>你现在可以：</p>
+<ul>
+<li><p>分析 GPU 信息</p>
+</li>
+<li><p>按 <strong>F1</strong> 在 CPU、GPU 和仅 FPS 的结果之间切换</p>
+</li>
+<li><p>按 <strong>F2</strong> 按<strong>名称</strong>或<strong>时间</strong>对结果页排序</p>
+</li>
+<li><p>按 <strong>- / +</strong> 更改分析器获取和显示新结果的频率</p>
+</li>
+<li><p>按<strong>数字键</strong>跳转到某个结果页，或按 <strong>F3</strong> 和 <strong>F4</strong> 前后移动</p>
+</li>
+<li><p>在 Game Studio 中设置参数：</p>
+<p><img src="media/2.1/profiler-properties.png" alt="性能分析器属性"></p>
+</li>
+</ul>
+<p>详情请参见<a href="../manual/troubleshooting/profiling.html">性能分析</a>。</p>
+<h3 id="调试文本">调试文本</h3>
+<p>现在你可以在运行时显示调试文本。更多信息请参见<a href="../manual/troubleshooting/debug-text.html">调试文本</a>。</p>
+<p><img src="media/2.1/my-debug-text.jpg" alt="调试文本"></p>
+<h3 id="重写的输入系统">重写的输入系统</h3>
+<p>输入系统已被重写，以跟踪不同的输入设备并提供更好的可扩展性。</p>
+<ul>
+<li>允许通过 InputManager 上的事件检测设备添加/移除</li>
+<li>新的设备接口，例如 <code>IMouseDevice</code>、<code>IKeyboardDevice</code>、<code>IGameController</code></li>
+<li>高级 <code>IGamePadDevice</code> 取代游戏手柄功能，支持 XInput</li>
+<li>低级 <code>IGameControllerDevice</code> 允许访问带编号的按钮/轴</li>
+<li>自动检测插入/移除的手柄</li>
+<li>支持不同键盘布局和 IME 文本输入</li>
+<li>可访问鼠标/指针设备的分辨率和绝对坐标</li>
+<li><code>KeyEvent</code> 现在有一个 <code>RepeatCount</code> 成员，表示按住键时重复的次数</li>
+</ul>
+<p>详情请参见<a href="../manual/input/index.html">输入</a>。</p>
+<h3 id="改进的-direct3d-12-支持">改进的 Direct3D 12 支持</h3>
+<p>为了在每个平台上支持图形功能，我们为 DirectX 12 渲染后端实现了缺失的特性：</p>
+<ul>
+<li>计算和曲面细分着色器</li>
+<li>纹理和缓冲区的无序访问视图</li>
+<li>结构化缓冲区</li>
+</ul>
+<p>更多细节请参阅下面的<strong>更新日志</strong>。</p>
+<h3 id="改进的环境菲涅尔效果">改进的环境菲涅尔效果</h3>
+<p>菲涅尔描述光线如何根据观察材质的角度反射。通常，角度越大反射越强。</p>
+<p>以前，Xenko 使用不精确的多项式近似来计算环境光照（例如 Cubemap）的菲涅尔效果，导致白色轮廓比预期更大。Xenko 现在默认使用预计算的 BRDF 环境查找纹理，与我们的默认光照方程（GGX Schlick）相匹配。这会产生更精确的渲染效果。</p>
+<h3 id="日文文档">日文文档</h3>
+<p>文档现在提供日文版本。要切换语言，请使用文档网站右上角的<strong>语言</strong>按钮。</p>
+<p><img src="media/2.1/switch-language.png" alt="切换语言"></p>
+<h2 id="破坏性变更">破坏性变更</h2>
+<h3 id="输入系统">输入系统</h3>
+<ul>
+<li><code>PointerState</code> 重命名为 <code>PointerEventType</code></li>
+<li><code>PointerEventType</code> 的成员发生变化：
+<ul>
+<li><code>Down</code> 重命名为 <code>Pressed</code></li>
+<li><code>Move</code> 重命名为 <code>Moved</code></li>
+<li><code>Up</code> 重命名为 <code>Released</code></li>
+<li><code>Cancel</code> 重命名为 <code>Canceled</code></li>
+<li><code>Out</code> 已移除；改用 <code>Canceled</code></li>
+</ul>
+</li>
+<li><code>InputManager.ActivatedGestures</code> 重命名为 <code>InputManager.Gestures</code></li>
+<li>检测传感器支持的方式从 <code>Sensor.IsSupported</code> 改为 <code>InputManager.Sensor != null</code>（其中 <code>Sensor</code> 是你要检查的传感器名称）</li>
+<li><code>InputManager</code> 上的 <code>HasDown/Pressed/ReleasedMouseButtons()</code> 函数现在为属性</li>
+<li>移除了 <code>GetGamePad()</code>；使用 <code>IGamePadDevice.State</code> 获取游戏手柄状态
+<blockquote>
+<p>要获取游戏手柄，请使用 <code>InputManager.GamePads</code>、<code>InputManager.GetGamePadByIndex(index)</code>，或使用 <code>InputManager.DeviceAdded/Removed</code> 事件</p>
+</blockquote>
+</li>
+<li>移除了 <code>GamePadState.IsConnected</code>；使用 <code>InputManager.DeviceAdded/Removed</code> 事件，或检查 <code>InputManager.GetGamePadByIndex(index) != null</code> 的返回值</li>
+<li>将 <code>IsPadButtonDown/Pressed/Released()</code> 移到 <code>IGamePadDevice</code> 上，变为 <code>IGamePadDevice.IsButtonDown/Pressed/Released()</code></li>
+<li>将 <code>SetGamePadVibration()</code> 函数移到 <code>IGamePadDevice</code> 上</li>
+<li>用 <code>InputManager.LockMousePosition()</code> 锁定鼠标不再自动隐藏光标；请使用 <code>IGame.IsMouseVisible</code></li>
+<li>移除了 <code>PointerEvent.PointerType</code>；使用 <code>PointerEvent.Device is IMouseDevice</code> 检查事件是否来自鼠标</li>
+<li>移除了 <code>PointerEvent.IsPrimary</code></li>
+<li><code>PointerEvent</code> 上的 <code>PointerId</code> 重命名为 <code>Id</code></li>
+<li><code>PointerEvent</code> 上的 <code>State</code> 重命名为 <code>EventType</code>，其类型改为 <code>PointerEventType</code></li>
+<li>移除了 <code>KeyEvent.Type</code>；要检查这是按下还是释放事件，请使用布尔值 <code>KeyEvent.IsDown</code></li>
+<li><code>MouseWheelDelta</code> 现在每个滚动单位为 <code>-1</code> 或 <code>1</code>，而不是 <code>-120</code> 或 <code>120</code></li>
+<li>移除了 <code>InputManager</code> 上的 <code>MultiTouchEnabled</code>；多点触控始终启用</li>
+</ul>
+<h3 id="光柱">光柱</h3>
+<ul>
+<li>移除了 <code>ExtinctionFactor</code> 和 <code>ExtinctionRatio</code>，以简化光柱组件</li>
+</ul>
+<h3 id="引擎">引擎</h3>
+<ul>
+<li><code>DebugConsoleSystem</code> 重命名为 <code>DebugTextSystem</code></li>
+<li>现在默认的 <code>RenderStageSelector</code> 会选择所有实体组</li>
+</ul>
+<h2 id="已知问题">已知问题</h2>
+<ul>
+<li>在 Linux 上切换底层图形平台时，渲染不会发生或失败。要解决此问题，请删除 Linux 主机上的 cache、local 和 roaming 文件夹，然后重新启动游戏</li>
+<li>在 iOS 上，如果启用了 <code>Enable device-specific builds</code>（在工程属性中设置），则无法调试游戏代码。为加快开发速度，请从“高级”选项卡手动选择设备架构</li>
+<li>移动平台上的性能问题（正在处理中）</li>
+<li>实时脚本编写已暂时禁用</li>
+</ul>
+<h2 id="更新日志">更新日志</h2>
+<h3 id="版本-2103---2017-年-9-月-12-日">版本 2.1.0.3 - 2017 年 9 月 12 日</h3>
+<h4 id="增强">增强</h4>
+<h5 id="通用">通用</h5>
+<ul>
+<li>更新了<a href="https://git.xenko.com/xenko/Xenko-Runtime/blob/master/THIRD%20PARTY.md">第三方库列表</a>，并按编辑器和运行时依赖项排序</li>
+</ul>
+<h5 id="game-studio">Game Studio</h5>
+<ul>
+<li>审阅并重写了编辑器文本（菜单、按钮标签、工具提示等）</li>
+<li>移除了多余的对话框</li>
+<li>改进了方向光 Gizmo 的视觉效果</li>
+<li>改进了平移 Gizmo 的设计。平移平面现在始终面向相机</li>
+<li>减少了图形故障并优化了导航网格覆盖渲染</li>
+<li>移除了字典字符串键的特殊字符限制</li>
+<li>更改了清屏帧的默认颜色，以改善预制体编辑体验</li>
+<li>在场景和预制体编辑器中添加了原点标记</li>
+<li>为光柱添加了线框包围体积</li>
+<li>在资产视图中添加了复制资产 URL 的上下文菜单项</li>
+<li>允许停靠面板中文档采用<em>混合</em>方向</li>
+</ul>
+<h5 id="资产">资产</h5>
+<ul>
+<li>更新到最新版 DirectXTex</li>
+<li>改进了资产之间依赖关系的计算，从而加快构建和缩略图生成</li>
+<li>更改了层级资产（预制体、场景、UI）根部件的引用和序列化方式（直接引用而不是 Guid）</li>
+</ul>
+<h5 id="引擎-1">引擎</h5>
+<ul>
+<li>在 <code>SceneCameraRenderer</code> 上添加了渲染组掩码，以便按相机剔除实体</li>
+<li>改进了游戏性能分析器（降低性能影响、改进 UX 和视觉效果等）</li>
+<li>在脚本组件上添加了性能分析键，用于用户脚本分析</li>
+<li>增加了对纹理流式加载的支持。</li>
+<li>增加了对 GPU 查询的支持。</li>
+</ul>
+<h5 id="图形">图形</h5>
+<ul>
+<li>FXAA 质量在很多情况下会崩溃，因为该值并非对 10 到 39 之间的所有数字都有效。现在它公开为两个控件：<code>Dithering</code> 下拉框和 <code>Quality</code> 滑块</li>
+<li>改进了 MSAA 深度缓冲区解析</li>
+<li>小幅着色器修复</li>
+<li>为纹理贴图添加了随机纹理采样选项</li>
+<li>为透明材质启用阴影投射</li>
+<li>在 Sprite 组件中添加了 <code>IsAlphaCutoff</code> 选项</li>
+<li>为 <code>Texture</code> 添加了 swap 函数，用于交换两个纹理的内容</li>
+</ul>
+<h5 id="direct3d-12">Direct3D 12</h5>
+<ul>
+<li>为 Dispatch、ClearReadWrite、Copy、CopyMultisample、CopyCount 实现了命令列表</li>
+<li>修复了资源状态转换</li>
+<li>资源屏障批处理</li>
+<li>为渲染目标和深度模板缓冲区正确设置了 ClearValue</li>
+<li>添加了 DX12 调试层过滤器，过滤不相关的警告</li>
+<li>增加了对以下特性的支持：
+<ul>
+<li>计算管线支持</li>
+<li>曲面细分</li>
+<li>计算、外壳、域和几何着色器</li>
+<li>纹理和缓冲区的无序访问视图</li>
+<li>结构化缓冲区</li>
+<li>暂存纹理和缓冲区</li>
+</ul>
+</li>
+</ul>
+<h5 id="输入">输入</h5>
+<ul>
+<li>在 <code>InputManager</code> 中添加了 <code>AbsoluteMousePosition</code> 信息。</li>
+<li>改进了游戏手柄支持（支持新设备、改进 API、运行时检测等）</li>
+<li>添加了移植键和 IME 输入支持</li>
+</ul>
+<h5 id="导航">导航</h5>
+<ul>
+<li>将新导航网格包围体积的默认大小改为 <code>(1,1,1)</code></li>
+</ul>
+<h5 id="android">Android</h5>
+<ul>
+<li>修改应用程序上下文创建方式，以允许使用外部显示器</li>
+</ul>
+<h5 id="uwp">UWP</h5>
+<ul>
+<li>实现了对 CoreWindow 的支持。目前暂时禁用</li>
+</ul>
+<h4 id="已修复的问题">已修复的问题</h4>
+<h5 id="game-studio-1">Game Studio</h5>
+<ul>
+<li>方向光、点光源和聚光灯 Gizmo 颜色未实时更新</li>
+<li>启用/禁用光柱包围体积组件现在按预期工作</li>
+<li>删除包含资产的目录时添加了“修复引用”对话框</li>
+<li>纠正了大量英文错误</li>
+<li>修复了大量复制粘贴（和替换）问题。特别是现在可以同时从场景和子场景复制实体。</li>
+<li>修复了 UI 编辑器中“从选择内容创建库”的问题</li>
+<li>修复了某些罕见情况下 GameStudio 崩溃并导致工程损坏的问题</li>
+<li>修复了 UI 编辑器中在层级结构里移动元素时的各种问题</li>
+<li>修复了缩略图生成问题</li>
+<li>修复了子场景锚点的问题</li>
+</ul>
+<h5 id="资产-1">资产</h5>
+<ul>
+<li>巨型 FBX 的资产编译有时会超时</li>
+<li>修复了模型导入期间法线、切线和副切线出现 NaN 值的问题</li>
+</ul>
+<h5 id="引擎-2">引擎</h5>
+<ul>
+<li>修复了各种内存泄漏，尤其是在销毁游戏时</li>
+<li>集群光照代码在渲染到多个视图时存在问题</li>
+<li>修复了 Sprite 包围盒和视锥剔除计算</li>
+<li>修复了可从 <code>GraphicsDevice</code> 访问的纹理和缓冲区内存计算</li>
+<li>移除了过时的 <code>ChildSceneComponent</code> 类</li>
+</ul>
+<h5 id="图形-1">图形</h5>
+<ul>
+<li>修复了启用 MSAA 时网格忽略深度的问题</li>
+<li>在 Xenko 着色器中添加了对 nointerpolation/noperspective 的支持</li>
+<li>修复了着色器中出现黑色伪影的各种问题（NaN 和无效法线）</li>
+<li>使用自重叠包围体积时光柱现在按预期工作</li>
+<li>修复了在没有光照探针时，光照探针会重复应用上一次环境光两次的问题</li>
+<li>材质高光贴图的 <code>IsEnergyConservative</code> 现在会被正确考虑</li>
+<li>修复了透明材质的阴影</li>
+<li>修复了透明和 Alpha 裁剪材质的阴影</li>
+<li>修复了双面和翻转材质的着色</li>
+<li>修复了 Mipmap 计数</li>
+</ul>
+<h5 id="物理">物理</h5>
+<ul>
+<li>修复了胶囊体形状的方向</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

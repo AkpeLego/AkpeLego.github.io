@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>现有资产编辑器 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="现有资产编辑器 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="现有资产编辑器">现有资产编辑器</h1>
+
+<h2 id="概述">概述</h2>
+<p>具体的资产编辑器位于 <code>Stride.Assets.Editor.Wpf</code> 的 <code>sources/editor/Stride.Assets.Editor.Wpf/AssetEditors/</code> 下，但插件资产的编辑器除外，它们位于插件的 <code>Editor</code> 包中：UI 页面和库编辑器位于 <code>Stride.UI.Editor</code>（视图模型）和 <code>Stride.UI.Editor.Wpf</code>（视图）中，在 <code>sources/plugins/UI/</code> 下。大多数编辑器文件夹包含一个 <code>ViewModels/</code> 子目录和一个 <code>Views/</code> 子目录；ScriptEditor 和 VisualScriptEditor 是例外，它们的文件平铺在文件夹根目录下。下表是定位任何现有编辑器的入口；其中的文件夹相对于 <code>AssetEditors/</code>，除非它们命名了一个项目。</p>
+<h2 id="编辑器">编辑器</h2>
+<table>
+<thead>
+<tr>
+<th>编辑器</th>
+<th>资产类型</th>
+<th>基类</th>
+<th>游戏视口</th>
+<th>文件夹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SpriteSheetEditorViewModel</code></td>
+<td><code>SpriteSheetAsset</code></td>
+<td><code>AssetEditorViewModel</code></td>
+<td>否</td>
+<td><code>SpriteEditor/</code></td>
+</tr>
+<tr>
+<td><code>SceneEditorViewModel</code></td>
+<td><code>SceneAsset</code></td>
+<td><code>EntityHierarchyEditorViewModel</code></td>
+<td>是</td>
+<td><code>EntityHierarchyEditor/</code></td>
+</tr>
+<tr>
+<td><code>PrefabEditorViewModel</code></td>
+<td><code>PrefabAsset</code></td>
+<td><code>EntityHierarchyEditorViewModel</code></td>
+<td>是</td>
+<td><code>EntityHierarchyEditor/</code></td>
+</tr>
+<tr>
+<td><code>UIPageEditorViewModel</code></td>
+<td><code>UIPageAsset</code></td>
+<td><code>AssetCompositeHierarchyEditorViewModel</code></td>
+<td>是</td>
+<td><code>Stride.UI.Editor/ViewModels/</code></td>
+</tr>
+<tr>
+<td><code>UILibraryEditorViewModel</code></td>
+<td><code>UILibraryAsset</code></td>
+<td><code>AssetCompositeHierarchyEditorViewModel</code></td>
+<td>是</td>
+<td><code>Stride.UI.Editor/ViewModels/</code></td>
+</tr>
+<tr>
+<td><code>GraphicsCompositorEditorViewModel</code></td>
+<td><code>GraphicsCompositorAsset</code></td>
+<td><code>AssetEditorViewModel</code></td>
+<td>否</td>
+<td><code>GraphicsCompositorEditor/</code></td>
+</tr>
+<tr>
+<td><code>ScriptEditorViewModel</code></td>
+<td>脚本资产</td>
+<td><code>AssetEditorViewModel</code></td>
+<td>否</td>
+<td><code>ScriptEditor/</code></td>
+</tr>
+<tr>
+<td><code>VisualScriptEditorViewModel</code></td>
+<td><code>VisualScriptAsset</code></td>
+<td><code>AssetEditorViewModel</code></td>
+<td>否</td>
+<td><code>VisualScriptEditor/</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="spritesheeteditorviewmodel">SpriteSheetEditorViewModel</h3>
+<p><strong>它做什么：</strong> 让用户在一张纹理中定义精灵——区域、轴心点、边框和动画帧。使用它自己轻量的 <code>ViewportViewModel</code> 渲染预览，而不是完整的游戏实例。</p>
+<p><strong>关键类型：</strong></p>
+<table>
+<thead>
+<tr>
+<th>类</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SpriteSheetEditorViewModel</code></td>
+<td>编辑器 ViewModel</td>
+</tr>
+<tr>
+<td><code>SpriteEditorView</code></td>
+<td>XAML 视图</td>
+</tr>
+<tr>
+<td><code>ViewportViewModel</code></td>
+<td>轻量渲染预览（无完整游戏循环）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>值得注意：</strong></p>
+<ul>
+<li>使用 <code>ViewportViewModel</code> 而非 <code>IEditorGameController</code> 进行渲染——比完整的游戏编辑器更轻量。</li>
+<li>实现 <code>IAddChildViewModel</code>，支持把纹理拖到编辑器上以添加新精灵。</li>
+</ul>
+<h3 id="sceneeditorviewmodel--prefabeditorviewmodel">SceneEditorViewModel / PrefabEditorViewModel</h3>
+<p><strong>它做什么：</strong> 完整的 3D 场景和预制体编辑，带实体层级树、变换手柄、相机控制和实时游戏视口。场景和预制体共享相同的基础设施，具体子类很薄。</p>
+<p><strong>关键类型：</strong></p>
+<table>
+<thead>
+<tr>
+<th>类</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EntityHierarchyEditorViewModel</code></td>
+<td>共享的基础 ViewModel（<code>EntityHierarchyEditor/ViewModels/</code>）</td>
+</tr>
+<tr>
+<td><code>SceneEditorViewModel</code></td>
+<td>用于场景的薄子类</td>
+</tr>
+<tr>
+<td><code>PrefabEditorViewModel</code></td>
+<td>用于预制体的薄子类</td>
+</tr>
+<tr>
+<td><code>EntityViewModel</code></td>
+<td>层级中每个实体的部件 ViewModel</td>
+</tr>
+<tr>
+<td><code>EditorCameraViewModel</code></td>
+<td>相机移动和控制（位于 <code>GameEditor/ViewModels/</code>，共享基础设施）</td>
+</tr>
+<tr>
+<td><code>EntityGizmosViewModel</code></td>
+<td>手柄覆盖层（平移/旋转/缩放操纵器）</td>
+</tr>
+<tr>
+<td><code>EntityHierarchyEditorView</code></td>
+<td>抽象基础视图</td>
+</tr>
+<tr>
+<td><code>SceneEditorView</code> / <code>PrefabEditorView</code></td>
+<td>具体视图</td>
+</tr>
+</tbody>
+</table>
+<p><strong>值得注意：</strong></p>
+<ul>
+<li>大多数逻辑在 <code>EntityHierarchyEditorViewModel</code> 中；具体子类很薄。</li>
+<li>场景和预制体的主要区别在于加载哪个层级根，以及原型（预制体基础）链接是否激活。</li>
+<li>视图的代码隐藏文件把游戏宿主注入到 XAML 面板中：<code>SceneView.Content = hierarchyEditor.Controller.EditorHost</code>。</li>
+</ul>
+<h3 id="uipageeditorviewmodel--uilibraryeditorviewmodel">UIPageEditorViewModel / UILibraryEditorViewModel</h3>
+<p><strong>它做什么：</strong> 对 UI 层级进行所见即所得编辑——页面（全屏布局）和库（可复用的组件集合）。在实时游戏视口中渲染元素，带选择装饰、调整大小手柄和吸附参考线。</p>
+<p><strong>关键类型：</strong></p>
+<table>
+<thead>
+<tr>
+<th>类</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UIEditorBaseViewModel</code></td>
+<td>共享的基础 ViewModel（<code>Stride.UI.Editor/ViewModels/</code>）</td>
+</tr>
+<tr>
+<td><code>UIPageEditorViewModel</code></td>
+<td>用于 UI 页面的子类</td>
+</tr>
+<tr>
+<td><code>UILibraryEditorViewModel</code></td>
+<td>用于 UI 库的子类</td>
+</tr>
+<tr>
+<td><code>UIElementViewModel</code></td>
+<td>每个 UI 元素的部件 ViewModel</td>
+</tr>
+<tr>
+<td><code>UIEditorView</code></td>
+<td>抽象基础视图（<code>Stride.UI.Editor.Wpf/Views/</code>）</td>
+</tr>
+<tr>
+<td><code>UIPageEditorView</code> / <code>UILibraryEditorView</code></td>
+<td>具体视图（<code>Stride.UI.Editor.Wpf/Views/</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>值得注意：</strong></p>
+<ul>
+<li>装饰覆盖层（参考线、调整大小手柄）渲染为游戏视口之上的 WPF 层——这是 WPF 与游戏渲染被显式合成的少数地方之一。</li>
+<li><code>UIEditorBaseViewModel</code> 处理元素工厂、缩放/平移状态和选择；子类只添加资产类型专用的根处理。</li>
+</ul>
+<h3 id="graphicscompositoreditorviewmodel">GraphicsCompositorEditorViewModel</h3>
+<p><strong>它做什么：</strong> 渲染管线的一个可视化节点图编辑器。节点代表渲染功能和渲染阶段；边代表它们之间的数据流。</p>
+<p><strong>关键类型：</strong></p>
+<table>
+<thead>
+<tr>
+<th>类</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GraphicsCompositorEditorViewModel</code></td>
+<td>编辑器 ViewModel（<code>GraphicsCompositorEditor/ViewModels/</code>）</td>
+</tr>
+<tr>
+<td><code>GraphicsCompositorEditorView</code></td>
+<td>XAML 视图</td>
+</tr>
+<tr>
+<td><code>SharedRendererFactoryViewModel</code></td>
+<td>共享渲染器块的工厂/列表</td>
+</tr>
+<tr>
+<td><code>RenderStageViewModel</code></td>
+<td>渲染阶段的节点 ViewModel</td>
+</tr>
+</tbody>
+</table>
+<p><strong>值得注意：</strong></p>
+<ul>
+<li>使用 <code>Stride.Core.Presentation.Graph</code> 作为 WPF 节点图画布。</li>
+<li><strong>不</strong>使用 <code>IEditorGameController</code> —— 没有实时游戏实例；合成器是纯数据结构编辑器。</li>
+</ul>
+<h3 id="scripteditorviewmodel">ScriptEditorViewModel</h3>
+<p><strong>它做什么：</strong> 在嵌入式代码编辑器中打开脚本资产。在 GameStudio 中提供编译反馈和基本的 IDE 集成。</p>
+<p><strong>关键类型：</strong></p>
+<table>
+<thead>
+<tr>
+<th>类</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ScriptEditorViewModel</code></td>
+<td>编辑器 ViewModel（<code>ScriptEditor/</code>）</td>
+</tr>
+<tr>
+<td><code>ScriptEditorView</code></td>
+<td>XAML 视图</td>
+</tr>
+</tbody>
+</table>
+<p><strong>值得注意：</strong></p>
+<ul>
+<li>最轻量的编辑器——基本上只是嵌入式代码编辑器控件的外壳。</li>
+<li>撤销/重做委托给代码编辑器本身，而不是 <code>IUndoRedoService</code>；标准事务基础设施在这里不适用。</li>
+</ul>
+<h3 id="visualscripteditorviewmodel">VisualScriptEditorViewModel</h3>
+<p><strong>它做什么：</strong> 可视化脚本的节点图编辑器。块代表操作；边代表它们之间的数据流和控制流。</p>
+<p><strong>关键类型：</strong></p>
+<table>
+<thead>
+<tr>
+<th>类</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VisualScriptEditorViewModel</code></td>
+<td>编辑器 ViewModel（<code>VisualScriptEditor/</code>）</td>
+</tr>
+<tr>
+<td><code>VisualScriptMethodEditorViewModel</code></td>
+<td>按方法的图编辑</td>
+</tr>
+<tr>
+<td><code>VisualScriptBlockViewModel</code></td>
+<td>每个块的节点 ViewModel</td>
+</tr>
+<tr>
+<td><code>VisualScriptLinkViewModel</code></td>
+<td>每条连接的边 ViewModel</td>
+</tr>
+</tbody>
+</table>
+<p><strong>值得注意：</strong></p>
+<ul>
+<li>结构上类似 <code>GraphicsCompositorEditorViewModel</code>：纯数据结构编辑器，没有游戏实例。</li>
+<li>ViewModel 文件位于文件夹根目录（没有 <code>ViewModels/</code> 子目录）；视图照常位于 <code>Views/</code> 中。</li>
+</ul>
+<h2 id="共享游戏编辑器基础设施">共享游戏编辑器基础设施</h2>
+<p>所有带游戏视口的编辑器（Scene、Prefab、UIPage、UILibrary）都继承自 <code>GameEditorViewModel</code>，并通过 <code>IEditorGameController</code> 运行一个游戏实例。控制器在后台线程上管理游戏循环；结果通过 <code>IDispatcherService</code> 封送回 ViewModel。</p>
+<p><strong>对贡献者的关键含义：</strong> 这些编辑器中的属性更改可能来自 UI 线程（用户交互）或游戏线程（模拟更新）。从游戏线程修改 ViewModel 状态的代码必须通过 <code>Asset.Dispatcher</code> 调度到 UI 线程（<code>AssetEditorViewModel.Asset</code> 从 <code>DispatcherViewModel</code> 继承 <code>Dispatcher</code>）：</p>
+<pre><code>Asset.Dispatcher.InvokeAsync(() =&gt;
+{
+    // 在这里更新 ViewModel 属性是安全的
+});
+</code></pre>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

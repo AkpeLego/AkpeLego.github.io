@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>覆盖层 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="覆盖层 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="覆盖层">覆盖层</h1>
+
+<p>在 VR 游戏中，你可以把<a href="../graphics/textures/index.html">纹理</a>（包括<a href="../graphics/graphics-compositor/render-textures.html">渲染纹理</a>）显示为覆盖层，使其看起来漂浮在玩家面前。这对 UI 尤其有用。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果不在 VR 设备中运行游戏，就看不到覆盖层。这是因为覆盖层由 VR 设备本身创建。</p>
+</div>
+<p>本页介绍如何添加覆盖层。要在覆盖层中显示 <strong>UI</strong>，需要先把 UI 渲染到渲染纹理，再在覆盖层中显示该渲染纹理。操作说明请参阅<a href="display-a-UI-in-an-overlay.html">在覆盖层中显示 UI</a>。</p>
+<h2 id="添加覆盖层">添加覆盖层</h2>
+<ol>
+<li><p>在<strong>资产视图</strong>（默认位于底部窗格）中，双击 <strong>图形合成器</strong>资产。</p>
+<p><img src="../graphics/graphics-compositor/media/graphics-compositor-asset.png" alt="图形合成器资产"></p>
+<p>图形合成器编辑器会打开。</p>
+<p>有关图形合成器的更多信息，请参阅<a href="../graphics/graphics-compositor/index.html">图形合成器</a>页面。</p>
+</li>
+<li><p>在图形合成器编辑器中，选择<strong>前向渲染器</strong>节点。</p>
+<p><img src="media/select-forward-renderer.png" alt="选择前向渲染器"></p>
+</li>
+<li><p>在<strong>属性面板</strong>（默认位于右侧）中，展开 <strong>Virtual Reality</strong>（如果为空，先把它设为 <strong>VR headset</strong>）。</p>
+<p><img src="media/vr-settings.png" alt="VR 设置"></p>
+</li>
+<li><p>在<strong>覆盖层</strong>旁边，点击 <img src="../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）。</p>
+<p>Game Studio 会向列表添加一个新覆盖层。</p>
+<p><img src="media/add-overlay.png" alt="添加 VR 项"></p>
+</li>
+<li><p>在<strong>纹理</strong>旁边，点击 <img src="../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p><strong>选择资产</strong>窗口会打开。</p>
+<p><img src="../graphics/graphics-compositor/media/select-render-frame.png" alt="选择渲染纹理"></p>
+</li>
+<li><p>选择要在覆盖层中显示的纹理，然后点击 <strong>确定</strong>。</p>
+</li>
+</ol>
+<p>你的游戏现在已准备好把 UI 渲染到 VR 设备中的覆盖层上。</p>
+<h2 id="多个覆盖层">多个覆盖层</h2>
+<p>你可以添加任意多个覆盖层。要添加另一个覆盖层，请点击<strong>添加到覆盖层</strong> <img src="../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">，然后按照上面的步骤 4 继续操作。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果覆盖层在用户视野中重叠，列表中靠前的覆盖层会显示在上方。</p>
+</div>
+<h2 id="覆盖层属性">覆盖层属性</h2>
+<p><img src="media/overlay-properties.png" alt="覆盖层属性"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>纹理</td>
+<td>覆盖层中显示的纹理</td>
+</tr>
+<tr>
+<td>局部位置</td>
+<td>覆盖层相对于用户的位置</td>
+</tr>
+<tr>
+<td>局部旋转</td>
+<td>覆盖层相对于用户的旋转</td>
+</tr>
+<tr>
+<td>表面大小</td>
+<td>覆盖层的大小，以<a href="../game-studio/world-units.html">世界单位</a>为单位</td>
+</tr>
+<tr>
+<td>跟随头部</td>
+<td>跟随用户头部，使覆盖层始终位于视野前方</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vr-模板">VR 模板</h2>
+<p>有关在 VR 游戏中实现 UI 覆盖层的示例，请参阅 Stride 自带的 VR 模板。</p>
+<p><img src="media/template-virtual-reality.png" alt="VR 模板"></p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="display-a-UI-in-an-overlay.html">在覆盖层中显示 UI</a></li>
+<li><a href="../graphics/graphics-compositor/render-textures.html">渲染纹理</a></li>
+<li><a href="../graphics/graphics-compositor/index.html">图形合成器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

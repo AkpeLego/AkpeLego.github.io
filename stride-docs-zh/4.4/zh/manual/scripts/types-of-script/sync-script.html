@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>同步脚本 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="同步脚本 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="同步脚本">同步脚本</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>同步脚本在游戏的每一帧都运行。它们具有与<a href="startup-script.html">启动脚本</a>相同的方法，另外增加了 <a href="#update"><code>Update()</code></a>。</p>
+<pre><code class="lang-csharp">public class Example : SyncScript
+{
+    public override void Start()
+    {
+        // 脚本加载时执行操作
+    }
+    
+    public override void Update()
+    {
+        // 执行需要每帧运行的操作
+    }
+    
+    public override void Cancel()
+    {
+        // 脚本卸载时执行操作
+    }
+}
+</code></pre>
+<h2 id="何时使用">何时使用</h2>
+<p>同步脚本用于执行需要每帧运行的游戏逻辑，或需要对变化（例如用户输入）作出反应的游戏逻辑。</p>
+<p>但是，如果你的代码<strong>需要等待异步方法</strong>，建议<strong>改用<a href="async-script.html">异步脚本</a></strong>。</p>
+<h2 id="初始化">初始化</h2>
+<p>同步脚本经常需要访问游戏其他部分的东西。每帧都这样做是不必要的，因此建议在 <a href="#start">Start</a> 方法中进行初始化，然后在 <a href="#update">Update</a> 中访问其中的数据。</p>
+<pre><code class="lang-csharp">public class Example : SyncScript
+{
+    private MyExampleService service;
+    
+    // 初始化我们的脚本
+    public class Start()
+    {
+        service = Services.GetService&lt;MyExampleService&gt;();
+    }
+    
+    // 每帧执行逻辑
+    public class Update()
+    {
+        service.DoSomething();
+    }
+}
+</code></pre>
+<h2 id="update-之间的时间">Update 之间的时间</h2>
+<p>同步脚本经常使用帧与帧之间的时间来计算某些值（例如每帧改变实体的位置，使其以恒定速度移动）。为此，我们使用 <a href="xref:Stride.Games.GameTime.Elapsed"><code>Game.UpdateTime.Elapsed</code></a>。</p>
+<pre><code class="lang-csharp">public class Example : SyncScript
+{
+    public override void Update()
+    {
+        // 这会持续以恒定速率向上移动实体
+        Entity.Transform.Position += (float)Game.UpdateTime.Elapsed.TotalSeconds * Vector3.UnitY;
+    }
+}
+</code></pre>
+<p>请记住，<strong>这个值不受<a href="xref:Stride.Games.GameTime.Factor">时间系数</a>的影响</strong>，时间系数是一个可以修改的变量，用于加快或减慢游戏。最常见的情况是<strong>暂停游戏</strong>，在上面的例子中，暂停<strong>不会起任何作用</strong>。</p>
+<p>要改变这一点，可以把 <a href="xref:Stride.Games.GameTime.Elapsed"><code>Elapsed</code></a> 乘以 <a href="xref:Stride.Games.GameTime.Factor"><code>Factor</code></a>，或者直接使用 <a href="xref:Stride.Games.GameTime.WarpElapsed"><code>WarpElapsed</code></a>。</p>
+<pre><code class="lang-csharp">public class Example : SyncScript
+{
+    public override void Start()
+    {
+        // 暂停游戏
+        Game.UpdateTime.Factor = 0;
+    }
+    
+    public override void Update()
+    {
+        // 这不会起任何作用，因为系数被设为 0
+        Entity.Transform.Position += (float)Game.UpdateTime.WarpElapsed.TotalSeconds * Vector3.UnitY;
+    }
+}
+</code></pre>
+<h2 id="可覆盖的方法">可覆盖的方法</h2>
+<p>同步脚本有三个可覆盖的方法，用于执行游戏逻辑。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>这些方法<strong>只在运行时调用</strong> —— 在 Game Studio 中永远不会被调用。</p>
+</div>
+<h3 id="start"><code>Start()</code></h3>
+<p><a href="xref:Stride.Engine.StartupScript.Start">Start</a> 方法在脚本被添加到游戏时调用。例如：</p>
+<ul>
+<li>脚本所在的场景被加载时</li>
+<li>包含脚本的新实体被添加到场景时</li>
+<li>脚本被添加到已有实体时</li>
+</ul>
+<p>如果脚本所附加的实体被移出场景后又重新添加，此方法可能会执行多次。</p>
+<h3 id="update"><code>Update()</code></h3>
+<p><a href="xref:Stride.Engine.SyncScript.Update">Update</a> 方法在脚本位于场景中时每帧调用。</p>
+<h3 id="cancel"><code>Cancel()</code></h3>
+<p><a href="xref:Stride.Engine.ScriptComponent.Cancel">Cancel</a> 方法在脚本从游戏中移除时调用。这包括：</p>
+<ul>
+<li>脚本所在的场景被卸载时</li>
+<li>脚本所附加的实体从其场景中被移除时</li>
+<li>脚本从场景实体中被移除时</li>
+<li>游戏关闭时</li>
+</ul>
+<p>如果脚本所附加的实体被重新添加到场景后又移除，此方法可能会执行多次。</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

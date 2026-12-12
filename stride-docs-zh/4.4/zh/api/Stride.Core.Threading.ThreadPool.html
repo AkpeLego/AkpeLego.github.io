@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 ThreadPool | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 ThreadPool | Stride API " name="title"/>
+<meta content="Thread pool for scheduling sub-millisecond actions, do not schedule long-running tasks. Can be instantiated and generates less garbage than dotnet's." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Threading_ThreadPool.md&amp;value=---%0Auid%3A%20Stride.Core.Threading.ThreadPool%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Threading.ThreadPool">
+<h1 class="text-break" data-uid="Stride.Core.Threading.ThreadPool" id="Stride_Core_Threading_ThreadPool">
+类   ThreadPool  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/ThreadPool.SemaphoreW.cs/#L11" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Threading.html">Threading</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>用于调度子 millisecond 动作的线程池， 不安排长期运行的任务。 可以被即时化 产生较少的垃圾 比dotnet的。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public sealed class ThreadPool : IDisposable</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">ThreadPool</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Threading.ThreadPool.#ctor*" id="Stride_Core_Threading_ThreadPool__ctor_"></a>
+<h3 data-uid="Stride.Core.Threading.ThreadPool.#ctor(System.Nullable{System.Int32})" id="Stride_Core_Threading_ThreadPool__ctor_System_Nullable_System_Int32__">
+  ThreadPool(int?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/ThreadPool.cs/#L49" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ThreadPool(int? threadCount = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>threadCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.Threading.ThreadPool.Instance" id="Stride_Core_Threading_ThreadPool_Instance">
+  Instance
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/ThreadPool.cs/#L23" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>整个进程共享的默认实例，使用这个来避免浪费进程内存。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ThreadPool Instance</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Threading.ThreadPool.html">ThreadPool</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Threading.ThreadPool.WorkerThreadsCount" id="Stride_Core_Threading_ThreadPool_WorkerThreadsCount">
+  WorkerThreadsCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/ThreadPool.cs/#L41" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>此池内的线程量</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly int WorkerThreadsCount</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Threading.ThreadPool.CompletedWork*" id="Stride_Core_Threading_ThreadPool_CompletedWork_"></a>
+<h3 data-uid="Stride.Core.Threading.ThreadPool.CompletedWork" id="Stride_Core_Threading_ThreadPool_CompletedWork">
+  CompletedWork
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/ThreadPool.cs/#L45" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>完成的工作量</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ulong CompletedWork { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Threading.ThreadPool.IsWorkedThread*" id="Stride_Core_Threading_ThreadPool_IsWorkedThread_"></a>
+<h3 data-uid="Stride.Core.Threading.ThreadPool.IsWorkedThread" id="Stride_Core_Threading_ThreadPool_IsWorkedThread">
+  IsWorkedThread
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/ThreadPool.cs/#L28" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>线程读这个属性是工人线程</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsWorkedThread { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Threading.ThreadPool.ThreadsBusy*" id="Stride_Core_Threading_ThreadPool_ThreadsBusy_"></a>
+<h3 data-uid="Stride.Core.Threading.ThreadPool.ThreadsBusy" id="Stride_Core_Threading_ThreadPool_ThreadsBusy">
+  ThreadsBusy
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/ThreadPool.cs/#L47" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>目前执行的工作项目线索数量</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int ThreadsBusy { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Threading.ThreadPool.WorkScheduled*" id="Stride_Core_Threading_ThreadPool_WorkScheduled_"></a>
+<h3 data-uid="Stride.Core.Threading.ThreadPool.WorkScheduled" id="Stride_Core_Threading_ThreadPool_WorkScheduled">
+  WorkScheduled
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/ThreadPool.cs/#L43" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>等待处理的工作量</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int WorkScheduled { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Threading.ThreadPool.Dispose*" id="Stride_Core_Threading_ThreadPool_Dispose_"></a>
+<h3 data-uid="Stride.Core.Threading.ThreadPool.Dispose" id="Stride_Core_Threading_ThreadPool_Dispose">
+  Dispose()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/ThreadPool.cs/#L200" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行与释放、释放或重置未管理资源有关的应用程序定义的任务。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+</div>
+<a data-uid="Stride.Core.Threading.ThreadPool.QueueUnsafeWorkItem*" id="Stride_Core_Threading_ThreadPool_QueueUnsafeWorkItem_"></a>
+<h3 data-uid="Stride.Core.Threading.ThreadPool.QueueUnsafeWorkItem(System.Object,,System.Int32)" id="Stride_Core_Threading_ThreadPool_QueueUnsafeWorkItem_System_Object__System_Int32_">
+  QueueUnsafeWorkItem(object, delegate*&lt;object, void&gt;, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/ThreadPool.cs/#L110" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将一些工作项目排到可用的线程上运行，强烈建议动作只用不到一毫秒。 此外，所提供的参数必须从这一呼吁中继续确定，直至行动完成</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void QueueUnsafeWorkItem(object parameter, delegate*&lt;object, void&gt; obj, int amount = 1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>parameter</code> <span class="xref">object</span></dt>
+<dd></dd>
+<dt><code>obj</code> delegate*&lt;<span class="xref">object</span>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.void">void</a>&gt;</dt>
+<dd></dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Threading.ThreadPool.QueueWorkItem*" id="Stride_Core_Threading_ThreadPool_QueueWorkItem_"></a>
+<h3 data-uid="Stride.Core.Threading.ThreadPool.QueueWorkItem(System.Action,System.Int32)" id="Stride_Core_Threading_ThreadPool_QueueWorkItem_System_Action_System_Int32_">
+  QueueWorkItem(Action, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/ThreadPool.cs/#L88" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>排队一个动作以运行在其中一条可用的线程上，强烈建议动作用不到毫秒。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void QueueWorkItem(Action workItem, int amount = 1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>workItem</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action">Action</a></dt>
+<dd></dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Threading.ThreadPool.TryCooperate*" id="Stride_Core_Threading_ThreadPool_TryCooperate_"></a>
+<h3 data-uid="Stride.Core.Threading.ThreadPool.TryCooperate" id="Stride_Core_Threading_ThreadPool_TryCooperate">
+  TryCooperate()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/ThreadPool.cs/#L135" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>试图从线池偷工作 从调用线程中执行它。 如果你绝对必须屏蔽其中一条线程 不论出于什么原因 都会为这个功能做一个忙碌的循环</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool TryCooperate()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/ThreadPool.SemaphoreW.cs/#L11">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

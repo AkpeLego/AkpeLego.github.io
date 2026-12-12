@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>崩溃报告 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="崩溃报告 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="崩溃报告">崩溃报告</h1>
+
+<p>Stride 在其各工具中捕获崩溃，并在用户同意的情况下向 Sentry 发送匿名报告，使维护者能看到哪里出了问题。这是系统概述：在哪里捕获了什么、如何控制它，以及有意留待以后处理的内容。关于底层转储捕获与分析（WinDbg、WER、<code>createdump</code>），参见 <a href="native-crashes.html">native-crashes.md</a>。</p>
+<h2 id="一段话讲清设计">一段话讲清设计</h2>
+<p>崩溃分两种。<strong>托管</strong>未处理异常可以在进程内捕获，因此崩溃的宿主用完整的实时上下文自行报告。<strong>本机</strong>访问冲突会在托管处理器运行之前杀死进程，因此它在<strong>进程外</strong>捕获：对 GUI 宿主，一个小型本机触发器启动报告器，报告器从<em>垂死进程之外</em>写入一个分类用小型转储（故障路径中不运行任何托管代码），并在有人值守时请求同意；无头的资产编译器则启用运行时自身的 <code>createdump</code>，并在构建后接管转储。所有敏感信息（用户名、配置文件路径）在离开机器之前都会被清除，并且绝不会在用户没有显式操作（或 CI 选择加入模式）的情况下发送任何内容。</p>
+<blockquote>
+<p>托管向量化异常处理器不受运行时支持（<a href="https://github.com/dotnet/runtime/issues/119142">dotnet/runtime#119142</a>），并可能在运行时更新时把已捕获的异常变成致命异常，因此没有向用户发布这样的处理器——本机捕获只运行在受支持的机制上（进程外 <code>MiniDumpWriteDump</code> 和 <code>createdump</code>）。进程内向量化处理器仅存在于 CI 测试工具中。</p>
+</blockquote>
+<h2 id="各组成部分">各组成部分</h2>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Stride.CrashReport</code></td>
+<td>跨平台核心：报告模型、Sentry 发送器、匿名化器、磁盘存储、本机崩溃启用（<code>NativeCrashReporting</code>）、跨进程转储捕获（<code>MinidumpWriter</code>）、转储签名解析（<code>MinidumpReader</code>）、签名/策略。构建本机触发器 <code>libstridecrash</code>（<code>Native/StrideCrash.cpp</code>）。</td>
+</tr>
+<tr>
+<td><code>Stride.CrashReporter</code></td>
+<td>进程外 Avalonia 报告器 exe。在本机崩溃时，GUI 宿主的本机触发器以 <code>--capture</code> 模式启动它：它从<em>垂死进程之外</em>写入转储，记录崩溃，并在有人值守时显示报告。它也显示由宿主路由过来的崩溃，以及 GameStudio 自身的<strong>托管</strong>崩溃：GameStudio 保存报告和分类转储，带着它的 pid 启动报告器（<code>--host-pid</code>）并保持存活、阻塞，直到报告器关闭，以便报告器能按需写入活着的 GameStudio 的完整内存转储。作为 NuGet 存储包发布，由宿主解析。</td>
+</tr>
+<tr>
+<td><code>libstridecrash</code>（<code>Native/StrideCrash.cpp</code>）</td>
+<td>本机崩溃触发器：一个极小的 Win32 向量化异常处理器（无托管代码），在本机访问冲突时启动报告器以捕获冻结的进程，并阻塞直到完成。</td>
+</tr>
+<tr>
+<td><code>sources/shared/NativeCrashHandler.cs</code></td>
+<td>进程内（本机回调）向量化处理器 + 小型转储写入器。通过编译链接进入两个 CI 测试程序集（<code>Stride.Graphics.Regression</code>、<code>Stride.Games.AutoTesting</code>，经 <code>Install()</code>）和资产编译器（经 <code>InstallFaultingFrameRecorder()</code> —— 仅记录：它标注 <code>createdump</code> 在 Windows 上遗漏的本机故障帧，参见变通方法表）。GUI 宿主改用 <code>libstridecrash</code>。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="覆盖范围">覆盖范围</h2>
+<p>本机捕获使用两种受支持的机制。<strong>GUI 宿主</strong> GameStudio 启用本机触发器 <code>libstridecrash</code>，它启动报告器进行进程外捕获——目前<strong>仅限 Windows</strong>。<strong>资产编译器</strong>启用运行时自身的 <code>createdump</code>，并在构建后接管小型转储——<strong>所有平台</strong>。托管捕获在各处都是跨平台的。启动器和 CLI 只捕获托管崩溃：它们既不附带 <code>libstridecrash</code>，也不附带报告器。</p>
+<table>
+<thead>
+<tr>
+<th>崩溃类型</th>
+<th>覆盖？</th>
+<th>如何处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>托管未处理异常</td>
+<td>✅ 各处</td>
+<td>GameStudio 收集其上下文（会话、打开的资产、撤销历史、GPU、面包屑），把它与清除后的分类转储一起保存并交给报告器，阻塞直到它关闭（见报告器一行）。启动器显示它自己的最小进程内窗口。资产编译器是无头的：它存储崩溃，并在构建结束时在 CI 上发送或指向 <code>stride crash send</code> —— 而从 GameStudio 触发的构建会通过报告器在那个 GameStudio 中浮现它（见下面的路由）。CLI 保存它并打印 <code>stride crash send</code> 提示。</td>
+</tr>
+<tr>
+<td>本机访问冲突（AV）</td>
+<td>✅ Windows</td>
+<td><strong>GUI 宿主：</strong> 本机触发器启动报告器，报告器从冻结进程之外写入转储，并在有人值守时显示它；无人值守时静默保存。<strong>编译器：</strong> <code>createdump</code> 写入转储，构建后的 <code>crash-adopt</code> 步骤把它折叠进存储，在触发的 GameStudio 中浮现，或对 VS/CLI 构建给出 <code>stride crash send</code> 提示。</td>
+</tr>
+<tr>
+<td>从属进程崩溃（编译器）</td>
+<td>✅ 各处</td>
+<td>隔离的从属构建进程继承主进程的 <code>createdump</code> 环境变量并写入共享转储目录；主进程的构建后 <code>crash-adopt</code> 收集它们。</td>
+</tr>
+<tr>
+<td>Linux / macOS 上的本机崩溃</td>
+<td>⚠️ 仅编译器</td>
+<td>编译器启用 <code>createdump</code>（主进程 + 继承的从属进程）并把每个小型转储接管进存储。GameStudio 在那里尚未启用——当运行时允许用户启动的应用自行启用 <code>createdump</code> 时，这个缺口会补上（见下）。</td>
+</tr>
+<tr>
+<td>栈溢出</td>
+<td>⚠️ 仅编译器</td>
+<td>没有栈来运行进程内触发器，因此 GUI 宿主会漏掉它；编译器的 <code>createdump</code> 覆盖它。</td>
+</tr>
+<tr>
+<td>非 AV 本机故障（除零、非法指令）</td>
+<td>⚠️ 仅编译器</td>
+<td>触发器只过滤访问冲突；编译器的 <code>createdump</code> 覆盖其余情况。</td>
+</tr>
+<tr>
+<td>NativeAOT 本机崩溃</td>
+<td>❌</td>
+<td>依赖 WER / <code>createdump</code>（GUI 宿主的触发器只适用于 JIT/CoreCLR）。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本机崩溃带有托管栈。</strong> 对于编译器本机崩溃，构建后的 <code>crash-adopt</code> 用 ClrMD 遍历转储（<code>DumpStackWalk</code>）：它识别崩溃线程（从转储的异常流，或在异常流缺失时从 <code>ClrThread.CurrentException</code> —— 后者对本机代码 AV 也设置了），并恢复其托管调用栈，因此报告读起来像托管报告，而不是一条赤裸裸的&quot;本机崩溃&quot;消息，并按托管故障点去重。</p>
+<p><strong>Windows 异常流缺口：</strong> Windows 的 <code>createdump</code> 不写异常流（<a href="https://github.com/dotnet/runtime/pull/133065">dotnet/runtime#133065</a>），因此单靠转储缺少故障地址。一个仅记录的向量化处理器把本机故障帧（<code>module+0x&lt;rva&gt;</code>）记录在转储旁边，供 <code>crash-adopt</code> 前置；<code>CurrentException</code> 仍能命名崩溃线程。Linux/macOS 直接从转储读取两者。参见下面的变通方法表。同一个记录器还记录<strong>故障线程正在构建哪个资产</strong>（在其异步流上运行的命令，<code>CommandBuildStep.Current</code>），因此本机导入器崩溃会报告其资产，并像托管崩溃一样提供其定义供附加；单靠转储无法判断。仅限 Windows，需启用记录器。</p>
+<h2 id="控制它">控制它</h2>
+<p><code>STRIDE_CRASH_MODE</code> 为无头工具（以及 GameStudio/启动器的崩溃结束动作）设置行为：</p>
+<table>
+<thead>
+<tr>
+<th>值</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>（未设置）</em> / <code>interactive</code></td>
+<td>有人值守 → 打开报告器/窗口；无人值守 → 保存到磁盘。绝不自动发送。</td>
+</tr>
+<tr>
+<td><code>send</code></td>
+<td>无头发送，无 UI。<strong>仅限 Stride 自己的 CI。</strong></td>
+</tr>
+<tr>
+<td><code>save</code></td>
+<td>始终写入磁盘，绝不弹出或发送。</td>
+</tr>
+<tr>
+<td><code>off</code></td>
+<td>不捕获任何内容。</td>
+</tr>
+</tbody>
+</table>
+<p>其他环境变量：</p>
+<ul>
+<li><code>STRIDE_CRASH_DIR</code> —— 覆盖存储基础目录（默认 <code>%LocalAppData%/stride/crash-reports</code> 或 XDG 等价路径）。CI 把它指向一个 artifact 路径，以便上传转储。</li>
+<li><code>STRIDE_CRASH_REPORTER</code> —— 覆盖报告器可执行文件路径（开发/测试）。</li>
+</ul>
+<p>有人值守与无人值守通过 CI 环境变量、SSH 和操作系统的交互式桌面标志来检测——因此报告器窗口绝不会在 CI 中弹出。</p>
+<h3 id="把构建的崩溃路由到它的-gamestudio">把构建的崩溃路由到它的 GameStudio</h3>
+<p>资产编译器是无头的，因此当 GameStudio 触发构建时，它把自己变成编译器所依赖的&quot;健康界面&quot;。每个交互式 GameStudio 分配一个按实例划分的目录，并把它作为 <code>StrideCrashDir</code> MSBuild 属性传给构建；编译器目标把它转换为编译器进程<strong>专用</strong>的 <code>STRIDE_CRASH_DIR</code>（不是 GameStudio 自己的环境，也不是启动的游戏）。构建后，GameStudio 把落到那里的任何崩溃交给报告器。因为路由靠进程继承，两个 GameStudio —— 即使在同一项目上 —— 也各自只浮现自己构建的崩溃，没有单实例假设。来自 Visual Studio 或 CLI 的构建不设置它，因此它们的崩溃进入默认存储，等待 <code>stride crash send</code>。</p>
+<h2 id="报告去哪里">报告去哪里</h2>
+<ul>
+<li><strong>本地存储</strong> —— 无头工具把 <code>StoredCrash</code> JSON（+ 小型转储）写入崩溃报告目录，按签名去重。<code>stride crash list</code> / <code>show</code> / <code>send</code> 管理它们（list = 概览，show = 完整显示一份报告，send = 提交并删除）。</li>
+<li><strong>Sentry</strong> —— 目标 DSN 在构建时烘焙进去（<code>StrideSentryDsn</code>，带 <code>StrideSentryEnvironment</code>）；没有 DSN 的源码构建发送到公共开发通道。一个 fork 把两者都指向自己的项目：发布工作流读取 <code>STRIDE_SENTRY_DSN</code> 仓库变量，<code>CrashReportSender.DevChannelDsn</code> 是源码构建的目标。报告携带应用、版本、环境、GPU/驱动/内存上下文、日志和撤销/重做面包屑，以及清除后的 <code>report.txt</code>。小型转储作为普通附件搭载（选择加入），而不是 <code>AttachmentType.Minidump</code>，这样 Sentry 不会从它合成第二个事件。</li>
+</ul>
+<p><strong>一个 issue 在 Sentry 中如何呈现。</strong> 标题是 <code>[App] Kind (AssetType)</code>：应用名，因为 issue 列表不显示标签，而且同一个 bug 从两个应用看到本来就是两个 issue（签名包含步骤种类）；种类是异常类型（像 <code>TargetInvocationException</code> 这样的纯包装器仅为标题解包）或 <code>NativeCrash</code>；资产类型只针对与资产绑定的编译器崩溃。绝不含版本，版本是标签，会把一个 issue 拆成每个发布一个。副标题是异常消息，或对本机崩溃是本机故障位置（<code>Access violation in ucrtbase.dll+0xedf5d</code>)，那是栈无法显示的东西；Sentry 的 culprit 行已经命名了顶层托管帧。异步状态机在栈帧和签名中被折回其方法（<code>CommandBuildStep.StartCommand</code>，而不是 <code>+&lt;StartCommand&gt;d__30.MoveNext</code>），因此两者都不依赖编译器的编号。<code>report.txt</code> 保留带资产和托管故障点的详细行。</p>
+<p>托管帧解析为<strong>带源代码行</strong>的 <code>Type.Method</code>，因为包附带带 SourceLink 的可移植 PDB。转储中的本机帧在本地针对本机 PDB 解析（系统 DLL 来自 Microsoft 符号服务器）。</p>
+<h2 id="以后可以添加什么以及如何添加">以后可以添加什么，以及如何添加</h2>
+<p>大致按价值排序。这些都不阻碍当前系统；它们只是补上特定的缺口。</p>
+<ul>
+<li><strong>GUI 宿主的运行时自行启用（需要 .NET 12）。</strong> 进程外捕获已经完成；剩余的 GUI 宿主缺口 —— <strong>Linux/macOS 本机捕获</strong>、<strong>栈溢出</strong>、<strong>非 AV 故障</strong>、<strong>NativeAOT</strong> —— 都源于用户启动的应用无法启用运行时的 <code>createdump</code>（<code>DOTNET_DbgEnableMiniDump</code> 环境变量只在启动时读取，而且没有协作的父进程来设置它）。两个提议中的运行时 API 补上这一点：<code>CrashDump.Configure(...)</code>（<a href="https://github.com/dotnet/runtime/issues/56135">dotnet/runtime#56135</a>）以编程方式启用 <code>createdump</code>（覆盖面广，故障路径中无托管代码），理想情况下带一个<em>转储后执行</em>参数，让运行时自行启动报告器；以及 <code>ExceptionHandling.SetFatalErrorHandler</code>（<a href="https://github.com/dotnet/runtime/pull/129543">dotnet/runtime#129543</a>）作为即时同意的触发器。当这些落地时，GUI 宿主丢弃 <code>libstridecrash</code> 和跨进程转储器，收敛为单次启动调用——保留报告器。在此之前，<code>libstridecrash</code> 覆盖 Windows 上常见的本机 AV。</li>
+<li><strong>源文件附加</strong> —— 报告器已经提供附加失败资产的<em>定义</em>；以同样方式添加它的<em>源文件</em>（FBX、纹理），限制大小，过大时显示为禁用。这只对本机导入器崩溃有意义，因为<em>源文件</em>就是复现。</li>
+<li><strong>Sentry UI 中的本机符号</strong> —— 按发布上传本机 PDB（<code>sentry-cli debug-files upload</code>），使本机帧在服务器端符号化。托管符号已经随包发布，因此这只涉及本机，纯粹是 Web UI 的便利；本地无需它就能解析转储。</li>
+<li><strong>完整的本机调用栈</strong> —— 报告已经携带崩溃线程的<em>托管</em>栈（用 ClrMD 遍历）和作为 <code>module+0x&lt;rva&gt;</code> 的<em>故障帧</em>，并按托管故障点去重（跨构建稳定）。仍然缺少的是带函数名的<em>本机</em>调用链——ClrMD 不展开本机帧。事后本机遍历（<code>dbghelp</code>/DbgEng —— <code>ClrDebug</code> NuGet 是可复用的托管包装器；仅限 Windows，Linux/macOS 使用异常流），或上传本机 PDB 让 Sentry 在服务器端符号化，都能补上它。只有在本机库崩溃成为反复出现、难以分类的问题时才值得做。</li>
+</ul>
+<h2 id="运行时追上后要移除的变通方法">运行时追上后要移除的变通方法</h2>
+<p>这里有几处存在只是因为运行时还不能做某件事；当链接的 issue 发布时，每一处都应删除或简化。搜索 issue 编号即可找到代码。</p>
+<table>
+<thead>
+<tr>
+<th>dotnet/runtime</th>
+<th>今天的缺口</th>
+<th>我们改用什么</th>
+<th>修复后移除</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/dotnet/runtime/pull/133065">#133065</a></td>
+<td>Windows <code>createdump</code> 不写异常流，因此单靠转储无法命名崩溃线程或故障地址</td>
+<td>一个仅记录的向量化处理器（<code>NativeCrashHandler.InstallFaultingFrameRecorder</code>，由 <code>CompilerCrashCapture</code> 启用）把故障帧写在转储旁边；崩溃线程通过 <code>DumpStackWalk</code> 中的 <code>ClrThread.CurrentException</code> 找到</td>
+<td>异常流出现在 Windows 上 → <code>MinidumpReader.FaultingThreadId</code> / <code>FaultingFrameFromDump</code> 在那里可用；去掉记录器的故障帧部分和 <code>CurrentException</code> 回退（记录器的资产面包屑仍值得保留）</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dotnet/runtime/issues/119142">#119142</a></td>
+<td>托管向量化异常处理器不受支持，并可能在运行时更新时把已捕获的异常变成致命异常</td>
+<td>GUI 宿主改为进程外捕获（<code>libstridecrash</code> 本机触发器 + <code>MinidumpWriter</code>），而非托管处理器</td>
+<td>受支持的托管 VEH 落地 → 本机触发器可以退役</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dotnet/runtime/issues/133066">#133066</a></td>
+<td>在调试器下调用托管 VEH 会使 coreclr 出错</td>
+<td><code>Debugger.IsAttached</code> 时 <code>NativeCrashHandler.RegisterVectoredHandler</code> 空操作</td>
+<td>调试器回归被修复 → 去掉该保护</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dotnet/runtime/issues/56135">#56135</a>（<code>CrashDump.Configure</code>）、<a href="https://github.com/dotnet/runtime/pull/129543">#129543</a>（<code>SetFatalErrorHandler</code>）</td>
+<td>用户启动的应用无法启用 <code>createdump</code> 或挂钩致命崩溃，因此 GUI 宿主漏掉 Linux/macOS 本机、栈溢出、非 AV 故障和 NativeAOT</td>
+<td>Windows 上用 <code>libstridecrash</code> + 跨进程转储器；其他地方对这些缺口无能为力</td>
+<td>任一 API 落地 → GUI 宿主收敛为单次启动调用（见<em>以后可以添加什么</em>）并获得缺失的平台/情形</td>
+</tr>
+<tr>
+<td>Core 的设计如此</td>
+<td>状态损坏异常（本机 AV）不可捕获——<code>try/catch</code> 和 <code>FirstChanceException</code> 都错过它们（<code>HandleProcessCorruptedStateExceptions</code> 仅限 .NET Framework）</td>
+<td>向量化处理器存在的唯一目的就是观察它们</td>
+<td>不太可能改变；VEH 就是那个机制</td>
+</tr>
+</tbody>
+</table>
+<h2 id="另请参见">另请参见</h2>
+<ul>
+<li><a href="native-crashes.html">native-crashes.md</a> —— 在本地捕获和分析本机转储（WER、<code>createdump</code>、WinDbg）。</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

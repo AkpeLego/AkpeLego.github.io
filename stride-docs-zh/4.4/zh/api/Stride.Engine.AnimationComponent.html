@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 AnimationComponent | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 AnimationComponent | Stride API " name="title"/>
+<meta content="Add animation capabilities to an . It will usually apply to" name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Engine_AnimationComponent.md&amp;value=---%0Auid%3A%20Stride.Engine.AnimationComponent%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Engine.AnimationComponent">
+<h1 class="text-break" data-uid="Stride.Engine.AnimationComponent" id="Stride_Engine_AnimationComponent">
+类   AnimationComponent  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/AnimationComponent.cs/#L22" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Engine.html">Engine</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Engine.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>将动画能力添加到一个<a class="xref" href="Stride.Engine.Entity.html">Entity</a>它通常适用于：<a class="xref" href="Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_Skeleton">Skeleton</a></p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataContract("AnimationComponent")]
+[DefaultEntityComponentProcessor(typeof(AnimationProcessor), ExecutionMode = ExecutionMode.Runtime|ExecutionMode.Thumbnail|ExecutionMode.Preview)]
+[Display("Animations", null, Expand = ExpandRule.Once)]
+[ComponentOrder(2000)]
+[ComponentCategory("Animation")]
+public sealed class AnimationComponent : EntityComponent, IIdentifiable</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Engine.EntityComponent.html">EntityComponent</a></div>
+<div><span class="xref">AnimationComponent</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="Stride.Core.IIdentifiable.html">IIdentifiable</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Engine.EntityComponent.html#Stride_Engine_EntityComponent_Entity">EntityComponent.Entity</a>
+</div>
+<div>
+<a class="xref" href="Stride.Engine.EntityComponent.html#Stride_Engine_EntityComponent_Id">EntityComponent.Id</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 id="Stride_Engine_AnimationComponent_remarks">备注</h2>
+<div class="markdown level0 remarks"><p>数据按<a href="http://altdevblogaday.com/2011/10/23/low-level-animation-part-2/">http://altdevblogaday.com/2011/10/23/low-level-animation-part-2/</a>。</p>
+</div>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Engine.AnimationComponent.#ctor*" id="Stride_Engine_AnimationComponent__ctor_"></a>
+<h3 data-uid="Stride.Engine.AnimationComponent.#ctor" id="Stride_Engine_AnimationComponent__ctor">
+  AnimationComponent()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/AnimationComponent.cs/#L47" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AnimationComponent()</code></pre>
+</div>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Engine.AnimationComponent.Animations*" id="Stride_Engine_AnimationComponent_Animations_"></a>
+<h3 data-uid="Stride.Engine.AnimationComponent.Animations" id="Stride_Engine_AnimationComponent_Animations">
+  Animations
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/AnimationComponent.cs/#L33" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得与组件相关的动画。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Dictionary&lt;string, AnimationClip&gt; Animations { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="Stride.Animations.AnimationClip.html">AnimationClip</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Engine.AnimationComponent.BlendTreeBuilder*" id="Stride_Engine_AnimationComponent_BlendTreeBuilder_"></a>
+<h3 data-uid="Stride.Engine.AnimationComponent.BlendTreeBuilder" id="Stride_Engine_AnimationComponent_BlendTreeBuilder">
+  BlendTreeBuilder
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/AnimationComponent.cs/#L44" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IBlendTreeBuilder BlendTreeBuilder { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Engine.IBlendTreeBuilder.html">IBlendTreeBuilder</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Engine.AnimationComponent.Blender*" id="Stride_Engine_AnimationComponent_Blender_"></a>
+<h3 data-uid="Stride.Engine.AnimationComponent.Blender" id="Stride_Engine_AnimationComponent_Blender">
+  Blender
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/AnimationComponent.cs/#L41" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AnimationBlender Blender { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Animations.AnimationBlender.html">AnimationBlender</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Engine.AnimationComponent.PlayingAnimations*" id="Stride_Engine_AnimationComponent_PlayingAnimations_"></a>
+<h3 data-uid="Stride.Engine.AnimationComponent.PlayingAnimations" id="Stride_Engine_AnimationComponent_PlayingAnimations">
+  PlayingAnimations
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/AnimationComponent.cs/#L38" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得活动动画列表。 使用此功能来自定义启动动画。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public TrackingCollection&lt;PlayingAnimation&gt; PlayingAnimations { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.TrackingCollection-1.html">TrackingCollection</a>&lt;<a class="xref" href="Stride.Animations.PlayingAnimation.html">PlayingAnimation</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Engine.AnimationComponent.Add*" id="Stride_Engine_AnimationComponent_Add_"></a>
+<h3 data-uid="Stride.Engine.AnimationComponent.Add(Stride.Animations.AnimationClip,System.Double,Stride.Animations.AnimationBlendOperation,System.Single,System.Single,System.Nullable{Stride.Animations.AnimationRepeatMode})" id="Stride_Engine_AnimationComponent_Add_Stride_Animations_AnimationClip_System_Double_Stride_Animations_AnimationBlendOperation_System_Single_System_Single_System_Nullable_Stride_Animations_AnimationRepeatMode__">
+  Add(AnimationClip, double, AnimationBlendOperation, float, float, AnimationRepeatMode?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/AnimationComponent.cs/#L114" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在列表末尾添加新的播放动画。 它不会改变目前播放的动画。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PlayingAnimation Add(AnimationClip clip, double startTime = 0, AnimationBlendOperation blend = AnimationBlendOperation.LinearBlend, float timeScale = 1, float weight = 1, AnimationRepeatMode? repeatMode = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>clip</code> <a class="xref" href="Stride.Animations.AnimationClip.html">AnimationClip</a></dt>
+<dd><p>添加到游戏动画列表的动画片段</p>
+</dd>
+<dt><code>startTime</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>动画开始播放的时间， 秒数</p>
+</dd>
+<dt><code>blend</code> <a class="xref" href="Stride.Animations.AnimationBlendOperation.html">AnimationBlendOperation</a></dt>
+<dd><p>混合模式 - 线性或添加剂</p>
+</dd>
+<dt><code>timeScale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>动画播放速度</p>
+</dd>
+<dt><code>weight</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>动画的重量，相对于所有其他的游戏动画。</p>
+</dd>
+<dt><code>repeatMode</code> <a class="xref" href="Stride.Animations.AnimationRepeatMode.html">AnimationRepeatMode</a>?</dt>
+<dd><p>重复模式 - 播放一次或无限循环</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Animations.PlayingAnimation.html">PlayingAnimation</a></dt>
+<dd><p>添加的播放动画</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.AnimationComponent.Blend*" id="Stride_Engine_AnimationComponent_Blend_"></a>
+<h3 data-uid="Stride.Engine.AnimationComponent.Blend(System.String,System.Single,System.TimeSpan)" id="Stride_Engine_AnimationComponent_Blend_System_String_System_Single_System_TimeSpan_">
+  Blend(string, float, TimeSpan)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/AnimationComponent.cs/#L160" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>逐渐混合新动画。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PlayingAnimation Blend(string name, float desiredWeight, TimeSpan fadeTimeSpan)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>这个名字</p>
+</dd>
+<dt><code>desiredWeight</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>想要的重量。</p>
+</dd>
+<dt><code>fadeTimeSpan</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+<dd><p>消逝的时间跨度。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Animations.PlayingAnimation.html">PlayingAnimation</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>名称</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.AnimationComponent.Crossfade*" id="Stride_Engine_AnimationComponent_Crossfade_"></a>
+<h3 data-uid="Stride.Engine.AnimationComponent.Crossfade(System.String,System.TimeSpan)" id="Stride_Engine_AnimationComponent_Crossfade_System_String_System_TimeSpan_">
+  Crossfade(string, TimeSpan)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/AnimationComponent.cs/#L137" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>换个新动画</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PlayingAnimation Crossfade(string name, TimeSpan fadeTimeSpan)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>这个名字</p>
+</dd>
+<dt><code>fadeTimeSpan</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+<dd><p>消逝的时间跨度。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Animations.PlayingAnimation.html">PlayingAnimation</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>名称</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.AnimationComponent.Ended*" id="Stride_Engine_AnimationComponent_Ended_"></a>
+<h3 data-uid="Stride.Engine.AnimationComponent.Ended(Stride.Animations.PlayingAnimation)" id="Stride_Engine_AnimationComponent_Ended_Stride_Animations_PlayingAnimation_">
+  Ended(PlayingAnimation)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/AnimationComponent.cs/#L198" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回一个在动画从 Playing Animation 列表中删除时会完成的等待对象。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Task Ended(PlayingAnimation animation)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>animation</code> <a class="xref" href="Stride.Animations.PlayingAnimation.html">PlayingAnimation</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Engine_AnimationComponent_Ended_Stride_Animations_PlayingAnimation__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>发生于：</p>
+<ul><li>重复模式为 PlayOnce , 动画已到达尾端</li><li>动画完全淡出( 由于混合到 0.0 或交叉淡出)</li><li>动画被手动移除了动画组件。 播放动画</li></ul>
+</div>
+<a data-uid="Stride.Engine.AnimationComponent.IsPlaying*" id="Stride_Engine_AnimationComponent_IsPlaying_"></a>
+<h3 data-uid="Stride.Engine.AnimationComponent.IsPlaying(System.String)" id="Stride_Engine_AnimationComponent_IsPlaying_System_String_">
+  IsPlaying(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/AnimationComponent.cs/#L93" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返情况<code>true</code>如果指定的动画在目前播放动画的列表中</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsPlaying(string name)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>要检查的动画名称</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果动画在播放<code>false</code>否则</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.AnimationComponent.NewPlayingAnimation*" id="Stride_Engine_AnimationComponent_NewPlayingAnimation_"></a>
+<h3 data-uid="Stride.Engine.AnimationComponent.NewPlayingAnimation(System.String)" id="Stride_Engine_AnimationComponent_NewPlayingAnimation_System_String_">
+  NewPlayingAnimation(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/AnimationComponent.cs/#L181" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PlayingAnimation NewPlayingAnimation(string name)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Animations.PlayingAnimation.html">PlayingAnimation</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Engine.AnimationComponent.Play*" id="Stride_Engine_AnimationComponent_Play_"></a>
+<h3 data-uid="Stride.Engine.AnimationComponent.Play(System.String)" id="Stride_Engine_AnimationComponent_Play_System_String_">
+  Play(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/AnimationComponent.cs/#L80" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>立即将所有其它混合动画删除。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PlayingAnimation Play(string name)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>动画名称。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Animations.PlayingAnimation.html">PlayingAnimation</a></dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/AnimationComponent.cs/#L22">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

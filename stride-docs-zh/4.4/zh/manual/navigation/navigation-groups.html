@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>导航组 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="导航组 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="导航组">导航组</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">关卡设计</span>
+<span class="badge text-bg-success">程序员</span></p>
+<div class="WARNING">
+<h5>警告</h5>
+<p>目前导航仅适用于 <a href="../physics-bullet/index.html">Bullet 物理</a>碰撞体。</p>
+</div>
+
+<p><strong>导航组</strong>为你添加到组中的实体定义不同的导航属性。你在工程<strong>游戏设置</strong>中定义导航组。</p>
+<p>你可以为不同类型的实体创建不同的导航组。例如，如果你的游戏包含由脚本控制的车辆，你可能会为不同尺寸的车辆创建不同的导航组，每组有不同的属性：汽车组、公交车组、摩托车组等等。</p>
+<h2 id="创建导航组">创建导航组</h2>
+<ol>
+<li><p>在<strong>解决方案资源管理器</strong>（默认位于左下窗格）中，选择 <strong>Assets 文件夹</strong>。</p>
+<p><img src="media/select-asset-folder.png" alt="选择 Assets 文件夹资产"></p>
+</li>
+<li><p>在<strong>资产视图</strong>（默认位于底部窗格）中，选择 <strong>Game Settings</strong> 资产。</p>
+<p><img src="media/select-game-settings-asset.png" alt="选择 Game Settings 资产"></p>
+</li>
+<li><p>在<strong>属性面板</strong>（默认位于右侧窗格）中，展开 <strong>Navigation Settings</strong>。</p>
+<p><img src="media/navigation-settings.png" alt="游戏设置"></p>
+</li>
+<li><p>在<strong>组</strong>旁边，点击 <img src="../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）。</p>
+<p>Game Studio 会向导航组列表添加一个新项。</p>
+<p><img src="media/navigation-group-properties.png" alt="导航组属性"></p>
+</li>
+<li><p>设置导航组的属性。添加到此组的实体将使用这些属性。</p>
+</li>
+</ol>
+<h2 id="导航组属性">导航组属性</h2>
+<p>大多数情况下，导航组属性应大致匹配组内实体<a href="../physics/characters.html">角色组件</a>中的属性（如果实体有该组件）。</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项</td>
+<td>组的名称</td>
+</tr>
+<tr>
+<td>高度</td>
+<td>组内实体的高度。实体无法进入天花板低于此值的区域</td>
+</tr>
+<tr>
+<td>最大攀爬高度</td>
+<td>组内实体可以攀爬的最大高度</td>
+</tr>
+<tr>
+<td>最大坡度</td>
+<td>组内实体可以攀爬的最大坡度（以度为单位）。实体无法上下坡度高于此值的斜坡。大多数情况下，这应大致等于组内实体<a href="../physics/characters.html">角色组件</a>中的<strong>最大坡度</strong>属性（如果实体有该组件）。</td>
+</tr>
+<tr>
+<td>半径</td>
+<td>此值越大，实体使用的导航网格区域越大。实体无法通过宽度小于两倍半径的缝隙。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="navigation-meshes.html">导航网格</a></li>
+<li><a href="navigation-bounding-boxes.html">导航包围盒</a></li>
+<li><a href="navigation-components.html">导航组件</a></li>
+<li><a href="dynamic-navigation.html">动态导航</a></li>
+<li><a href="../physics/characters.html">物理 — 角色</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

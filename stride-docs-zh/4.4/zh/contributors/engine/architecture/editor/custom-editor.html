@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>编写自定义资产编辑器 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="编写自定义资产编辑器 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="编写自定义资产编辑器">编写自定义资产编辑器</h1>
+
+<h2 id="作用">作用</h2>
+<p>自定义编辑器是注册到某个 <code>AssetViewModel</code> 类型上的 ViewModel + View 对。当用户在 GameStudio 中双击资产时，框架实例化注册的视图，把它绑定到注册的 ViewModel，并调用 <code>InitializeEditor</code>。ViewModel 驱动所有逻辑；View 是绑定到它的纯 WPF XAML。</p>
+<h2 id="选择基类">选择基类</h2>
+<table>
+<thead>
+<tr>
+<th>基类</th>
+<th>使用时机</th>
+<th>它增加什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AssetEditorViewModel</code></td>
+<td>没有游戏视口、没有分层部件的简单编辑器（例如精灵表、图形合成器、脚本）</td>
+<td>资产所有权、<code>Initialize</code>/<code>Destroy</code> 生命周期、<code>IUndoRedoService</code>、<code>SessionViewModel</code></td>
+</tr>
+<tr>
+<td><code>GameEditorViewModel</code></td>
+<td>需要实时游戏实例进行渲染的编辑器（很少直接继承——优先使用下面的复合变体）</td>
+<td><code>IEditorGameController</code> 集成、游戏启动/关闭、错误恢复</td>
+</tr>
+<tr>
+<td><code>AssetCompositeHierarchyEditorViewModel&lt;TAssetPartDesign, TAssetPart, TItemViewModel&gt;</code></td>
+<td>包含可选部件树的资产（场景、预制体、UI 页面）</td>
+<td>选择跟踪、对层级部件的复制/剪切/粘贴/删除/复制副本、部件 ViewModel 工厂</td>
+</tr>
+</tbody>
+</table>
+<h2 id="注册">注册</h2>
+<p>需要两个特性。两者都由 <code>AssetsEditorPlugin</code> 在启动时通过反射自动发现——无需手动注册。</p>
+<pre><code>// 在编辑器 ViewModel 类上 —— 把 AssetViewModel 子类型映射到编辑器 ViewModel 类型。
+[AssetEditorViewModel&lt;%%AssetName%%ViewModel&gt;]
+public sealed class %%AssetName%%EditorViewModel : AssetEditorViewModel
+{
+    public %%AssetName%%EditorViewModel([NotNull] %%AssetName%%ViewModel asset)
+        : base(asset) { }
+}
+
+// 在视图的代码隐藏文件上 —— 把编辑器 ViewModel 类型映射到视图类型。
+[AssetEditorView&lt;%%AssetName%%EditorViewModel&gt;]
+public partial class %%AssetName%%EditorView : UserControl, IEditorView { ... }
+</code></pre>
+<p>两个类都必须位于 <code>Stride.Assets.Presentation</code> 中（或位于通过 <code>AssetsEditorPlugin</code> 作为插件加载的程序集中）。</p>
+<h2 id="生命周期">生命周期</h2>
+<p><strong>1. 构造</strong> —— 同步；<code>base(asset)</code> 是唯一必需的调用；不要在这里执行异步工作。</p>
+<p><strong>2. <code>Initialize()</code></strong></p>
+<pre><code>public override async Task&lt;bool&gt; Initialize()
+{
+    // 加载资源、设置绑定、注册选择范围。
+    // 返回 false 以中止——编辑器将不会打开，且 Destroy() 会被调用。
+    return true;
+}
+</code></pre>
+<p><strong>3. 活动编辑</strong> —— 用户交互；ViewModel 处理命令；所有变更都通过 <code>UndoRedoService.CreateTransaction()</code>（参见 <a href="undo-redo.html">undo-redo.md</a>）。</p>
+<p><strong>4. <code>PreviewClose(bool? save)</code></strong></p>
+<pre><code>public override bool PreviewClose(bool? save)
+{
+    if (save == null)
+    {
+        // 询问用户——通过 ServiceProvider.Get&lt;IEditorDialogService&gt;() 显示对话框。
+        // 返回 false 以取消关闭。
+    }
+    // save == true → 强制保存；save == false → 丢弃。
+    return true;
+}
+</code></pre>
+<p><strong>5. <code>Destroy()</code></strong> —— 从 MVVM 基础基础设施（<code>DispatcherViewModel</code>/<code>ViewModelBase</code>）继承，不是在 <code>AssetEditorViewModel</code> 本身上声明的；同步；解开所有事件挂钩，停止游戏实例（如果有），释放资源；不得抛异常；始终调用 <code>base.Destroy()</code>。</p>
+<h2 id="视图">视图</h2>
+<p>在代码隐藏文件中实现 <code>IEditorView</code>。XAML 文件只包含布局和数据绑定——没有业务逻辑。</p>
+<pre><code>[AssetEditorView&lt;%%AssetName%%EditorViewModel&gt;]
+public partial class %%AssetName%%EditorView : UserControl, IEditorView
+{
+    private readonly TaskCompletionSource editorInitializationTcs = new();
+
+    public object DataContext
+    {
+        get =&gt; base.DataContext;
+        set =&gt; base.DataContext = value;
+    }
+
+    public Task EditorInitialization =&gt; editorInitializationTcs.Task;
+
+    public async Task&lt;bool&gt; InitializeEditor(IAssetEditorViewModel editor)
+    {
+        if (!await editor.Initialize())
+        {
+            editor.Destroy();
+            return false;
+        }
+        // 在这里接入任何需要已初始化 ViewModel 的东西
+        // （例如注入游戏视口：somePanel.Content = myEditor.Controller.EditorHost）。
+        editorInitializationTcs.SetResult();
+        return true;
+    }
+}
+</code></pre>
+<h2 id="服务">服务</h2>
+<p>通过 <code>ServiceProvider</code>（在 <code>AssetEditorViewModel</code> 上可用）访问服务：</p>
+<table>
+<thead>
+<tr>
+<th>服务</th>
+<th>访问方式</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IUndoRedoService</code></td>
+<td><code>ServiceProvider.Get&lt;IUndoRedoService&gt;()</code></td>
+<td>把变更包装进事务——参见 <a href="undo-redo.html">undo-redo.md</a></td>
+</tr>
+<tr>
+<td><code>IDispatcherService</code></td>
+<td><code>ServiceProvider.Get&lt;IDispatcherService&gt;()</code></td>
+<td>从后台线程在 UI 线程上调用代码</td>
+</tr>
+<tr>
+<td><code>IEditorDialogService</code></td>
+<td><code>ServiceProvider.Get&lt;IEditorDialogService&gt;()</code></td>
+<td>显示对话框、消息框和文件选择器</td>
+</tr>
+<tr>
+<td><code>SelectionService</code></td>
+<td><code>ServiceProvider.Get&lt;SelectionService&gt;()</code></td>
+<td>注册选择范围以支持前进/后退导航——参见 <a href="navigation.html">navigation.md</a></td>
+</tr>
+<tr>
+<td><code>IAssetEditorsManager</code></td>
+<td><code>ServiceProvider.TryGet&lt;IAssetEditorsManager&gt;()</code></td>
+<td>以编程方式打开或关闭其他资产编辑器</td>
+</tr>
+</tbody>
+</table>
+<p>对可选服务使用 <code>TryGet&lt;T&gt;()</code>；如果服务未注册，<code>Get&lt;T&gt;()</code> 会抛异常。</p>
+<p><code>UndoRedoService</code> 也可作为 <code>AssetEditorViewModel</code> 上的简写属性使用（等价于 <code>ServiceProvider.Get&lt;IUndoRedoService&gt;()</code>）。</p>
+<h2 id="mvvm-模式">MVVM 模式</h2>
+<h3 id="用自动撤销重做绑定属性">用自动撤销/重做绑定属性</h3>
+<p><code>MemberGraphNodeBinding&lt;T&gt;</code> 包装一个 Quantum <code>IMemberNode</code>；get/set 经由绑定路由，撤销/重做会自动处理。通过 <code>Session.AssetNodeContainer</code> 获取根 <code>IObjectNode</code>（参见 <a href="https://github.com/stride3d/stride/tree/master/quantum/asset-graph.md">quantum/asset-graph.md</a>）：</p>
+<pre><code>private readonly MemberGraphNodeBinding&lt;Color&gt; colorBinding;
+
+public %%AssetName%%EditorViewModel([NotNull] %%AssetName%%ViewModel asset)
+    : base(asset)
+{
+    // rootNode 是通过 Session.AssetNodeContainer 获取的 IObjectNode。
+    // 参见 docs/quantum/asset-graph.md 了解如何检索它。
+    colorBinding = new MemberGraphNodeBinding&lt;Color&gt;(
+        rootNode[nameof(%%AssetName%%.Color)],   // IMemberNode
+        nameof(%%AssetName%%EditorViewModel.Color),  // ViewModel 属性名
+        OnPropertyChanging,
+        OnPropertyChanged,
+        UndoRedoService);
+}
+
+public Color Color { get =&gt; colorBinding.Value; set =&gt; colorBinding.Value = value; }
+</code></pre>
+<h3 id="手动包装事务">手动包装事务</h3>
+<p>对于绕过节点图的变更（直接修改集合、重命名、结构性操作）：</p>
+<pre><code>using (var transaction = UndoRedoService.CreateTransaction())
+{
+    // 在这里执行变更
+    UndoRedoService.SetName(transaction, &quot;Descriptive operation name&quot;);
+}
+</code></pre>
+<p>包含 <code>AnonymousDirtyingOperation</code> 的完整模式参见 <a href="undo-redo.html#%E5%8C%85%E8%A3%85%E4%B8%80%E6%AC%A1%E5%8F%98%E6%9B%B4">undo-redo.md</a>。</p>
+<h3 id="在属性网格中显示选择">在属性网格中显示选择</h3>
+<p>编辑器把它内部选中的内容（实体、图的节点）显示在会话的属性网格 <code>EditorProperties</code> 中。选择是一个 <code>IPropertyProviderViewModel</code> 列表，它给出属性的根节点；<code>UpdateTypeAndName</code> 设置标题文本：</p>
+<pre><code>private async Task ShowSelectionAsync()
+{
+    EditorProperties.UpdateTypeAndName(SelectedNodes, x =&gt; &quot;Node&quot;, x =&gt; x.Title, &quot;nodes&quot;);
+    await EditorProperties.GenerateSelectionPropertiesAsync(SelectedNodes);
+}
+</code></pre>
+<ul>
+<li><p><code>GenerateSelectionPropertiesAsync</code> 会等待进行中的事务、撤销或重做（嵌套时是最外层的那个），然后在 UI 线程之外构建属性。在构建属性期间对对象所做的更改不会显示。因此要在更改完成后从撤销服务的 <code>Done</code>、<code>Undone</code> 和 <code>Redone</code> 事件刷新网格，而不是在更改运行时刷新：</p>
+<pre><code>// 在构造函数中；在 Destroy 中移除这三个处理器
+UndoRedoService.Done += OnChangeCompleted;
+UndoRedoService.Undone += OnChangeCompleted;
+UndoRedoService.Redone += OnChangeCompleted;
+
+private void OnChangeCompleted(object? sender, TransactionEventArgs e) =&gt; ShowSelectionAsync().Forget();
+</code></pre>
+</li>
+<li><p>标题的标签、&quot;添加新标签&quot;框和&quot;在编辑器中打开此资产&quot;作用于资产视图中选中的资产：它们只在网格显示资产时显示（<code>IsAssetSelection</code>），而对于编辑器自身的选择则隐藏。</p>
+</li>
+</ul>
+<h3 id="命令">命令</h3>
+<pre><code>public ICommandBase DoSomethingCommand { get; }
+
+public %%AssetName%%EditorViewModel([NotNull] %%AssetName%%ViewModel asset)
+    : base(asset)
+{
+    DoSomethingCommand = new AnonymousTaskCommand(ServiceProvider, DoSomethingAsync);
+}
+
+private async Task DoSomethingAsync()
+{
+    using var transaction = UndoRedoService.CreateTransaction();
+    // ...
+    UndoRedoService.SetName(transaction, &quot;Do something&quot;);
+}
+</code></pre>
+<h2 id="程序集位置">程序集位置</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%%AssetName%%EditorViewModel.cs</code></td>
+<td><code>sources/editor/Stride.Assets.Editor.Wpf/AssetEditors/%%EditorName%%/ViewModels/</code></td>
+</tr>
+<tr>
+<td><code>%%AssetName%%EditorView.xaml</code></td>
+<td><code>sources/editor/Stride.Assets.Editor.Wpf/AssetEditors/%%EditorName%%/Views/</code></td>
+</tr>
+<tr>
+<td><code>%%AssetName%%EditorView.xaml.cs</code></td>
+<td><code>sources/editor/Stride.Assets.Editor.Wpf/AssetEditors/%%EditorName%%/Views/</code></td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

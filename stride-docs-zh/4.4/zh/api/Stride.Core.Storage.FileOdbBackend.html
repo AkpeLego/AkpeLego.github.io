@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 FileOdbBackend | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 FileOdbBackend | Stride API " name="title"/>
+<meta content="Object Database Backend (ODB) implementation using" name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Storage_FileOdbBackend.md&amp;value=---%0Auid%3A%20Stride.Core.Storage.FileOdbBackend%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Storage.FileOdbBackend">
+<h1 class="text-break" data-uid="Stride.Core.Storage.FileOdbBackend" id="Stride_Core_Storage_FileOdbBackend">
+类   FileOdbBackend  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Storage/FileOdbBackend.cs/#L13" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Storage.html">Storage</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.Serialization.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>使用对象数据库后端执行<a class="xref" href="Stride.Core.IO.VirtualFileSystem.html">VirtualFileSystem</a></p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class FileOdbBackend : IOdbBackend, IDisposable</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">FileOdbBackend</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="Stride.Core.Storage.IOdbBackend.html">IOdbBackend</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Storage.FileOdbBackend.#ctor*" id="Stride_Core_Storage_FileOdbBackend__ctor_"></a>
+<h3 data-uid="Stride.Core.Storage.FileOdbBackend.#ctor(System.String,System.String,System.Boolean)" id="Stride_Core_Storage_FileOdbBackend__ctor_System_String_System_String_System_Boolean_">
+  FileOdbBackend(string, string, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Storage/FileOdbBackend.cs/#L24" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public FileOdbBackend(string vfsRootUrl, string indexName, bool isReadOnly)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vfsRootUrl</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+<dt><code>indexName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+<dt><code>isReadOnly</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Storage.FileOdbBackend.ContentIndexMap*" id="Stride_Core_Storage_FileOdbBackend_ContentIndexMap_"></a>
+<h3 data-uid="Stride.Core.Storage.FileOdbBackend.ContentIndexMap" id="Stride_Core_Storage_FileOdbBackend_ContentIndexMap">
+  ContentIndexMap
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Storage/FileOdbBackend.cs/#L53" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取资产索引映射。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IContentIndexMap ContentIndexMap { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Serialization.Contents.IContentIndexMap.html">IContentIndexMap</a></dt>
+<dd><p>资产指数图。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Storage.FileOdbBackend.IsReadOnly*" id="Stride_Core_Storage_FileOdbBackend_IsReadOnly_"></a>
+<h3 data-uid="Stride.Core.Storage.FileOdbBackend.IsReadOnly" id="Stride_Core_Storage_FileOdbBackend_IsReadOnly">
+  IsReadOnly
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Storage/FileOdbBackend.cs/#L55" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsReadOnly { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Storage.FileOdbBackend.TouchThrottle*" id="Stride_Core_Storage_FileOdbBackend_TouchThrottle_"></a>
+<h3 data-uid="Stride.Core.Storage.FileOdbBackend.TouchThrottle" id="Stride_Core_Storage_FileOdbBackend_TouchThrottle">
+  TouchThrottle
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Storage/FileOdbBackend.cs/#L228" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>触摸节流阀( X)： 存储对象的微时间仅由<a class="xref" href="Stride.Core.Storage.FileOdbBackend.html#Stride_Core_Storage_FileOdbBackend_Touch_Stride_Core_Storage_ObjectId_">Touch(ObjectId)</a>如果它已经比这个老了， 绑定字放大。 GC驱逐年龄必须高于它。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static TimeSpan TouchThrottle { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Storage.FileOdbBackend.BuildUrl*" id="Stride_Core_Storage_FileOdbBackend_BuildUrl_"></a>
+<h3 data-uid="Stride.Core.Storage.FileOdbBackend.BuildUrl(System.String,Stride.Core.Storage.ObjectId)" id="Stride_Core_Storage_FileOdbBackend_BuildUrl_System_String_Stride_Core_Storage_ObjectId_">
+  BuildUrl(string, ObjectId)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Storage/FileOdbBackend.cs/#L254" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static string BuildUrl(string vfsRootUrl, ObjectId objectId)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vfsRootUrl</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+<dt><code>objectId</code> <a class="xref" href="Stride.Core.Storage.ObjectId.html">ObjectId</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Storage.FileOdbBackend.CreateStream*" id="Stride_Core_Storage_FileOdbBackend_CreateStream_"></a>
+<h3 data-uid="Stride.Core.Storage.FileOdbBackend.CreateStream" id="Stride_Core_Storage_FileOdbBackend_CreateStream">
+  CreateStream()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Storage/FileOdbBackend.cs/#L129" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建在关闭和/或处理时保存到数据库的流。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public OdbStreamWriter CreateStream()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Storage.OdbStreamWriter.html">OdbStreamWriter</a></dt>
+<dd><p>一个应该传递给<a class="xref" href="Stride.Core.Storage.IOdbBackend.html#Stride_Core_Storage_IOdbBackend_Write_Stride_Core_Storage_ObjectId_System_IO_Stream_System_Int32_System_Boolean_">写入( ObjectID, 流线， 内置， 布尔)</a>以便存储在数据库中</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Storage.FileOdbBackend.Delete*" id="Stride_Core_Storage_FileOdbBackend_Delete_"></a>
+<h3 data-uid="Stride.Core.Storage.FileOdbBackend.Delete(Stride.Core.Storage.ObjectId)" id="Stride_Core_Storage_FileOdbBackend_Delete_Stride_Core_Storage_ObjectId_">
+  Delete(ObjectId)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Storage/FileOdbBackend.cs/#L186" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除指定的<a class="xref" href="Stride.Core.Storage.ObjectId.html">ObjectId</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Delete(ObjectId objectId)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectId</code> <a class="xref" href="Stride.Core.Storage.ObjectId.html">ObjectId</a></dt>
+<dd><p>物体编号。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Storage.FileOdbBackend.Dispose*" id="Stride_Core_Storage_FileOdbBackend_Dispose_"></a>
+<h3 data-uid="Stride.Core.Storage.FileOdbBackend.Dispose" id="Stride_Core_Storage_FileOdbBackend_Dispose">
+  Dispose()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Storage/FileOdbBackend.cs/#L57" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行与释放、释放或重置未管理资源有关的应用程序定义的任务。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
+</div>
+<a data-uid="Stride.Core.Storage.FileOdbBackend.EnumerateObjects*" id="Stride_Core_Storage_FileOdbBackend_EnumerateObjects_"></a>
+<h3 data-uid="Stride.Core.Storage.FileOdbBackend.EnumerateObjects" id="Stride_Core_Storage_FileOdbBackend_EnumerateObjects">
+  EnumerateObjects()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Storage/FileOdbBackend.cs/#L193" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>假设存储在此后端中的对象。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IEnumerable&lt;ObjectId&gt; EnumerateObjects()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Stride.Core.Storage.ObjectId.html">ObjectId</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Storage.FileOdbBackend.Exists*" id="Stride_Core_Storage_FileOdbBackend_Exists_"></a>
+<h3 data-uid="Stride.Core.Storage.FileOdbBackend.Exists(Stride.Core.Storage.ObjectId)" id="Stride_Core_Storage_FileOdbBackend_Exists_Stride_Core_Storage_ObjectId_">
+  Exists(ObjectId)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Storage/FileOdbBackend.cs/#L90" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定对象是否为指定的对象<a class="xref" href="Stride.Core.Storage.ObjectId.html">ObjectId</a>已存在。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual bool Exists(ObjectId objectId)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectId</code> <a class="xref" href="Stride.Core.Storage.ObjectId.html">ObjectId</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Storage.ObjectId.html">对象</a>检查存在。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果有指定对象<a class="xref" href="Stride.Core.Storage.ObjectId.html">对象</a>存在；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Storage.FileOdbBackend.GetFilePath*" id="Stride_Core_Storage_FileOdbBackend_GetFilePath_"></a>
+<h3 data-uid="Stride.Core.Storage.FileOdbBackend.GetFilePath(Stride.Core.Storage.ObjectId)" id="Stride_Core_Storage_FileOdbBackend_GetFilePath_Stride_Core_Storage_ObjectId_">
+  GetFilePath(ObjectId)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Storage/FileOdbBackend.cs/#L219" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>如果可以应用，则返回对应给定的id(在VFS域)的文件路径。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public string GetFilePath(ObjectId objectId)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectId</code> <a class="xref" href="Stride.Core.Storage.ObjectId.html">ObjectId</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Storage.ObjectId.html">对象</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>文件路径。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Storage.FileOdbBackend.GetSize*" id="Stride_Core_Storage_FileOdbBackend_GetSize_"></a>
+<h3 data-uid="Stride.Core.Storage.FileOdbBackend.GetSize(Stride.Core.Storage.ObjectId)" id="Stride_Core_Storage_FileOdbBackend_GetSize_Stride_Core_Storage_ObjectId_">
+  GetSize(ObjectId)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Storage/FileOdbBackend.cs/#L82" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>请求此后端读取对象的长度( 但不是内容)。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual int GetSize(ObjectId objectId)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectId</code> <a class="xref" href="Stride.Core.Storage.ObjectId.html">ObjectId</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Storage.ObjectId.html">对象</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>对象大小。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Storage.FileOdbBackend.OpenStream*" id="Stride_Core_Storage_FileOdbBackend_OpenStream_"></a>
+<h3 data-uid="Stride.Core.Storage.FileOdbBackend.OpenStream(Stride.Core.Storage.ObjectId,Stride.Core.IO.VirtualFileMode,Stride.Core.IO.VirtualFileAccess,Stride.Core.IO.VirtualFileShare)" id="Stride_Core_Storage_FileOdbBackend_OpenStream_Stride_Core_Storage_ObjectId_Stride_Core_IO_VirtualFileMode_Stride_Core_IO_VirtualFileAccess_Stride_Core_IO_VirtualFileShare_">
+  OpenStream(ObjectId, VirtualFileMode, VirtualFileAccess, VirtualFileShare)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Storage/FileOdbBackend.cs/#L63" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>打开 a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a>指定对象<a class="xref" href="Stride.Core.Storage.ObjectId.html">ObjectId</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual Stream OpenStream(ObjectId objectId, VirtualFileMode mode = VirtualFileMode.Open, VirtualFileAccess access = VirtualFileAccess.Read, VirtualFileShare share = VirtualFileShare.Read)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectId</code> <a class="xref" href="Stride.Core.Storage.ObjectId.html">ObjectId</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Storage.ObjectId.html">对象</a>。</p>
+</dd>
+<dt><code>mode</code> <a class="xref" href="Stride.Core.IO.VirtualFileMode.html">VirtualFileMode</a></dt>
+<dd><p>模式。</p>
+</dd>
+<dt><code>access</code> <a class="xref" href="Stride.Core.IO.VirtualFileAccess.html">VirtualFileAccess</a></dt>
+<dd><p>进入。</p>
+</dd>
+<dt><code>share</code> <a class="xref" href="Stride.Core.IO.VirtualFileShare.html">VirtualFileShare</a></dt>
+<dd><p>进程共享模式。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+<dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">流线</a>从指定的区域打开<a class="xref" href="Stride.Core.Storage.ObjectId.html">对象</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Storage.FileOdbBackend.Touch*" id="Stride_Core_Storage_FileOdbBackend_Touch_"></a>
+<h3 data-uid="Stride.Core.Storage.FileOdbBackend.Touch(Stride.Core.Storage.ObjectId)" id="Stride_Core_Storage_FileOdbBackend_Touch_Stride_Core_Storage_ObjectId_">
+  Touch(ObjectId)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Storage/FileOdbBackend.cs/#L234" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>刷新对象最后的写入时间，所以 mtime-LRU GC 将其视为最近使用的时间。 最佳和节奏 由<a class="xref" href="Stride.Core.Storage.FileOdbBackend.html#Stride_Core_Storage_FileOdbBackend_TouchThrottle">TouchThrottle</a>; 不允许只读后端。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Touch(ObjectId objectId)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectId</code> <a class="xref" href="Stride.Core.Storage.ObjectId.html">ObjectId</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Storage.FileOdbBackend.Write*" id="Stride_Core_Storage_FileOdbBackend_Write_"></a>
+<h3 data-uid="Stride.Core.Storage.FileOdbBackend.Write(Stride.Core.Storage.ObjectId,System.IO.Stream,System.Int32,System.Boolean)" id="Stride_Core_Storage_FileOdbBackend_Write_Stride_Core_Storage_ObjectId_System_IO_Stream_System_Int32_System_Boolean_">
+  Write(ObjectId, Stream, int, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Storage/FileOdbBackend.cs/#L97" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将对象写入后台商店。 后端可能需要计算对象ID并返回呼叫者。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual ObjectId Write(ObjectId objectId, Stream dataStream, int length, bool forceWrite = false)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectId</code> <a class="xref" href="Stride.Core.Storage.ObjectId.html">ObjectId</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Storage.ObjectId.html">对象</a>如果已经计算，或<a class="xref" href="Stride.Core.Storage.ObjectId.html#Stride_Core_Storage_ObjectId_Empty">空</a>如果尚未确定的话。</p>
+</dd>
+<dt><code>dataStream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+<dd><p>数据流。</p>
+</dd>
+<dt><code>length</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>数据长度。</p>
+</dd>
+<dt><code>forceWrite</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>设定为真以强制写入数据流， 即使一个内容已经用相同的 id 存储。 默认是false的。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Storage.ObjectId.html">ObjectId</a></dt>
+<dd><p>生成的<a class="xref" href="Stride.Core.Storage.ObjectId.html">对象</a>。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Storage/FileOdbBackend.cs/#L13">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

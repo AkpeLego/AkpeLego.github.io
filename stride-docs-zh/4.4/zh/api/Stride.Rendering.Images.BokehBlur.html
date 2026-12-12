@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 BokehBlur | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 BokehBlur | Stride API " name="title"/>
+<meta content="This class represents a blur to apply to a texture to create a bokeh effect. It's not supposed to be used as-is, rather you should use subclasses like ,  or ... which do actually implement a blur technique leading to a particular bokeh shape (circular, hexagonal)." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Rendering_Images_BokehBlur.md&amp;value=---%0Auid%3A%20Stride.Rendering.Images.BokehBlur%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Rendering.Images.BokehBlur">
+<h1 class="text-break" data-uid="Stride.Rendering.Images.BokehBlur" id="Stride_Rendering_Images_BokehBlur">
+类   BokehBlur  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/DepthOfField/BokehTechnique/BokehBlur.cs/#L15" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Rendering.html">Rendering</a>.<a class="xref" href="Stride.Rendering.Images.html">Images</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Rendering.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>这个类代表一个模糊来应用到纹理上以产生bokeh效应。 它不应该是作为 -现在， 而不是你应该使用子类像<a class="xref" href="Stride.Rendering.Images.GaussianBokeh.html">GaussianBokeh</a>, (中文).<a class="xref" href="Stride.Rendering.Images.McIntoshBokeh.html">McIntoshBokeh</a>或<a class="xref" href="Stride.Rendering.Images.TripleRhombiBokeh.html">TripleRhombiBokeh</a>.实际上实施一种模糊的技术，导致特定的波音形状(圆形、六边形)。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract class BokehBlur : ImageEffect, IComponent, IReferencable, ICollectorHolder, IImageEffect, IGraphicsRenderer, IGraphicsRendererBase, IGraphicsRendererCore, IDisposable</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><a class="xref" href="Stride.Rendering.RendererCoreBase.html">RendererCoreBase</a></div>
+<div><a class="xref" href="Stride.Rendering.RendererBase.html">RendererBase</a></div>
+<div><a class="xref" href="Stride.Rendering.DrawEffect.html">DrawEffect</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.ImageEffect.html">ImageEffect</a></div>
+<div><span class="xref">BokehBlur</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.IImageEffect.html">IImageEffect</a></div>
+<div><a class="xref" href="Stride.Rendering.IGraphicsRenderer.html">IGraphicsRenderer</a></div>
+<div><a class="xref" href="Stride.Rendering.IGraphicsRendererBase.html">IGraphicsRendererBase</a></div>
+<div><a class="xref" href="Stride.Rendering.IGraphicsRendererCore.html">IGraphicsRendererCore</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+</dd>
+</dl>
+<dl class="typelist derived">
+<dt>派生</dt>
+<dd>
+<div><a class="xref" href="Stride.Rendering.Images.GaussianBokeh.html">GaussianBokeh</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.McIntoshBokeh.html">McIntoshBokeh</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.TripleRhombiBokeh.html">TripleRhombiBokeh</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_EnableSetRenderTargets">ImageEffect.EnableSetRenderTargets</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_SetInput_System_Int32_Stride_Graphics_Texture_">ImageEffect.SetInput(int, Texture)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_Reset">ImageEffect.Reset()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_SetOutput_Stride_Graphics_Texture_">ImageEffect.SetOutput(Texture)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_SetOutput_Stride_Graphics_Texture___">ImageEffect.SetOutput(params Texture[])</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_SetDepthOutput_Stride_Graphics_Texture_Stride_Graphics_Texture_">ImageEffect.SetDepthOutput(Texture, Texture)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_SetDepthOutput_Stride_Graphics_Texture_Stride_Graphics_Texture___">ImageEffect.SetDepthOutput(Texture, params Texture[])</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_SetViewport_System_Nullable_Stride_Graphics_Viewport__">ImageEffect.SetViewport(Viewport?)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_SetViewports_System_ReadOnlySpan_Stride_Graphics_Viewport__">ImageEffect.SetViewports(ReadOnlySpan&lt;Viewport&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_SetScissorRectangle_System_Nullable_Stride_Core_Mathematics_Rectangle__">ImageEffect.SetScissorRectangle(Rectangle?)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_SetScissorRectangles_System_ReadOnlySpan_Stride_Core_Mathematics_Rectangle__">ImageEffect.SetScissorRectangles(ReadOnlySpan&lt;Rectangle&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_PreDrawCore_Stride_Rendering_RenderDrawContext_">ImageEffect.PreDrawCore(RenderDrawContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_SetRenderTargets_Stride_Rendering_RenderDrawContext_">ImageEffect.SetRenderTargets(RenderDrawContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_PostDrawCore_Stride_Rendering_RenderDrawContext_">ImageEffect.PostDrawCore(RenderDrawContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_DisposeCreatedRenderTargetViews_Stride_Rendering_RenderDrawContext_">ImageEffect.DisposeCreatedRenderTargetViews(RenderDrawContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_InputCount">ImageEffect.InputCount</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_GetInput_System_Int32_">ImageEffect.GetInput(int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_GetSafeInput_System_Int32_">ImageEffect.GetSafeInput(int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_DepthStencil">ImageEffect.DepthStencil</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_HasDepthStencilOutput">ImageEffect.HasDepthStencilOutput</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_OutputCount">ImageEffect.OutputCount</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_GetOutput_System_Int32_">ImageEffect.GetOutput(int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_GetSafeOutput_System_Int32_">ImageEffect.GetSafeOutput(int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_NewScopedRenderTarget2D_Stride_Graphics_TextureDescription_">ImageEffect.NewScopedRenderTarget2D(TextureDescription)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_NewScopedRenderTarget2D_System_Int32_System_Int32_Stride_Graphics_PixelFormat_Stride_Graphics_TextureFlags_System_Int32_">ImageEffect.NewScopedRenderTarget2D(int, int, PixelFormat, TextureFlags, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffect.html#Stride_Rendering_Images_ImageEffect_NewScopedRenderTarget2D_System_Int32_System_Int32_Stride_Graphics_PixelFormat_Stride_Graphics_MipMapCount_Stride_Graphics_TextureFlags_System_Int32_">ImageEffect.NewScopedRenderTarget2D(int, int, PixelFormat, MipMapCount, TextureFlags, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.DrawEffect.html#Stride_Rendering_DrawEffect_SamplingPattern">DrawEffect.SamplingPattern</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.DrawEffect.html#Stride_Rendering_DrawEffect_Parameters">DrawEffect.Parameters</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.DrawEffect.html#Stride_Rendering_DrawEffect_Scaler">DrawEffect.Scaler</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.DrawEffect.html#Stride_Rendering_DrawEffect_SetDefaultParameters">DrawEffect.SetDefaultParameters()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.DrawEffect.html#Stride_Rendering_DrawEffect_Draw_Stride_Rendering_RenderDrawContext_System_String_">DrawEffect.Draw(RenderDrawContext, string)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.DrawEffect.html#Stride_Rendering_DrawEffect_Draw_Stride_Rendering_RenderDrawContext_System_String_System_Object___">DrawEffect.Draw(RenderDrawContext, string, params object[])</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.DrawEffect.html#Stride_Rendering_DrawEffect_ToString">DrawEffect.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererBase.html#Stride_Rendering_RendererBase_DrawCore_Stride_Rendering_RenderDrawContext_">RendererBase.DrawCore(RenderDrawContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererBase.html#Stride_Rendering_RendererBase_Draw_Stride_Rendering_RenderDrawContext_">RendererBase.Draw(RenderDrawContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Enabled">RendererCoreBase.Enabled</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Profiling">RendererCoreBase.Profiling</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_GPUProfilingKey">RendererCoreBase.GPUProfilingKey</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_CPUProfilingKey">RendererCoreBase.CPUProfilingKey</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Context">RendererCoreBase.Context</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Services">RendererCoreBase.Services</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Content">RendererCoreBase.Content</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_GraphicsDevice">RendererCoreBase.GraphicsDevice</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_EffectSystem">RendererCoreBase.EffectSystem</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Initialized">RendererCoreBase.Initialized</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Initialize_Stride_Rendering_RenderContext_">RendererCoreBase.Initialize(RenderContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_InitializeCore">RendererCoreBase.InitializeCore()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Unload">RendererCoreBase.Unload()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_NewScopedBuffer_Stride_Graphics_BufferDescription_Stride_Graphics_PixelFormat_">RendererCoreBase.NewScopedBuffer(BufferDescription, PixelFormat)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_NewScopedTypedBuffer_System_Int32_Stride_Graphics_PixelFormat_System_Boolean_Stride_Graphics_GraphicsResourceUsage_">RendererCoreBase.NewScopedTypedBuffer(int, PixelFormat, bool, GraphicsResourceUsage)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_PushScopedResource__1___0_">RendererCoreBase.PushScopedResource&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_CheckIsInDrawCore">RendererCoreBase.CheckIsInDrawCore()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Destroy">RendererCoreBase.Destroy()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_ToLoadAndUnload__1___0_">RendererCoreBase.ToLoadAndUnload&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_PreDrawCoreInternal_Stride_Rendering_RenderDrawContext_">RendererCoreBase.PreDrawCoreInternal(RenderDrawContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_EnsureContext_Stride_Rendering_RenderContext_">RendererCoreBase.EnsureContext(RenderContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_PostDrawCoreInternal_Stride_Rendering_RenderDrawContext_">RendererCoreBase.PostDrawCoreInternal(RenderDrawContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_OnNameChanged">ComponentBase.OnNameChanged()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffectExtensions.html#Stride_Rendering_Images_ImageEffectExtensions_SetInput_Stride_Rendering_Images_IImageEffect_Stride_Graphics_Texture_">ImageEffectExtensions.SetInput(IImageEffect, Texture)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffectExtensions.html#Stride_Rendering_Images_ImageEffectExtensions_SetInput_Stride_Rendering_Images_IImageEffect_Stride_Graphics_Texture_Stride_Graphics_Texture_">ImageEffectExtensions.SetInput(IImageEffect, Texture, Texture)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffectExtensions.html#Stride_Rendering_Images_ImageEffectExtensions_SetInput_Stride_Rendering_Images_IImageEffect_Stride_Graphics_Texture_Stride_Graphics_Texture_Stride_Graphics_Texture_">ImageEffectExtensions.SetInput(IImageEffect, Texture, Texture, Texture)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Rendering.Images.BokehBlur.#ctor*" id="Stride_Rendering_Images_BokehBlur__ctor_"></a>
+<h3 data-uid="Stride.Rendering.Images.BokehBlur.#ctor" id="Stride_Rendering_Images_BokehBlur__ctor">
+  BokehBlur()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/DepthOfField/BokehTechnique/BokehBlur.cs/#L22" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Rendering.Images.BokehBlur.html">BokehBlur</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected BokehBlur()</code></pre>
+</div>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Rendering.Images.BokehBlur.CoCStrength*" id="Stride_Rendering_Images_BokehBlur_CoCStrength_"></a>
+<h3 data-uid="Stride.Rendering.Images.BokehBlur.CoCStrength" id="Stride_Rendering_Images_BokehBlur_CoCStrength">
+  CoCStrength
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/DepthOfField/BokehTechnique/BokehBlur.cs/#L39" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public float CoCStrength { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.BokehBlur.Radius*" id="Stride_Rendering_Images_BokehBlur_Radius_"></a>
+<h3 data-uid="Stride.Rendering.Images.BokehBlur.Radius" id="Stride_Rendering_Images_BokehBlur_Radius">
+  Radius
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/DepthOfField/BokehTechnique/BokehBlur.cs/#L47" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设置模糊的半径。 当提供新值时，一个儿童类可以覆盖它来进行特殊处理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual float Radius { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Rendering.Images.BokehBlur.SetColorDepthInput*" id="Stride_Rendering_Images_BokehBlur_SetColorDepthInput_"></a>
+<h3 data-uid="Stride.Rendering.Images.BokehBlur.SetColorDepthInput(Stride.Graphics.Texture,Stride.Graphics.Texture)" id="Stride_Rendering_Images_BokehBlur_SetColorDepthInput_Stride_Graphics_Texture_Stride_Graphics_Texture_">
+  SetColorDepthInput(Texture, Texture)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/DepthOfField/BokehTechnique/BokehBlur.cs/#L33" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>提供色彩缓冲和深度缓冲以应用模糊度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetColorDepthInput(Texture colorBuffer, Texture depthBuffer)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>colorBuffer</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>要处理的颜色缓冲器。</p>
+</dd>
+<dt><code>depthBuffer</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>与提供的颜色缓冲相应的深度缓冲。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/DepthOfField/BokehTechnique/BokehBlur.cs/#L15">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

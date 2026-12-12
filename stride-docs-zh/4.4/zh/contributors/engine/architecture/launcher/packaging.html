@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>打包与分发 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="打包与分发 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="打包与分发">打包与分发</h1>
+
+<p>启动器以 NuGet 包（用于自更新）和 Windows 安装程序（用于首次安装）两种形式发布。本文件描述产出什么、它从哪里来，以及版本如何设置。</p>
+<h2 id="产物">产物</h2>
+<pre><code>flowchart LR
+    src[&quot;sources/launcher/Stride.Launcher/&quot;]
+    exe[&quot;Stride.Launcher.exe&lt;br/&gt;（自包含单文件）&quot;]
+    nupkg[&quot;Stride.Launcher.nupkg&lt;br/&gt;（NuGet，tools/Stride.Launcher.exe）&quot;]
+    setup[&quot;StrideSetup.exe&lt;br/&gt;（Advanced Installer）&quot;]
+
+    src --&gt; exe
+    exe --&gt; nupkg
+    exe --&gt; setup
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>产物</th>
+<th>来源</th>
+<th>消费方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Stride.Launcher.exe</code></td>
+<td>用 <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/Properties/PublishProfiles/FolderProfile.pubxml">FolderProfile.pubxml</a> 执行 <code>dotnet publish</code></td>
+<td><code>Stride.Launcher.nuspec</code> 和 <code>StrideSetup.exe</code></td>
+</tr>
+<tr>
+<td><code>Stride.Launcher.nupkg</code></td>
+<td><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/Stride.Launcher.nuspec">Stride.Launcher.nuspec</a>，由 <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher.Release.targets">Stride.Launcher.Release.targets</a> 打包</td>
+<td><code>SelfUpdater</code>，用于就地更新</td>
+</tr>
+<tr>
+<td><code>StrideSetup.exe</code></td>
+<td><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Setup/setup.aip">Setup/setup.aip</a></td>
+<td>最终用户（首次安装），以及必须重新安装的启动器</td>
+</tr>
+</tbody>
+</table>
+<p>exe 是自包含且单文件的：它不需要安装 .NET，也不需要 VC++ 运行时。首次启动时它把内容解压到 <code>%TEMP%\.net\Stride.Launcher\</code>。只有 PDB 留在 exe 之外，因此 <code>tools/Stride.Launcher.exe</code> 就是整个包。</p>
+<p>启动器本身没有前置条件。Game Studio 需要的前置条件由每个 Stride 版本包中的 <code>Bin\Prerequisites\install-prerequisites.exe</code> 按版本安装。</p>
+<h2 id="版本">版本</h2>
+<p>版本在一个地方设置：<a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/Stride.Launcher.nuspec">Stride.Launcher.nuspec</a> 的 <code>&lt;version&gt;</code> 元素。预发布版本添加 <code>-p:VersionSuffix=beta1</code>（alpha、beta、preview 或 rc，编号 1 到 9：NuGet 比较时把 <code>beta10</code> 排在 <code>beta2</code> 之前）。</p>
+<p><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/Stride.Launcher.Version.props">Stride.Launcher.Version.props</a> 读取它并追加后缀，形成 <code>StrideLauncherVersion</code>，供以下两处使用。</p>
+<ul>
+<li><strong>启动器 exe。</strong> <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/Stride.Launcher.csproj">Stride.Launcher.csproj</a> 用它作为自己的 <code>Version</code>。<code>SelfUpdater</code> 把 exe 的 <code>AssemblyInformationalVersion</code> 与 NuGet 上的比较。</li>
+<li><strong>NuGet 包。</strong> <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher.Release.targets">Stride.Launcher.Release.targets</a> 用版本 <code>$(StrideLauncherVersion)</code> 打包它。它还填充描述中的更新行：<code>$SetupUrl$</code>，即该包在其 GitHub 发布页上的安装程序，以及 <code>$UpdateRules$</code>（参见 <a href="self-update.html#%E6%9B%B4%E6%96%B0%E8%A7%84%E5%88%99">self-update.md</a>）。</li>
+<li><strong>StrideSetup。</strong> MSI 版本只能是数字，因此 <code>GetStrideSetupVersion</code> 任务（<a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Setup/GetStrideSetupVersion.cs">Setup/GetStrideSetupVersion.cs</a>）把启动器版本映射为 <code>major.minor.(patch * 100 + rank)</code>。rank 把预发布版本排在其正式版本之前：alpha 11-19、beta 31-39、preview 51-59、rc 71-79、正式版 99。例如 <code>6.1.0-beta1</code> 是 <code>6.1.31</code>，<code>6.1.0</code> 是 <code>6.1.99</code>。ProductCode 是启动器版本的基于名称的 UUID：每个版本一个新的（MSI 主升级），同一版本重新构建时保持相同。真实版本（<code>StrideVersion</code> 属性）才是&quot;添加/删除程序&quot;中显示的内容。</li>
+</ul>
+<p>已提交的 <code>setup.aip</code> 中的版本值是占位符：<code>PackageInstaller</code> 在一个副本（<code>setup-generated.aip</code>，被 git 忽略）上设置它们并构建它。</p>
+<h2 id="stridelaunchernuspec">Stride.Launcher.nuspec</h2>
+<pre><code>&lt;files&gt;
+    &lt;file src=&quot;Stride.Launcher.exe&quot; target=&quot;tools&quot; /&gt;
+&lt;/files&gt;
+</code></pre>
+<p>所有必须落在 exe 旁边的东西都放在 <code>tools/</code> 下：<code>SelfUpdater.UpdateLauncherFiles</code> 硬编码了 <code>const string directoryRoot = &quot;tools/&quot;</code> 并忽略其外的任何内容。</p>
+<p><code>&lt;description&gt;</code> 元素很特殊：启动器从中读取自己的更新规则，即 6.0.1 起的 <code>update:</code> 行和之前的 <code>force-reinstall:</code> 行。参见 <a href="self-update.html#%E6%9B%B4%E6%96%B0%E8%A7%84%E5%88%99">self-update.md</a>。已安装的启动器会读取这些行；不要删除它们。</p>
+<h2 id="setup">Setup/</h2>
+<p><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Setup/setup.aip">Setup/setup.aip</a> 构建 <code>StrideSetup.exe</code>。它安装：</p>
+<ul>
+<li><code>Stride.Launcher.exe</code>。</li>
+<li>一个带 <code>Launcher.ico</code> 的开始菜单快捷方式。</li>
+<li>&quot;添加/删除程序&quot;条目。卸载时先运行 <code>Stride.Launcher.exe /uninstall</code>，它询问是否同时移除已安装的 Stride 版本（参见 <a href="versions.html#%E5%8D%B8%E8%BD%BD%E6%B5%81%E7%A8%8B">versions.md</a>）。有两个自定义操作运行它：带交互 UI 的 <code>Stride.exe</code>（添加/删除程序：<code>msiexec /x</code>，基本 UI，<code>UILevel = 3</code>），以及当 MSI 不显示对话框时带 <code>/uninstall /quiet</code> 的 <code>Stride.exe_quiet</code>（<code>UILevel = 2</code>、<code>msiexec /qn</code>，或 <code>UILevel = 4</code>、<code>msiexec /qr</code>），此时启动器对话框会阻塞安装程序。该条目的 <code>QuietUninstallString</code>（<code>winget uninstall</code> 运行的内容）是 <code>msiexec /x &lt;ProductCode&gt; /qr /norestart</code>：winget 从不提升卸载权限，而使用 <code>/qn</code> 时 Windows Installer 无法显示 UAC 提示（从非管理员终端产生错误 1730），<code>/qr</code> 则会显示它且只显示一个进度窗口。<code>/norestart</code> 防止 Windows Installer 在文件被占用时重启机器。</li>
+</ul>
+<p>构建把安装程序命名为 <code>StrideSetup-&lt;version&gt;.exe</code>（例如 <code>StrideSetup-6.0.1.exe</code>），它被放到 GitHub 发布页（<code>launcher/&lt;version&gt;</code>）。必须重新安装的启动器从那里下载它（更新规则的 <code>setup=</code>）。网站的下载按钮是 <a href="https://github.com/stride3d/stride-website">stride-website</a> 仓库 <code>_data/site.json</code> 中的 <code>links.stride-download-url</code>：在正式发布（非预发布）时，<code>release-launcher.yml</code> 把它指向新的安装程序，并用 <code>stride-release</code> 应用的令牌推送到 stride-website master（该应用也安装在 stride-website 上）。网站从其 <code>release</code> 分支部署，因此按钮会在下一次网站发布时改变；若要提前更改，把那个提交 cherry-pick 到 <code>release</code>。</p>
+<h2 id="构建">构建</h2>
+<p>目标位于 <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher.Release.targets">Stride.Launcher.Release.targets</a> 中，通过导入它的 <a href="https://github.com/stride3d/stride/tree/master/../build/package.proj">package.proj</a> 运行。安装程序需要 Advanced Installer 22.0：</p>
+<pre><code>msbuild build\package.proj /t:FullBuildLauncher /p:StrideSign=false [/p:VersionSuffix=beta1]
+</code></pre>
+<p><code>FullBuildLauncher</code> 发布 exe（<code>BuildLauncher</code>）、打包 nupkg（<code>PackageLauncher</code>）并构建安装程序（<code>PackageInstaller</code>），全部输出到 <code>bin\launcher\</code>。<code>_StrideSetupVersion</code> 只打印计算出的版本，不使用 Advanced Installer。</p>
+<p>发布通过 <a href="https://github.com/stride3d/stride/tree/master/../.github/workflows/release-launcher.yml">release-launcher.yml</a> 进行（手动运行，可选的 <code>version-suffix</code> 和 <code>checkpoint</code>）。它创建一个带安装程序的 <code>launcher/&lt;version&gt;</code> GitHub 发布（预发布会被标记为预发布），然后把 nupkg 推送到 NuGet.org，其更新行指向那个安装程序。</p>
+<p>如果部署失败，例如在 NuGet 推送时，使用&quot;重新运行失败的作业&quot;：部署会用同一个构建再次运行，现有的 GitHub 发布会再次获得安装程序，而 NuGet 会跳过它已有的包。&quot;重新运行所有作业&quot;会停在版本检查处，因为 <code>launcher/&lt;version&gt;</code> 标签已存在。</p>
+<p>在 Linux 和 macOS 上没有安装程序：启动器从 <code>dotnet publish -r linux-x64 --self-contained</code> 的输出运行。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

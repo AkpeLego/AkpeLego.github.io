@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>教程：继承 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="教程：继承 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="教程继承">教程：继承</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>本教程介绍如何创建从一个或多个其他粒子继承属性（例如位置或颜色）的粒子。</p>
+<h2 id="示例">示例</h2>
+<p>要查看本页所述一些技术在工程中的实现，请新建一个 <strong>Sample: Particles</strong> 工程，并打开 <strong>ChildParticles</strong> 场景。</p>
+<p><img src="media/select-particles-sample-project.png" alt="粒子示例工程"></p>
+<h2 id="继承位置">继承位置</h2>
+<p>如果把继承理解为父粒子和子粒子之间的关系，会更容易理解。</p>
+<p>例如，在 <strong>Sample: Particles</strong> 工程的 <strong>ChildParticles</strong> 场景中，查看 <strong>Fireworks</strong> 实体。</p>
+<p>它包含两个发射器。粒子通过名称引用父发射器，因此在第一个发射器中可以看到我们设置了<strong>发射器名称</strong>属性。这是一个可选名称，但如果希望其他发射器能够引用该发射器的粒子，就必须设置它。</p>
+<p>在第二个发射器中，我们创建一个新的初始化器<strong>从父级获取位置</strong>。这使我们能够引用第一个发射器的粒子，并用它们的位置来初始化子粒子。在<strong>父发射器</strong>属性中，我们填入第一个发射器的名称（<em>Parent</em>）。这会为每个生成的子粒子随机分配一个父粒子，并把它的位置复制给子粒子。</p>
+<p>当继承多个属性时，<strong>父偏移</strong>种子用于让这些字段匹配。例如，如果想从同一个（随机选择的）父粒子同时继承<strong>位置</strong>和<strong>颜色</strong>，就应该把两个初始化器的<em>父偏移</em>种子设为相同。或者，也可以把两个初始化器的<em>父偏移</em>种子设为不同值，这样从某个父级位置生成的粒子可以从另一个随机粒子继承颜色。通常我们希望它们保持一致，但在某些情况下可能想把它们混合。</p>
+<p><img src="media/particles-tutorials-inheritance-1.png" alt="media/particles-tutorials-inheritance-1.png"></p>
+<p>如你所见，这种继承不控制生成数量、最大粒子数或任何其他参数，而且非常随机。对大多数效果来说这已经足够，但有时你希望对粒子进行更直接的控制。</p>
+<h2 id="受控继承">受控继承</h2>
+<p>有时你希望从某个特定父粒子生成一定数量的粒子，并让这些粒子只从生成它们的那个父粒子继承属性。</p>
+<p>为此，请为子发射器选择<strong>从父级生成</strong>类型的生成器。在<strong>父发射器</strong>字段中填入父发射器的名称。</p>
+<p><strong>生成控制组</strong>决定粒子如何保存控制信息。之后需要在所有初始化器上分配相同的控制组，才能取回生成信息。</p>
+<p>最多可以有 4 个控制组。如果你根据不同的条件生成粒子，或者从同一个父级生成两种以上不同的子粒子，请为它们分配不同的控制组，以免混淆。</p>
+<p><strong>粒子生成触发器</strong>是父级一侧的触发条件，决定是否生成粒子。如果保持为<strong>无</strong>，就不会生成粒子，因此请把它设置为<strong>命中时</strong>或<strong>生命周期</strong>。</p>
+<p><strong>命中时</strong>适用于被指定了<a href="../../physics/colliders.html">碰撞体</a>的父粒子，每次撞击表面时触发。</p>
+<p><strong>生命周期</strong>基于父粒子的相对生命周期，在生命周期处于界限内的每一帧触发。有两个滑块控制从哪个点到哪个点生成粒子。或者，你可以反转它们来反转生成条件。例如，生命周期条件为 (0.9 - 1.0) 的粒子只会在其生命周期的最后 10% 生成子粒子。</p>
+<p>最后，<strong>每次触发的粒子数</strong>决定每次满足条件时生成多少粒子。</p>
+<p>对于子发射器，控制发射器可以拥有的最大粒子数是很好的做法，尤其是在非确定性情况下，例如碰撞命中。</p>
+<h3 id="确定性">确定性</h3>
+<p>在初始化器上，选择与生成器的控制组对应的<strong>生成控制组</strong>。这会强制初始化器只处理在触发条件下生成的粒子，跳过其余粒子（如果分配了多个生成器）。</p>
+<h2 id="带状粒子与拖尾">带状粒子与拖尾</h2>
+<p><a href="../ribbons-and-trails.html">带状粒子与拖尾渲染器</a>在一开始设置时稍微困难一些，因为它们依赖生成顺序。在父级的情况下，它们还会依赖父级的生成顺序。</p>
+<ol>
+<li><p>为父级添加<strong>生成顺序</strong>初始化器。它会在子粒子中使用。</p>
+</li>
+<li><p>在子发射器上，移除所有生成器，只添加一个<strong>从父级生成</strong>。你希望控制子粒子的生成，以便所有粒子都能在父粒子后面正确分组到一条带状结构中。如果添加另一个生成器，会给系统带来随机行为，导致带状粒子以错误的方式连接。把触发条件设置为<strong>生命周期</strong>。</p>
+</li>
+<li><p>再回到<strong>子发射器</strong>一侧，添加一个<strong>从父级获取顺序</strong>初始化器。它会为粒子分配生成顺序，同时按父级分组。如果把<strong>排序</strong>设置为使用这个顺序，并指定带状粒子形状构建器，你就会看到每条拖尾都正确地分组在生成它的父粒子后面。</p>
+</li>
+</ol>
+<h2 id="循环行为">循环行为</h2>
+<p>粒子发射器可以彼此循环继承属性，甚至可以从同一发射器中的粒子继承属性。这会产生随机或“摆动”的效果，但可能很有趣。</p>
+<p>在 <strong>Colliding Particles</strong> 粒子实体（位于 <strong>Sample: Particles</strong> 工程的 <strong>MainScene</strong> 中）里，你可以看到粒子在命中时生成，但父发射器是同一个。这意味着每次粒子撞击表面时，都会产生更多同类粒子。有两个重要因素使这成为可能。</p>
+<p>首先，我们有两个生成器。一个每秒生成少量粒子，为我们提供填充系统的初始元素。另一个生成器在命中时生成更多粒子，并使用一个控制组。</p>
+<p>其次，我们有两个<strong>位置</strong>初始化器。第一个指定我们希望粒子出现的位置。它作用于所有粒子（甚至包括从父级生成的粒子），所以如果保持原样，每次它们撞击表面时都会从初始位置发射更多粒子。</p>
+<p>第二个初始化器是<strong>从父级获取位置</strong>，它使用与<strong>命中时</strong>生成器相同的控制组来初始化粒子位置。<strong>从父级获取位置</strong>会覆盖具有该控制组的粒子的位置，而由<strong>每秒</strong>生成器生成的粒子不受影响。这会产生少量粒子不断从单个入口点出现，并且每次撞击表面时都像雪崩一样增殖。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="create-a-trail.html">教程：创建拖尾</a></li>
+<li><a href="custom-particles.html">教程：自定义粒子</a></li>
+<li><a href="lasers-and-lightning.html">教程：激光与闪电</a></li>
+<li><a href="../index.html">粒子</a></li>
+<li><a href="../create-particles.html">创建粒子</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

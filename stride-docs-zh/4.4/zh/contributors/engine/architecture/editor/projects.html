@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>编辑器项目 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="编辑器项目 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="编辑器项目">编辑器项目</h1>
+
+<h2 id="作用">作用</h2>
+<p>编辑器代码库分布在 <code>sources/presentation/</code>（MVVM 框架、共享控件、Quantum 到 UI 的绑定）和 <code>sources/editor/</code>（编辑器基础设施与具体的资产编辑器）两处，而每个引擎插件的项目——从运行时到它的 <code>Assets</code> 和 <code>Editor</code> 包——都位于 <code>sources/plugins/&lt;Name&gt;/</code> 下。WPF 是唯一受支持的视图层，但 ViewModel 是按平台无关的方式编写的。本文件把每个项目映射到它的职责以及 WPF 耦合状态。</p>
+<h2 id="wpf-边界">WPF 边界</h2>
+<p><strong>规则：</strong> ViewModel 子类（如 <code>AssetEditorViewModel</code>、<code>INodePresenterUpdater</code> 等）中的任何代码都不得引用 WPF 类型（<code>DependencyObject</code>、<code>FrameworkElement</code>、<code>Dispatcher</code> 等）。WPF 耦合应属于：</p>
+<ul>
+<li>实现 <code>IEditorView</code> 的 XAML 文件和代码隐藏文件</li>
+<li><code>Stride.Core.Presentation.Wpf</code> 中的 WPF 专用服务实现、控件和行为</li>
+</ul>
+<p>代码库中因历史原因存在一些例外。不要新增例外。</p>
+<h2 id="项目映射">项目映射</h2>
+<p>程序集名称与项目名称始终一致，&quot;程序集&quot;列中的&quot;同名&quot;简写即表示这一点。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>程序集</th>
+<th>WPF</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Stride.Core.Presentation</code></td>
+<td>同名</td>
+<td>否</td>
+<td>MVVM 基类（<code>ViewModelBase</code>、<code>DispatcherViewModel</code>）、服务接口（<code>IDispatcherService</code>）、命令、可脏标记项</td>
+</tr>
+<tr>
+<td><code>Stride.Core.Presentation.Wpf</code></td>
+<td>同名</td>
+<td>是</td>
+<td>WPF 控件、转换器、行为、<code>WpfDispatcherService</code></td>
+</tr>
+<tr>
+<td><code>Stride.Core.Presentation.Quantum</code></td>
+<td>同名</td>
+<td>否</td>
+<td>Quantum 到 ViewModel 的绑定 —— <code>INodePresenter</code>、节点呈现器更新器基础设施；供 WPF 属性网格使用的平台无关层</td>
+</tr>
+<tr>
+<td><code>Stride.Core.Presentation.Wpf.Graph</code></td>
+<td>同名</td>
+<td>是</td>
+<td>节点图可视化控件（供图形合成器编辑器使用）</td>
+</tr>
+<tr>
+<td><code>Stride.Core.Presentation.Wpf.Dialogs</code></td>
+<td>同名</td>
+<td>是</td>
+<td>对话框服务与文件选择器实现</td>
+</tr>
+<tr>
+<td><code>Stride.Core.Assets.Editor.Wpf</code></td>
+<td>同名</td>
+<td>是*</td>
+<td>基础编辑器基础设施：<code>AssetEditorViewModel</code>、<code>IEditorView</code>、<code>AssetsEditorPlugin</code>、<code>SelectionService</code>、<code>IUndoRedoService</code>、注册特性；*项目面向 WPF，但 ViewModel 基类是平台无关的</td>
+</tr>
+<tr>
+<td><code>Stride.Assets.Editor.Wpf</code></td>
+<td>同名</td>
+<td>是</td>
+<td>所有具体的资产编辑器（ViewModel + 视图）、<code>StrideDefaultAssetsWpfPlugin</code>、节点呈现器更新器</td>
+</tr>
+<tr>
+<td><code>Stride.Editor.Wpf</code></td>
+<td>同名</td>
+<td>是</td>
+<td>核心编辑器接线与游戏编辑器基础设施</td>
+</tr>
+<tr>
+<td><code>Stride.GameStudio</code></td>
+<td>同名</td>
+<td>是</td>
+<td>外壳、<code>AssetEditorsManager</code>、<code>PluginService</code>、主窗口</td>
+</tr>
+<tr>
+<td><code>Stride.*.Editor</code>（<code>sources/plugins/&lt;Name&gt;/</code>）</td>
+<td>同名</td>
+<td>是*</td>
+<td>引擎插件的 <code>Editor</code> 包（<code>Stride.Audio</code>、<code>Stride.Particles</code>、<code>Stride.Physics</code>、<code>Stride.SpriteStudio</code>、<code>Stride.UI</code>、<code>Stride.Video</code>、<code>Stride.Voxels</code>）：插件类、图标、手柄、预览、缩略图、该插件的资产编辑器；*基于 WPF 编辑器程序集构建，本身不含视图</td>
+</tr>
+<tr>
+<td><code>Stride.*.Editor.Wpf</code>（<code>sources/plugins/&lt;Name&gt;/</code>）</td>
+<td>同名</td>
+<td>是</td>
+<td>插件 <code>Editor</code> 包的 WPF 视图（<code>Stride.Audio.Editor.Wpf</code>、<code>Stride.UI.Editor.Wpf</code>）；参见 <a href="https://github.com/stride3d/stride/tree/master/build/plugins.md">plugins.md</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="新代码放在哪里">新代码放在哪里</h2>
+<ul>
+<li><strong>新的 ViewModel 代码</strong> → <code>Stride.Assets.Editor.Wpf</code>，位于 <code>sources/editor/Stride.Assets.Editor.Wpf/AssetEditors/%%EditorName%%/ViewModels/</code> 下</li>
+<li><strong>新的视图 / XAML 代码</strong> → 同一项目，<code>AssetEditors/%%EditorName%%/Views/</code></li>
+<li><strong>插件资产相关的编辑器代码</strong> → 该插件的 <code>Editor</code> 包（<code>sources/plugins/%%Plugin%%/Stride.%%Plugin%%.Editor/</code>），其视图放在配套的 <code>Editor.Wpf</code> 中</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

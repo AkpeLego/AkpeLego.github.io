@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>粒子生成器 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="粒子生成器 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="粒子生成器">粒子生成器</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p><strong>粒子生成器</strong>控制粒子何时发射、发射多少以及发射速度。发射器至少需要一个生成器，但可以包含多个设置不同的生成器。</p>
+<h2 id="每秒">每秒</h2>
+<p>每秒发射固定数量的粒子。它会进行平衡和插值，即使帧率变化或下降也能保持稳定。例如，发射速率为每秒 20 个粒子时，在 60fps 的游戏中生成器每三帧生成一个粒子，在 30fps 的游戏中每三帧生成两个粒子（每隔一帧跳过一次）。</p>
+<p><img src="media/particles-reference-spawners-1.png" alt="media/particles-reference-spawners-1.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>循环</td>
+<td>要让生成器在持续时间结束时循环，请选择<strong>循环</strong>（默认）。要让生成器循环且每次循环之间没有等待，请选择<strong>循环，无延迟</strong>。要让生成器只生成一次然后停止，请选择<strong>一次性</strong>。</td>
+</tr>
+<tr>
+<td>延迟</td>
+<td>生成器在生成之前等待的时间（以秒为单位）。这是 X（最小值）和 Y（最大值）之间的随机值。</td>
+</tr>
+<tr>
+<td>持续时间</td>
+<td>生成器生成粒子的时间长度（以秒为单位）。持续时间结束后，生成器会根据“循环”属性重新开始或停止。</td>
+</tr>
+<tr>
+<td>粒子数</td>
+<td>每秒生成的粒子数。可以是浮点值（例如 36.875）。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="每帧">每帧</h2>
+<p>每帧发射固定数量的粒子，与帧率无关。如果需要固定数量的粒子，这很有用，例如每帧恰好一个，适用于拖尾和带状粒子。</p>
+<p><img src="media/particles-reference-spawners-2.png" alt="media/particles-reference-spawners-2.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>循环</td>
+<td>要让生成器在持续时间结束时循环，请选择<strong>循环</strong>（默认）。要让生成器循环且每次循环之间没有等待，请选择<strong>循环，无延迟</strong>。要让生成器只生成一次然后停止，请选择<strong>一次性</strong>。</td>
+</tr>
+<tr>
+<td>延迟</td>
+<td>生成器在生成之前等待的时间（以秒为单位）。这是 X（最小值）和 Y（最大值）之间的随机值。</td>
+</tr>
+<tr>
+<td>持续时间</td>
+<td>生成器生成粒子的时间长度（以秒为单位）。</td>
+</tr>
+<tr>
+<td>粒子数</td>
+<td>每帧生成的粒子数。该值可以是浮点数，包括小于 1 的值，此时每隔几帧才生成一个新粒子。</td>
+</tr>
+<tr>
+<td>帧率</td>
+<td>仅供引擎计算最大粒子数时用于估算。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="爆发">爆发</h2>
+<p>一次性发射所有粒子。</p>
+<p><img src="media/particles-reference-spawners-3.png" alt="media/particles-reference-spawners-2.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>循环</td>
+<td>要让生成器在持续时间结束时循环，请选择<strong>循环</strong>（默认）。要让生成器循环且每次循环之间没有等待，请选择<strong>循环，无延迟</strong>。要让生成器只生成一次然后停止，请选择<strong>一次性</strong>。</td>
+</tr>
+<tr>
+<td>延迟</td>
+<td>生成器在生成之前等待的时间（以秒为单位）。这是 X（最小值）和 Y（最大值）之间的随机值。</td>
+</tr>
+<tr>
+<td>持续时间</td>
+<td>生成器生成粒子的时间长度（以秒为单位）。</td>
+</tr>
+<tr>
+<td>每次爆发的粒子数</td>
+<td>每次爆发生成的粒子数。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="距离">距离</h2>
+<p>根据发射器移动的距离发射粒子。如果发射器不移动，就不会生成粒子。</p>
+<p><img src="media/particles-reference-spawners-4.png" alt="media/particles-reference-spawners-2.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>循环</td>
+<td>要让生成器在持续时间结束时循环，请选择<strong>循环</strong>（默认）。要让生成器循环且每次循环之间没有等待，请选择<strong>循环，无延迟</strong>。要让生成器只生成一次然后停止，请选择<strong>一次性</strong>。</td>
+</tr>
+<tr>
+<td>延迟</td>
+<td>生成器在生成之前等待的时间（以秒为单位）。这是 X（最小值）和 Y（最大值）之间的随机值。</td>
+</tr>
+<tr>
+<td>持续时间</td>
+<td>生成器生成粒子的时间长度（以秒为单位）。</td>
+</tr>
+<tr>
+<td>每单位粒子数</td>
+<td>生成器每移动一个距离单位生成的粒子数。如果每个距离单位只需要不到一个粒子，可以使用小数。该速率会随缩放调整。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="来自父级">来自父级</h2>
+<p>根据其他粒子（父级）发射粒子。当父粒子满足某些条件时，生成器就会生成粒子。</p>
+<p><img src="media/particles-reference-spawners-5.png" alt="media/particles-reference-spawners-2.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>循环</td>
+<td>要让生成器在持续时间结束时循环，请选择<strong>循环</strong>（默认）。要让生成器循环且每次循环之间没有等待，请选择<strong>循环，无延迟</strong>。要让生成器只生成一次然后停止，请选择<strong>一次性</strong>。</td>
+</tr>
+<tr>
+<td>延迟</td>
+<td>生成器在生成之前等待的时间（以秒为单位）。这是 X（最小值）和 Y（最大值）之间的随机值。</td>
+</tr>
+<tr>
+<td>持续时间</td>
+<td>生成器生成粒子的时间长度（以秒为单位）。</td>
+</tr>
+<tr>
+<td>父发射器</td>
+<td>父发射器，其名称应与该发射器上设置的名称匹配。</td>
+</tr>
+<tr>
+<td>生成控制组</td>
+<td>此字段会添加到父粒子上，用于更精确地控制哪个父粒子生成多少子粒子。共有 4 个组可供选择，如果初始化器需要控制，这些组应与初始化器的组匹配。</td>
+</tr>
+<tr>
+<td>每次触发的粒子数</td>
+<td>每次满足触发条件时，从父级生成的粒子数（最小和最大）。</td>
+</tr>
+<tr>
+<td>粒子生成触发器</td>
+<td>什么条件触发子粒子生成（详见下文）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="粒子生成触发器">粒子生成触发器</h3>
+<ul>
+<li>出生时 — 父粒子出生时生成一次子粒子（每个父粒子一次）</li>
+<li>死亡时 — 父粒子死亡时生成一次子粒子（每个父粒子一次）</li>
+<li>距离 — 父粒子移动时按移动距离生成子粒子</li>
+<li>命中时 — 父粒子需要实现<em>碰撞更新器</em>。父粒子撞击表面时生成子粒子。</li>
+<li>生命周期 — 当父粒子的生命周期处于 A 和 B 两个界限之间时生成子粒子，A 和 B 以粒子生命周期内的归一化值（0 到 1）表示。如果 A &lt; B，时间段为 0..(A..B)..1；如果 B &gt; A，时间段反转为 (0..B)..(A..1)。此方法的精度不如出生时/死亡时条件。</li>
+</ul>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="create-particles.html">创建粒子</a></li>
+<li><a href="emitters.html">发射器</a></li>
+<li><a href="shapes.html">形状</a></li>
+<li><a href="materials.html">材质</a></li>
+<li><a href="initializers.html">初始化器</a></li>
+<li><a href="updaters.html">更新器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

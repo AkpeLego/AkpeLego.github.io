@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>教程：编写触发器脚本 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="教程：编写触发器脚本 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="教程编写触发器脚本">教程：编写触发器脚本</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">设计</span>
+<span class="badge text-bg-secondary">Bullet</span></p>
+<div class="WARNING">
+<h5>警告</h5>
+<p>Bullet Physics 正在被淘汰。随着我们的重点转向 <a href="../physics/index.html">Bepu 物理</a>，我们不再计划支持或扩展其功能。建议迁移到 Bepu 物理，以获取最新更新和持续改进。</p>
+</div>
+<p>在本教程中，我们将创建一个<a href="../physics/triggers.html">触发器</a>，在球经过时将其尺寸放大一倍。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>本教程中的截图和视频是用较早版本的 Stride 制作的，因此部分 UI、默认天空盒和球体可能与你的版本略有不同。</p>
+</div>
+<h2 id="1-创建弹跳球">1. 创建弹跳球</h2>
+<p>按照<a href="create-a-bouncing-ball.html">创建弹跳球</a>教程中的说明操作。这会创建一个简单的场景：球从半空中落下，撞到地面后弹跳。</p>
+<h2 id="2-设置恢复系数">2. 设置恢复系数</h2>
+<p>在本教程中，我们会把地面和球体的恢复系数都设为 0.9，让球极具弹性。这样更容易在后面观察触发器的效果，因为球会反复弹进弹出触发区域。</p>
+<ol>
+<li><p>选择<strong>球体</strong>实体。</p>
+</li>
+<li><p>在<strong>属性面板</strong>的 <strong>Rigidbody</strong> 下，将<strong>恢复系数</strong>设置为 <em>0.9</em>。</p>
+<p><img src="media/physics-tutorials-rigidbody-restitution.png" alt="设置球体的恢复系数"></p>
+</li>
+<li><p>选择<strong>地面</strong>实体。</p>
+</li>
+<li><p>在<strong>属性面板</strong>的 <strong>Static Collider</strong> 下，将<strong>恢复系数</strong>设置为 <em>0.9</em>。</p>
+<p><img src="media/physics-tutorials-static-collider-restitution.png" alt="设置地面的恢复系数"></p>
+</li>
+</ol>
+<h2 id="3-添加触发器">3. 添加触发器</h2>
+<p>现在，我们在球和地面之间添加一个触发器，这样球就会穿过它。</p>
+<ol>
+<li><p>在<strong>场景编辑器</strong>中，点击白色加号图标（<strong>创建新实体</strong>）并选择<strong>空实体</strong>。</p>
+<p><img src="media/physics-tutorials-create-a-trigger-add-new-entity.png" alt="创建新实体"></p>
+<p>Game Studio 会向场景添加一个默认名为 <strong>Entity</strong> 的实体。</p>
+</li>
+<li><p>这个实体将作为我们的触发器，因此把它重命名为 <em>Trigger</em>，以便于识别。</p>
+</li>
+<li><p>由于我们不需要触发器移动，所以将它设为静态碰撞体。在<strong>属性面板</strong>中，点击<strong>添加组件</strong>并选择 <strong>Static Collider</strong>。</p>
+<p><img src="media/physics-tutorials-create-a-bouncing-ball-add-collider-component.png" alt="添加静态碰撞体组件"></p>
+</li>
+<li><p>在<strong>属性面板</strong>中，展开<strong>静态碰撞体组件</strong>以查看其属性。</p>
+</li>
+<li><p>选中<strong>是触发器</strong>复选框。</p>
+<p><img src="media/physics-tutorials-create-a-trigger-is-trigger-checkbox.png" alt="选中“是触发器”"></p>
+<p>这会把碰撞体变成触发器。也就是说，对象可以穿过它，但仍然会在代码中被检测到。</p>
+</li>
+<li><p>我们需要给触发器一个形状。在<strong>碰撞体形状</strong>旁边，点击 <img src="../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）并选择<strong>立方体</strong>。</p>
+<p><img src="media/physics-tutorials-create-a-trigger-add-box-shape-to-a-trigger.png" alt="添加碰撞体形状"></p>
+<p>这会让触发器具有立方体形状。</p>
+<p><img src="media/physics-tutorials-added-trigger-area.png" alt="已添加的触发器"></p>
+</li>
+<li><p>我们把触发器区域放大一些。在<strong>属性面板</strong>的<strong>变换</strong>组件属性下，将<strong>缩放</strong>设置为：<em>X:2, Y:2, Z:2</em></p>
+<p><img src="media/physics-tutorials-create-a-trigger-scale-trigger.png" alt="缩放触发器"></p>
+<p>这会让触发器的尺寸翻倍。</p>
+<p><img src="media/physics-tutorials-added-trigger-doubled-area.png" alt="已添加的触发器"></p>
+</li>
+</ol>
+<h2 id="4-给触发器一个模型">4. 给触发器一个模型</h2>
+<p>目前，触发器在运行时不可见。为了更好地展示触发器的工作原理，我们把它做成一个透明的立方体。这不会影响触发器的工作方式，只是让我们在运行时容易看到它的位置。</p>
+<ol>
+<li><p>创建一个新的程序化模型资产。为此，在<strong>资产视图</strong>中点击<strong>添加资产</strong>，然后选择 <strong>模型 &gt; 立方体</strong>。</p>
+<p><img src="media/physics-tutorials-create-a-trigger-add-a-model.png" alt="添加模型资产"></p>
+</li>
+<li><p>创建一个新的空材质资产。为此，在<strong>资产视图</strong>中点击<strong>添加资产</strong>，然后选择 <strong>材质 &gt; 材质</strong>。</p>
+<p><img src="media/physics-tutorials-create-a-trigger-add-a-material-asset.png" alt="添加材质资产"></p>
+</li>
+<li><p>我们来重命名材质以便于识别。右键单击，选择<strong>重命名</strong>，然后输入新名称（例如 <em>Transparent</em>）。</p>
+</li>
+<li><p>选择 <strong>Trigger</strong> 实体。在<strong>属性面板</strong>中，点击<strong>添加组件</strong>并选择 <strong>Model</strong>。</p>
+<p><img src="media/physics-tutorials-create-a-trigger-add-a-model-component.png" alt="添加模型组件"></p>
+<p>Game Studio 会向该实体添加模型组件。</p>
+</li>
+<li><p>在<strong>模型</strong>下，点击 <img src="../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p><img src="media/physics-tutorials-pick-an-asset-up.png" alt="选取资产"></p>
+</li>
+<li><p>选择我们在第 1 步创建的 <strong>Cube</strong> 模型，然后点击<strong>确定</strong>。</p>
+<p><img src="media/physics-tutorials-select-cube-model.png" alt="选择 Cube 模型"></p>
+</li>
+<li><p>在<strong>属性面板</strong>的<strong>模型 &gt; 材质</strong>下，点击 <img src="../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p><img src="media/physics-tutorials-material-asset-picker.png" alt="选择材质"></p>
+</li>
+<li><p>选择我们在第 2 步创建的 <strong>Transparent</strong> 材质，然后点击<strong>确定</strong>。</p>
+<p><img src="media/physics-tutorials-select-transparent-material.png" alt="选择材质"></p>
+</li>
+<li><p>在<strong>资产视图</strong>中，选择 <strong>Transparent</strong> 材质资产。</p>
+<p><img src="media/physics-tutorials-select-material-asset.png" alt="在资产视图中选择材质"></p>
+</li>
+<li><p>在<strong>属性面板</strong>的<strong>杂项 &gt; 透明度</strong>下，选择 <strong>Blend</strong>。</p>
+<p><img src="media/physics-tutorials-set-blend.png" alt="选择 Blend"></p>
+</li>
+<li><p>默认情况下，Alpha 设为 1，这会让材质完全不透明。要将其设为 50% 不透明度，请将 <strong>Alpha</strong> 设为 0.5。</p>
+<p><img src="media/physics-tutorials-set-blend-alpha.png" alt="选择 Blend"></p>
+<p>现在触发器区域在运行时就可见了。</p>
+</li>
+</ol>
+<h2 id="5-放置触发器">5. 放置触发器</h2>
+<p>我们需要把触发器放在地面和球体之间，这样球就会穿过它。</p>
+<p>在<strong>属性面板</strong>的<strong>变换</strong>下，将<strong>位置</strong>设置为：<em>X:0, Y:3, Z:0</em></p>
+<p>现在触发器实体位于地面和球体之间：</p>
+<p><img src="media/physics-tutorials-create-a-trigger-trigger-between-ground-and-sphere.png" alt="地面与球体之间的触发器"></p>
+<h2 id="6-用脚本改变球体尺寸">6. 用脚本改变球体尺寸</h2>
+<p>如果现在运行工程（<strong>F5</strong>），球会穿过触发器，但什么都不会发生。</p>
+<p>
+<video autoplay loop class="responsive-video" poster="media/bouncing-ball-with-trigger-no-effect.png">
+   <source src="media/bouncing-ball-with-trigger-no-effect.mp4" type="video/mp4">
+</video>
+</p>
+<p>我们来编写一个脚本，在球进入触发器时改变它的尺寸。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>有关脚本的更多信息，请参阅<a href="../scripts/index.html">脚本</a>。</p>
+</div>
+<ol>
+<li><p>在<strong>资产视图</strong>中，点击<strong>添加资产</strong>并选择<strong>脚本</strong> &gt; <strong>异步脚本</strong>。</p>
+<p><img src="media/physics-tutorials-create-a-trigger-add-async-script.png" alt="使用脚本"></p>
+</li>
+<li><p>在<strong>创建脚本</strong>对话框中，将脚本命名为 <em>Trigger</em>，然后点击<strong>创建脚本</strong>。</p>
+<p>2a. 如果 Game Studio 询问是否保存脚本，点击<strong>保存</strong>。</p>
+<p>2b. 如果 Game Studio 询问是否重新加载程序集，点击<strong>重新加载</strong>。</p>
+</li>
+<li><p>打开脚本，将内容替换为以下代码，然后保存文件：</p>
+<pre><code class="lang-cs">using Stride.Engine;
+using Stride.Physics;
+using System.Threading.Tasks;
+using Stride.Core.Mathematics;
+
+namespace TransformTrigger
+// 你可以为此脚本使用任意命名空间。
+{
+    public class Trigger : AsyncScript
+    {
+        public override async Task Execute()
+        {
+            var trigger = Entity.Get&lt;PhysicsComponent&gt;();
+            trigger.ProcessCollisions = true;
+
+            // 启动状态机
+            while (Game.IsRunning)
+            {
+                // 1. 等待实体与触发器碰撞
+                var firstCollision = await trigger.NewCollision();
+
+                var otherCollider = trigger == firstCollision.ColliderA
+                    ? firstCollision.ColliderB
+                    : firstCollision.ColliderA;
+                otherCollider.Entity.Transform.Scale = new Vector3(2.0f, 2.0f, 2.0f);
+
+                // 2. 等待实体离开触发器
+                await firstCollision.Ended();
+
+                otherCollider.Entity.Transform.Scale= new Vector3(1.0f, 1.0f, 1.0f);
+            }
+        }
+    }
+}
+</code></pre>
+<p>这段代码会把任何进入触发器的实体的尺寸（缩放）放大一倍。当实体离开触发器时，它会恢复到原来的尺寸。</p>
+</li>
+<li><p>重新加载程序集。</p>
+</li>
+</ol>
+<h2 id="7-添加脚本">7. 添加脚本</h2>
+<p>最后，把这个脚本作为组件添加到触发器实体上。</p>
+<ol>
+<li><p>在 <strong>Game Studio</strong> 中，选择 <strong>Trigger</strong> 实体。</p>
+</li>
+<li><p>在<strong>属性面板</strong>中，点击<strong>添加组件</strong>并选择 <strong>Trigger</strong> 脚本。</p>
+<p><img src="media/physics-tutorials-create-a-trigger-add-script-component-to-entity.png" alt="向实体添加脚本组件"></p>
+</li>
+</ol>
+<h2 id="8-运行工程">8. 运行工程</h2>
+<p>运行工程（<strong>F5</strong>）查看触发器的实际效果。</p>
+<p>球穿过触发器，尺寸放大一倍，离开触发器后恢复原状。</p>
+<p>
+<video autoplay loop class="responsive-video" poster="media/bouncing-ball-with-trigger-scaled_first_frame.png">
+   <source src="media/bouncing-ball-with-trigger-scaled.mp4" type="video/mp4">
+</video>
+</p>
+<h2 id="更多创意">更多创意</h2>
+<p>你可以修改脚本，让球体进入触发器时执行其他操作。</p>
+<p>例如，可以切换球体实体上的材质。下面的脚本会把球体实体上的材质从 <strong>Sphere Material</strong> 切换为 <strong>Ground Material</strong>，再切换回来：</p>
+<pre><code class="lang-cs">using Stride.Engine;
+using Stride.Physics;
+using System.Threading.Tasks;
+using Stride.Core.Mathematics;
+using Stride.Rendering;
+
+namespace TransformTrigger
+// 你可以为此脚本使用任意命名空间。
+{
+    public class Trigger : AsyncScript
+    {
+        private Material material1;
+        private Material material2;
+    
+        public override async Task Execute()
+        {
+            var trigger = Entity.Get&lt;PhysicsComponent&gt;();
+            trigger.ProcessCollisions = true;
+            
+            // 确保材质已加载
+            material1 = Content.Load&lt;Material&gt;(&quot;Sphere Material&quot;);
+            material2 = Content.Load&lt;Material&gt;(&quot;Ground Material&quot;);
+
+            // 启动状态机
+            while (Game.IsRunning)
+            {
+                // 1. 等待实体与触发器碰撞
+                var firstCollision = await trigger.NewCollision();
+
+                var otherCollider = trigger == firstCollision.ColliderA
+                    ? firstCollision.ColliderB
+                    : firstCollision.ColliderA;
+                    
+                // 2. 更改实体上的材质
+                otherCollider.Entity.Get&lt;ModelComponent&gt;().Materials[0] = material2;
+                
+                // 3. 等待实体离开触发器
+                await firstCollision.Ended();
+
+                // 4. 将材质改回原来的材质
+                otherCollider.Entity.Get&lt;ModelComponent&gt;().Materials[0] = material1;
+            }
+        }
+        
+        public override void Cancel()
+        {
+            Content.Unload(material1);
+            Content.Unload(material2);
+        }
+    }
+}
+</code></pre>
+<p>
+<video autoplay loop class="responsive-video" poster="media/bouncing-ball-with-trigger-material_first_frame.png">
+   <source src="media/bouncing-ball-with-trigger-material.mp4" type="video/mp4">
+</video>
+</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="create-a-bouncing-ball.html">教程：创建弹跳球</a></li>
+<li><a href="colliders.html">碰撞体</a></li>
+<li><a href="collider-shapes.html">碰撞体形状</a></li>
+<li><a href="../scripts/index.html">脚本</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>图形合成器 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="图形合成器 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="图形合成器">图形合成器</h1>
+
+<p><span class="badge text-bg-primary">高级</span>
+<span class="badge text-bg-success">程序员</span></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>本页需要具备图形管线的基本知识。</p>
+</div>
+<p><strong>图形合成器</strong>组织 <a href="../../game-studio/scenes.html">场景</a> 的渲染方式。你可以用它来自定义渲染管线的几乎每一部分。例如，你可以：</p>
+<ul>
+<li>使用一个或多个 <a href="../cameras/index.html">相机</a></li>
+<li>筛选实体</li>
+<li>使用不同的视口渲染到一个或多个 <a href="render-textures.html">渲染纹理</a></li>
+<li>设置 HDR 或 LDR 渲染</li>
+<li>在渲染相机之前或之后选定的渲染目标上应用 <a href="../post-effects/index.html">后期效果</a></li>
+<li>清除渲染目标，或只清除深度缓冲区（例如在 FPS 游戏中始终渲染在渲染目标之上，或渲染 UI）</li>
+<li>从脚本（或任何动画系统）中修改合成器，例如修改后期效果</li>
+</ul>
+<h2 id="创建图形合成器">创建图形合成器</h2>
+<p>创建工程时，Stride 会包含一个图形合成器。</p>
+<p>如果你需要创建另一个图形合成器，请在<strong>资产视图</strong>中单击<strong>添加资产</strong>并选择<strong>其他 &gt; 图形合成器</strong>。</p>
+<p><img src="media/add-graphics-compositor.png" alt="添加图形合成器"></p>
+<p>你可以从两个预设中选择一个：</p>
+<ul>
+<li>Level 10（HDR，带 <a href="../post-effects/index.html">后期效果</a>）</li>
+<li>Level 9（LDR，不带后期效果）</li>
+</ul>
+<h2 id="设置图形合成器">设置图形合成器</h2>
+<p>你的工程中可以有多个图形合成器，但同一时间只能使用一个。在运行时，Stride 使用你在 <a href="../../game-studio/game-settings.html">游戏设置</a> 中指定的图形合成器。</p>
+<p><img src="../../game-studio/media/game-settings-graphics-compositor.png" alt="设置默认场景"></p>
+<p>你也可以在脚本中于运行时更改图形合成器。</p>
+<h2 id="打开图形合成器编辑器">打开图形合成器编辑器</h2>
+<p>你在<strong>图形合成器编辑器</strong>中自定义图形合成器。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>图形合成器编辑器是实验性功能。</p>
+</div>
+<p>在<strong>资产视图</strong>中（默认位于底部窗格），双击<strong>图形合成器</strong>资产。</p>
+<p><img src="media/graphics-compositor-asset.png" alt="图形合成器资产"></p>
+<p><strong>图形合成器编辑器</strong>随即打开。</p>
+<p><img src="media/graphics-compositor-editor.png" alt="图形合成器编辑器"></p>
+<h2 id="节点">节点</h2>
+<p>图形合成器编辑器被划分为多个<strong>节点</strong>。你可以在右侧的<strong>属性面板</strong>中设置每个节点的属性。</p>
+<h3 id="入口点">入口点</h3>
+<p>在<strong>入口点</strong>节点中，你为每个入口点配置管线。</p>
+<p><img src="media/entry-points-node.png" alt="入口点节点"></p>
+<p>共有三个入口点：</p>
+<ul>
+<li><strong>Game</strong>，用于渲染你的游戏</li>
+<li><strong>Editor</strong>，用于渲染 Game Studio 编辑器</li>
+<li><strong>Single view</strong>（在属性面板中称为 <strong>Utility</strong>），用于渲染其他内容，例如 <a href="../lights-and-shadows/light-probes.html">光照探针</a> 和 <a href="../textures/skyboxes-and-backgrounds.html">cubemap</a></li>
+</ul>
+<p>每个入口点都可以使用独立的渲染管线。例如，游戏和编辑器可以共用同一个前向渲染器和 <a href="../post-effects/index.html">后处理效果</a>，而你的 single view 使用另一个独立的前向渲染器。</p>
+<h4 id="把入口点连接到渲染器">把入口点连接到渲染器</h4>
+<ol>
+<li><p>选择<strong>入口点</strong>节点。</p>
+</li>
+<li><p>在<strong>属性面板</strong>中，在你想要连接的入口点（<strong>Editor</strong>、<strong>Game</strong> 或 <strong>Utility</strong>）旁边，选择要连接到的渲染器。</p>
+<p><img src="media/connect-entry-point.png" alt="选择渲染器"></p>
+</li>
+</ol>
+<p>关于各种渲染器的信息，参见 <a href="scene-renderers.html">场景渲染器</a>。</p>
+<h3 id="前向渲染器">前向渲染器</h3>
+<p>在典型设置中，<strong>前向渲染器</strong>渲染场景中的几乎一切内容。它按以下顺序渲染：</p>
+<ol>
+<li>不透明对象</li>
+<li>透明对象</li>
+<li><a href="../post-effects/index.html">后期效果</a></li>
+</ol>
+<p>前向渲染器也是你设置 <a href="../../virtual-reality/index.html">虚拟现实</a> 选项的地方。你在<strong>前向入口节点</strong>中配置前向渲染器的属性。</p>
+<h3 id="调试渲染器">调试渲染器</h3>
+<p><strong>调试渲染器</strong>由脚本用来输出调试信息。更多信息，参见 <a href="debug-renderers.html">调试渲染器</a>。</p>
+<h3 id="后处理效果">后处理效果</h3>
+<p><strong>后处理效果</strong>节点位于前向渲染器之后，控制游戏中的后期效果。更多信息，参见 <a href="../post-effects/index.html">后处理效果</a>。</p>
+<h2 id="创建节点">创建节点</h2>
+<p>要创建节点，请右键单击图形合成器编辑器，然后选择要创建的节点类型：</p>
+<p><img src="../../virtual-reality/media/create-node.png" alt="创建节点"></p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="../cameras/camera-slots.html">相机槽位</a></li>
+<li><a href="scene-renderers.html">场景渲染器</a>
+<ul>
+<li><a href="custom-scene-renderers.html">自定义场景渲染器</a></li>
+</ul>
+</li>
+<li><a href="debug-renderers.html">调试渲染器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

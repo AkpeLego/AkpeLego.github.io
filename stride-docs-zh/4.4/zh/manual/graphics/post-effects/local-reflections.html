@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>局部反射 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="局部反射 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="局部反射">局部反射</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<div class="WARNING">
+<h5>警告</h5>
+<p>目前，局部反射与移动平台不兼容，会导致崩溃。</p>
+</div>
+<div class="NOTE">
+<h5>注意</h5>
+<p>与其他深度感知后期效果一样，启用局部反射会使 MSAA（多重采样抗锯齿）失效。</p>
+</div>
+<p>启用<strong>局部反射</strong>后，场景会反射在有光泽的<a href="../materials/index.html">材质</a>中。</p>
+<p><img src="media/local-reflections.jpg" alt="局部反射"></p>
+<p>局部反射能大幅提升场景的真实感。当它们把亮点反射到其他表面时最为明显。在对比度高的昏暗场景中，以及存在大量反光表面和高光的条件下，该效果尤其出众。</p>
+<p><img src="media/night-reflections.jpg" alt="夜间反射"></p>
+<h2 id="局部反射的适用范围">局部反射的适用范围</h2>
+<p>局部反射是一种<strong>屏幕空间效果</strong>，这意味着它们只反射已经在屏幕上的物体；它们不会反射屏幕外或被其他物体遮挡的物体。简单来说，如果相机此刻看不到某个物体，那么该物体就不会被反射。</p>
+<p>这意味着局部反射在走廊、房间等封闭区域效果很好，而在开阔空间中效果较差，因为在开阔空间中你会期望反射出更多世界内容。它们在凹凸不平的表面上效果最好（可以掩盖反射的瑕疵），在非常光滑、镜面般的表面上效果较差。例如在镜子中，缺失的反射会很显眼。</p>
+<h2 id="算法">算法</h2>
+<p>Stride 通过四个通道处理局部反射：</p>
+<ol>
+<li><p><strong>光线投射</strong>通道在深度缓冲区上执行屏幕空间光线追踪以寻找交点。</p>
+</li>
+<li><p><strong>解析</strong>通道解析这些光线并计算反射颜色。</p>
+</li>
+<li><p><strong>时间</strong>通道使用历史缓冲区在当前帧与前一帧之间持续模糊。这会减少反射中的噪点，但会产生有时可见的动态&quot;抖动&quot;效果。你可以调整或禁用该步骤以获得你想要的效果。</p>
+</li>
+<li><p><strong>合成</strong>通道把该效果的结果与渲染出的图像混合。</p>
+</li>
+</ol>
+<h2 id="启用局部反射">启用局部反射</h2>
+<p>要使用局部反射，请在<strong>图形合成器</strong>中启用该效果。</p>
+<ol>
+<li><p>在<strong>资产视图</strong>中（默认位于底部窗格），双击<strong>图形合成器</strong>资产。</p>
+<p><img src="../graphics-compositor/media/graphics-compositor-asset.png" alt="图形合成器资产"></p>
+<p>图形合成器编辑器随即打开。</p>
+<p><img src="../graphics-compositor/media/graphics-compositor-editor.png" alt="图形合成器编辑器"></p>
+</li>
+<li><p>选择<strong>后处理效果</strong>节点。</p>
+<div class="TIP">
+<h5>提示</h5>
+<p>如果没有后处理效果节点，请右键单击并选择<strong>创建 &gt; 后处理效果</strong>来创建一个。在新的<strong>前向渲染器</strong>节点上，单击 <strong>PostEffects</strong> 槽位并拖出一条链接指向<strong>后处理效果</strong>节点。</p>
+<p><img src="media/connect-nodes.png" alt="连接节点"></p>
+</div>
+</li>
+<li><p>在<strong>属性面板</strong>中（默认位于右侧），启用<strong>局部反射</strong>。</p>
+<p><img src="media/enable-local-reflections.png" alt="启用局部反射"></p>
+</li>
+</ol>
+<p>启用局部反射后，场景会反射在有光泽的材质中。
+你可以用<strong>光泽阈值</strong>（见下文）来设置材质需要多光滑才会反射场景。</p>
+<h2 id="属性">属性</h2>
+<p>局部反射属性会影响场景中的所有反射。</p>
+<h3 id="光线投射属性">光线投射属性</h3>
+<p><img src="media/ray-trace-properties.png" alt="光线投射属性"></p>
+<h4 id="brdf-偏移">BRDF 偏移</h4>
+<p>反射的扩散程度。值越高，反射越精细、越接近镜面。该设置不影响性能。默认值为 <code>0.82</code>。</p>
+<table>
+<thead>
+<tr>
+<th>BRDF：<code>0.6</code></th>
+<th>BRDF：<code>0.8</code></th>
+<th>BRDF：<code>1.0</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/brdf-06.jpg" alt="BRDF：0.6"></td>
+<td><img src="media/brdf-08.jpg" alt="BRDF：0.8"></td>
+<td><img src="media/brdf-10.jpg" alt="BRDF：1.0"></td>
+</tr>
+</tbody>
+</table>
+<h4 id="深度分辨率">深度分辨率</h4>
+<p>降低深度缓冲区的分辨率以优化光线投射性能。Full 质量更好，Half 性能更好。默认为 Half。</p>
+<h4 id="光泽阈值">光泽阈值</h4>
+<p>材质必须具备多少光泽才会反射场景。例如，如果该值设为 <code>0.4</code>，则只有<strong>光泽贴图</strong>值为 <code>0.4</code> 或以上的材质才会反射场景。默认值为 <code>0.55</code>。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果在材质的<strong>微表面</strong>属性中选中了<strong>反转</strong>复选框，情况则相反。例如，如果反射的光泽值设为 <code>0.4</code>，则只有<strong>光泽贴图</strong>值小于 <code>0.4</code> 的材质才会反射场景。</p>
+</div>
+<p>关于光泽的更多信息，参见<a href="../materials/geometry-attributes.html">材质 — 几何属性</a>。</p>
+<h4 id="最大步数">最大步数</h4>
+<p>每个像素允许的光线投射步数上限。值越高结果越好，但性能越差。默认值为 <code>60</code>。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>这是控制性能最重要的属性。</p>
+</div>
+<h4 id="分辨率">分辨率</h4>
+<p>光线投射的分辨率。有两个选项：<strong>full</strong> 和 <strong>half</strong>。Full 质量更好，Half 性能更好。默认值为 Half。</p>
+<h4 id="光线起始偏移">光线起始偏移</h4>
+<p>光线投射原点的偏移。值越低，反射位置越正确，但瑕疵越多。建议使用 <code>0.03</code> 或更低的值。默认值为 <code>0.01</code>。</p>
+<table>
+<thead>
+<tr>
+<th>起始偏移：<code>0.01</code></th>
+<th>起始偏移：<code>0.1</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/low-ray-start-bias.jpg" alt="起始偏移：0.03"></td>
+<td><img src="media/high-ray-start-bias.jpg" alt="起始偏移：0.1"></td>
+</tr>
+<tr>
+<td>反射与盒子之间的间隙更大（更正确）</td>
+<td>反射与盒子之间的间隙更小（不太正确）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="解析属性">解析属性</h3>
+<p><img src="media/resolve-properties.png" alt="解析属性"></p>
+<h4 id="分辨率-1">分辨率</h4>
+<p>使用光线投射结果计算反射颜色。有两个选项：<strong>full</strong> 和 <strong>half</strong>。Full 结果最好，Half 性能更好。默认值为 <strong>full</strong>。</p>
+<h4 id="采样数">采样数</h4>
+<p>用于解析反射颜色的光线数量。值越高噪点越少，但性能越差。默认值为 <code>4</code>。</p>
+<h4 id="减少高光">减少高光</h4>
+<p>降低反射中特别明亮区域的亮度。这不影响性能。</p>
+<table>
+<thead>
+<tr>
+<th>减少高光：开</th>
+<th>减少高光：关</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/reduce-highlights-on.jpg" alt="边缘淡出因子：0.5"></td>
+<td><img src="media/reduce-highlights-off.jpg" alt="边缘淡出因子：0"></td>
+</tr>
+</tbody>
+</table>
+<h4 id="边缘淡出因子">边缘淡出因子</h4>
+<p>反射的远端边缘开始淡出的位置。这不影响性能。默认值为 <code>0.1</code>。</p>
+<table>
+<thead>
+<tr>
+<th>边缘淡出因子：<code>0</code></th>
+<th>边缘淡出因子：<code>0.5</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/zero-edgefade.jpg" alt="边缘淡出因子：0"></td>
+<td><img src="media/half-edgefade.jpg" alt="边缘淡出因子：0.5"></td>
+</tr>
+</tbody>
+</table>
+<h4 id="使用颜色缓冲区-mipmap">使用颜色缓冲区 Mipmap</h4>
+<p>降低输入颜色缓冲区的分辨率，并在解析反射颜色时使用模糊后的 mipmap。这会模糊粗糙（低光泽）材质中反射的远处部分，从而产生更真实的结果。它还能提升大多数平台上的性能。不过，它会占用更多内存，因此你可能想在（例如）移动平台上禁用它。</p>
+<h3 id="时间属性">时间属性</h3>
+<p><img src="media/temporal-properties.png" alt="时间属性"></p>
+<h4 id="时间效果">时间效果</h4>
+<p>启用时间通道。这会减少噪点，但会产生有时可见的动态&quot;抖动&quot;效果。时间效果默认启用。</p>
+<table>
+<thead>
+<tr>
+<th>时间效果：开</th>
+<th>时间效果：关</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/temporal-effect-enabled.jpg" alt="时间效果已启用"></td>
+<td><img src="media/temporal-effect-disabled.jpg" alt="时间效果已禁用"></td>
+</tr>
+</tbody>
+</table>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果时间效果被禁用，其他时间属性不会生效。</p>
+</div>
+<h4 id="响应">响应</h4>
+<p>反射在当前帧的反射与历史缓冲区之间混合的速度。值越低反射出现得越快，但抖动越多。注意下方反射中的抖动：</p>
+<p><img src="media/response-jiterring.gif" alt="抖动"></p>
+<p>如果你游戏中的相机移动不多，我们建议使用接近 <code>1</code> 的值。默认值为 <code>0.9</code>。</p>
+<h4 id="缩放">缩放</h4>
+<p>时间效果的强度。值越低反射出现得越快，但噪点越多。默认值为 <code>4</code>。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="../materials/index.html">材质</a></li>
+<li><a href="../materials/geometry-attributes.html">材质 — 几何属性</a></li>
+<li><a href="index.html">后期效果</a></li>
+<li><a href="../graphics-compositor/index.html">图形合成器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

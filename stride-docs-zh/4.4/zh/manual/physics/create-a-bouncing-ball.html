@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>创建弹跳球 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="创建弹跳球 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="创建弹跳球">创建弹跳球</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">设计</span>
+<span class="badge text-bg-secondary">Bepu</span></p>
+<p>在本教程中，我们将使用<a href="colliders.html">静态和刚体组件</a>创建一个在地板上弹跳的球。</p>
+<h2 id="1-创建新工程">1. 创建新工程</h2>
+<p>启动<strong>新游戏</strong>工程。</p>
+<p>默认场景预先包含五个实体：相机、方向光、天空盒、地面和球体。我们将为<strong>地面</strong>和<strong>球体</strong>实体添加物理组件。</p>
+<h2 id="2-添加静态组件">2. 添加静态组件</h2>
+<p>首先，为地面实体添加一个<a href="static-colliders.html">静态碰撞体</a>组件。静态组件是不会移动的物理对象。典型的静态组件包括墙壁、地板、大石头等。在本例中，静态组件为球提供了可以弹跳的对象。</p>
+<ol>
+<li><p>选择<strong>地面</strong>实体。</p>
+</li>
+<li><p>在<strong>属性面板</strong>中，点击<strong>添加组件</strong>并选择 <strong>Static Collider</strong>。</p>
+<p><img src="media/add-static-component.png" alt="添加静态碰撞体组件"></p>
+</li>
+<li><p>设置<a href="collider-shapes.html">碰撞体形状</a>以匹配实体的形状。为此，在<strong>属性面板</strong>中展开<strong>静态组件</strong>以查看其属性。</p>
+</li>
+<li><p>在<strong>碰撞体</strong>旁边，点击 <img src="../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）并选择 <strong>Box Collider</strong>。</p>
+<p><img src="media/compound-types.png" alt="添加静态碰撞体组件"></p>
+<p>这会为地面添加静态碰撞体，使球有东西可以弹开。</p>
+</li>
+<li><p>把 <code>Size</code> 属性设置为 <code>X: 10, Y: 0.1, Z: 10</code>，把这个立方体变成一块平坦的平面</p>
+</li>
+</ol>
+<h2 id="3-添加刚体组件">3. 添加刚体组件</h2>
+<p>接下来，我们为球体添加一个<a href="rigid-bodies.html">刚体</a>组件。刚体是可以移动的物理对象——非常适合我们的弹跳球。</p>
+<ol>
+<li><p>在<strong>场景编辑器</strong>中，选择<strong>球体</strong>实体。</p>
+</li>
+<li><p>在<strong>属性面板</strong>中，点击<strong>添加组件</strong>并选择 <strong>Rigidbody</strong>。</p>
+<p><img src="media/add-body-component.png" alt="添加静态碰撞体组件"></p>
+</li>
+<li><p>就像我们为地面实体所做的那样，设置<a href="collider-shapes.html">碰撞体形状</a>以匹配实体。为此，在<strong>属性面板</strong>中展开<strong>刚体组件</strong>以查看其属性。</p>
+</li>
+<li><p>在<strong>碰撞体</strong>旁边，点击 <img src="../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）并选择 <strong>Sphere</strong>。</p>
+<p><img src="media/compound-types.png" alt="添加静态碰撞体组件"></p>
+</li>
+</ol>
+<h2 id="4-放置球">4. 放置球</h2>
+<p>我们来放置球体，让它从半空中开始下落到地面。</p>
+<ol>
+<li><p>选择<strong>球体</strong>实体。</p>
+</li>
+<li><p>在<strong>属性面板</strong>的<strong>变换</strong>下，将<strong>位置</strong>设置为：<code>X: 0, Y: 6, Z: 0</code></p>
+<p>这会把球放在地面上方的半空中。</p>
+</li>
+</ol>
+<h2 id="5-放置相机">5. 放置相机</h2>
+<p>现在我们来移动相机，以便清楚地看到场景。</p>
+<ol>
+<li><p>选择<strong>相机</strong>实体。</p>
+</li>
+<li><p>在<strong>属性面板</strong>的<strong>变换</strong>下，将<strong>位置</strong>设置为：<code>X: 11, Y: 3, Z: -4</code></p>
+<p>你可以在场景编辑器右下角的<strong>相机预览</strong>中预览相机视图。</p>
+<p><img src="media/physics-tutorials-camera-preview.png" alt="相机预览"></p>
+</li>
+</ol>
+<h2 id="6-设置恢复系数">6. 设置恢复系数</h2>
+<p>我们来看看目前场景的效果。按 <strong>F5</strong> 运行工程。</p>
+<div class="ratio ratio-16x9 mb-3">
+<video autoplay loop class="responsive-video">
+   <source src="media/physics-tutorials-create-a-bouncing-ball-falling-ball.mp4" type="video/mp4">
+</video>
+</div>
+<p>球体（刚体）受重力影响而下落。地面（静态碰撞体）阻止了它继续下落。但还没有弹跳效果。</p>
+<p>要创建弹跳效果，我们需要更改球体的 <code>Spring Frequency</code> 和 <code>Spring Daming Ratio</code>。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>Bepu 内部使用推测接触，这与传统的恢复系数配合得不好。相反，弹跳可以通过接触约束的弹性来实现，这种特性意味着弹跳实际上是在多个模拟步骤中发生的，而不是在接触瞬间发生。对于习惯其他引擎基于恢复系数的弹性的用户来说，这可能有悖直觉。</p>
+</div>
+<ul>
+<li>弹性主要由 <code>Spring Damping Ratio</code> 决定；把它设为零可以最大限度减少撞击时的能量损失。</li>
+<li>提高 <code>Spring Frequency</code> 可能让撞击变得不那么有弹性。这是因为积分速率变得太慢，无法表示这种运动，于是被阻尼掉了。提高子步进速率或使用更多时间步，可以在更高频率下保持弹性。</li>
+</ul>
+<p>我们来设置球体的 <code>Spring Frequency</code> 和 <code>Spring Damping Ratio</code>。</p>
+<ol>
+<li><p>选择<strong>球体</strong>实体。</p>
+</li>
+<li><p>在<strong>属性面板</strong>的 <strong>Body</strong> 下，把 <code>Spring Frequency</code> 设置为 3，<code>Spring Damping Ratio</code> 设置为 0。</p>
+</li>
+</ol>
+<p>要查看这些更改如何影响物理效果，请再次运行工程（<strong>F5</strong>）。这次，球会先在地上弹跳，然后停下来：</p>
+<div class="ratio ratio-16x9 mb-3">
+<video autoplay loop class="responsive-video">
+   <source src="media/physics-tutorials-create-a-bouncing-ball-falling-and-bouncing-ball.mp4" type="video/mp4">
+</video>
+</div>
+<p>现在我们已经创建了一个弹跳球，可以用它来学习<a href="script-a-trigger.html">编写触发器脚本</a>。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="colliders.html">碰撞体</a></li>
+<li><a href="collider-shapes.html">碰撞体形状</a></li>
+<li><a href="script-a-trigger.html">教程：编写触发器脚本</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

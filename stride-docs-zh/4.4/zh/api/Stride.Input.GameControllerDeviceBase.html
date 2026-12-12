@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 GameControllerDeviceBase | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 GameControllerDeviceBase | Stride API " name="title"/>
+<meta content="Base class for gamepads, contains common functionality for gamepad devices" name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Input_GameControllerDeviceBase.md&amp;value=---%0Auid%3A%20Stride.Input.GameControllerDeviceBase%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Input.GameControllerDeviceBase">
+<h1 class="text-break" data-uid="Stride.Input.GameControllerDeviceBase" id="Stride_Input_GameControllerDeviceBase">
+类   GameControllerDeviceBase  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L13" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Input.html">Input</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Input.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>游戏板的基础类， 包含游戏板设备的共同功能</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract class GameControllerDeviceBase : IGameControllerDevice, IInputDevice</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">GameControllerDeviceBase</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="Stride.Input.IGameControllerDevice.html">IGameControllerDevice</a></div>
+<div><a class="xref" href="Stride.Input.IInputDevice.html">IInputDevice</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Input.GameControllerDeviceExtensions.html#Stride_Input_GameControllerDeviceExtensions_IsButtonDown_Stride_Input_IGameControllerDevice_System_Int32_">GameControllerDeviceExtensions.IsButtonDown(IGameControllerDevice, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Input.GameControllerDeviceExtensions.html#Stride_Input_GameControllerDeviceExtensions_IsButtonPressed_Stride_Input_IGameControllerDevice_System_Int32_">GameControllerDeviceExtensions.IsButtonPressed(IGameControllerDevice, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Input.GameControllerDeviceExtensions.html#Stride_Input_GameControllerDeviceExtensions_IsButtonReleased_Stride_Input_IGameControllerDevice_System_Int32_">GameControllerDeviceExtensions.IsButtonReleased(IGameControllerDevice, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Input.GameControllerExtensions.html#Stride_Input_GameControllerExtensions_GetAxisCount_Stride_Input_IGameControllerDevice_">GameControllerExtensions.GetAxisCount(IGameControllerDevice)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Input.GameControllerExtensions.html#Stride_Input_GameControllerExtensions_GetButtonCount_Stride_Input_IGameControllerDevice_">GameControllerExtensions.GetButtonCount(IGameControllerDevice)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Input.GameControllerExtensions.html#Stride_Input_GameControllerExtensions_GetDPad_Stride_Input_IGameControllerDevice_System_Int32_">GameControllerExtensions.GetDPad(IGameControllerDevice, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Input.GameControllerExtensions.html#Stride_Input_GameControllerExtensions_GetDirectionCount_Stride_Input_IGameControllerDevice_">GameControllerExtensions.GetDirectionCount(IGameControllerDevice)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Input.GameControllerDeviceBase.#ctor*" id="Stride_Input_GameControllerDeviceBase__ctor_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.#ctor" id="Stride_Input_GameControllerDeviceBase__ctor">
+  GameControllerDeviceBase()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L26" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected GameControllerDeviceBase()</code></pre>
+</div>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.AxisStates" id="Stride_Input_GameControllerDeviceBase_AxisStates">
+  AxisStates
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L23" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected float[] AxisStates</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>[]</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.ButtonStates" id="Stride_Input_GameControllerDeviceBase_ButtonStates">
+  ButtonStates
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L22" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected bool[] ButtonStates</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>[]</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.DirectionStates" id="Stride_Input_GameControllerDeviceBase_DirectionStates">
+  DirectionStates
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L24" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected Direction[] DirectionStates</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.Direction.html">Direction</a>[]</dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Input.GameControllerDeviceBase.AxisInfos*" id="Stride_Input_GameControllerDeviceBase_AxisInfos_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.AxisInfos" id="Stride_Input_GameControllerDeviceBase_AxisInfos">
+  AxisInfos
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L46" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>关于此游戏控制器轴的信息</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract IReadOnlyList&lt;GameControllerAxisInfo&gt; AxisInfos { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Stride.Input.GameControllerAxisInfo.html">GameControllerAxisInfo</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.GameControllerDeviceBase.ButtonInfos*" id="Stride_Input_GameControllerDeviceBase_ButtonInfos_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.ButtonInfos" id="Stride_Input_GameControllerDeviceBase_ButtonInfos">
+  ButtonInfos
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L45" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>关于此游戏控制器按钮的信息</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract IReadOnlyList&lt;GameControllerButtonInfo&gt; ButtonInfos { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Stride.Input.GameControllerButtonInfo.html">GameControllerButtonInfo</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.GameControllerDeviceBase.CaptureState*" id="Stride_Input_GameControllerDeviceBase_CaptureState_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.CaptureState" id="Stride_Input_GameControllerDeviceBase_CaptureState">
+  CaptureState
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L42" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>此设备的捕获状态。 仅<a class="xref" href="Stride.Input.InputManager.html">InputManager</a>改变它。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public DeviceCaptureState CaptureState { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.DeviceCaptureState.html">DeviceCaptureState</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Input_GameControllerDeviceBase_CaptureState_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>在每次通话中都返回同一实例，例如来自<code>{ get; } = new DeviceCaptureState();</code>。</p>
+</div>
+<a data-uid="Stride.Input.GameControllerDeviceBase.DirectionInfos*" id="Stride_Input_GameControllerDeviceBase_DirectionInfos_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.DirectionInfos" id="Stride_Input_GameControllerDeviceBase_DirectionInfos">
+  DirectionInfos
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L47" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>关于此游戏控制器的方向控制器的信息</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract IReadOnlyList&lt;GameControllerDirectionInfo&gt; DirectionInfos { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Stride.Input.GameControllerDirectionInfo.html">GameControllerDirectionInfo</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.GameControllerDeviceBase.DownButtons*" id="Stride_Input_GameControllerDeviceBase_DownButtons_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.DownButtons" id="Stride_Input_GameControllerDeviceBase_DownButtons">
+  DownButtons
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L51" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>关闭的按钮</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlySet&lt;int&gt; DownButtons { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.IReadOnlySet-1.html">IReadOnlySet</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.GameControllerDeviceBase.Id*" id="Stride_Input_GameControllerDeviceBase_Id_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.Id" id="Stride_Input_GameControllerDeviceBase_Id">
+  Id
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L36" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>此设备的唯一标识符</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract Guid Id { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.GameControllerDeviceBase.Name*" id="Stride_Input_GameControllerDeviceBase_Name_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.Name" id="Stride_Input_GameControllerDeviceBase_Name">
+  Name
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L35" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设备名称</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract string Name { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.GameControllerDeviceBase.PressedButtons*" id="Stride_Input_GameControllerDeviceBase_PressedButtons_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.PressedButtons" id="Stride_Input_GameControllerDeviceBase_PressedButtons">
+  PressedButtons
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L49" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>上次帧后按的按钮</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlySet&lt;int&gt; PressedButtons { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.IReadOnlySet-1.html">IReadOnlySet</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.GameControllerDeviceBase.Priority*" id="Stride_Input_GameControllerDeviceBase_Priority_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.Priority" id="Stride_Input_GameControllerDeviceBase_Priority">
+  Priority
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L39" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设备优先级。 较大是指在选择某种类型的第一种设备时具有较高优先权</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int Priority { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.GameControllerDeviceBase.ProductId*" id="Stride_Input_GameControllerDeviceBase_ProductId_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.ProductId" id="Stride_Input_GameControllerDeviceBase_ProductId">
+  ProductId
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L37" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>产品 设备的标识</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual Guid ProductId { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.GameControllerDeviceBase.ReleasedButtons*" id="Stride_Input_GameControllerDeviceBase_ReleasedButtons_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.ReleasedButtons" id="Stride_Input_GameControllerDeviceBase_ReleasedButtons">
+  ReleasedButtons
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L50" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>自上一个框架以来发布的按钮</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlySet&lt;int&gt; ReleasedButtons { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.IReadOnlySet-1.html">IReadOnlySet</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.GameControllerDeviceBase.Source*" id="Stride_Input_GameControllerDeviceBase_Source_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.Source" id="Stride_Input_GameControllerDeviceBase_Source">
+  Source
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L44" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>该设备所属的输入源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract IInputSource Source { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.IInputSource.html">IInputSource</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Input.GameControllerDeviceBase.GetAxis*" id="Stride_Input_GameControllerDeviceBase_GetAxis_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.GetAxis(System.Int32)" id="Stride_Input_GameControllerDeviceBase_GetAxis_System_Int32_">
+  GetAxis(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L63" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取单个轴的状态</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual float GetAxis(int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>轴索引， 以<a class="xref" href="Stride.Input.IGameControllerDevice.html#Stride_Input_IGameControllerDevice_AxisInfos">轴信息</a></p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>从轴直接读取的值</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.GameControllerDeviceBase.GetDirection*" id="Stride_Input_GameControllerDeviceBase_GetDirection_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.GetDirection(System.Int32)" id="Stride_Input_GameControllerDeviceBase_GetDirection_System_Int32_">
+  GetDirection(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L74" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取单一方向控制器的状态</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual Direction GetDirection(int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>方向控制器的索引， 显示于<a class="xref" href="Stride.Input.IGameControllerDevice.html#Stride_Input_IGameControllerDevice_DirectionInfos">方向信息</a></p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.Direction.html">Direction</a></dt>
+<dd><p>方向控制器的当前状态</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.GameControllerDeviceBase.HandleAxis*" id="Stride_Input_GameControllerDeviceBase_HandleAxis_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.HandleAxis(System.Int32,System.Single)" id="Stride_Input_GameControllerDeviceBase_HandleAxis_System_Int32_System_Single_">
+  HandleAxis(int, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L128" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void HandleAxis(int index, float state)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+<dt><code>state</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.GameControllerDeviceBase.HandleButton*" id="Stride_Input_GameControllerDeviceBase_HandleButton_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.HandleButton(System.Int32,System.Boolean)" id="Stride_Input_GameControllerDeviceBase_HandleButton_System_Int32_System_Boolean_">
+  HandleButton(int, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L113" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void HandleButton(int index, bool state)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+<dt><code>state</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.GameControllerDeviceBase.HandleDirection*" id="Stride_Input_GameControllerDeviceBase_HandleDirection_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.HandleDirection(System.Int32,Stride.Input.Direction)" id="Stride_Input_GameControllerDeviceBase_HandleDirection_System_Int32_Stride_Input_Direction_">
+  HandleDirection(int, Direction)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L143" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void HandleDirection(int index, Direction state)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+<dt><code>state</code> <a class="xref" href="Stride.Input.Direction.html">Direction</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.GameControllerDeviceBase.InitializeButtonStates*" id="Stride_Input_GameControllerDeviceBase_InitializeButtonStates_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.InitializeButtonStates" id="Stride_Input_GameControllerDeviceBase_InitializeButtonStates">
+  InitializeButtonStates()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L56" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>根据设定的对象信息量创建正确的状态量</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void InitializeButtonStates()</code></pre>
+</div>
+<a data-uid="Stride.Input.GameControllerDeviceBase.Update*" id="Stride_Input_GameControllerDeviceBase_Update_"></a>
+<h3 data-uid="Stride.Input.GameControllerDeviceBase.Update(System.Collections.Generic.List{Stride.Input.InputEvent})" id="Stride_Input_GameControllerDeviceBase_Update_System_Collections_Generic_List_Stride_Input_InputEvent__">
+  Update(List&lt;InputEvent&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L85" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>提升 Handle 收集的游戏板事件... 函数</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual void Update(List&lt;InputEvent&gt; inputEvents)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>inputEvents</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Stride.Input.InputEvent.html">InputEvent</a>&gt;</dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/GameControllerDeviceBase.cs/#L13">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

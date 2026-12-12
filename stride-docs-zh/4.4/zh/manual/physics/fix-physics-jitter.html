@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>物理抖动 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="物理抖动 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="物理抖动">物理抖动</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">程序员</span>
+<span class="badge text-bg-secondary">Bepu</span></p>
+<p>物理引擎以固定时间步运行；物理引擎不是每帧更新物理，而是以固定频率更新，例如每秒 60 次。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>这由<a href="simulation.html">模拟设置</a>中的 <code>FixedTimeStep</code> 属性控制</p>
+</div>
+<p>游戏更新时刻与物理更新时刻之间的差异，意味着你可能会看到物理对象或附加到物理对象上的东西以抖动的方式移动。它们会抖动，是因为每次物理更新后它们保持静止，而整个世界其余部分每帧都在移动。</p>
+<p>当你的帧率接近物理更新率时，这种抖动会变得不那么明显，但它总会有偶尔的抖动，因为无法让帧率与物理更新率完全一致。</p>
+<p>不过，有办法缓解这个问题。</p>
+<h2 id="刚体组件的插值模式">刚体组件的插值模式</h2>
+<p>刚体有一个 <code>Interpolation Mode</code> 属性，该属性通过每次物理更新之间对刚体的位置和旋转进行插值来平滑抖动。</p>
+<ul>
+<li><code>Interpolated</code> 取物理引擎为该刚体设置的最近两个位置和旋转，把对象从较旧的位置平滑移动到较新的位置。这意味着对象总是“落后于”它的物理表示，因为它始终处于最近两个位置之间，而不是恰好在最新位置上。</li>
+<li><code>Extrapolated</code> 同样取最近两个位置和旋转，但不是位于两者之间，而是从最后一个位置开始，沿相同方向继续移动。如果对象速度恒定，这效果完美；但如果它在该路径上突然碰撞，就会“自我修正”，导致一些生硬的动作。</li>
+</ul>
+<h2 id="物理对象跟随另一个对象时的抖动">物理对象跟随另一个对象时的抖动</h2>
+<p>在设置对象相对移动时，可能会出现相当多的抖动问题。
+以下任何一项都可能阻止这些对象平滑移动：</p>
+<ul>
+<li>对象没有设置为插值</li>
+<li>你的逻辑不在<a href="physics-update.html">物理更新</a>中运行，它会覆盖插值</li>
+<li>你设置的是实体的位置/旋转，而不是物理对象的 <code>LinearVelocity</code>/<code>AngularVelocity</code></li>
+<li>你的对象没有处于 <code>Awake</code> 状态</li>
+</ul>
+<p>最后，也许可以考虑改用<a href="constraints.html">约束</a>。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="simulation.html">模拟</a></li>
+<li><a href="index.html">索引</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

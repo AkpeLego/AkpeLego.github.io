@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Stride 4.4 发行说明 | Stride 发行说明 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Stride 4.4 发行说明 | Stride 发行说明 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="stride-44-发行说明">Stride 4.4 发行说明</h1>
+
+<p>Stride 4.4 是引擎多年来最大的更新之一，距离上一版本已有大约 <strong>3200 次提交</strong>！</p>
+<p>本次发布的核心重点是<strong>现代化与覆盖面</strong>：<strong>Vulkan</strong> 和 <strong>Direct3D 12</strong> 后端更加稳定，对<strong>非 Windows 平台</strong>的支持不再处于实验阶段，着色器编译器也进行了彻底重写。</p>
+<p>这次更新还带来了许多令人兴奋的新特性，例如 <strong>CLI 工具</strong>、<strong>替换只读资产</strong>的能力，以及更多改进。</p>
+<p>若要从旧版本创建的项目升级，请参阅 <a href="../upgrade/4.4.html">Stride 4.4 升级指南</a>。</p>
+<h2 id="更新日志">更新日志</h2>
+<ul>
+<li><strong>4.4.3</strong>（2026 年 11 月 17 日）：维护版本，包含 30 多项修复。在 Direct3D 12 和 Vulkan 上，着色器编译速度比 4.3 <a href="#-%E5%85%A8%E6%96%B0%E7%9A%84-sdsl-%E7%9D%80%E8%89%B2%E5%99%A8%E7%BC%96%E8%AF%91%E5%99%A8">快 13 到 27 倍</a>；在 Direct3D 11 上快 4 倍，其中大部分时间消耗在 FXC 上。本版本还修复了音频问题，以及 Direct3D 11 下 OpenXR 头显画面发黑的问题。参见 <a href="https://github.com/stride3d/stride/releases/tag/releases/4.4.3">GitHub 上的 Stride 4.4.3 版本</a>。</li>
+<li><strong>4.4.2</strong>（2026 年 11 月 13 日）：维护版本，包含 70 多项修复。Stride 现在会挑选满足其要求的 GPU；着色器错误会指出文件、行号和标记；相同源码的构建会产出相同结果；模型导入使用 Stride 自带的 Assimp 构建，修复了骨骼偏移问题。参见 <a href="https://github.com/stride3d/stride/releases/tag/releases/4.4.2">GitHub 上的 Stride 4.4.2 版本</a>。</li>
+<li><strong>4.4.1</strong>（2026 年 10 月 17 日）：维护版本，合入了 master 分支的 200 多项修复。它带来了无需开发者模式的 Direct3D 12（Windows 10 上同样可用）、着色器编译器对 HLSL 更广泛的支持，以及大量 Vulkan 和 Direct3D 12 修复。透明材质现在只应用一次 Alpha，因此看起来比 4.4.0 更明亮。参见 <a href="https://github.com/stride3d/stride/releases/tag/releases/4.4.1">GitHub 上的 Stride 4.4.1 版本</a>。</li>
+<li><strong>4.4.0</strong>（2026 年 10 月 9 日）：参见 <a href="https://github.com/stride3d/stride/releases/tag/releases/4.4.0">GitHub 上的 Stride 4.4.0 版本</a>。</li>
+</ul>
+<h2 id="亮点">亮点</h2>
+<p>以下是部分突出的变化：</p>
+<h3 id="-平台支持">📱 平台支持</h3>
+<p>到目前为止，Stride 主要是一个以 Windows 为先的引擎。其他平台虽然也受支持，但在这些平台上创建和运行游戏往往会遇到很多问题。这次更新改变了这一点。</p>
+<p><strong>所有平台都重新回到了良好状态</strong>，并且扩展了针对它们的测试套件，以确保它们不会再落后。此外，得益于资产编译器的改动，<strong>在 Linux 和 macOS 上构建工程</strong>现在与<strong>在 Windows 上</strong>完全一样。</p>
+<p><img src="media/4.4/ios.webp" alt="在实体 iPhone 上运行的 Stride 示例。"></p>
+<p><strong>给 Linux 用户：</strong> 此版本移除了一些遗留代码，因此现在可以<strong>通过 Proton/Wine 在 Linux 上使用 Game Studio</strong>。体验不如原生 Windows 版本稳固，但对 Linux 开发来说仍是一大进步。如果你想试一试，我们编写了一份<a href="../manual/platforms/linux/install-the-editor-using-wine.html">文档中提供的指南</a>。</p>
+<p><img src="media/4.4/stride-proton.webp" alt="在 Linux 上运行的 Game Studio。"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p><strong>Game Studio</strong> 正在被重写为跨平台版本。</p>
+</div>
+<p><em>感谢 <a href="https://github.com/Jklawreszuk">Jklawreszuk</a> 进行研究并编写补丁，使 Proton 支持成为可能。</em></p>
+<h3 id="-全新的-stride-cli-工具">⌨️ 全新的 <code>stride</code> CLI 工具</h3>
+<p>以前需要用到 <strong>Game Studio</strong> 或<strong>启动器</strong>的一些任务，现在可以直接<strong>在命令行中完成！</strong> 使用 CLI 工具，你可以通过简单命令安装和管理 Stride 版本、创建新工程、启动 Game Studio。</p>
+<p>更多信息请参阅文档中的 <a href="../manual/get-started/stride-cli.html">Stride CLI</a> 页面。</p>
+<pre><code class="lang-bash">dotnet tool install -g stride.cli      # 安装 Stride CLI
+stride sdk install                     # 安装最新版 Stride
+stride new topdownrpg &amp;&amp; cd TopDownRPG # 从模板创建工程
+stride studio                          # 在 Game Studio 中打开
+</code></pre>
+<p>如果你更想直接使用标准 .NET 工具，也可以使用 <code>dotnet new</code> 模板：</p>
+<pre><code class="lang-bash">dotnet new install Stride.Templates
+dotnet new stride-game -n MyGame
+</code></pre>
+<h3 id="-vulkan-与-direct3d-12">🎮 Vulkan 与 Direct3D 12</h3>
+<p>两个 API 都经历了<strong>大规模改造</strong>。它们现在已经足够稳定，因此<strong>我们计划</strong>在下一个大版本中让其中一个成为<strong>编辑器默认选项</strong>，并可能<strong>移除 Direct3D 11</strong>。</p>
+<p>这次改造还让跟踪 GPU 崩溃变得容易得多：Stride 现在可以精确定位导致设备挂起的渲染步骤。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果你编写自定义的底层渲染代码，请注意 Direct3D 12 和 Vulkan 现在使用<strong>显式的屏障/布局模型</strong>。Direct3D 12 还要求使用 <strong>Enhanced Barriers</strong>。</p>
+</div>
+<p>现在你可以直接在 UI 中为工程和编辑器选择图形 API。Game Studio 可在 <strong>Settings &gt; Environment &gt; Graphics API</strong> 中配置（重启后生效），游戏则在 Windows 包的属性中配置。</p>
+<p><img src="media/4.4/game-graphics-api-selector.webp" alt="从属性面板中选择 Windows 工程包的图形 API。"></p>
+<p><a id="-a-brand-new-sdsl-shader-compiler"></a></p>
+<h3 id="-全新的-sdsl-着色器编译器">🎨 全新的 SDSL 着色器编译器</h3>
+<p>4.4 中最大的内部变化是<strong>彻底重写了 SDSL 着色器编译器</strong>，现在围绕以现代 <a href="https://www.khronos.org/spirv/">SPIRV</a> 为中心的管线构建。</p>
+<p>Stride 不再像以前那样把着色器当作文本解析和拼接，而是端到端地使用 <strong>SPIR-V 字节码</strong>：</p>
+<ul>
+<li>每个 <code>.sdsl</code> 着色器只<strong>解析一次</strong>，编译成它自己的 <strong>SPIR-S</strong> 模块（SPIR-Stride，Stride 扩展的 SPIR-V 方言）。</li>
+<li>效果（<code>.sdfx</code>）随后<strong>直接以字节码形式混合和组合</strong>这些模块，再将结果转换为标准的 <strong>SPIR-V</strong> 交给 GPU 后端。</li>
+<li>关键在于，文本解析<strong>只发生在第一步</strong>：从已经编译好的 SPIR-S 重新组合出新的着色器变体不需要再次解析。</li>
+</ul>
+<p><img src="media/4.4/sdsl-pipeline.webp" alt="新的 SDSL 着色器管线：多个 .sdsl 着色器各解析一次生成 SPIR-S 字节码，.sdfx 效果将它们混合组合成标准 SPIR-V，原生供 Vulkan 使用，并通过 SPIRV-Cross 供 Direct3D 和 Metal 使用。"></p>
+<p>这对你的意义：</p>
+<ul>
+<li><strong>着色器处理快得多。</strong> 生成游戏所需的众多着色器排列现在直接操作字节码，无需重新解析任何文本。</li>
+<li><strong>稳定性提升。</strong> Stride 现在使用经过实战检验的工具处理不同图形 API 之间的转换。</li>
+<li><strong>高级特性支持大幅改善。</strong> Direct3D 12 和 Vulkan 现在能更可靠地处理<strong>曲面细分</strong>和<strong>计算着色器</strong>等特性。</li>
+<li><strong>面向未来的基础。</strong> 有了真正的 SPIR-V 管线，今后添加<strong>光线追踪</strong>、<strong>Mesh Shader/Meshlet</strong> 和<strong>波形内在函数</strong>等现代 GPU 特性会容易得多。</li>
+</ul>
+<p>新编译器还做了第一轮性能优化（4.4.3 及以上）：在 Direct3D 12 和 Vulkan 上，着色器编译比 4.3 <strong>快 13 到 27 倍</strong>；在 Direct3D 11 上快 4 倍，其中大部分时间消耗在 FXC 上：</p>
+<p><img src="media/4.4/shader-compile-time.light.webp#gh-light-mode-only" alt="4.3、4.4.2 和 4.4.3 中 Stride 编译 428 个效果的时间：Vulkan 分别为 166 秒、35 秒和 6.1 秒，Direct3D 12 为 120 秒、39 秒和 9.5 秒，Direct3D 11 为 120 秒、59 秒和 28 秒。">
+<img src="media/4.4/shader-compile-time.dark.webp#gh-dark-mode-only" alt="4.3、4.4.2 和 4.4.3 中 Stride 编译 428 个效果的时间：Vulkan 分别为 166 秒、35 秒和 6.1 秒，Direct3D 12 为 120 秒、39 秒和 9.5 秒，Direct3D 11 为 120 秒、59 秒和 28 秒。"></p>
+<div class="WARNING">
+<h5>警告</h5>
+<p>由于整个着色器编译器都被替换，自定义 <code>.sdsl</code> 着色器可能需要做一些小调整才能正常编译。如果遇到任何问题，请<a href="https://github.com/stride3d/stride/issues">在 GitHub 上提交 issue</a>，以便我们修复。</p>
+</div>
+<p><em>衷心感谢 <strong><a href="https://github.com/ykafia">Youness Kafia</a></strong>，他早期的原型设计和实验为新的 SDSL 管线奠定了基础。</em></p>
+<h3 id="-nativeaot-与裁剪支持">⚡ NativeAOT 与裁剪支持</h3>
+<p>引擎现在<strong>对 NativeAOT 和裁剪友好</strong>。这解锁了体积更小、启动更快、自包含的游戏构建。有关如何使用它的更多信息，请参阅<a href="../manual/files-and-folders/building-the-game/native-aot.html">文档</a>。</p>
+<h3 id="-改进的资产与内容工作流">📦 改进的资产与内容工作流</h3>
+<p>Stride 4.4 让通过代码处理资产更加容易：自动生成的 <code>Assets</code> 类会为工程中的所有资产提供强类型的 URL 常量。现在重命名资产时，你会在构建阶段得到错误，而不是运行时出现“找不到内容”的提示。</p>
+<pre><code class="lang-csharp">// 旧方式
+var playerModel = Content.Load&lt;Model&gt;(&quot;Models/Player&quot;);
+
+// 新方式
+var playerModel = Content.Load(Assets.Models.Player);
+</code></pre>
+<p><strong>来自外部包的资产路径现在以命名空间开头</strong>，以确保不同库之间不会产生冲突。这不会破坏你现有的工程，因为升级时代码中的路径会<strong>自动更改</strong>。</p>
+<p>在根目录中添加资产时，现在默认使用<strong>资产所属的工程包</strong>，而不是当前工程包（例如 <code>MyGame.Windows</code>）。这可以确保资产在不同平台上的行为一致。Game Studio 现在还会告诉你资产将属于哪个工程包，并允许你选择其他包。</p>
+<p><img src="media/4.4/new-include-in-root.webp" alt=""></p>
+<p>最后，Stride 现在允许创建<strong>替换资产</strong>，它可用于覆盖外部包甚至引擎自身的资产。更多信息请参阅<a href="../manual/assets/replacement-assets.html">文档</a>中的专页。</p>
+<p><img src="media/4.4/replacement-assets.webp" alt="替换资产可用于覆盖 Stride 使用的默认字体。"></p>
+<h3 id="-启动器更新">🚀 启动器更新</h3>
+<p>随 4.4 一起，我们还发布了<strong>启动器更新</strong>。表面上，<strong>基本没什么变化</strong>，只是做了些外观调整。真正的变化在底层：启动器现在使用 <strong>Avalonia</strong> 作为 UI 框架，这将使未来支持 <strong>Linux</strong> 和 <strong>macOS</strong> 成为可能。</p>
+<p><img src="media/4.4/new-launcher.webp" alt=""></p>
+<p>新启动器是正在进行的<strong>跨平台编辑器重写</strong>工作的一部分。这是一项浩大的工程，需要大量时间和精力，因此如果你愿意帮忙，<strong>请查看<a href="https://docs.google.com/document/d/1q2nPnmrSfSJ9Njn8yxFPVeQSsJo7T0rvC7b4Q7ddmVY/edit?usp=sharing">白皮书</a>和 GitHub 上的 <a href="https://github.com/orgs/stride3d/projects/6/">Avalonia 编辑器重写项目</a></strong>。</p>
+<p><em>感谢 <a href="https://github.com/Kryptos-FR">Kryptos</a> 主导 Avalonia 重写，并完成了新启动器的大部分工作。</em></p>
+<h3 id="-构建与引擎架构">🧰 构建与引擎架构</h3>
+<ul>
+<li><strong>资产构建快得多。</strong> 得益于新的资产构建缓存，典型游戏的资产编译速度提升 <strong>2 倍</strong>，Stride 自身测试最高提升 <strong>10 倍</strong>。</li>
+<li><strong><code>.slnx</code> 成为默认的解决方案格式。</strong> 已有的 <code>.sln</code> 解决方案仍可正常打开和保存。</li>
+<li><strong>Game Studio 现在可以打开使用更新版本 .NET 的工程。</strong> 你可以在工程中使用最新的 C# 特性，而无需升级或 fork 引擎。</li>
+<li><strong>支持基于文件的应用。</strong> 现在可以用单个 C# 文件创建 Stride 游戏。更多信息请查看<a href="https://stride3d.github.io/stride-community-toolkit/manual/code-only/examples/file-based-app.html">社区工具包</a>。</li>
+<li><strong>不再支持 32 位。</strong> 引擎现在只面向现代的 64 位系统。</li>
+</ul>
+<p><a id="-changes-to-the-physics-charactercomponent"></a></p>
+<h3 id="-物理-charactercomponent-的变更">⚙️ 物理 <code>CharacterComponent</code> 的变更</h3>
+<p>虽然我们对 <strong>Bepu</strong> 物理引擎的集成现在已相当成熟，但此前引入的 <code>CharacterComponent</code> 并没有达到应有的完善程度。</p>
+<ul>
+<li>你设置的重力会在内部被修改，以防止物体沿斜坡滑落。</li>
+<li>移动的平台不会带着角色一起移动。</li>
+<li>经过斜坡时角色会飞出去。</li>
+<li>施加到物体上的力，尤其是约束，需要一些不直观的调整才能正常工作。</li>
+</ul>
+<p>我们参考了 <strong>Bepu 自带的角色示例</strong>来解决这些问题。遗憾的是，我们无法避免<strong>引入相当多的破坏性变更</strong>。<em>幸运的是</em>，我们在<a href="../manual/physics/characters.html">角色</a>章节中增加了几节，介绍新的特性和属性。</p>
+<h3 id="-文档">📖 文档</h3>
+<p>自 4.3 以来，我们的文档经历了许多变化。这是<strong>让文档保持最新</strong>并重构以容纳未来内容的<strong>持续努力</strong>的一部分。</p>
+<p><img src="media/4.4/docs.webp" alt="手册中提供了文档更新日志。"></p>
+<ul>
+<li><a href="../manual/get-started/index.html">快速上手</a>和<a href="../manual/platforms/index.html">平台</a>已<strong>从头重写</strong>。</li>
+<li><strong>新增章节：</strong> <a href="../manual/assets/index.html">资产</a>、<a href="../manual/install-and-update/index.html">安装与更新</a>和<a href="../manual/files-and-folders/index.html">工程</a>。</li>
+<li><strong>为新特性新增页面：</strong> <a href="../manual/files-and-folders/building-the-game/native-aot.html">NativeAOT</a>、<a href="../manual/assets/replacement-assets.html">替换资产</a>和<a href="../manual/get-started/stride-cli.html">Stride CLI</a>。</li>
+<li>全新指南：<strong>如何构建和发布游戏</strong>（<a href="../manual/files-and-folders/building-the-game/index.html">链接</a>）。</li>
+<li>更新了<strong>发布自定义外部包</strong>的说明（<a href="../manual/files-and-folders/external-packages/publish-a-nuget-package.html">链接</a>）。</li>
+<li>移除了过时的章节和页面。</li>
+</ul>
+<p>我们还开始在主要的<a href="https://github.com/stride3d/stride/tree/master/docs">引擎仓库</a>中记录 Stride 内部架构的部分内容，以帮助其他贡献者理解这个庞大的代码库。这些页面在<a href="../contributors/engine/architecture/index.html">文档网站</a>上也有一份副本。</p>
+<h3 id="-指标与崩溃报告">📈 指标与崩溃报告</h3>
+<p><strong>Game Studio 现在不再收集遥测数据！</strong> 我们移除了遗留的指标代码，因为它大部分已经失效，收集到的数据也没什么用途。不过，我们正在考虑<strong>在未来版本中以可选加入的方式重新引入</strong>。</p>
+<p><strong>崩溃报告程序</strong>已彻底重写。现在它<strong>独立于</strong> Game Studio 和启动器运行，因此相比旧版应该<strong>稳定得多</strong>。</p>
+<p><img src="media/4.4/crash-reporter.webp" alt=""></p>
+<p><strong>现在只需一个按钮即可通过 <a href="https://sentry.io/welcome/">Sentry</a> 发送崩溃报告。</strong> 这应该能帮助我们更容易地修复常见错误并<strong>提升引擎稳定性</strong>。为完全透明起见，以下是关于<strong>崩溃数据如何收集和上报</strong>的说明：</p>
+<ul>
+<li><strong>由你掌控。</strong> 你可以在发送前自定义和查看崩溃报告。</li>
+<li><strong>没有自动遥测。</strong> 未经你的同意，崩溃报告不会自动发送。请注意，上传失败的报告会被保留并在之后发送。</li>
+<li><strong>所有报告均保密。</strong> 只有少数核心贡献者可以访问 Sentry 面板，那是唯一可以查看崩溃报告的地方。</li>
+<li><strong>匿名化。</strong> 崩溃报告程序会屏蔽用户名、设备时区以及其他可能用于追踪到你个人的信息。</li>
+</ul>
+<h3 id="-质量与-ci">🧪 质量与 CI</h3>
+<p><em>这些改动不会直接影响引擎，但会影响你向引擎贡献代码时的信心。</em></p>
+<p>Stride 4.4 的测试套件得到了极大扩展。过去 CI（持续集成）偶尔会针对少数特定配置运行测试，现在它会<strong>在所有平台和图形 API 上运行完整的测试矩阵</strong>。</p>
+<p>任何平台或后端上的回归问题现在都会在变更合并前被自动发现。这意味着你可以放心地提交拉取请求，并<strong>相信 CI 能证明它在所有环境中都能正常工作</strong>。</p>
+<p><img src="media/4.4/ci-run.webp" alt="GitHub 面板显示跨多个平台和图形 API 的所有测试。"></p>
+<p>我们的<strong>基准图像工作流</strong>也获得了许多改进。对于不了解的人来说，Stride 使用<strong>预先截取的截图</strong>（基准图像）与新截图进行比较，以测试<strong>渲染功能是否按预期工作</strong>。当然，即使比较同一版本，也总会有<strong>几像素的小差异</strong>，这就是为什么需要合适的工具。</p>
+<p>新的 <strong>CompareGold</strong> 工具有助于<strong>可视化图像之间的差异</strong>并判断是否存在问题。它还让<strong>提升图像</strong>（用新截图替换旧基准图像）变得更容易，甚至可以直接从<strong>任何 CI 运行或 fork 拉取结果</strong>。更多信息请查看引擎仓库中的 <a href="https://github.com/stride3d/stride/blob/master/tests/GPU-TESTING.md">GPU 回归测试</a>。</p>
+<p><img src="media/4.4/compare-gold.webp" alt="CompareGold 正在检查预渲染图像与新创建图像之间的差异。"></p>
+<p>CI 现在还可以<strong>为每个平台自动生成基准图像</strong>。这意味着你不再需要浪费时间手动重新截图，<a href="https://github.com/stride3d/stride/actions/workflows/test-gold-gen.yml">Test Gold Generation 工作流</a>会替你完成。</p>
+<h2 id="破坏性变更">破坏性变更</h2>
+<ul>
+<li><strong>自定义着色器：</strong> SDSL 编译器被重写，因此你可能需要检查自定义着色器的渲染效果。如果有着色器无法再编译或表现不同，请<a href="https://github.com/stride3d/stride/issues">在 GitHub 上提交 issue</a>，以便我们修复。</li>
+<li><strong>底层图形：</strong> <strong>Direct3D 12</strong> 现在要求 <strong>Enhanced Barriers</strong>。旧的屏障路径已被移除。</li>
+<li><strong>Vulkan 更新到 1.3：</strong> 这可能会破坏对旧设备以及驱动过旧的用户的支持。</li>
+<li><strong>OpenGL 已被移除：</strong> 请考虑将工程的图形 API 改为 Vulkan 或 Direct3D。</li>
+<li><strong>凸包变更：</strong> 我们用于生成凸包的库（V-HACD）已更新。新版本提升了速度和准确性，但可配置参数差异很大，因此你可能需要验证这些参数是否准确。</li>
+<li><strong>Bepu <code>CharacterController</code> 被重做：</strong> 现有的角色配置将表现不同，需要调整。参见<a href="#-%E7%89%A9%E7%90%86-charactercomponent-%E7%9A%84%E5%8F%98%E6%9B%B4">⚙️ 物理 <code>CharacterComponent</code> 的变更</a>。</li>
+<li><strong>移除了覆盖 Game Settings 的能力：</strong> 该功能部分失效且用处不大，因此我们决定彻底移除。如果你想根据用户平台/设备更改设置，请考虑创建<strong>自定义 Game 类</strong>。</li>
+<li><strong>不再支持 32 位系统。</strong></li>
+<li><strong>引擎暂停时启动的声音（4.4.3 及以上）：</strong> 循环播放和流式播放的声音现在会在引擎恢复时开始播放，而不是立即播放。</li>
+</ul>
+<p>代码 API 的变更（应在工程升级时自动解决）：</p>
+<ul>
+<li><code>GameSettings.Configuration.Get&lt;T&gt;</code> 现在为 <code>GameSettings.GetOrCreateConfiguration&lt;T&gt;</code></li>
+<li><code>Utilities.CopyWithAlignmentFallback</code> 现在为 <code>MemoryUtilities.CopyWithAlignmentFallback</code>。</li>
+<li><code>Utilities.Clear</code> 现在为 <code>MemoryUtilities.Clear</code>。</li>
+<li><code>Utilities.AllocateMemory</code> 现在为 <code>MemoryUtilities.Allocate</code>。</li>
+<li><code>Utilities.AllocateClearedMemory</code> 现在为 <code>MemoryUtilities.AllocateCleared</code>。</li>
+<li><code>Utilities.FreeMemory</code> 现在为 <code>MemoryUtilities.Free</code>。</li>
+<li><code>Utilities.IsMemoryAligned</code> 现在为 <code>MemoryUtilities.IsAligned</code>。</li>
+<li><code>Utilities.Swap&lt;T&gt;</code> 现在为 <code>MemoryUtilities.Swap&lt;T&gt;</code>。</li>
+<li><code>ScrollViewer.ScrollOfInternal</code> 现在为私有。</li>
+</ul>
+<h2 id="致谢">致谢</h2>
+<p>感谢所有为 4.4 做出贡献的人：</p>
+<ul>
+<li><a href="https://github.com/Acissathar">Acissathar</a></li>
+<li><a href="https://github.com/azeno">azeno</a></li>
+<li><a href="https://github.com/bai-chi-xing">bai-chi-xing</a></li>
+<li><a href="https://github.com/Basewq">Basewq</a></li>
+<li><a href="https://github.com/BenjaBobs">BenjaBobs</a></li>
+<li><a href="https://github.com/D4rkDuck">D4rkDuck</a></li>
+<li><a href="https://github.com/delustra">delustra</a></li>
+<li><a href="https://github.com/Doprez">Doprez</a></li>
+<li><a href="https://github.com/ds5678">ds5678</a></li>
+<li><a href="https://github.com/Eideren">Eideren</a></li>
+<li><a href="https://github.com/Ethereal77">Ethereal77</a></li>
+<li><a href="https://github.com/ferafiks">ferafiks</a></li>
+<li><a href="https://github.com/Feralnex">Feralnex</a></li>
+<li><a href="https://github.com/Henr1k80">Henr1k80</a></li>
+<li><a href="https://github.com/JeroMiya">JeroMiya</a></li>
+<li><a href="https://github.com/Jklawreszuk">Jklawreszuk</a></li>
+<li><a href="https://github.com/johang88">johang88</a></li>
+<li><a href="https://github.com/kjnorris1205">kjnorris1205</a></li>
+<li><a href="https://github.com/Kryptos-FR">Kryptos-FR</a></li>
+<li><a href="https://github.com/laske185">laske185</a></li>
+<li><a href="https://github.com/luca-domenichini">luca-domenichini</a></li>
+<li><a href="https://github.com/MsEpsilon">MsEpsilon</a></li>
+<li><a href="https://github.com/Nicogo1705">Nicogo1705</a></li>
+<li><a href="https://github.com/phcodesage">phcodesage</a></li>
+<li><a href="https://github.com/rafzi">rafzi</a></li>
+<li><a href="https://github.com/Redwarx008">Redwarx008</a></li>
+<li><a href="https://github.com/sasvdw">sasvdw</a></li>
+<li><a href="https://github.com/Spajker7">Spajker7</a></li>
+<li><a href="https://github.com/steveberdy">steveberdy</a></li>
+<li><a href="https://github.com/thaildhe172591">thaildhe172591</a></li>
+<li><a href="https://github.com/VaclavElias">VaclavElias</a></li>
+<li><a href="https://github.com/velumix">velumix</a></li>
+<li><a href="https://github.com/w0wca7a">w0wca7a</a></li>
+<li><a href="https://github.com/xen2">xen2</a></li>
+<li><a href="https://github.com/ykafia">ykafia</a></li>
+</ul>
+<p>还要欢迎在本版本中首次提交 PR 的新贡献者：</p>
+<ul>
+<li><a href="https://github.com/JeroMiya">JeroMiya</a> 首次贡献于 <a href="https://github.com/stride3d/stride/pull/3022">https://github.com/stride3d/stride/pull/3022</a></li>
+<li><a href="https://github.com/D4rkDuck">D4rkDuck</a> 首次贡献于 <a href="https://github.com/stride3d/stride/pull/3011">https://github.com/stride3d/stride/pull/3011</a></li>
+<li><a href="https://github.com/ds5678">ds5678</a> 首次贡献于 <a href="https://github.com/stride3d/stride/pull/3075">https://github.com/stride3d/stride/pull/3075</a></li>
+<li><a href="https://github.com/rafzi">rafzi</a> 首次贡献于 <a href="https://github.com/stride3d/stride/pull/3087">https://github.com/stride3d/stride/pull/3087</a></li>
+<li><a href="https://github.com/MsEpsilon">MsEpsilon</a> 首次贡献于 <a href="https://github.com/stride3d/stride/pull/3098">https://github.com/stride3d/stride/pull/3098</a></li>
+<li><a href="https://github.com/Redwarx008">Redwarx008</a> 首次贡献于 <a href="https://github.com/stride3d/stride/pull/3093">https://github.com/stride3d/stride/pull/3093</a></li>
+<li><a href="https://github.com/kjnorris1205">kjnorris1205</a> 首次贡献于 <a href="https://github.com/stride3d/stride/pull/3118">https://github.com/stride3d/stride/pull/3118</a></li>
+<li><a href="https://github.com/luca-domenichini">luca-domenichini</a> 首次贡献于 <a href="https://github.com/stride3d/stride/pull/3089">https://github.com/stride3d/stride/pull/3089</a></li>
+<li><a href="https://github.com/steveberdy">steveberdy</a> 首次贡献于 <a href="https://github.com/stride3d/stride/pull/3079">https://github.com/stride3d/stride/pull/3079</a></li>
+<li><a href="https://github.com/Henr1k80">Henr1k80</a> 首次贡献于 <a href="https://github.com/stride3d/stride/pull/3156">https://github.com/stride3d/stride/pull/3156</a></li>
+<li><a href="https://github.com/bai-chi-xing">bai-chi-xing</a> 首次贡献于 <a href="https://github.com/stride3d/stride/pull/3298">https://github.com/stride3d/stride/pull/3298</a></li>
+<li><a href="https://github.com/BenjaBobs">BenjaBobs</a> 首次贡献于 <a href="https://github.com/stride3d/stride/pull/3378">https://github.com/stride3d/stride/pull/3378</a></li>
+<li><a href="https://github.com/thaildhe172591">thaildhe172591</a> 首次贡献于 <a href="https://github.com/stride3d/stride/pull/3385">https://github.com/stride3d/stride/pull/3385</a></li>
+<li><a href="https://github.com/velumix">velumix</a> 首次贡献于 <a href="https://github.com/stride3d/stride/pull/3395">https://github.com/stride3d/stride/pull/3395</a></li>
+<li><a href="https://github.com/phcodesage">phcodesage</a> 首次贡献于 <a href="https://github.com/stride3d/stride/pull/3399">https://github.com/stride3d/stride/pull/3399</a></li>
+<li><a href="https://github.com/delustra">delustra</a> 首次贡献于 <a href="https://github.com/stride3d/stride/pull/3420">https://github.com/stride3d/stride/pull/3420</a></li>
+</ul>
+<p>最后，感谢 Stride 社区中通过捐赠、测试构建、提供反馈以及帮助我们塑造这次更新的每一位。❤️</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

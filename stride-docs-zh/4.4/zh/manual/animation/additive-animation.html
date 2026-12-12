@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>叠加动画 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="叠加动画 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="叠加动画">叠加动画</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">设计</span></p>
+<p><strong>叠加动画（Additive animation）</strong> 是使用 <strong>差异剪辑</strong>（也称为 <strong>叠加动画剪辑</strong>）来组合动画的过程。</p>
+<p><img src="media/animations-additive-sample.gif" alt="叠加动画"></p>
+<p>在上面的示例中，最左侧的动画是 <em>Walk</em> 动画。最右侧的动画是 <em>Idle</em> 动画。中间的两个动画分别是 <em>Walk</em> 和 <em>Idle</em> 动画，但在它们之上叠加了 <em>Reload</em> 动画。</p>
+<p>这意味着我们只需创建三个动画：<em>Walk</em>、<em>Idle</em> 和 <em>Reload</em>。此外，我们还可以把 <em>Reload</em> 动画添加到其他合适的动画上（例如 <em>Crouch</em>、<em>Strafe</em> 或 <em>Run</em>）。这有助于把内存预算和动画数量保持在较低水平。</p>
+<h2 id="差异剪辑">差异剪辑</h2>
+<p><strong>差异剪辑（difference clip）</strong> 描述两个动画剪辑之间的差异：一个是 <strong>源（source）</strong>，一个是 <strong>参考（reference）</strong>。</p>
+<p>以上面想添加到其他动画剪辑上的 <em>Reload</em> 动画为例。这是我们的 <strong>源</strong> 剪辑（S）。因为 <em>Reload</em> 动画主要涉及手臂，所以它能很好地与不涉及手臂的动画（例如待机和蹲伏）混合。我们可以用这些动画之一——比如 <em>Idle</em> 动画——作为 <strong>参考</strong> 剪辑（R）。</p>
+<p>Stride 计算源剪辑与参考剪辑之间的差异，从而创建 <strong>差异剪辑</strong>（D）。差异剪辑编码了源剪辑与参考剪辑之间的差异。我们可以把它表达为 D = S - R。</p>
+<p>我们可以用差异剪辑来混合源动画和参考动画。也可以用同一个差异剪辑把源动画与 <strong>其他</strong> 动画混合。如果你把它加到的动画与原始参考剪辑足够相似，那么混合效果就会很好。例如，你可以用它把换弹动画添加到任何不使用手臂的动画上，比如蹲伏。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>叠加动画应使用相同的蒙皮网格和骨架。</p>
+</div>
+<h3 id="创建差异剪辑">创建差异剪辑</h3>
+<ol>
+<li><p>在 <strong>资产视图</strong> 中（默认在底部），点击 <strong>添加资产</strong> 并选择 <strong>动画 &gt; 动画</strong>。会打开一个浏览对话框。</p>
+</li>
+<li><p>由于这个动画不需要源文件，请点击 <strong>取消</strong>。</p>
+<p>Game Studio 会询问你是否要创建没有源文件的动画。</p>
+<p><img src="media/create-animation-without-source-file.png" alt="创建没有源文件的动画"></p>
+</li>
+<li><p>点击 <strong>是</strong>。Game Studio 会向资产视图添加一个新的空动画资产。</p>
+</li>
+<li><p>给该资产取一个便于识别的名称。例如，如果你想做一个可与其他动画配合使用的换弹动画，可以把该资产命名为 <em>ReloadAdditive</em>。</p>
+</li>
+<li><p>在 <strong>资产视图</strong> 中（默认在底部窗格），选中你刚创建的动画资产。</p>
+</li>
+<li><p>在 <strong>属性面板</strong> 中（默认在右侧），添加 <strong>源</strong> 动画剪辑。这就是你想应用到其他动画上的动画。</p>
+<p><img src="media/animations-additive-animations-1.png" alt="选择源文件"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>请确保你添加的是包含动画本身的文件（例如 .fbx 之类的模型文件），<strong>而不是</strong> 引用它的动画资产。动画文件通常保存在 <strong>资源</strong> 文件夹中。</p>
+</div>
+</li>
+<li><p>在 <strong>类型</strong> 下，选择 <strong>差异剪辑</strong>。</p>
+</li>
+<li><p>在 <strong>参考</strong> 下，指定你想用作 <strong>参考剪辑</strong> 的动画。这就是 Stride 用来创建差异剪辑的参考动画。</p>
+<p><img src="media/animations-additive-animations-2.png" alt="选择参考文件"></p>
+</li>
+<li><p>从下拉菜单中选择 <strong>模式</strong>。</p>
+<ul>
+<li><strong>动画</strong> 会基于整个源动画逐帧参照，创建差异剪辑。</li>
+<li><strong>首帧</strong> 只基于源动画的第一帧（作为静止姿势）创建差异剪辑。</li>
+</ul>
+</li>
+<li><p><strong>骨架</strong> 旁边，为该差异剪辑指定一个骨架。</p>
+<p><img src="media/animations-additive-animations-3.png" alt="选择骨架"></p>
+<p>这个骨架应当适用于你想与该差异剪辑混合的所有动画。大多数情况下，你应使用与源动画、参考动画相同的骨架。</p>
+</li>
+<li><p>如果你想在资产预览中<a href="preview-animations.html">预览该动画</a>，请指定一个适合该动画的 <strong>预览模型</strong>。</p>
+<p><img src="media/animations-additive-animations-4.png" alt="选择播放模式"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>资产预览只显示你在差异剪辑中指定的源动画。</p>
+</div>
+</li>
+</ol>
+<h2 id="使用叠加动画">使用叠加动画</h2>
+<p>你可以把叠加动画用于使用相同骨架和蒙皮网格的动画。</p>
+<ol>
+<li><p>在 <strong>资产视图</strong> 中（默认在底部窗格），点击 <strong>添加资产</strong>。</p>
+</li>
+<li><p>选择 <strong>脚本 &gt; Animation Start</strong>。</p>
+<p><img src="media/animations-additive-animations-animation-start.png" alt="Animation start"></p>
+<p><em>AnimationStart</em> 是一个启动脚本，你可以用它把动画（包括叠加动画）加载到模型中。更多信息请参阅<a href="animation-scripts.html">动画脚本</a>。</p>
+</li>
+<li><p>重新编译工程以应用更改。</p>
+</li>
+<li><p>在 <strong>场景编辑器</strong> 中，选中要做动画的实体。</p>
+<p><img src="media/animations-use-3d-animations-select-entity.png" alt="选择实体"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>要给实体做动画，该实体必须具有模型组件。</p>
+</div>
+</li>
+<li><p>在 <strong>属性面板</strong> 中（默认在右侧），点击 <strong>添加组件</strong> 并选择 <strong>动画</strong>。</p>
+<p><img src="media/animations-use-3d-animations-add-animation-component.png" alt="添加动画组件"></p>
+<p>Game Studio 会给该实体添加一个动画组件。</p>
+</li>
+<li><p>点击 <strong>添加组件</strong> 并选择 <strong>Animation Start</strong> 脚本。</p>
+<p><img src="media/add-animation-start-script.png" alt="添加动画开始脚本"></p>
+<p>该脚本让你可以自定义要加载到实体中的动画列表。</p>
+</li>
+<li><p>在 <strong>Animation Start</strong> 的属性中，<strong>动画</strong> 旁边，点击 <img src="../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）。</p>
+<p><img src="media/add-animation-to-list.png" alt="向列表添加动画"></p>
+</li>
+<li><p><strong>剪辑</strong> 旁边，指定你在差异剪辑中设置的 <strong>源</strong> 动画。</p>
+<p><img src="media/specify-clip-1.png" alt="指定源"></p>
+</li>
+<li><p><strong>添加到动画</strong> 旁边，点击 <img src="../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）。</p>
+</li>
+<li><p>展开动画属性。<strong>剪辑</strong> 旁边，指定你在差异剪辑中设置的 <strong>参考</strong> 动画。</p>
+<p><img src="media/specify-clip-2.png" alt="指定源"></p>
+</li>
+<li><p>在 <strong>混合操作</strong> 下，选择 <strong>叠加</strong>。</p>
+<p><img src="media/type-additive.png" alt="指定源"></p>
+</li>
+<li><p>重复这些步骤，添加所需数量的动画。</p>
+<p><img src="media/animations-additive-animations-start2.png" alt="Animation start"></p>
+</li>
+</ol>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="index.html">动画索引</a></li>
+<li><a href="import-animations.html">导入动画</a></li>
+<li><a href="animation-properties.html">动画属性</a></li>
+<li><a href="set-up-animations.html">设置动画</a></li>
+<li><a href="preview-animations.html">预览动画</a></li>
+<li><a href="animation-scripts.html">动画脚本</a></li>
+<li><a href="procedural-animation.html">程序化动画</a></li>
+<li><a href="custom-blend-trees.html">自定义混合树</a></li>
+<li><a href="custom-attributes.html">自定义特性</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

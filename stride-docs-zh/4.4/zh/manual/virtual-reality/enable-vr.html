@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>启用 VR | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="启用 VR | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="启用-vr">启用 VR</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>本页介绍如何通过 OpenXR 和 OpenVR 为游戏添加 VR 头显支持。</p>
+<ol>
+<li><p>把 <code>Stride.VirtualReality</code> 包添加到游戏工程中，版本与其 <code>Stride.Engine</code> 引用一致。在 Game Studio 中，对工程使用 <strong>添加依赖项</strong>；在工程文件中添加：</p>
+<pre><code class="lang-xml">&lt;PackageReference Include=&quot;Stride.VirtualReality&quot; Version=&quot;...&quot; /&gt;
+</code></pre>
+<p>该包会把原生 VR 库（OpenXR 加载器和 OpenVR）带入游戏，因此不使用 VR 的游戏不会包含它们。</p>
+</li>
+<li><p>在<strong>资产视图</strong>（默认位于底部窗格）中，双击 <strong>图形合成器</strong>资产。</p>
+<p><img src="../graphics/graphics-compositor/media/graphics-compositor-asset.png" alt="图形合成器资产"></p>
+<p>图形合成器编辑器会打开。</p>
+</li>
+<li><p>在图形合成器编辑器中，选择<strong>前向渲染器</strong>节点。</p>
+<p><img src="media/select-forward-renderer.png" alt="选择前向渲染器"></p>
+</li>
+<li><p>在<strong>属性面板</strong>（默认位于右侧）中，把 <strong>Virtual Reality</strong> 设为 <strong>VR headset</strong>，然后展开它。</p>
+<p><img src="media/vr-settings.png" alt="VR 设置"></p>
+</li>
+<li><p>在<strong>所需 API</strong> 旁边，点击 <img src="../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）。</p>
+<p>Game Studio 会向列表添加一个新 API。</p>
+<p><img src="media/add-vr-api.png" alt="添加 VR 项"></p>
+</li>
+<li><p>从<strong>项</strong>下拉菜单中，选择希望游戏支持的 VR API。</p>
+<p><img src="media/select-vr-api.png" alt="添加 API"></p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenXR</td>
+<td>支持运行时实现了 OpenXR 的头显，例如 Meta 的（Rift，以及通过 Link 连接的 Quest）和 SteamVR 的</td>
+</tr>
+<tr>
+<td>OpenVR</td>
+<td>支持 SteamVR 头显，例如 Vive 和 Index</td>
+</tr>
+<tr>
+<td>Dummy</td>
+<td>用两个摄像机（每只眼睛一个）在屏幕上显示游戏，而不是在 VR 设备中显示。这主要用于开发。要在 Game Studio 场景编辑器中显示虚拟视图，请确保编辑器连接到前向渲染器。</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p>重复步骤 5 和 6，添加所需的任意多个 API。</p>
+</li>
+<li><p>确保列表顺序正确。游戏运行时，会按列表顺序尝试使用设备。例如，如果第一项是 Dummy，游戏不会使用任何 VR 设备。如果最后一项是 Dummy，则只有在没有可用 VR 设备时才会使用它。如果游戏没有某个 API 的原生库，该 API 会被跳过。OpenXR 和 OpenVR 只有 Windows x64 的原生库，因此在 Windows on ARM64 上，游戏始终使用虚拟设备。</p>
+<p>要更改顺序，请更改每个项中选中的 VR 设备。</p>
+<div class="TIP">
+<h5>提示</h5>
+<p>大多数情况下，我们推荐以下列表顺序：</p>
+<ul>
+<li><p>第 0 项：OpenXR</p>
+</li>
+<li><p>第 1 项：OpenVR</p>
+</li>
+</ul>
+<p>这意味着当头显运行时支持 OpenXR 时，游戏使用 OpenXR，否则使用 OpenVR。</p>
+</div>
+</li>
+<li><p>启用 <strong>Enabled</strong>。</p>
+<p><img src="media/vr-renderer-settings.png" alt="VR 渲染器设置"></p>
+</li>
+</ol>
+<p>你的游戏现在已准备好使用 VR。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>更改 API 后，需要重新加载工程（<strong>文件 &gt; 重新加载工程</strong>），更改才会在运行时生效。</p>
+</div>
+<h2 id="vr-属性">VR 属性</h2>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>忽略摄像机旋转</td>
+<td>禁用来自 VR 设备以外输入的摄像机移动，有助于减少 <a href="vr-sickness.html">VR 眩晕</a></td>
+</tr>
+<tr>
+<td>分辨率缩放</td>
+<td>VR 设备中显示图像的分辨率。更高分辨率会产生更好的图像，但需要更多 GPU 性能。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="多重采样抗锯齿">多重采样抗锯齿</h2>
+<p>由于 VR 中锯齿伪影更明显，建议在前向渲染器属性中启用 <strong>MSAA</strong>（多重采样抗锯齿）（位于 <strong>Virtual Reality</strong> 上方）。</p>
+<p><img src="media/MSAA.png" alt="MSAA"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>Direct3D 11 或更低版本不支持 MSAA。</p>
+</div>
+<h2 id="禁用屏幕同步">禁用屏幕同步</h2>
+<p>为获得最佳性能，VR 游戏需要以 90FPS 运行。这意味着必须关闭与显示器的同步。</p>
+<p>目前，这需要在脚本中完成。我们建议在 <code>IsFixedTimeStep</code> 中使用 <code>IsDrawDesynchronized</code>。</p>
+<pre><code class="lang-cs">using System;
+using Stride.Engine;
+
+namespace VRSandbox
+{
+    class VRSandboxApp
+    {
+        static void Main(string[] args)
+        {
+            using (var game = new Game())
+            {
+                // VR 需要以 90 fps 运行，必须禁用垂直同步，绘制必须不同步
+                // 如果使用角色控制器且移动不规律，你可能还想把物理时间步设为 90 fps，但请尽量避免！尽可能使用运动学刚体。
+                game.IsFixedTimeStep = true;
+                game.IsDrawDesynchronized = true;
+                game.GraphicsDeviceManager.SynchronizeWithVerticalRetrace = false;
+                game.TargetElapsedTime = TimeSpan.FromSeconds(1 / 90.0f);
+                game.Run();
+            }
+        }
+    }
+}
+</code></pre>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="vr-sickness.html">VR 眩晕</a></li>
+<li><a href="../graphics/graphics-compositor/index.html">图形合成器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

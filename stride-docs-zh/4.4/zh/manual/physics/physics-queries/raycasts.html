@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>射线检测 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="射线检测 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="射线检测">射线检测</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">程序员</span>
+<span class="badge text-bg-secondary">Bepu</span></p>
+<p><strong>射线检测</strong>是最常用的物理查询类型。它沿某个方向投射一条射线，并返回它碰撞到的对象。用更基础的话说，<strong>就像发射一束看不见的激光，看它击中了什么</strong>。</p>
+<p>射线检测可用于射击武器或 NPC AI。</p>
+<h2 id="射线检测查询">射线检测查询</h2>
+<p>要执行射线检测，请使用 <a href="xref:Stride.BepuPhysics.BepuSimulation.RayCast*"><code>Simulation.RayCast</code></a>。如果成功击中某物，该方法返回 true。此时，关于命中的所有信息都包含在 <a href="xref:Stride.BepuPhysics.HitInfo">HitInfo</a> 中。</p>
+<pre><code class="lang-csharp">public void Shoot()
+{
+    var simulation = Entity.GetSimulation();
+    
+    // 射线起始的原点
+    var origin = Entity.Transform.WorldMatrix.TranslationVector;
+    
+    // 射线的方向
+    // 在这种情况下，它会沿实体的前方
+    var direction = Entity.Transform.WorldMatrix.Forward;
+    
+    // 射线的最大距离
+    var maxDistance = 16f;
+    
+    if (simulation.RayCast(origin, direction, maxDistance, out HitInfo result))
+    {
+        // 处理成功命中
+    }
+}
+</code></pre>
+<h2 id="穿透射线检测查询">穿透射线检测查询</h2>
+<p>这种查询与普通查询的区别在于，当射线到达一个对象时不会停下，而是继续前进，直到达到最大长度。</p>
+<p>要执行穿透射线检测，请使用 <a href="xref:Stride.BepuPhysics.BepuSimulation.RayCastPenetrating*"><code>Simulation.RayCastPenetrating</code></a>。</p>
+<pre><code class="lang-csharp">public void Shoot()
+{
+    var hits = new List&lt;HitInfo&gt;();
+    simulation.RayCastPenetrating(origin, direction, maxDistance, hits);
+    
+    // 遍历所有结果
+    foreach (var hitInfo in hits)
+    {
+        // 处理成功命中
+    }
+}
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p><strong>无法保证命中结果的返回顺序</strong>。如果希望按距离排序，你需要自己对结果排序。</p>
+</div>
+<h2 id="穿透射线检测查询使用-stackalloc">穿透射线检测查询（使用 <code>stackalloc</code>）</h2>
+<p>反复执行穿透射线检测时，必须不断在堆上为结果分配内存，这会给垃圾回收器带来更大压力（意味着更多内存占用）。更优的方案是使用 <code>stackalloc</code>。</p>
+<pre><code class="lang-csharp">public void Shoot()
+{
+    // 分配一个最多可容纳 16 个元素的缓冲区
+    Span&lt;HitInfoStack&gt; buffer = stackalloc HitInfoStack[16];
+    
+    // 遍历所有结果
+    foreach (var hitInfo in simulation.RayCastPenetrating(origin, maxDistance, buffer))
+    {
+        // 处理成功命中
+    }
+}
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p><strong>span 能包含的元素数量有限</strong>。如果命中数超过缓冲区大小，只会返回最近的那些。</p>
+</div>
+<h2 id="处理命中">处理命中</h2>
+<p>每次命中都由 <a href="xref:Stride.BepuPhysics.HitInfo"><code>HitInfo</code></a> 表示，其中包含关于该命中的所有信息。</p>
+<ul>
+<li><a href="xref:Stride.BepuPhysics.HitInfo.Point"><code>Point</code></a> — 碰撞体被击中的世界位置。</li>
+<li><a href="xref:Stride.BepuPhysics.HitInfo.Normal"><code>Normal</code></a> — 被击中表面的法线向量。</li>
+<li><a href="xref:Stride.BepuPhysics.HitInfo.Distance"><code>Distance</code></a> — 当 <code>Direction</code> 为单位长度时，原点到 <code>Point</code> 的距离。如果不是单位长度，可以预期 <code>actualDistance = Direction.Length * Distance</code></li>
+<li><a href="xref:Stride.BepuPhysics.HitInfo.Collidable"><code>Collidable</code></a> — 被击中的<a href="xref:Stride.BepuPhysics.CollidableComponent">碰撞体组件</a>。</li>
+<li><a href="xref:Stride.BepuPhysics.HitInfo.ChildIndex"><code>ChildIndex</code></a> — 如果它是<a href="../collider-shapes.html#%E5%A4%8D%E5%90%88">复合碰撞体</a>，则为<a href="xref:Stride.BepuPhysics.HitInfo.Distance">碰撞体</a>的<a href="xref:Stride.BepuPhysics.CollidableComponent.Collider">碰撞器</a>中所用形状的索引。</li>
+</ul>
+<h3 id="获取实体">获取实体</h3>
+<p>因为 <a href="xref:Stride.BepuPhysics.HitInfo.Collidable"><code>Collidable</code></a> 是一个组件，你可以从中获取实体。</p>
+<pre><code class="lang-csharp">var entity = hit.Collidable.Entity;
+</code></pre>
+<h3 id="获取命中距离">获取命中距离</h3>
+<p>可以使用 <a href="xref:Stride.Core.Mathematics.Vector3.Distance*">Vector3.Distance</a> 传入射线原点和 <a href="xref:Stride.BepuPhysics.HitInfo.Point"><code>Point</code></a> 来计算命中距离。</p>
+<pre><code class="lang-csharp">var actualDistance = Vector3.Distance(origin, hit.Point);
+</code></pre>
+<h2 id="使用碰撞掩码">使用碰撞掩码</h2>
+<p>每个查询都有一个可选参数，用于指定应在哪些碰撞层上执行。</p>
+<p>有关如何使用碰撞掩码的更多信息，请访问<a href="index.html#%E6%9F%A5%E8%AF%A2%E7%89%B9%E5%AE%9A%E7%9A%84%E7%A2%B0%E6%92%9E%E6%8E%A9%E7%A0%81">物理查询主页</a>。</p>
+<h2 id="示例">示例</h2>
+<p>下面是几个在游戏中使用<strong>射线检测</strong>的示例。</p>
+<h3 id="造成伤害">造成伤害</h3>
+<p>按下鼠标左键时，如果发射射线的实体前方有一个带有 'HostileUnit' 脚本的实体，就对其造成伤害。碰撞层 0 和 1 将被忽略。</p>
+<pre><code class="lang-csharp">public override void Update()
+{
+    var simulation = Entity.GetSimulation();
+    var rayDir = Entity.Transform.WorldMatrix.Forward;
+    var maxDistance = 10f;
+    
+    // 除 0 和 1 之外的所有层
+    var layers = CollisionMask.Everything &amp; ~(CollisionMask.Layer0 | CollisionMask.Layer1); 
+
+    if (Input.IsMouseButtonPressed(MouseButton.Left) &amp;&amp;
+        simulation.RayCast(rayStart, rayDir, maxDistance, out HitInfo hitResult, layers))
+    {
+        var hostile = hitResult.Collidable.Entity.Get&lt;HostileUnit&gt;();
+        
+        // 如果击中敌对单位，施加伤害
+        if (hostile != null)
+            hostile.DealDamage();
+    }
+}
+</code></pre>
+<h3 id="从穿透射线检测获取信息">从穿透射线检测获取信息</h3>
+<p>此方法会沿实体所看的方向执行穿透射线检测，范围为 16 米。</p>
+<p>该方法只会记录前 16 次命中的信息。</p>
+<pre><code class="lang-csharp">public void Shoot()
+{
+    var simulation = Entity.GetSimulation();
+    var origin = Entity.Transform.WorldMatrix.TranslationVector;
+    var direction = Entity.Transform.WorldMatrix.Forward;
+    
+    Span&lt;HitInfoStack&gt; buffer = stackalloc HitInfoStack[16];
+    
+    foreach (var hitInfo in simulation.RayCastPenetrating(origin, direction, 16f, buffer))
+    {
+        Log.Warning($&quot;T: {hitInfo.Distance}\nNormal: {hitInfo.Normal}\nEntity : {hitInfo.Collidable.Entity}&quot;);
+    }
+}
+</code></pre>
+<h3 id="使用鼠标进行射线检测">使用鼠标进行射线检测</h3>
+<p>此方法会从鼠标在屏幕上的位置执行射线检测。</p>
+<pre><code class="lang-cs">public static bool ScreenPositionToWorldPositionRaycast(Vector2 screenPos, CameraComponent camera)
+{
+    Matrix invViewProj = Matrix.Invert(camera.ViewProjectionMatrix);
+
+    // 重建 (-1, +1) 范围内的投影空间位置。
+    // 别忘了 Y 在屏幕坐标中向下，但在投影空间中向上
+    Vector3 sPos;
+    sPos.X = screenPos.X * 2f - 1f;
+    sPos.Y = 1f - screenPos.Y * 2f;
+
+    // 计算射线检测的近（起点）点
+    // 假设它具有相同的投影空间 (x,y) 坐标且 z = 0（位于近平面上）
+    // 我们需要将它反投影到世界空间
+    sPos.Z = 0f;
+    var vectorNear = Vector3.Transform(sPos, invViewProj);
+    vectorNear /= vectorNear.W;
+
+    // 计算射线检测的远（终点）点
+    // 假设它具有相同的投影空间 (x,y) 坐标且 z = 1（位于远平面上）
+    // 我们需要将它反投影到世界空间
+    sPos.Z = 1f;
+    var vectorFar = Vector3.Transform(sPos, invViewProj);
+    vectorFar /= vectorFar.W;
+
+    var delta = (vectorFar - vectorNear).XYZ();
+    var maxDistance = delta.Length();
+    var dir = delta / maxDistance; // 归一化 delta
+
+    // 从近平面上的点向远平面上的点发射射线，并取得碰撞结果
+    return camera.Entity.GetSimulation().RayCast(vectorNear.XYZ(), dir, maxDistance, out HitInfo hit);
+}
+</code></pre>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

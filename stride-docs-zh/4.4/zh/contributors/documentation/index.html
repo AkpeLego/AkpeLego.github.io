@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>为文档做贡献 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="为文档做贡献 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="为文档做贡献">为文档做贡献</h1>
+
+<p>本文档是一份全面指南，帮助你了解并参与<strong>Stride Docs</strong>网站。</p>
+<p>如果你只想做小改动，例如添加或更新手册、教程或页面，或修正拼写错误，可以直接跳到<a href="content.html#%E5%86%85%E5%AE%B9%E6%9B%B4%E6%96%B0">内容更新</a>部分。</p>
+<p>如果要做更大规模的更新 🤯🤦‍♂️，或想深入了解文档网站项目，我们建议探索所提供的所有章节。祝你浏览和贡献愉快！</p>
+<p>以下是我们用于构建网站的技术：</p>
+<ul>
+<li><a href="https://dotnet.github.io/docfx/index.html">Docfx</a>（静态网站生成器）
+<ul>
+<li>GitHub Actions 中使用了特定版本的 Docfx，该版本已经过完整测试。如果你想升级此版本，请确保在实施前进行充分测试。</li>
+</ul>
+</li>
+<li>Markdown</li>
+<li><a href="https://mustache.github.io/">Mustache</a> 模板引擎（Docfx 已放弃对 Liquid 模板引擎的支持）</li>
+<li>Bootstrap</li>
+<li>Emoji（为什么不呢？😎）</li>
+<li>HTML、JavaScript、CSS、JSON</li>
+<li>PowerShell 脚本</li>
+<li>GitHub Actions（CI/CD）
+<ul>
+<li>我们的 <a href="https://github.com/stride3d/stride-docs/tree/master/.github/workflows">GitHub Actions</a> 已经配置好，可部署到 staging 和 release 环境。关于每个工作流的说明以及<a href="github-actions.html#%E8%B0%81%E5%8F%AF%E4%BB%A5%E8%BF%90%E8%A1%8C%E8%BF%99%E4%BA%9B%E5%B7%A5%E4%BD%9C%E6%B5%81">谁可以运行它</a>，请参阅 <a href="github-actions.html">GitHub Actions</a>。</li>
+<li>只有维护者能在主仓库触发部署。出于个人测试或演示目的，你可以在自己的分叉仓库中运行 GitHub Pages 工作流，这对向维护者展示提议的改动以供批准特别有用。相关指导请参阅我们的<a href="deployment-azure.html#%E9%83%A8%E7%BD%B2%E5%88%B0-github-pages">部署到 GitHub Pages 指南</a>。</li>
+</ul>
+</li>
+</ul>
+<h2 id="依赖项">依赖项</h2>
+<p>各种 Stride 系统依赖于从 Stride 网站或 Stride Docs 网站获取并处理的内容。确保以下链接保持活动和可访问至关重要。除非依赖系统已相应更新以适应变更，否则请不要移除或更改这些链接。</p>
+<ol>
+<li><a href="https://doc.stride3d.net/latest/en/index.json">https://doc.stride3d.net/latest/en/index.json</a>
+<ul>
+<li>此 JSON 文件对于将 Stride Docs 的搜索功能与 Stride 网站集成至关重要。它确保搜索结果全面，包含来自 Stride 网站和 Stride Docs 的相关信息。</li>
+<li>它包含未版本化的部分（贡献、社区资源、发布说明）：<code>BuildDocs.ps1</code> 会合并两次构建的搜索索引。</li>
+</ul>
+</li>
+<li><a href="https://doc.stride3d.net/en/release-notes/4.4.md">https://doc.stride3d.net/en/release-notes/4.4.md</a> beta）
+<ul>
+<li>当你点击发布说明按钮时，<strong>Stride Launcher</strong> 会使用此文件。每个版本的发布说明都从 <code>master</code> 构建。</li>
+<li>5.x 及更早版本的 Launcher 改用 <a href="https://doc.stride3d.net/4.4/ReleaseNotes/ReleaseNotes.md">https://doc.stride3d.net/4.4/ReleaseNotes/ReleaseNotes.md</a> <a href="https://doc.stride3d.net/4.4/ReleaseNotes/">https://doc.stride3d.net/4.4/ReleaseNotes/</a> 解析其图片），<code>web.config</code> 会重定向到那里。</li>
+</ul>
+</li>
+<li><a href="https://doc.stride3d.net/latest/en/diagnostics/index.html">https://doc.stride3d.net/latest/en/diagnostics/index.html</a>
+<ul>
+<li>Stride IDE 中的诊断警告会引用 Stride Docs 的“诊断”部分中的页面。这确保用户能快速找到遇到问题的详细解释和可能的解决方案。</li>
+</ul>
+</li>
+<li><a href="https://doc.stride3d.net/latest/en/studio_getting_started_links.txt">https://doc.stride3d.net/latest/en/studio_getting_started_links.txt</a>
+<ul>
+<li><strong>Stride Launcher</strong> 在 <code>Urls.Designer.cs</code> 中使用此文件。</li>
+</ul>
+</li>
+</ol>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

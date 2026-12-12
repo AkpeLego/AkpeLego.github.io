@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 GraphicsResourceBase | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 GraphicsResourceBase | Stride API " name="title"/>
+<meta content="Base class for a Graphics Resource." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Graphics_GraphicsResourceBase.md&amp;value=---%0Auid%3A%20Stride.Graphics.GraphicsResourceBase%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Graphics.GraphicsResourceBase">
+<h1 class="text-break" data-uid="Stride.Graphics.GraphicsResourceBase" id="Stride_Graphics_GraphicsResourceBase">
+类   GraphicsResourceBase  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceBase.cs/#L12" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Graphics.html">Graphics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Graphics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>图形资源的基础类。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract class GraphicsResourceBase : ComponentBase, IDisposable, IComponent, IReferencable, ICollectorHolder</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><span class="xref">GraphicsResourceBase</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+</dd>
+</dl>
+<dl class="typelist derived">
+<dt>派生</dt>
+<dd>
+<div><a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></div>
+<div><a class="xref" href="Stride.Graphics.DescriptorPool.html">DescriptorPool</a></div>
+<div><a class="xref" href="Stride.Graphics.DescriptorSetLayout.html">DescriptorSetLayout</a></div>
+<div><a class="xref" href="Stride.Graphics.GraphicsResource.html">GraphicsResource</a></div>
+<div><a class="xref" href="Stride.Graphics.PipelineState.html">PipelineState</a></div>
+<div><a class="xref" href="Stride.Graphics.QueryPool.html">QueryPool</a></div>
+<div><a class="xref" href="Stride.Graphics.RootSignature.html">RootSignature</a></div>
+<div><a class="xref" href="Stride.Graphics.SamplerState.html">SamplerState</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_OnNameChanged">ComponentBase.OnNameChanged()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_ToString">ComponentBase.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Graphics.GraphicsResourceBase.#ctor*" id="Stride_Graphics_GraphicsResourceBase__ctor_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceBase.#ctor" id="Stride_Graphics_GraphicsResourceBase__ctor">
+  GraphicsResourceBase()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceBase.cs/#L44" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html">GraphicsResourceBase</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected GraphicsResourceBase()</code></pre>
+</div>
+<a data-uid="Stride.Graphics.GraphicsResourceBase.#ctor*" id="Stride_Graphics_GraphicsResourceBase__ctor_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceBase.#ctor(Stride.Graphics.GraphicsDevice)" id="Stride_Graphics_GraphicsResourceBase__ctor_Stride_Graphics_GraphicsDevice_">
+  GraphicsResourceBase(GraphicsDevice)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceBase.cs/#L50" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html">GraphicsResourceBase</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected GraphicsResourceBase(GraphicsDevice device)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>图形设备。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsResourceBase.#ctor*" id="Stride_Graphics_GraphicsResourceBase__ctor_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceBase.#ctor(Stride.Graphics.GraphicsDevice,System.String)" id="Stride_Graphics_GraphicsResourceBase__ctor_Stride_Graphics_GraphicsDevice_System_String_">
+  GraphicsResourceBase(GraphicsDevice, string?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceBase.cs/#L60" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html">GraphicsResourceBase</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected GraphicsResourceBase(GraphicsDevice device, string? name)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>图形设备。</p>
+</dd>
+<dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>用于识别图形资源的名称。 指定<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>以使用该类型的名称代替。</p>
+</dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Graphics.GraphicsResourceBase.GraphicsDevice*" id="Stride_Graphics_GraphicsResourceBase_GraphicsDevice_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceBase.GraphicsDevice" id="Stride_Graphics_GraphicsResourceBase_GraphicsDevice">
+  GraphicsDevice
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceBase.cs/#L22" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得<a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>图形资源取决于。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public GraphicsDevice GraphicsDevice { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsResourceBase.IsDebugMode*" id="Stride_Graphics_GraphicsResourceBase_IsDebugMode_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceBase.IsDebugMode" id="Stride_Graphics_GraphicsResourceBase_IsDebugMode">
+  IsDebugMode
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceBase.cs/#L38" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个表示图形资源是否处于“调试模式”的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected bool IsDebugMode { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果图形资源在“调试模式”中初始化；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsResourceBase.NativeDevice*" id="Stride_Graphics_GraphicsResourceBase_NativeDevice_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceBase.NativeDevice" id="Stride_Graphics_GraphicsResourceBase_NativeDevice">
+  NativeDevice
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/GraphicsResourceBase.Direct3D11.cs/#L131" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取内部 Direct3D 11 设备(<span class="xref">Silk.NET.Direct3D11.ID3D11Device</span>如果资源附着于一个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>,或<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>如果不是的话。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected ComPtr&lt;ID3D11Device&gt; NativeDevice { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">ComPtr</span>&lt;<span class="xref">ID3D11Device</span>&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_GraphicsResourceBase_NativeDevice_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>如果引用要保留，请使用<code>AddRef()</code>在COM指针上增加内部参考数，以及<span class="xref">Silk.NET.Core.Native.ComPtr&lt;T&gt;.Dispose()</span>当不再需要释放对象时。</p>
+</div>
+<a data-uid="Stride.Graphics.GraphicsResourceBase.NativeDeviceChild*" id="Stride_Graphics_GraphicsResourceBase_NativeDeviceChild_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceBase.NativeDeviceChild" id="Stride_Graphics_GraphicsResourceBase_NativeDeviceChild">
+  NativeDeviceChild
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/GraphicsResourceBase.Direct3D11.cs/#L36" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置内部<span class="xref">Silk.NET.Direct3D11.ID3D11DeviceChild</span>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected ComPtr&lt;ID3D11DeviceChild&gt; NativeDeviceChild { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">ComPtr</span>&lt;<span class="xref">ID3D11DeviceChild</span>&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_GraphicsResourceBase_NativeDeviceChild_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>如果引用要保留，请使用<code>AddRef()</code>在COM指针上增加内部参考数，以及<span class="xref">Silk.NET.Core.Native.ComPtr&lt;T&gt;.Dispose()</span>当不再需要释放对象时。</p>
+</div>
+<a data-uid="Stride.Graphics.GraphicsResourceBase.NativeResource*" id="Stride_Graphics_GraphicsResourceBase_NativeResource_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceBase.NativeResource" id="Stride_Graphics_GraphicsResourceBase_NativeResource">
+  NativeResource
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/GraphicsResourceBase.Direct3D11.cs/#L27" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得内部Direct3D 11资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected ComPtr&lt;ID3D11Resource&gt; NativeResource { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">ComPtr</span>&lt;<span class="xref">ID3D11Resource</span>&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_GraphicsResourceBase_NativeResource_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>如果引用要保留，请使用<code>AddRef()</code>在COM指针上增加内部参考数，以及<span class="xref">Silk.NET.Core.Native.ComPtr&lt;T&gt;.Dispose()</span>当不再需要释放对象时。</p>
+</div>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Graphics.GraphicsResourceBase.Destroy*" id="Stride_Graphics_GraphicsResourceBase_Destroy_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceBase.Destroy" id="Stride_Graphics_GraphicsResourceBase_Destroy">
+  Destroy()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceBase.cs/#L97" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>处理与图形资源相关的资源，从<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_GraphicsDevice">GraphicsDevice</a>资源注册和向<a class="xref" href="Stride.Graphics.GraphicsResourceLifetimeState.html#Stride_Graphics_GraphicsResourceLifetimeState_Destroyed">Destroyed</a>状态。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void Destroy()</code></pre>
+</div>
+<a data-uid="Stride.Graphics.GraphicsResourceBase.OnDestroyed*" id="Stride_Graphics_GraphicsResourceBase_OnDestroyed_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceBase.OnDestroyed(System.Boolean)" id="Stride_Graphics_GraphicsResourceBase_OnDestroyed_System_Boolean_">
+  OnDestroyed(bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceBase.cs/#L127" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>打电话的时候<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_GraphicsDevice">GraphicsDevice</a>已检测到内部销毁，或当<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_Destroy">Destroy()</a>Methad被叫来了。 提高<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_Destroyed">Destroyed</a>活动。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void OnDestroyed(bool immediately = false)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>immediately</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>说明是否应立即销毁资源的数值(<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>)，或者如果可以推迟，直到安全完成(.<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>).</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_GraphicsResourceBase_OnDestroyed_System_Boolean__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法释放了基本的当地资源(第1款)。<span class="xref">Silk.NET.Direct3D11.ID3D11Resource</span>和<span class="xref">Silk.NET.Direct3D11.ID3D11DeviceChild</span>).</p>
+</div>
+<a data-uid="Stride.Graphics.GraphicsResourceBase.SetNativeDeviceChild*" id="Stride_Graphics_GraphicsResourceBase_SetNativeDeviceChild_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceBase.SetNativeDeviceChild(Silk.NET.Core.Native.ComPtr{Silk.NET.Direct3D11.ID3D11DeviceChild})" id="Stride_Graphics_GraphicsResourceBase_SetNativeDeviceChild_Silk_NET_Core_Native_ComPtr_Silk_NET_Direct3D11_ID3D11DeviceChild__">
+  SetNativeDeviceChild(ComPtr&lt;ID3D11DeviceChild&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/GraphicsResourceBase.Direct3D11.cs/#L77" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>内部设置方法<span class="xref">Silk.NET.Direct3D11.ID3D11DeviceChild</span>不增减参考数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void SetNativeDeviceChild(ComPtr&lt;ID3D11DeviceChild&gt; deviceChild)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>deviceChild</code> <span class="xref">ComPtr</span>&lt;<span class="xref">ID3D11DeviceChild</span>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsResourceBase.UnsetNativeDeviceChild*" id="Stride_Graphics_GraphicsResourceBase_UnsetNativeDeviceChild_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceBase.UnsetNativeDeviceChild" id="Stride_Graphics_GraphicsResourceBase_UnsetNativeDeviceChild">
+  UnsetNativeDeviceChild()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/GraphicsResourceBase.Direct3D11.cs/#L67" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>内部分离方法<span class="xref">Silk.NET.Direct3D11.ID3D11DeviceChild</span>不增减参考数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void UnsetNativeDeviceChild()</code></pre>
+</div>
+<h2 class="section" id="events">事件</h2>
+<h3 data-uid="Stride.Graphics.GraphicsResourceBase.Destroyed" id="Stride_Graphics_GraphicsResourceBase_Destroyed">
+  Destroyed
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceBase.cs/#L30" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当内部图形资源被破坏时上升。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;EventArgs&gt; Destroyed</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_GraphicsResourceBase_Destroyed_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>当需要发布与内部资源相关的用户分配控件时，此事件是有用的。</p>
+</div>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceBase.cs/#L12">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

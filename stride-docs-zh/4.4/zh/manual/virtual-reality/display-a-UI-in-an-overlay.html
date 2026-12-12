@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>在覆盖层中显示 UI | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="在覆盖层中显示 UI | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="在覆盖层中显示-ui">在覆盖层中显示 UI</h1>
+
+<p>本页介绍如何把 UI 渲染到纹理，然后把它显示为覆盖层。</p>
+<p>这些说明假设你已经有想要在覆盖层中显示的 UI。有关创建 UI 的信息，请参阅 <a href="../ui/index.html">UI</a> 章节。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果不在 VR 设备中运行游戏，就看不到覆盖层。这是因为覆盖层由 VR 设备本身创建，而不是其他硬件。</p>
+</div>
+<h2 id="1-创建渲染目标纹理">1. 创建渲染目标纹理</h2>
+<p>在<strong>资产视图</strong>中，点击 <strong>添加资产</strong>，选择 <strong>纹理 &gt; 渲染目标</strong>。</p>
+<p><img src="../graphics/graphics-compositor/media/add-render-target.png" alt="添加渲染目标"></p>
+<p>Game Studio 会向工程资产添加一个<strong>渲染目标</strong>纹理。</p>
+<p><img src="../graphics/graphics-compositor/media/render-target-texture-in-asset-view.png" alt="渲染纹理"></p>
+<p>在接下来的步骤中，我们会把 UI 渲染到此纹理，然后在覆盖层中显示它。</p>
+<h2 id="2-添加-vr-覆盖层">2. 添加 VR 覆盖层</h2>
+<ol>
+<li><p>在<strong>资产视图</strong>（默认位于底部窗格）中，双击 <strong>图形合成器</strong>资产。</p>
+<p><img src="../graphics/graphics-compositor/media/graphics-compositor-asset.png" alt="图形合成器资产"></p>
+<p>图形合成器编辑器会打开。有关图形合成器的更多信息，请参阅<a href="../graphics/graphics-compositor/index.html">图形合成器</a>页面。</p>
+</li>
+<li><p>在图形合成器编辑器中，选择<strong>前向渲染器</strong>节点。</p>
+<p><img src="media/select-forward-renderer.png" alt="选择前向渲染器"></p>
+</li>
+<li><p>在<strong>属性面板</strong>（默认位于右侧）中，展开 <strong>Virtual Reality</strong>（如果为空，先把它设为 <strong>VR headset</strong>）。</p>
+<p><img src="media/vr-settings.png" alt="VR 设置"></p>
+</li>
+<li><p>在<strong>覆盖层</strong>旁边，点击 <img src="../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）。</p>
+<p>Game Studio 会向列表添加一个新覆盖层。</p>
+<p><img src="media/add-overlay.png" alt="添加 VR 项"></p>
+</li>
+<li><p>在<strong>纹理</strong>旁边，点击 <img src="../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p><strong>选择资产</strong>窗口会打开。</p>
+<p><img src="../graphics/graphics-compositor/media/select-render-frame.png" alt="选择渲染纹理"></p>
+</li>
+<li><p>选择你创建的<strong>渲染纹理</strong>，然后点击 <strong>确定</strong>。</p>
+</li>
+</ol>
+<h2 id="3-设置-ui-渲染特性">3. 设置 UI 渲染特性</h2>
+<ol>
+<li><p>在图形合成器编辑器左侧的<strong>渲染特性</strong>下，选择 <strong>UIRenderFeature</strong>。</p>
+<p><img src="media/select-UI-render-feature.png" alt="选择 UI 渲染特性"></p>
+</li>
+<li><p>在属性面板中，确保选中 <strong>SimpleGroupToRenderStageSelector</strong>。</p>
+<p><img src="media/select-SimpleGroupToRenderStageSelector.png" alt="选择 SimpleGroupToRenderStageSelector.png"></p>
+</li>
+<li><p>在<strong>渲染阶段</strong>下，确保选中 <strong>UIRenderStage</strong>。</p>
+<p><img src="media/select-UIRenderStage.png" alt="选择 UIRenderStage.png"></p>
+<p>这确保 UI 在 UI 渲染阶段中渲染，下一步会用到它。</p>
+</li>
+</ol>
+<h2 id="4-设置渲染器">4. 设置渲染器</h2>
+<p>要显示覆盖层，至少需要两个渲染器：</p>
+<ul>
+<li>一个用于渲染主摄像机</li>
+<li>一个用于把 UI 渲染到覆盖层</li>
+</ul>
+<p>本页介绍从零开始最简单的做法：使用两个摄像机和两个渲染器。根据你的管线，可能需要不同的设置。</p>
+<div class="WARNING">
+<h5>警告</h5>
+<p>这些说明会删除游戏入口点现有的渲染器。你可能需要备份工程，以便之后恢复管线。</p>
+</div>
+<ol>
+<li><p>在图形合成器编辑器中，选择<strong>入口点</strong>节点。</p>
+<p><img src="../graphics/graphics-compositor/media/entry-points-node.png" alt="入口点节点"></p>
+</li>
+<li><p>在右侧的<strong>属性面板</strong>中，在<strong>游戏渲染器</strong>旁边点击 <img src="../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>），选择 <strong>None</strong> 以删除现有渲染器。</p>
+<p><img src="../graphics/graphics-compositor/media/game-renderers-cleared.png" alt="已清除游戏渲染器"></p>
+</li>
+<li><p>在<strong>游戏渲染器</strong>旁边，点击 <img src="../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>），选择 <strong>Camera Renderer</strong>。</p>
+<p><img src="media/select-camera-renderer.png" alt="选择摄像机渲染器.png"></p>
+<p>目前，<strong>所有</strong>渲染器都必须有摄像机，或者是拥有摄像机的渲染器的子级。即使是不一定使用摄像机的渲染器（例如渲染 UI 的单阶段渲染器）也是如此。</p>
+<p>因此，在这些说明中，我们会添加一个带摄像机的游戏渲染器，然后让两个渲染器成为它的子级。这确保两个渲染器都有一个带摄像机的父级。</p>
+</li>
+<li><p>在<strong>摄像机</strong>旁边，点击 <img src="../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>），选择主游戏摄像机。</p>
+<p><img src="media/select-main-camera.png" alt="选择主摄像机"></p>
+</li>
+<li><p>在<strong>子级</strong>旁边，点击 <img src="../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>），选择 <strong>SceneRendererCollection</strong>。</p>
+<p><img src="media/select-scene-renderer-collection.png" alt="选择场景渲染器集合"></p>
+</li>
+<li><p>在<strong>子级</strong>旁边，点击 <img src="../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>），选择 <strong>RenderTextureSceneRenderer</strong>。</p>
+<p><img src="media/select-RenderTextureSceneRenderer.png" alt="选择 RenderTextureSceneRenderer"></p>
+</li>
+<li><p>在<strong>子级</strong>旁边，点击 <img src="../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>），选择 <strong>SingleStageRenderer</strong>。</p>
+<p><img src="media/select-single-stage-renderer.png" alt="选择单阶段渲染器"></p>
+</li>
+<li><p>在<strong>渲染阶段</strong>旁边，点击 <img src="../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>），选择 <strong>UIRenderStage</strong>。这是渲染 UI 的渲染器。</p>
+<p><img src="media/select-UI-render-stage.png" alt="选择 UI 渲染阶段"></p>
+</li>
+<li><p>在<strong>渲染纹理</strong>旁边，点击 <img src="../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p><strong>选择资产</strong>窗口会打开。</p>
+</li>
+<li><p>选择<strong>渲染纹理</strong>，然后点击 <strong>确定</strong>。</p>
+<p><img src="../graphics/graphics-compositor/media/select-render-frame.png" alt="选择渲染纹理"></p>
+<p>Game Studio 会把渲染纹理添加到渲染器。</p>
+</li>
+<li><p>在<strong>游戏渲染器</strong>下，在<strong>子级</strong>旁边点击 <img src="../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>），选择 <strong>前向渲染器</strong>。</p>
+<p><img src="media/overlay-select-forward-renderer.png" alt="选择前向渲染器"></p>
+</li>
+</ol>
+<p>你的游戏现在已准备好把 UI 渲染到 VR 设备中的覆盖层上。</p>
+<h2 id="vr-模板">VR 模板</h2>
+<p>有关在 VR 游戏中实现 UI 覆盖层的示例，请参阅 Stride 自带的 VR 模板。</p>
+<p><img src="media/template-virtual-reality.png" alt="VR 模板"></p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="overlays.html">覆盖层</a></li>
+<li><a href="../ui/index.html">UI</a></li>
+<li><a href="../graphics/graphics-compositor/render-textures.html">渲染纹理</a></li>
+<li><a href="../graphics/graphics-compositor/index.html">图形合成器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

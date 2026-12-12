@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>短代码与 Include | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="短代码与 Include | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="短代码与-include">短代码与 Include</h1>
+
+<p>你可以在这里查看示例 <a href="https://www.stride3d.net/blog/examples/">https://www.stride3d.net/blog/examples/</a>。</p>
+<h2 id="告警">告警</h2>
+<p>要添加告警，请使用以下 <code>include</code>，其中：</p>
+<ul>
+<li><code>type</code> 是以下之一：<code>primary</code>、<code>secondary</code>、<code>success</code>、<code>danger</code>、<code>warning</code>、<code>info</code>、<code>light</code>、<code>dark</code>。使用这些类型会自动包含相应的图标</li>
+<li><code>icon</code> 是 Font Awesome 图标，可选。你可以使用任何免费图标，例如 fa-check。</li>
+<li><code>title</code> 是告警的标题</li>
+</ul>
+<pre><code class="lang-liquid"># 这将渲染为一个不带图标的绿色框
+{% include _alert.html type:'success' icon:'' title:'无图标：Stride 贡献者自豪地宣布新版本现已运行在 .NET 6 上，并支持最新的 C# 10。' %}
+
+# 这将渲染为一个带勾选图标的绿色框
+{% include _alert.html type:'success' title:'无图标：Stride 贡献者自豪地宣布新版本现已运行在 .NET 6 上，并支持最新的 C# 10。' %}
+
+# 这将渲染为一个带自定义图标的绿色框
+{% include _alert.html type:'success' icon:'fa-face-smile' title:'无图标：Stride 贡献者自豪地宣布新版本现已运行在 .NET 6 上，并支持最新的 C# 10。' %}
+</code></pre>
+<h3 id="示例">示例</h3>
+<p>在<a href="https://www.stride3d.net/blog/examples/#alert">这里</a>查看示例。</p>
+<p><img src="media/alert-examples.jpg" alt="Stride 网站中的告警示例"></p>
+<h2 id="告警横幅">告警横幅</h2>
+<p>全局告警横幅可用于宣传目的。该横幅可在 <code>site.json</code> 中激活。它会在每一个页面上显示。</p>
+<pre><code class="lang-json">&quot;alert-banner&quot;: true
+</code></pre>
+<p>HTML 可在 <code>/_includes/alert-banner.html</code> 文件中修改。</p>
+<p><img src="media/alert-banner-example.jpg" alt="Stride 网站中的告警横幅示例"></p>
+<h2 id="图片">图片</h2>
+<p>使用短代码添加响应式图片。请务必包含描述性的标题，这会提高文章的搜索引擎可见度。此外，如果可能，请为图片使用 <strong>webp</strong> 格式，该格式也可用于透明图片。这将提升网站性能。</p>
+<h3 id="img">img</h3>
+<p>要添加响应式图片，请使用以下短代码：</p>
+<p><code>{% img 'title' 'url' %}</code></p>
+<p>将 <code>title</code> 替换为图片的描述性标题，将 <code>url</code> 替换为图片 URL。此短代码渲染为：</p>
+<pre><code class="lang-html">&lt;img alt=&quot;title&quot; src=&quot;url&quot; class=&quot;img-fluid mb-2&quot; loading=&quot;lazy&quot; data-src=&quot;url&quot;&gt;
+</code></pre>
+<h3 id="img-click">img-click</h3>
+<p>要添加带可点击链接的响应式图片（点击后以完整尺寸打开图片），请使用以下短代码：</p>
+<p><code>{% img-click 'title' 'url' %}</code></p>
+<p>将 <code>title</code> 替换为图片的描述性标题，将 <code>url</code> 替换为图片 URL。此短代码渲染为：</p>
+<pre><code class="lang-html">&lt;a href=&quot;url&quot; title=&quot;title&quot; class=&quot;mb-2&quot;&gt;&lt;img alt=&quot;title&quot; src=&quot;url&quot; class=&quot;img-fluid&quot; loading=&quot;lazy&quot; data-src=&quot;url&quot;&gt;&lt;/a&gt;
+</code></pre>
+<p>要添加带可点击链接的响应式图片，将用户引导到自定义目标地址，请使用以下短代码：</p>
+<p><code>{% img-click 'title' 'url' 'destinationUrl' %}</code></p>
+<p>将 <code>title</code> 替换为图片的描述性标题，<code>url</code> 替换为图片 URL，<code>destinationUrl</code> 替换为点击图片时的目标 URL。此短代码渲染为：</p>
+<pre><code class="lang-html">&lt;a href=&quot;destinationUrl&quot; title=&quot;title&quot; class=&quot;mb-2&quot;&gt;&lt;img alt=&quot;title&quot; src=&quot;url&quot; class=&quot;img-fluid&quot; loading=&quot;lazy&quot; data-src=&quot;url&quot;&gt;&lt;/a&gt;
+</code></pre>
+<h2 id="视频">视频</h2>
+<p>我们应尽可能考虑将视频托管在 YouTube 上。</p>
+<h3 id="youtube">youtube</h3>
+<p>要嵌入 <strong>YouTube 视频</strong>，请使用以下短代码：</p>
+<p><code>{% youtube 'id' %}</code></p>
+<p>将 <code>id</code> 替换为 YouTube 视频 ID。此短代码渲染为：</p>
+<pre><code class="lang-html">&lt;div class=&quot;ratio ratio-16x9 mb-2&quot;&gt;&lt;iframe src=&quot;https://www.youtube.com/embed/id&quot; title=&quot;YouTube video&quot; allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
+</code></pre>
+<h3 id="youtube-playlist">youtube-playlist</h3>
+<p>要嵌入 <strong>YouTube 播放列表</strong>，请使用以下短代码：</p>
+<p><code>{% youtube-playlist 'id' %}</code></p>
+<p>将 <code>id</code> 替换为 YouTube 播放列表 ID。此短代码渲染为：</p>
+<pre><code class="lang-html">&lt;div class=&quot;ratio ratio-16x9 mb-2&quot;&gt;&lt;iframe src=&quot;https://www.youtube.com/embed/videoseries?list=id&quot; title=&quot;YouTube video&quot; allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;
+</code></pre>
+<p>要嵌入托管在其他位置的视频，请使用以下短代码：</p>
+<h3 id="托管我们自己的视频">托管我们自己的视频</h3>
+<p><code>{% video 'url' %}</code></p>
+<p>将 <code>url</code> 替换为视频 URL（例如 .mp4 文件）。确保你有一个匹配的 .jpg 文件，文件名与 .mp4 文件相同，用于 poster 属性。此短代码渲染为：</p>
+<pre><code class="lang-html">&lt;!-- jpgUrl = url.replace(&quot;.mp4&quot;, &quot;.jpg&quot;) // 确保有一对 .mp4 和 .jpg --&gt;
+&lt;div class=&quot;ratio ratio-16x9 mb-2&quot;&gt;&lt;video autoplay loop class=&quot;responsive-video&quot; poster=&quot;jpgUrl&quot;&gt;&lt;source src=&quot;url&quot; type=&quot;video/mp4&quot;&gt;&lt;/video&gt;&lt;/div&gt;
+</code></pre>
+<h3 id="如何编码视频">如何编码视频</h3>
+<p>视频可以由许多软件以各种格式和尺寸生成，因此最终可能与网页浏览器或移动设备不兼容，或者干脆太大。
+最好坚持使用要求较低的格式，例如 H264 baseline 配置文件（几乎在所有地方都能工作）。</p>
+<p>为此，请使用 <a href="https://ffmpeg.org/download.html">fmpeg</a> 处理文件：</p>
+<pre><code>ffmpeg -i myvideo_original.mp4 -profile:v baseline -level 3.0 -an myvideo.mp4
+</code></pre>
+<p>此外，生成一张静态缩略图，以便人们在下载视频前预览（在移动设备上非常重要）：</p>
+<p>待办：检查是否可以从 ffmpeg 生成 webp</p>
+<pre><code>ffmpeg -i myvideo.mp4 -vframes 1 -f image2 -y myvideo.jpg
+</code></pre>
+<p>待办：也许我们可以提供一个简单的工具来完成此操作，而无需使用命令行。</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

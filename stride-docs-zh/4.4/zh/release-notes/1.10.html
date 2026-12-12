@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Xenko 1.10 发行说明 | Stride 发行说明 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Xenko 1.10 发行说明 | Stride 发行说明 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="xenko-110-发行说明">Xenko 1.10 发行说明</h1>
+
+<h2 id="亮点">亮点</h2>
+<p>Xenko 1.10β 提升了稳定性和性能，并对资产序列化引入了变更。</p>
+<h3 id="工具性能">工具性能</h3>
+<p>本次发布包含多项性能改进，尤其是在 Game Studio 和资产编译器中。</p>
+<p>我们重写了场景编辑器加载资产的方式，使后台加载更快、更流畅，同时减少内存占用。</p>
+<p>我们对资产编译器的启动时间做了多项改进（这很重要，因为我们会启动多个资产编译器来处理 FBX 文件）。此外，各种关键导入器（例如 FBX 导入器）在面对大量多边形时扩展性不佳。</p>
+<p>内容包打包（在资产编译器结束时运行）现在可以增量执行。以前，如果你有几 GB 的数据但只改动了一个小资产，编译很快，但构建末尾保存新包会花很长时间。现在这个操作几乎是瞬间完成的。</p>
+<h3 id="资产内唯一-guid">资产内唯一 GUID</h3>
+<p>虽然这不是破坏性变更，但我们在资产基础设施中引入了新的范式：任何_可识别_对象（即实现 <code>IIdentifiable</code> 接口的任何对象）在包含它的资产中都必须有唯一标识符。</p>
+<p>这个约束让处理资产内部引用更容易。由于以前没有强制执行，<strong>第一次用 1.10 打开现有工程时，你可能会看到警告，指出某些对象的标识符已被重写</strong>（尤其是实体组件和脚本）。这是预期行为，应该无害。下次打开工程时，这些警告不应再出现。</p>
+<h2 id="更新日志">更新日志</h2>
+<h3 id="版本-1100-beta">版本 1.10.0-beta</h3>
+<p>发布日期 2017/3/9</p>
+<h4 id="增强">增强</h4>
+<h5 id="动画">动画</h5>
+<ul>
+<li>移除了加法动画资产。动画资产现在同时支持常规剪辑和加法剪辑。详情请查看动画文档</li>
+<li>现在可以为动画剪辑指定起始帧和结束帧。动画帧率可以在 Game Settings 资产中更改。实际数据仍以秒为单位保存和使用</li>
+<li>PlayingAnimations 在设计时不再可见</li>
+<li>动画组件的 API 已更改。请查看文档，或创建一个 AnimationStart 预置脚本快速了解</li>
+<li>各种错误修复</li>
+</ul>
+<h5 id="通用">通用</h5>
+<ul>
+<li>内容打包现在在 Debug 和 Release 中都是增量的。当只做少量改动然后重新运行拥有大量或大型资产的工程时，这能极大缩短迭代时间。AppStore 配置仍会完整重建</li>
+<li>资产编译应有更好的启动时间，并且在生成子进程（由 FBX 使用）时更快</li>
+<li>由于对边数据的访问未优化，FBX 导入具有大量三角形的网格时极其缓慢</li>
+<li>FBX 资产编译有时会因为 WCF 的数据限制过低而失败</li>
+<li>构建资产时移除了不必要的程序集哈希</li>
+<li>资产 (YAML) 现在能正确支持多行字符串</li>
+</ul>
+<h5 id="game-studio">Game Studio</h5>
+<ul>
+<li>在场景和预制体编辑器中，资产加载现在为异步，速度更快，内存更友好</li>
+<li>现在可以右键单击预制体实例并选择“在资产视图中选择预制体”</li>
+<li>改进了树视图中的键盘导航（例如解决方案资源管理器、场景层级）：左箭头转到父节点，右箭头转到第一个子节点（位于节点上时）</li>
+<li>场景/预制体编辑器中的实体树节点在添加子节点时会自动展开</li>
+</ul>
+<h5 id="图形">图形</h5>
+<ul>
+<li>改进了 SetViewport（其计数与渲染目标计数分开）</li>
+<li>添加了 SetScissorRectangle（注意：Viewport 和 Scissor 仅对第一个 Viewport 工作良好）<a href="https://github.com/SiliconStudio/xenko/issues/521">#521</a></li>
+<li>Vulkan：SwapChain 清除未通过验证层</li>
+<li>如果投影矩阵不是居中的（即 VR），Forward+ 光照剔除效果不佳</li>
+<li>RenderDocPlugin 程序集允许你自动加载 RenderDoc 并在编辑器中捕捉（使用 /RenderDoc 参数）或在游戏中捕捉</li>
+<li>由于 3D 纹理的 <code>UpdateSubresource</code> 未实现，集群光照无法在 OpenGL 和 OpenGL ES 上工作</li>
+</ul>
+<h5 id="导航">导航</h5>
+<ul>
+<li>Game Studio 内部的调试覆盖层现在略微透明</li>
+</ul>
+<h5 id="粒子">粒子</h5>
+<ul>
+<li>ShapeBuilder API 已更新。自定义 ShapeBuilder 实现必须相应升级</li>
+</ul>
+<h4 id="已修复的问题">已修复的问题</h4>
+<h5 id="通用-1">通用</h5>
+<ul>
+<li>C# “fixed” 数组因 IL 变更而无法工作</li>
+<li>Connection Router 有时无法正确重启，因为 adb 子进程会让父进程的端口保持打开状态</li>
+</ul>
+<h5 id="game-studio-1">Game Studio</h5>
+<ul>
+<li>导入特效日志时，它常常会进入错误的包。现在它会在当前活动的包中创建</li>
+<li>Game Studio 中的键盘输入经常卡住（移动时尤其烦人）</li>
+<li>脚本编辑器在保存或创建时经常崩溃。已修复若干相关问题</li>
+<li>拖放操作期间鼠标光标可能消失 <a href="https://github.com/SiliconStudio/xenko/issues/385">#385</a> 和 <a href="https://github.com/SiliconStudio/xenko/issues/546">#546</a></li>
+<li>在 UI 编辑器中更改布局类型可能导致 Game Studio 崩溃 <a href="https://github.com/SiliconStudio/xenko/issues/547">#547</a></li>
+<li>修复了场景和预制体编辑器中与文件夹相关的若干问题（重命名、复制/粘贴、撤销/重做）</li>
+<li>修复了其他应用程序使用剪贴板时剪贴板出现的罕见崩溃</li>
+<li>修复了从某些类型的集合中移除项时可能发生的崩溃</li>
+<li>修复了将 Windows 设备名称（CON、NUL、COM1）输入为文件夹名的问题</li>
+</ul>
+<h5 id="资产">资产</h5>
+<ul>
+<li>包含多个具有相同 <code>Id</code> 的可识别对象的资产现在会在加载时经历修复流程，以重新生成唯一 ID</li>
+<li>确保在执行复制/粘贴、复制等操作后为这些对象生成新 ID</li>
+<li>当资产属性被（从原型或预制体）覆盖为与默认值等价的值时，重新加载后覆盖信息会丢失</li>
+<li>从资产文件反序列化某些类型时，可能因为类型和程序集解析不当而失败</li>
+<li>当动画使用的骨架缺少或多了骨骼时，动画无法导入</li>
+<li>一些以前失败的纹理压缩组合现在会尝试两步转换以生成目标输出格式</li>
+<li>FBX 导入器现在在导入网格时忽略空字符串名称</li>
+<li>修复了 Assimp 导入器中的若干崩溃问题</li>
+<li>SDF 字体和 msdfgen 已升级，以处理重叠轮廓</li>
+</ul>
+<h5 id="图形-1">图形</h5>
+<ul>
+<li>材质剔除未正确应用</li>
+<li>使用多个命令列表进行多线程渲染时，未保留多渲染目标信息</li>
+<li>从场景中移除最后一个环境光后，环境光照未更新</li>
+<li>使用混合时，在特定观察角度下修复了级联之间可能出现阴影空洞的问题</li>
+</ul>
+<h5 id="导航-1">导航</h5>
+<ul>
+<li>即使起点和终点不连通，TryFindPath 也会返回有效路径</li>
+</ul>
+<h3 id="版本-1101-beta">版本 1.10.1-beta</h3>
+<p>发布日期 2017/3/13</p>
+<h4 id="已修复的问题-1">已修复的问题</h4>
+<h5 id="game-studio-2">Game Studio</h5>
+<ul>
+<li>修复了在场景编辑器中加载或更新资产时可能导致 Game Studio 崩溃的并发问题</li>
+</ul>
+<h3 id="版本-1102-beta">版本 1.10.2-beta</h3>
+<p>发布日期 2017/3/14</p>
+<h4 id="已修复的问题-2">已修复的问题</h4>
+<h5 id="game-studio-3">Game Studio</h5>
+<ul>
+<li>修复了在场景编辑器中加载或更新资产时可能导致 Game Studio 崩溃的其他并发问题</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

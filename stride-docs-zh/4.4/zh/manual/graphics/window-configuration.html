@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>窗口配置 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="窗口配置 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="窗口配置">窗口配置</h1>
+
+<p><span class="badge text-bg-primary">入门</span></p>
+<p>可以通过代码控制游戏窗口的属性。</p>
+<p>目前无法在 Game Studio 中配置这些属性，所以一个简单的替代方案是在工程根场景中放置一个 <a href="../scripts/types-of-script/startup-script.html"><code>启动脚本</code></a>，由它更改 <code>Game.Window</code> 的值。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>最好的方案是通过覆盖 <code>Game</code> 类在窗口打开之前更改这些属性，但这不在本页范围之内。</p>
+</div>
+<pre><code class="lang-csharp">using Stride.Engine;
+
+namespace MyGame
+{
+    public class WindowSetupScript : StartupScript
+    {
+        public override void Start()
+        {
+            // 在这里设置窗口属性
+            
+            // 示例
+            Game.Window.IsBorderLess = true;
+        }
+    }
+}
+</code></pre>
+<h2 id="让窗口可调整大小">让窗口可调整大小</h2>
+<p>要允许调整窗口大小，请把 <code>AllowUserResizing</code> 设置为 <code>true</code>。</p>
+<pre><code class="lang-csharp">Game.Window.AllowUserResizing = true
+</code></pre>
+<h2 id="全屏">全屏</h2>
+<p>要进入全屏模式，请把 <code>IsFullscreen</code> 设置为 <code>true</code>。</p>
+<pre><code class="lang-csharp">Game.Window.IsFullscreen = true
+</code></pre>
+<p>默认情况下，Stride 使用<strong>独占全屏</strong>。把 <code>FullscreenIsBorderlessWindow</code> 设置为 <code>true</code> 可以改为<strong>无边框全屏</strong>。</p>
+<pre><code class="lang-csharp">Game.Window.FullscreenIsBorderlessWindow = true;
+</code></pre>
+<p>这两种全屏模式的主要区别在于：<strong>独占全屏</strong>直接把游戏渲染到屏幕，而<strong>无边框全屏</strong>会调整窗口大小以占满整个显示器。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p><strong>独占全屏</strong>可以略微提升性能，但大多数玩家通常不喜欢它，因为切换不同应用程序会变得更慢、更麻烦。</p>
+</div>
+<h2 id="分辨率">分辨率</h2>
+<p>可以使用 <code>SetSize</code> 方法设置分辨率，使用 <code>ClientBounds</code> 属性读取。</p>
+<pre><code class="lang-csharp">// 把窗口大小设置为 1920x1080
+Game.Window.SetSize(new Int2(1920, 1080));
+
+// 读取窗口大小和位置
+var newBounds = Game.Window.ClientBounds;
+</code></pre>
+<p>整个屏幕的大小可以在 <code>Game.GraphicsDevice</code> 中找到。</p>
+<pre><code class="lang-csharp">// 所有已连接显示器的列表
+var monitors = Game.GraphicsDevice.Outputs;
+
+// 读取第一个已连接显示器的大小和位置
+var bounds = monitors[0].DesktopBounds;
+</code></pre>
+<p>每个输出还包含该显示器支持的显示模式列表。这对<strong>在游戏设置菜单中创建分辨率下拉菜单</strong>很有用。</p>
+<pre><code class="lang-csharp">var supportedDisplayModes = monitors[0].SupportedDisplayModes;
+
+// 创建可用分辨率列表
+var resolutions = new List&lt;Int2&gt;();
+foreach (var mode in supportedDisplayModes)
+{
+    var res = new Int2(mode.Width, mode.Height);
+    if (!resolutions.Contains(res))
+        resolutions.Add(res);
+}
+</code></pre>
+<h2 id="标题">标题</h2>
+<p>可以使用 <code>Title</code> 属性更改窗口标题。</p>
+<pre><code class="lang-csharp">Game.Window.Title = &quot;My Title Here&quot;;
+</code></pre>
+<h2 id="其他窗口属性">其他窗口属性</h2>
+<p>下面是其他一些杂项窗口属性。</p>
+<pre><code class="lang-csharp">// 更改窗口不透明度
+Game.Window.Opacity = 0.6f;
+
+// 移除窗口边框
+Game.Window.IsBorderless = true;
+
+// 更改鼠标可见性
+Game.Window.IsMouseVisible = false;
+
+// 更改窗口位置
+Game.Window.Position = new Int2(50, 50);
+
+// 窗口获得焦点时为 true
+var hasFocus = Game.Window.IsFocused;
+
+// 窗口最小化时为 true
+var minimized = Game.Window.IsMinimized;
+</code></pre>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

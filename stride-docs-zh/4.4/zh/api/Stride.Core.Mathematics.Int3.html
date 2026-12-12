@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>结构体 Int3 | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="结构体 Int3 | Stride API " name="title"/>
+<meta content="Represents a three dimensional mathematical vector." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Mathematics_Int3.md&amp;value=---%0Auid%3A%20Stride.Core.Mathematics.Int3%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Mathematics.Int3">
+<h1 class="text-break" data-uid="Stride.Core.Mathematics.Int3" id="Stride_Core_Mathematics_Int3">
+结构体   Int3  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L39" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Mathematics.html">Mathematics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.Mathematics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>代表三维数学向量。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataContract("Int3")]
+[DataStyle(DataStyle.Compact)]
+public struct Int3 : IEquatable&lt;Int3&gt;, ISpanFormattable, IFormattable</code></pre>
+</div>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a>&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.ispanformattable">ISpanFormattable</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iformattable">IFormattable</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsPointer__1___0__">UnsafeUtilities.AsPointer&lt;T&gt;(ref T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__System_Int32_">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__System_Int32_">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__2___0__">UnsafeUtilities.As&lt;TFrom, TTo&gt;(ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_BitCast__2___0_">UnsafeUtilities.BitCast&lt;TFrom, TTo&gt;(TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Mathematics.Int3.#ctor*" id="Stride_Core_Mathematics_Int3__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.#ctor(Stride.Core.Mathematics.Vector2,System.Int32)" id="Stride_Core_Mathematics_Int3__ctor_Stride_Core_Mathematics_Vector2_System_Int32_">
+  Int3(Vector2, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L121" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Int3(Vector2 value, int z)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a></dt>
+<dd><p>含有初始化 X 和 Y 组件的值的矢量。</p>
+</dd>
+<dt><code>z</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>矢量的 Z 组件的初始值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.#ctor*" id="Stride_Core_Mathematics_Int3__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.#ctor(System.Int32)" id="Stride_Core_Mathematics_Int3__ctor_System_Int32_">
+  Int3(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L96" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Int3(int value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>为所有组件分配的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.#ctor*" id="Stride_Core_Mathematics_Int3__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.#ctor(System.Int32,System.Int32,System.Int32)" id="Stride_Core_Mathematics_Int3__ctor_System_Int32_System_Int32_System_Int32_">
+  Int3(int, int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L109" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Int3(int x, int y, int z)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>矢量的 X 组件的初始值。</p>
+</dd>
+<dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>矢量的 Y 组件的初始值。</p>
+</dd>
+<dt><code>z</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>矢量的 Z 组件的初始值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.#ctor*" id="Stride_Core_Mathematics_Int3__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.#ctor(System.Int32[])" id="Stride_Core_Mathematics_Int3__ctor_System_Int32___">
+  Int3(int[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L134" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Int3(int[] values)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</dt>
+<dd><p>指定向量的 X, Y 和 Z 组件的值。 这必须是包含三个要素的阵列。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">values</code>这是<code>null</code>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>丢弃时<code class="paramref">values</code>包含多或少三个元素。</p>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.Mathematics.Int3.One" id="Stride_Core_Mathematics_Int3_One">
+  One
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L72" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a>将全部部件设置为一。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Int3 One</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Int3.SizeInBytes" id="Stride_Core_Mathematics_Int3_SizeInBytes">
+  SizeInBytes
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L47" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>面积<a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a>类型，以字节表示。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly int SizeInBytes</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Int3.UnitX" id="Stride_Core_Mathematics_Int3_UnitX">
+  UnitX
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L57" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>X单位<a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a>(一，○,○.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Int3 UnitX</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Int3.UnitY" id="Stride_Core_Mathematics_Int3_UnitY">
+  UnitY
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L62" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>Y股<a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a>(0, 1, 0).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Int3 UnitY</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Int3.UnitZ" id="Stride_Core_Mathematics_Int3_UnitZ">
+  UnitZ
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L67" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>Z单位<a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a>(0, 0, 1).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Int3 UnitZ</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Int3.X" id="Stride_Core_Mathematics_Int3_X">
+  X
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L78" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>矢量的X组件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(0)]
+public int X</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Y" id="Stride_Core_Mathematics_Int3_Y">
+  Y
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L84" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>矢量的Y部分。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(1)]
+public int Y</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Z" id="Stride_Core_Mathematics_Int3_Z">
+  Z
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L90" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>矢量的 Z 组件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(2)]
+public int Z</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Zero" id="Stride_Core_Mathematics_Int3_Zero">
+  Zero
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L52" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a>其所有组件设置为零。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Int3 Zero</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Mathematics.Int3.Item*" id="Stride_Core_Mathematics_Int3_Item_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Item(System.Int32)" id="Stride_Core_Mathematics_Int3_Item_System_Int32_">
+  this[int]
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L152" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在指定的索引中获取或设置组件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int this[int index] { readonly get; set; }</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>访问组件的索引。 0用于X组件，1用于Y组件，2用于Z组件。</p>
+</dd>
+</dl>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>X,Y,或Z组件的值取决于指数。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>扔的时候<code class="paramref">index</code>范围 [0, 2]。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Mathematics.Int3.Add*" id="Stride_Core_Mathematics_Int3_Add_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Add(Stride.Core.Mathematics.Int3,Stride.Core.Mathematics.Int3)" id="Stride_Core_Mathematics_Int3_Add_Stride_Core_Mathematics_Int3_Stride_Core_Mathematics_Int3_">
+  Add(Int3, Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L261" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加两个向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 Add(Int3 left, Int3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>初标向量加。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第二向量所加。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>两向量之和。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Add*" id="Stride_Core_Mathematics_Int3_Add_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Add(Stride.Core.Mathematics.Int3@,Stride.Core.Mathematics.Int3@,Stride.Core.Mathematics.Int3@)" id="Stride_Core_Mathematics_Int3_Add_Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__">
+  Add(ref readonly Int3, ref readonly Int3, out Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L250" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加两个向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Add(ref readonly Int3 left, ref readonly Int3 right, out Int3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>初标向量加。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第二向量所加。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>当方法完成时，包含两个向量的总和。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Clamp*" id="Stride_Core_Mathematics_Int3_Clamp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Clamp(Stride.Core.Mathematics.Int3,Stride.Core.Mathematics.Int3,Stride.Core.Mathematics.Int3)" id="Stride_Core_Mathematics_Int3_Clamp_Stride_Core_Mathematics_Int3_Stride_Core_Mathematics_Int3_Stride_Core_Mathematics_Int3_">
+  Clamp(Int3, Int3, Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L405" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>限制在指定范围内的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 Clamp(Int3 value, Int3 min, Int3 max)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>夹的值。</p>
+</dd>
+<dt><code>min</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>最低数值。</p>
+</dd>
+<dt><code>max</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>最大值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>夹着的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Clamp*" id="Stride_Core_Mathematics_Int3_Clamp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Clamp(Stride.Core.Mathematics.Int3@,Stride.Core.Mathematics.Int3@,Stride.Core.Mathematics.Int3@,Stride.Core.Mathematics.Int3@)" id="Stride_Core_Mathematics_Int3_Clamp_Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__">
+  Clamp(ref readonly Int3, ref readonly Int3, ref readonly Int3, out Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L381" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>限制在指定范围内的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Clamp(ref readonly Int3 value, ref readonly Int3 min, ref readonly Int3 max, out Int3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>夹的值。</p>
+</dd>
+<dt><code>min</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>最低数值。</p>
+</dd>
+<dt><code>max</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>最大值。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>当方法完成时，包含被夹的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Deconstruct*" id="Stride_Core_Mathematics_Int3_Deconstruct_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Deconstruct(System.Int32@,System.Int32@,System.Int32@)" id="Stride_Core_Mathematics_Int3_Deconstruct_System_Int32__System_Int32__System_Int32__">
+  Deconstruct(out int, out int, out int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L784" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将矢量的组件解析成命名变量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly void Deconstruct(out int x, out int y, out int z)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>X部分</p>
+</dd>
+<dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Y部分</p>
+</dd>
+<dt><code>z</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Z部分</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Divide*" id="Stride_Core_Mathematics_Int3_Divide_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Divide(Stride.Core.Mathematics.Int3,System.Int32)" id="Stride_Core_Mathematics_Int3_Divide_Stride_Core_Mathematics_Int3_System_Int32_">
+  Divide(Int3, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L349" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 Divide(Int3 value, int scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Divide*" id="Stride_Core_Mathematics_Int3_Divide_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Divide(Stride.Core.Mathematics.Int3@,System.Int32,Stride.Core.Mathematics.Int3@)" id="Stride_Core_Mathematics_Int3_Divide_Stride_Core_Mathematics_Int3__System_Int32_Stride_Core_Mathematics_Int3__">
+  Divide(ref readonly Int3, int, out Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L338" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Divide(ref readonly Int3 value, int scale, out Int3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>当方法完成时，包含缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Dot*" id="Stride_Core_Mathematics_Int3_Dot_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Dot(Stride.Core.Mathematics.Int3,Stride.Core.Mathematics.Int3)" id="Stride_Core_Mathematics_Int3_Dot_Stride_Core_Mathematics_Int3_Stride_Core_Mathematics_Int3_">
+  Dot(Int3, Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L428" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个向量的点产品。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int Dot(Int3 left, Int3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>两个向量的点产品。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Dot*" id="Stride_Core_Mathematics_Int3_Dot_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Dot(Stride.Core.Mathematics.Int3@,Stride.Core.Mathematics.Int3@,System.Int32@)" id="Stride_Core_Mathematics_Int3_Dot_Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__System_Int32__">
+  Dot(ref readonly Int3, ref readonly Int3, out int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L417" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个向量的点产品。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Dot(ref readonly Int3 left, ref readonly Int3 right, out int result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>当方法完成时，包含两个向量的点产物。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Equals*" id="Stride_Core_Mathematics_Int3_Equals_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Equals(Stride.Core.Mathematics.Int3)" id="Stride_Core_Mathematics_Int3_Equals_Stride_Core_Mathematics_Int3_">
+  Equals(Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L761" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否指定<a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a>与此实例相同。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool Equals(Int3 other)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>other</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Mathematics.Int3.html">单位3</a>比较一下此实例。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定<a class="xref" href="Stride.Core.Mathematics.Int3.html">单位3</a>与此实例相同；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Equals*" id="Stride_Core_Mathematics_Int3_Equals_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Equals(System.Object)" id="Stride_Core_Mathematics_Int3_Equals_System_Object_">
+  Equals(object?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L773" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否指定<span class="xref">object</span>与此实例相同。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly bool Equals(object? value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <span class="xref">object</span></dt>
+<dd><p>那个<span class="xref">object</span>比较一下此实例。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定<span class="xref">object</span>与此实例相同；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.GetHashCode*" id="Stride_Core_Mathematics_Int3_GetHashCode_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.GetHashCode" id="Stride_Core_Mathematics_Int3_GetHashCode">
+  GetHashCode()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L749" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回此实例的散列代码。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly int GetHashCode()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>适合用于散列算法的散列代码和像散列表这样的数据结构。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Length*" id="Stride_Core_Mathematics_Int3_Length_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Length" id="Stride_Core_Mathematics_Int3_Length">
+  Length()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L197" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算矢量的长度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly int Length()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>向量的长度。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Int3_Length_remarks">备注</h4>
+<div class="markdown level1 remarks"><p><a class="xref" href="Stride.Core.Mathematics.Int3.html#Stride_Core_Mathematics_Int3_LengthSquared">LengthSquared()</a>如果只需要相对长度，速度是关键，则可能更可取。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Int3.LengthSquared*" id="Stride_Core_Mathematics_Int3_LengthSquared_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.LengthSquared" id="Stride_Core_Mathematics_Int3_LengthSquared">
+  LengthSquared()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L219" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算矢量的平方长度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly int LengthSquared()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>向量的平方长度。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Int3_LengthSquared_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法可能更可取<a class="xref" href="Stride.Core.Mathematics.Int3.html#Stride_Core_Mathematics_Int3_Length">Length()</a>当只需要一个相对长度，速度是关键的时候。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Int3.LengthUntruncated*" id="Stride_Core_Mathematics_Int3_LengthUntruncated_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.LengthUntruncated" id="Stride_Core_Mathematics_Int3_LengthUntruncated">
+  LengthUntruncated()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L206" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算矢量的未调整长度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly float LengthUntruncated()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>矢量的长度未调节。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Lerp*" id="Stride_Core_Mathematics_Int3_Lerp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Lerp(Stride.Core.Mathematics.Int3,Stride.Core.Mathematics.Int3,System.Single)" id="Stride_Core_Mathematics_Int3_Lerp_Stride_Core_Mathematics_Int3_Stride_Core_Mathematics_Int3_System_Single_">
+  Lerp(Int3, Int3, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L464" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行两个向量之间的线性插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 Lerp(Int3 start, Int3 end, float amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>开始向量。</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>结束向量。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>两个向量的线性插值。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Int3_Lerp_Stride_Core_Mathematics_Int3_Stride_Core_Mathematics_Int3_System_Single__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法根据以下公式进行线性插值。<code>start + (end - start) * amount</code>通过<code class="paramref">amount</code>0 的值将导致<code class="paramref">start</code>待返回； 值为 1 将导致<code class="paramref">end</code>将返回。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Int3.Lerp*" id="Stride_Core_Mathematics_Int3_Lerp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Lerp(Stride.Core.Mathematics.Int3@,Stride.Core.Mathematics.Int3@,System.Single,Stride.Core.Mathematics.Int3@)" id="Stride_Core_Mathematics_Int3_Lerp_Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__System_Single_Stride_Core_Mathematics_Int3__">
+  Lerp(ref readonly Int3, ref readonly Int3, float, out Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L445" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行两个向量之间的线性插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Lerp(ref readonly Int3 start, ref readonly Int3 end, float amount, out Int3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>开始向量。</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>结束向量。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>当方法完成时，包含两个向量的线性插值。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Int3_Lerp_Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__System_Single_Stride_Core_Mathematics_Int3___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法根据以下公式进行线性插值。<code>start + (end - start) * amount</code>通过<code class="paramref">amount</code>0 的值将导致<code class="paramref">start</code>待返回； 值为 1 将导致<code class="paramref">end</code>将返回。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Int3.Max*" id="Stride_Core_Mathematics_Int3_Max_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Max(Stride.Core.Mathematics.Int3,Stride.Core.Mathematics.Int3)" id="Stride_Core_Mathematics_Int3_Max_Stride_Core_Mathematics_Int3_Stride_Core_Mathematics_Int3_">
+  Max(Int3, Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L519" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回含有指定矢量最大组件的矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 Max(Int3 left, Int3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>含有源矢量最大组件的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Max*" id="Stride_Core_Mathematics_Int3_Max_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Max(Stride.Core.Mathematics.Int3@,Stride.Core.Mathematics.Int3@,Stride.Core.Mathematics.Int3@)" id="Stride_Core_Mathematics_Int3_Max_Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__">
+  Max(ref readonly Int3, ref readonly Int3, out Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L506" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回含有指定矢量最小组件的矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Max(ref readonly Int3 left, ref readonly Int3 right, out Int3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>当方法完成后，包含一个由源矢量最大组成部分组成的新矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Min*" id="Stride_Core_Mathematics_Int3_Min_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Min(Stride.Core.Mathematics.Int3,Stride.Core.Mathematics.Int3)" id="Stride_Core_Mathematics_Int3_Min_Stride_Core_Mathematics_Int3_Stride_Core_Mathematics_Int3_">
+  Min(Int3, Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L544" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回含有指定矢量最小组件的矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 Min(Int3 left, Int3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>含有源矢量最小组件的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Min*" id="Stride_Core_Mathematics_Int3_Min_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Min(Stride.Core.Mathematics.Int3@,Stride.Core.Mathematics.Int3@,Stride.Core.Mathematics.Int3@)" id="Stride_Core_Mathematics_Int3_Min_Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__">
+  Min(ref readonly Int3, ref readonly Int3, out Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L531" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回含有指定矢量最小组件的矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Min(ref readonly Int3 left, ref readonly Int3 right, out Int3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>当方法完成时，包含一个由源矢量最小的成分组成的新矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Modulate*" id="Stride_Core_Mathematics_Int3_Modulate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Modulate(Stride.Core.Mathematics.Int3,Stride.Core.Mathematics.Int3)" id="Stride_Core_Mathematics_Int3_Modulate_Stride_Core_Mathematics_Int3_Stride_Core_Mathematics_Int3_">
+  Modulate(Int3, Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L327" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过执行组件的乘法使矢量与另一个矢量发生移动。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 Modulate(Int3 left, Int3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第一个调制矢量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第二向量调伏。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>调性向量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Modulate*" id="Stride_Core_Mathematics_Int3_Modulate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Modulate(Stride.Core.Mathematics.Int3@,Stride.Core.Mathematics.Int3@,Stride.Core.Mathematics.Int3@)" id="Stride_Core_Mathematics_Int3_Modulate_Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__">
+  Modulate(ref readonly Int3, ref readonly Int3, out Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L316" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过执行组件的乘法使矢量与另一个矢量发生移动。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Modulate(ref readonly Int3 left, ref readonly Int3 right, out Int3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第一个调制矢量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第二向量调伏。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>当方法完成时，包含调制矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Multiply*" id="Stride_Core_Mathematics_Int3_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Multiply(Stride.Core.Mathematics.Int3,System.Int32)" id="Stride_Core_Mathematics_Int3_Multiply_Stride_Core_Mathematics_Int3_System_Int32_">
+  Multiply(Int3, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L305" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 Multiply(Int3 value, int scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Multiply*" id="Stride_Core_Mathematics_Int3_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Multiply(Stride.Core.Mathematics.Int3@,System.Int32,Stride.Core.Mathematics.Int3@)" id="Stride_Core_Mathematics_Int3_Multiply_Stride_Core_Mathematics_Int3__System_Int32_Stride_Core_Mathematics_Int3__">
+  Multiply(ref readonly Int3, int, out Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L294" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Multiply(ref readonly Int3 value, int scale, out Int3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>当方法完成时，包含缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Negate*" id="Stride_Core_Mathematics_Int3_Negate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Negate(Stride.Core.Mathematics.Int3)" id="Stride_Core_Mathematics_Int3_Negate_Stride_Core_Mathematics_Int3_">
+  Negate(Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L369" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>反转给定向量的方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 Negate(Int3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>矢量否定。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>向相反方向面对的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Negate*" id="Stride_Core_Mathematics_Int3_Negate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Negate(Stride.Core.Mathematics.Int3@,Stride.Core.Mathematics.Int3@)" id="Stride_Core_Mathematics_Int3_Negate_Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__">
+  Negate(ref readonly Int3, out Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L359" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>反转给定向量的方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Negate(ref readonly Int3 value, out Int3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>矢量否定。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>当方法完成时，包含一个向相反方向面对的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Pow*" id="Stride_Core_Mathematics_Int3_Pow_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Pow(System.Int32)" id="Stride_Core_Mathematics_Int3_Pow_System_Int32_">
+  Pow(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L228" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>提高每个组件的参数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Pow(int exponent)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>exponent</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>释者。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Round*" id="Stride_Core_Mathematics_Int3_Round_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Round(Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Int3@,System.MidpointRounding)" id="Stride_Core_Mathematics_Int3_Round_Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Int3__System_MidpointRounding_">
+  Round(in Vector3, out Int3, MidpointRounding)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L556" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回含有指定向量的四舍五入值的矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Round(in Vector3 value, out Int3 result, MidpointRounding rounding = MidpointRounding.ToEven)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>源向量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>当方法完成时，包含一个由指定矢量的四舍五入值组成的新矢量。</p>
+</dd>
+<dt><code>rounding</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.midpointrounding">MidpointRounding</a></dt>
+<dd><p>要使用的圆形策略。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Round*" id="Stride_Core_Mathematics_Int3_Round_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Round(Stride.Core.Mathematics.Vector3@,System.MidpointRounding)" id="Stride_Core_Mathematics_Int3_Round_Stride_Core_Mathematics_Vector3__System_MidpointRounding_">
+  Round(in Vector3, MidpointRounding)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L569" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回含有指定向量的四舍五入值的矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 Round(in Vector3 value, MidpointRounding rounding = MidpointRounding.ToEven)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>源向量。</p>
+</dd>
+<dt><code>rounding</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.midpointrounding">MidpointRounding</a></dt>
+<dd><p>要使用的圆形策略。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>含有源矢量的四舍五入值的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.SmoothStep*" id="Stride_Core_Mathematics_Int3_SmoothStep_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.SmoothStep(Stride.Core.Mathematics.Int3,Stride.Core.Mathematics.Int3,System.Single)" id="Stride_Core_Mathematics_Int3_SmoothStep_Stride_Core_Mathematics_Int3_Stride_Core_Mathematics_Int3_System_Single_">
+  SmoothStep(Int3, Int3, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L494" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在两个向量之间进行立方插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 SmoothStep(Int3 start, Int3 end, float amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>开始向量。</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>结束向量。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>两个向量的立方内插。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.SmoothStep*" id="Stride_Core_Mathematics_Int3_SmoothStep_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.SmoothStep(Stride.Core.Mathematics.Int3@,Stride.Core.Mathematics.Int3@,System.Single,Stride.Core.Mathematics.Int3@)" id="Stride_Core_Mathematics_Int3_SmoothStep_Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__System_Single_Stride_Core_Mathematics_Int3__">
+  SmoothStep(ref readonly Int3, ref readonly Int3, float, out Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L477" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在两个向量之间进行立方插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void SmoothStep(ref readonly Int3 start, ref readonly Int3 end, float amount, out Int3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>开始向量。</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>结束向量。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>当方法完成时，包含两个向量的立方插值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Subtract*" id="Stride_Core_Mathematics_Int3_Subtract_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Subtract(Stride.Core.Mathematics.Int3,Stride.Core.Mathematics.Int3)" id="Stride_Core_Mathematics_Int3_Subtract_Stride_Core_Mathematics_Int3_Stride_Core_Mathematics_Int3_">
+  Subtract(Int3, Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L283" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>减二向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 Subtract(Int3 left, Int3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第一个要减去的矢量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第二向量减。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>二向量之别。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.Subtract*" id="Stride_Core_Mathematics_Int3_Subtract_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.Subtract(Stride.Core.Mathematics.Int3@,Stride.Core.Mathematics.Int3@,Stride.Core.Mathematics.Int3@)" id="Stride_Core_Mathematics_Int3_Subtract_Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Int3__">
+  Subtract(ref readonly Int3, ref readonly Int3, out Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L272" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>减二向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Subtract(ref readonly Int3 left, ref readonly Int3 right, out Int3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第一个要减去的矢量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第二向量减。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>当方法完成时，包含两个向量的区别。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.ToArray*" id="Stride_Core_Mathematics_Int3_ToArray_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.ToArray" id="Stride_Core_Mathematics_Int3_ToArray">
+  ToArray()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L239" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建包含向量元素的数组。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly int[] ToArray()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>[]</dt>
+<dd><p>包含矢量组件的三元素阵列。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.ToString*" id="Stride_Core_Mathematics_Int3_ToString_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.ToString" id="Stride_Core_Mathematics_Int3_ToString">
+  ToString()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L708" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>代表此实例。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly string ToString()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">字符串</a>代表此实例。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.ToString*" id="Stride_Core_Mathematics_Int3_ToString_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.ToString(System.String,System.IFormatProvider)" id="Stride_Core_Mathematics_Int3_ToString_System_String_System_IFormatProvider_">
+  ToString(string?, IFormatProvider?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L718" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>代表此实例。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly string ToString(string? format, IFormatProvider? formatProvider)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>format</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>这个格式</p>
+</dd>
+<dt><code>formatProvider</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iformatprovider">IFormatProvider</a></dt>
+<dd><p>格式提供者。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">字符串</a>代表此实例。</p>
+</dd>
+</dl>
+<h2 class="section" id="operators">运算符</h2>
+<a data-uid="Stride.Core.Mathematics.Int3.op_Addition*" id="Stride_Core_Mathematics_Int3_op_Addition_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.op_Addition(Stride.Core.Mathematics.Int3,Stride.Core.Mathematics.Int3)" id="Stride_Core_Mathematics_Int3_op_Addition_Stride_Core_Mathematics_Int3_Stride_Core_Mathematics_Int3_">
+  operator +(Int3, Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L581" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加两个向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 operator +(Int3 left, Int3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>初标向量加。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第二向量所加。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>两向量之和。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.op_Division*" id="Stride_Core_Mathematics_Int3_op_Division_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.op_Division(Stride.Core.Mathematics.Int3,System.Single)" id="Stride_Core_Mathematics_Int3_op_Division_Stride_Core_Mathematics_Int3_System_Single_">
+  operator /(Int3, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L645" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 operator /(Int3 value, float scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.op_Equality*" id="Stride_Core_Mathematics_Int3_op_Equality_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.op_Equality(Stride.Core.Mathematics.Int3,Stride.Core.Mathematics.Int3)" id="Stride_Core_Mathematics_Int3_op_Equality_Stride_Core_Mathematics_Int3_Stride_Core_Mathematics_Int3_">
+  operator ==(Int3, Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L656" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>二物平等之验。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator ==(Int3 left, Int3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>比较的第一个值。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第二值相比较。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<code class="paramref">left</code>具有与<code class="paramref">right</code>否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.op_Explicit*" id="Stride_Core_Mathematics_Int3_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.op_Explicit(Stride.Core.Mathematics.Int3)~Stride.Core.Mathematics.Vector2" id="Stride_Core_Mathematics_Int3_op_Explicit_Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Vector2">
+  explicit operator Vector2(Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L677" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a>改为<a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Vector2(Int3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.op_Explicit*" id="Stride_Core_Mathematics_Int3_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.op_Explicit(Stride.Core.Mathematics.Int3)~Stride.Core.Mathematics.Vector3" id="Stride_Core_Mathematics_Int3_op_Explicit_Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Vector3">
+  explicit operator Vector3(Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L687" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a>改为<a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Vector3(Int3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.op_Explicit*" id="Stride_Core_Mathematics_Int3_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.op_Explicit(Stride.Core.Mathematics.Int3)~Stride.Core.Mathematics.Vector4" id="Stride_Core_Mathematics_Int3_op_Explicit_Stride_Core_Mathematics_Int3__Stride_Core_Mathematics_Vector4">
+  explicit operator Vector4(Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L697" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a>改为<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Vector4(Int3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.op_Explicit*" id="Stride_Core_Mathematics_Int3_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.op_Explicit(Stride.Core.Mathematics.Int3)~System.Numerics.Vector3" id="Stride_Core_Mathematics_Int3_op_Explicit_Stride_Core_Mathematics_Int3__System_Numerics_Vector3">
+  explicit operator Vector3(Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L187" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>斯特里德的铸造品 数学到系统。 数字向量</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Vector3(Int3 v)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>v</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>要铸造的值</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector3">Vector3</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.op_Explicit*" id="Stride_Core_Mathematics_Int3_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.op_Explicit(System.Numerics.Vector3)~Stride.Core.Mathematics.Int3" id="Stride_Core_Mathematics_Int3_op_Explicit_System_Numerics_Vector3__Stride_Core_Mathematics_Int3">
+  explicit operator Int3(Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L181" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>系统铸造品 数字到斯特里德。 数学向量</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Int3(Vector3 v)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>v</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector3">Vector3</a></dt>
+<dd><p>要铸造的值</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.op_Inequality*" id="Stride_Core_Mathematics_Int3_op_Inequality_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.op_Inequality(Stride.Core.Mathematics.Int3,Stride.Core.Mathematics.Int3)" id="Stride_Core_Mathematics_Int3_op_Inequality_Stride_Core_Mathematics_Int3_Stride_Core_Mathematics_Int3_">
+  operator !=(Int3, Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L667" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>测试两个对象之间的不平等。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator !=(Int3 left, Int3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>比较的第一个值。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第二值相比较。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<code class="paramref">left</code>具有与<code class="paramref">right</code>否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.op_Multiply*" id="Stride_Core_Mathematics_Int3_op_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.op_Multiply(Stride.Core.Mathematics.Int3,System.Single)" id="Stride_Core_Mathematics_Int3_op_Multiply_Stride_Core_Mathematics_Int3_System_Single_">
+  operator *(Int3, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L634" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 operator *(Int3 value, float scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.op_Multiply*" id="Stride_Core_Mathematics_Int3_op_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.op_Multiply(System.Single,Stride.Core.Mathematics.Int3)" id="Stride_Core_Mathematics_Int3_op_Multiply_System_Single_Stride_Core_Mathematics_Int3_">
+  operator *(float, Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L623" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 operator *(float scale, Int3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.op_Subtraction*" id="Stride_Core_Mathematics_Int3_op_Subtraction_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.op_Subtraction(Stride.Core.Mathematics.Int3,Stride.Core.Mathematics.Int3)" id="Stride_Core_Mathematics_Int3_op_Subtraction_Stride_Core_Mathematics_Int3_Stride_Core_Mathematics_Int3_">
+  operator -(Int3, Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L602" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>减二向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 operator -(Int3 left, Int3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第一个要减去的矢量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>第二向量减。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>二向量之别。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.op_UnaryNegation*" id="Stride_Core_Mathematics_Int3_op_UnaryNegation_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.op_UnaryNegation(Stride.Core.Mathematics.Int3)" id="Stride_Core_Mathematics_Int3_op_UnaryNegation_Stride_Core_Mathematics_Int3_">
+  operator -(Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L612" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>反转给定向量的方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 operator -(Int3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>矢量否定。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>向相反方向面对的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Int3.op_UnaryPlus*" id="Stride_Core_Mathematics_Int3_op_UnaryPlus_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Int3.op_UnaryPlus(Stride.Core.Mathematics.Int3)" id="Stride_Core_Mathematics_Int3_op_UnaryPlus_Stride_Core_Mathematics_Int3_">
+  operator +(Int3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L591" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>显示一个向量( 返回它 )。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Int3 operator +(Int3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>要断言的矢量( 不变 )。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>所谓(未改变)矢量。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Int3.cs/#L39">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

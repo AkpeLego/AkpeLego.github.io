@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>生成管线 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="生成管线 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="生成管线">生成管线</h1>
+
+<h2 id="简介">简介</h2>
+<p>目前，<strong>Docfx</strong> 本身并不支持生成多语言、多版本的文档。为解决这一限制，Stride 团队开发了一个 PowerShell 脚本。最初每种语言都有单独的脚本；后来这些脚本被合并为一个名为 <a href="https://github.com/stride3d/stride-docs/blob/staging/BuildDocs.ps1"><code>BuildDocs.ps1</code></a> 的脚本。这个统一的脚本能够生成所有受支持语言的文档。</p>
+<p>该脚本有两个主要用途：</p>
+<ul>
+<li>它提供非交互模式，供持续集成/持续部署（CI/CD）管线使用，自动为所有语言和最新版本生成文档，无需用户干预。</li>
+<li>它还提供交互式命令行界面，允许用户选择要为哪些语言生成文档。</li>
+</ul>
+<h2 id="简化概览">简化概览</h2>
+<p>以下简要说明文档生成过程的工作原理。</p>
+<p><code>/en</code> 文件夹是主要文档文件的存放处。当构建其他语言（例如日语）的文档时，<code>/en</code> 中的文件会被复制到一个临时文件夹，例如 <code>/jp-tmp</code>。这确保非英语版本包含 <code>/en</code> 文件夹中的所有文件。已翻译的文件（位于 <code>/jp</code> 等文件夹中）会覆盖临时文件夹 <code>/jp-tmp</code> 中的英文对应文件。</p>
+<p>Docfx 会被多次调用，每种语言一次，以创建文档。生成的文档存放在 <code>_site</code> 文件夹中，并根据从 <code>version.json</code> 获取的最新版本信息进行组织。例如：</p>
+<pre><code>/_site/4.1/en
+/_site/4.1/jp
+</code></pre>
+<h3 id="docfx-处理的文件">Docfx 处理的文件</h3>
+<p>本节概述 Docfx 在文档生成过程中执行的文件处理：</p>
+<ul>
+<li><strong>目录文件（TOC）：</strong> 处理 7 个文件</li>
+<li><strong>资产：</strong> 包含 1620 项（图片、视频等）</li>
+<li><strong>概念文件：</strong> 处理 358 个文件，生成 304 个 HTML 文件</li>
+<li><strong>警告（无 API 元数据）：</strong> 遇到 44 次</li>
+<li><strong>警告（API 元数据）：</strong> 200 次缺失或错误的引用</li>
+<li><strong>API 文件：</strong> 处理 2825 个文件，生成 2133 个 HTML 文件</li>
+</ul>
+<h2 id="文档构建工作流">文档构建工作流</h2>
+<p>本节详细说明 Stride Docs 项目的文档构建工作流中涉及的各个步骤。</p>
+<ul>
+<li><strong>Start</strong>
+<ul>
+<li>通过读取 <code>$BuildAll</code> 参数启动工作流。
+<ul>
+<li>如果设为 'Yes'，则自动继续生成所有语言和 Stride API，这对 CI/CD 特别有用。</li>
+<li>如果设为 'No'，则会通过交互式命令行界面提示用户选择语言。</li>
+</ul>
+</li>
+<li>根据 <code>-Version</code> 命令行参数设置 <code>$Version</code> 参数；如果未提供该参数，则从 <code>version.json</code> 获取。</li>
+<li><code>-Sections</code> 选择要构建的内容：<code>All</code>（默认）、<code>Versioned</code>（版本文件夹及其他语言）或 <code>Unversioned</code>（<code>_site/en</code>，不含 API）。每次构建的后处理都不会读取另一次构建的输出，因此每个构建都可以单独部署。</li>
+</ul>
+</li>
+<li><strong>Read-LanguageConfigurations</strong>
+<ul>
+<li>读取 <code>languages.json</code> 以确定应生成哪些语言。</li>
+</ul>
+</li>
+<li><strong>BuildAll</strong>
+<ul>
+<li>为非交互模式预配置一些变量，实际上跳过了 <code>Get-UserInput</code> 步骤。</li>
+</ul>
+</li>
+<li><strong>Get-UserInput</strong>
+<ul>
+<li>在交互模式下，此步骤提示用户选择要生成的语言，以及是否启动本地 Web 服务器。</li>
+</ul>
+</li>
+<li><strong>Ask-IncludeAPI</strong>
+<ul>
+<li>进一步询问用户是否希望在文档构建中包含 Stride API。</li>
+</ul>
+</li>
+<li><strong>Ask-UseExistingAPI</strong>
+<ul>
+<li>询问用户是否希望重新使用已生成的 Stride API yml 文件。</li>
+</ul>
+</li>
+<li><strong>Start-LocalWebsite</strong>
+<ul>
+<li>如果选择，则启动本地 Web 服务器来托管生成的网站。</li>
+</ul>
+</li>
+<li><strong>Copy-EngineDocs</strong>
+<ul>
+<li>从与 <code>stride-docs</code> 并列的 <a href="https://github.com/stride3d/stride">stride</a> 签出目录的 <code>docs</code> 文件夹中复制 <code>en/upgrade</code> 和 <code>en/diagnostics</code>，这些文件是与引擎代码一起编写的。路径保持一致，因此它们的链接也按原样复制。<code>includes</code> 文件夹中的文件（例如 <code>en/upgrade/includes</code>）会被 <code>en/docfx.json</code> 从页面中排除：它们只被包含到其他页面中。</li>
+</ul>
+</li>
+<li><strong>Generate-APIDoc</strong>
+<ul>
+<li>执行 <code>docfx.exe</code> 生成 Stride API 文档所需的元数据。</li>
+</ul>
+</li>
+<li><strong>Remove-APIDoc</strong>
+<ul>
+<li>移除生成的 API 元数据。</li>
+</ul>
+</li>
+<li><strong>Build-EnglishDoc</strong>
+<ul>
+<li>使用 <code>docfx.exe</code> 构建版本化的英文文档（<code>en\docfx.json</code> 中除未版本化章节外的所有章节），如果元数据可用，还会纳入 Stride API 文档。</li>
+</ul>
+</li>
+<li><strong>Build-UnversionedDoc</strong>
+<ul>
+<li>使用 <code>docfx.exe</code> 将未版本化的章节（<code>versions.json</code> 中的 <code>unversioned</code>：贡献、社区资源和发布说明）构建到 <code>_site/en</code> 中，导航栏由 <code>en\toc.yml</code> 生成（其版本化章节链接到 <code>/latest/</code>，<code>main.js</code> 会将它们调整为读者来源的版本）。</li>
+</ul>
+</li>
+<li><strong>后处理步骤</strong>
+<ul>
+<li>PostProcessing-FixingSitemap
+<ul>
+<li>调整 <code>sitemap.xml</code> 以使用 '/latest/en' 路径，使最新版本保持一致的 URL。</li>
+</ul>
+</li>
+<li>PostProcessing-Fixing404AbsolutePath
+<ul>
+<li>将 <code>404.html</code> 中的资产（CSS、JS 等）路径改为绝对路径，这是 IIS 对 404 页面的要求（两次构建都需要）。</li>
+</ul>
+</li>
+<li>PostProcessing-LinksToUnversionedSections、PostProcessing-LinksToVersionedDocs
+<ul>
+<li>修复两次构建之间的链接，docfx 会按原样保留这些链接：指向未版本化章节的链接保持相对于版本（<code>web.config</code> 会将它们重定向到 <code>en/</code>），发布说明和升级指南中指向版本化文档的链接指向其对应版本的文档（<code>web.config</code> 会将未部署的版本重定向到 latest）。</li>
+</ul>
+</li>
+<li>Merge-SearchIndex
+<ul>
+<li>合并两次构建的搜索索引，这样从任何页面搜索都能找到所有章节：版本文件夹的索引包含该版本，<code>_site/en</code> 的索引包含最新版本。使用 <code>-SearchIndexSite</code> 时，未构建的那一部分来自已部署的网站，未构建的文件夹的索引会单独写入（即 <code>_site/en/index.json</code>），见<a href="github-actions.html#%E6%90%9C%E7%B4%A2%E7%B4%A2%E5%BC%95">搜索索引</a>。</li>
+</ul>
+</li>
+<li>Copy-ExtraItems
+<ul>
+<li>将发布说明的 Markdown（<code>&lt;version&gt;.md</code>）复制到 <code>_site/en/release-notes</code>，供 Stride Launcher 加载。</li>
+<li>构建时将 <code>build.json</code> 写入版本文件夹和 <code>_site/en</code>。</li>
+<li>运行 <code>BuildSiteRoot.ps1</code>，生成网站根目录下所有版本共享的文件：<code>versions.json</code>、<code>web.config</code>（其中 <code>%latest_version%</code> 被替换为 <code>versions.json</code> 中的最新版本）和 <code>robots.txt</code>（为 <code>versions.json</code> 中的每个版本添加一条 <code>Disallow</code>，使搜索引擎只索引 <code>/latest/</code>）。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Build-AllLanguagesDocs</strong>
+<ul>
+<li>遍历所有选定的语言，并对每种语言触发 <code>Build-NonEnglishDoc</code> 函数。</li>
+</ul>
+</li>
+<li><strong>Build-NonEnglishDoc</strong>
+<ul>
+<li>执行 <code>docfx.exe</code> 编译非英语文档，如果元数据存在，还会纳入 Stride API 文档。</li>
+</ul>
+</li>
+<li><strong>PostProcessing-DocFxDocUrl</strong>
+<ul>
+<li>调整 HTML 标签和 GitHub 链接，移除所有 <code>_tmp</code> 后缀。如果译文不可用，还会将 GitHub 链接更新为英文。</li>
+</ul>
+</li>
+</ul>
+<h2 id="工作流程图">工作流程图</h2>
+<pre><code class="lang-mermaid">%% Define styles
+
+%% Main Graph
+graph TB
+
+%% Nodes
+    Start[Start]
+    A[Read-LanguageConfigurations]
+    B{BuildAll}
+    C[Get-UserInput]
+    D[Generate-APIDoc]
+    E{Ask-IncludeAPI}
+    E1{Ask-UseExistingAPI}
+    End[End]
+    F[Start-LocalWebsite]
+    G[Cancel]
+    H[Remove-APIDoc]
+    M{isEnLanguage or isAllLanguages}
+    N[Build-EnglishDoc]
+    N1[Build-UnversionedDoc]
+    O2[PostProcessing links + Merge-SearchIndex]
+    O[PostProcessing-FixingSitemap]
+    O1[PostProcessing-Fixing404AbsolutePath]
+    P[Copy-ExtraItems]
+    R{isAllLanguages}
+    S[Build-AllLanguagesDocs]
+    T[Build-NonEnglishDoc]
+    Y[PostProcessing-DocFxDocUrl]
+    Z[End]
+
+%% Edges
+    Start --&gt; A --&gt; B
+    B --&gt;|Yes| D
+    B --&gt;|No| C
+    subgraph User Interaction
+    C --&gt; E
+    E --&gt;|Yes| E1
+    E --&gt;|No| H
+    C --&gt; F --&gt; F1{{docfx serve}}
+    C --&gt; G
+    end
+    F1 --&gt; End
+    G --&gt; End
+    E1 --&gt;|No| D
+    E1 --&gt;|Yes| M
+    subgraph Documentation Generation
+    H --&gt; M
+    D --&gt; D1{{docfx metadata}} --&gt; M
+    M --&gt;|Yes| N
+    M --&gt;|No| R
+    N --&gt; DocFX{{docfx build}} --&gt; N1 --&gt; DocFX2{{docfx build}} --&gt; O --&gt; O1 --&gt; O2 --&gt; P
+    P --&gt; R
+    R --&gt;|Yes| S
+    R --&gt;|No| T
+    S --&gt; T
+    T --&gt; X{{docfx build}}
+    X --&gt; X1{{docfx pdf}}
+    X1 --&gt; Y
+    Y --&gt; Z
+    end
+</code></pre>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

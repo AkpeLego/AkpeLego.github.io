@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>结构体 Color4 | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="结构体 Color4 | Stride API " name="title"/>
+<meta content="A RGBA color value with 32-bit floating-point precision per channel." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Mathematics_Color4.md&amp;value=---%0Auid%3A%20Stride.Core.Mathematics.Color4%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Mathematics.Color4">
+<h1 class="text-break" data-uid="Stride.Core.Mathematics.Color4" id="Stride_Core_Mathematics_Color4">
+结构体   Color4  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L39" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Mathematics.html">Mathematics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.Mathematics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>一个RGBA的颜色值，每个通道有32位浮点精度。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataContract("Color4")]
+[DataStyle(DataStyle.Compact)]
+public struct Color4 : IEquatable&lt;Color4&gt;, ISpanFormattable, IFormattable</code></pre>
+</div>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.ispanformattable">ISpanFormattable</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iformattable">IFormattable</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsPointer__1___0__">UnsafeUtilities.AsPointer&lt;T&gt;(ref T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__System_Int32_">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__System_Int32_">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__2___0__">UnsafeUtilities.As&lt;TFrom, TTo&gt;(ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_BitCast__2___0_">UnsafeUtilities.BitCast&lt;TFrom, TTo&gt;(TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Mathematics.Color4.#ctor*" id="Stride_Core_Mathematics_Color4__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.#ctor(Stride.Core.Mathematics.Color)" id="Stride_Core_Mathematics_Color4__ctor_Stride_Core_Mathematics_Color_">
+  Color4(Color)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L193" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Color4(Color color)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>color</code> <a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a></dt>
+<dd><p><a class="xref" href="Stride.Core.Mathematics.Color.html">颜色</a>用来初始化颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.#ctor*" id="Stride_Core_Mathematics_Color4__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.#ctor(Stride.Core.Mathematics.Color3)" id="Stride_Core_Mathematics_Color4__ctor_Stride_Core_Mathematics_Color3_">
+  Color4(Color3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L181" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Color4(Color3 color)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>color</code> <a class="xref" href="Stride.Core.Mathematics.Color3.html">Color3</a></dt>
+<dd><p><a class="xref" href="Stride.Core.Mathematics.Color3.html">颜色3</a>用来初始化颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.#ctor*" id="Stride_Core_Mathematics_Color4__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.#ctor(Stride.Core.Mathematics.Color3,System.Single)" id="Stride_Core_Mathematics_Color4__ctor_Stride_Core_Mathematics_Color3_System_Single_">
+  Color4(Color3, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L218" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Color4(Color3 color, float alpha = 1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>color</code> <a class="xref" href="Stride.Core.Mathematics.Color3.html">Color3</a></dt>
+<dd><p><a class="xref" href="Stride.Core.Mathematics.Color3.html">颜色3</a>用来初始化颜色。</p>
+</dd>
+<dt><code>alpha</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>颜色的α成分。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.#ctor*" id="Stride_Core_Mathematics_Color4__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.#ctor(Stride.Core.Mathematics.ColorBGRA)" id="Stride_Core_Mathematics_Color4__ctor_Stride_Core_Mathematics_ColorBGRA_">
+  Color4(ColorBGRA)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L205" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Color4(ColorBGRA color)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>color</code> <a class="xref" href="Stride.Core.Mathematics.ColorBGRA.html">ColorBGRA</a></dt>
+<dd><p><a class="xref" href="Stride.Core.Mathematics.Color.html">颜色</a>用来初始化颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.#ctor*" id="Stride_Core_Mathematics_Color4__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.#ctor(Stride.Core.Mathematics.Vector3,System.Single)" id="Stride_Core_Mathematics_Color4__ctor_Stride_Core_Mathematics_Vector3_System_Single_">
+  Color4(Vector3, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L127" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Color4(Vector3 value, float alpha = 1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>颜色的红色，绿色，蓝色成分。</p>
+</dd>
+<dt><code>alpha</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>颜色的α成分。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.#ctor*" id="Stride_Core_Mathematics_Color4__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.#ctor(Stride.Core.Mathematics.Vector4)" id="Stride_Core_Mathematics_Color4__ctor_Stride_Core_Mathematics_Vector4_">
+  Color4(Vector4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L114" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Color4(Vector4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a></dt>
+<dd><p>颜色的红色，绿色，蓝色和α成分。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.#ctor*" id="Stride_Core_Mathematics_Color4__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.#ctor(System.Int32)" id="Stride_Core_Mathematics_Color4__ctor_System_Int32_">
+  Color4(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L151" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Color4(int rgba)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>rgba</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>按 RGBA 顺序包含全部四个颜色组件的集合整数。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.#ctor*" id="Stride_Core_Mathematics_Color4__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.#ctor(System.Single)" id="Stride_Core_Mathematics_Color4__ctor_System_Single_">
+  Color4(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L87" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Color4(float value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>为所有组件分配的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.#ctor*" id="Stride_Core_Mathematics_Color4__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.#ctor(System.Single,System.Single,System.Single,System.Single)" id="Stride_Core_Mathematics_Color4__ctor_System_Single_System_Single_System_Single_System_Single_">
+  Color4(float, float, float, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L102" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Color4(float red, float green, float blue, float alpha = 1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>red</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>颜色的红色成分。</p>
+</dd>
+<dt><code>green</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>颜色的绿色成分。</p>
+</dd>
+<dt><code>blue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>颜色的蓝色成分。</p>
+</dd>
+<dt><code>alpha</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>颜色的α成分。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.#ctor*" id="Stride_Core_Mathematics_Color4__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.#ctor(System.Single[])" id="Stride_Core_Mathematics_Color4__ctor_System_Single___">
+  Color4(float[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L165" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Color4(float[] values)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>[]</dt>
+<dd><p>指定颜色的红、绿、蓝和α组件的值。 这必须是一个包含四个元素的阵列。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">values</code>这是<code>null</code>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>丢弃时<code class="paramref">values</code>包含多或少四个元素。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.#ctor*" id="Stride_Core_Mathematics_Color4__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.#ctor(System.UInt32)" id="Stride_Core_Mathematics_Color4__ctor_System_UInt32_">
+  Color4(uint)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L139" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Color4(uint rgba)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>rgba</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+<dd><p>按 RGBA 顺序包含全部四个颜色组件的集合整数。</p>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.Mathematics.Color4.A" id="Stride_Core_Mathematics_Color4_A">
+  A
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L81" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>颜色的α成分。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(3)]
+public float A</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Color4.B" id="Stride_Core_Mathematics_Color4_B">
+  B
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L75" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>颜色的蓝色成分。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(2)]
+public float B</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Black" id="Stride_Core_Mathematics_Color4_Black">
+  Black
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L47" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>黑色颜色( 0, 0, 0, 1).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Color4 Black</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Color4.G" id="Stride_Core_Mathematics_Color4_G">
+  G
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L69" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>颜色的绿色成分。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(1)]
+public float G</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Color4.R" id="Stride_Core_Mathematics_Color4_R">
+  R
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L63" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>颜色的红色成分。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(0)]
+public float R</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Color4.TransparentBlack" id="Stride_Core_Mathematics_Color4_TransparentBlack">
+  TransparentBlack
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L57" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>透明黑色颜色( 0, 0, 0, 0)。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Color4 TransparentBlack</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Color4.White" id="Stride_Core_Mathematics_Color4_White">
+  White
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L52" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>白色颜色(1,1,1).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Color4 White</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Mathematics.Color4.Item*" id="Stride_Core_Mathematics_Color4_Item_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Item(System.Int32)" id="Stride_Core_Mathematics_Color4_Item_System_Int32_">
+  this[int]
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L233" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在指定的索引中获取或设置组件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public float this[int index] { readonly get; set; }</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>访问组件的索引。 0用于α元件，1用于红色元件，2用于绿色元件，3用于蓝色元件。</p>
+</dd>
+</dl>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>红，绿，蓝，和α组件的值取决于索引。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>扔的时候<code class="paramref">index</code>范围 [0, 3]。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Mathematics.Color4.Add*" id="Stride_Core_Mathematics_Color4_Add_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Add(Stride.Core.Mathematics.Color4,Stride.Core.Mathematics.Color4)" id="Stride_Core_Mathematics_Color4_Add_Stride_Core_Mathematics_Color4_Stride_Core_Mathematics_Color4_">
+  Add(Color4, Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L374" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加两种颜色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 Add(Color4 left, Color4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>初补之色。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第二补色。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>二色之总。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Add*" id="Stride_Core_Mathematics_Color4_Add_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Add(Stride.Core.Mathematics.Color4@,Stride.Core.Mathematics.Color4@,Stride.Core.Mathematics.Color4@)" id="Stride_Core_Mathematics_Color4_Add_Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color4__">
+  Add(ref readonly Color4, ref readonly Color4, out Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L360" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加两种颜色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Add(ref readonly Color4 left, ref readonly Color4 right, out Color4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>初补之色。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第二补色。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>当方法完成后，完成两种颜色的总和。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.AdjustContrast*" id="Stride_Core_Mathematics_Color4_AdjustContrast_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.AdjustContrast(Stride.Core.Mathematics.Color4,System.Single)" id="Stride_Core_Mathematics_Color4_AdjustContrast_Stride_Core_Mathematics_Color4_System_Single_">
+  AdjustContrast(Color4, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L650" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>调整颜色的对比度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 AdjustContrast(Color4 value, float contrast)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>要调整对比度的颜色。</p>
+</dd>
+<dt><code>contrast</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>调整对比度的金额。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>调整后的颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.AdjustContrast*" id="Stride_Core_Mathematics_Color4_AdjustContrast_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.AdjustContrast(Stride.Core.Mathematics.Color4@,System.Single,Stride.Core.Mathematics.Color4@)" id="Stride_Core_Mathematics_Color4_AdjustContrast_Stride_Core_Mathematics_Color4__System_Single_Stride_Core_Mathematics_Color4__">
+  AdjustContrast(ref readonly Color4, float, out Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L636" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>调整颜色的对比度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void AdjustContrast(ref readonly Color4 value, float contrast, out Color4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>要调整对比度的颜色。</p>
+</dd>
+<dt><code>contrast</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>调整对比度的金额。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>当方法完成时，包含调整后的颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.AdjustSaturation*" id="Stride_Core_Mathematics_Color4_AdjustSaturation_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.AdjustSaturation(Stride.Core.Mathematics.Color4,System.Single)" id="Stride_Core_Mathematics_Color4_AdjustSaturation_Stride_Core_Mathematics_Color4_System_Single_">
+  AdjustSaturation(Color4, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L681" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>调整颜色的饱和度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 AdjustSaturation(Color4 value, float saturation)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>其饱和度要调整的颜色。</p>
+</dd>
+<dt><code>saturation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>调整饱和度的金额。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>调整后的颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.AdjustSaturation*" id="Stride_Core_Mathematics_Color4_AdjustSaturation_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.AdjustSaturation(Stride.Core.Mathematics.Color4@,System.Single,Stride.Core.Mathematics.Color4@)" id="Stride_Core_Mathematics_Color4_AdjustSaturation_Stride_Core_Mathematics_Color4__System_Single_Stride_Core_Mathematics_Color4__">
+  AdjustSaturation(ref readonly Color4, float, out Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L665" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>调整颜色的饱和度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void AdjustSaturation(ref readonly Color4 value, float saturation, out Color4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>其饱和度要调整的颜色。</p>
+</dd>
+<dt><code>saturation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>调整饱和度的金额。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>当方法完成时，包含调整后的颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Clamp*" id="Stride_Core_Mathematics_Color4_Clamp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Clamp(Stride.Core.Mathematics.Color4,Stride.Core.Mathematics.Color4,Stride.Core.Mathematics.Color4)" id="Stride_Core_Mathematics_Color4_Clamp_Stride_Core_Mathematics_Color4_Stride_Core_Mathematics_Color4_Stride_Core_Mathematics_Color4_">
+  Clamp(Color4, Color4, Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L512" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>限制在指定范围内的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 Clamp(Color4 value, Color4 min, Color4 max)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>夹的值。</p>
+</dd>
+<dt><code>min</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>最低数值。</p>
+</dd>
+<dt><code>max</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>最大值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>夹着的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Clamp*" id="Stride_Core_Mathematics_Color4_Clamp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Clamp(Stride.Core.Mathematics.Color4@,Stride.Core.Mathematics.Color4@,Stride.Core.Mathematics.Color4@,Stride.Core.Mathematics.Color4@)" id="Stride_Core_Mathematics_Color4_Clamp_Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color4__">
+  Clamp(ref readonly Color4, ref readonly Color4, ref readonly Color4, out Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L484" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>限制在指定范围内的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Clamp(ref readonly Color4 value, ref readonly Color4 min, ref readonly Color4 max, out Color4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>夹的值。</p>
+</dd>
+<dt><code>min</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>最低数值。</p>
+</dd>
+<dt><code>max</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>最大值。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>当方法完成时，包含被夹的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Deconstruct*" id="Stride_Core_Mathematics_Color4_Deconstruct_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Deconstruct(System.Single@,System.Single@,System.Single@,System.Single@)" id="Stride_Core_Mathematics_Color4_Deconstruct_System_Single__System_Single__System_Single__System_Single__">
+  Deconstruct(out float, out float, out float, out float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L989" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将矢量的组件解析成命名变量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly void Deconstruct(out float r, out float g, out float b, out float a)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>r</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>R部分</p>
+</dd>
+<dt><code>g</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>G部分</p>
+</dd>
+<dt><code>b</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>B部分</p>
+</dd>
+<dt><code>a</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>A部分</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Equals*" id="Stride_Core_Mathematics_Color4_Equals_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Equals(Stride.Core.Mathematics.Color4)" id="Stride_Core_Mathematics_Color4_Equals_Stride_Core_Mathematics_Color4_">
+  Equals(Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L965" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否指定<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>与此实例相同。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool Equals(Color4 other)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>other</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Mathematics.Color4.html">颜色 4</a>比较一下此实例。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定<a class="xref" href="Stride.Core.Mathematics.Color4.html">颜色 4</a>与此实例相同；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Equals*" id="Stride_Core_Mathematics_Color4_Equals_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Equals(System.Object)" id="Stride_Core_Mathematics_Color4_Equals_System_Object_">
+  Equals(object?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L977" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否指定<span class="xref">object</span>与此实例相同。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly bool Equals(object? value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <span class="xref">object</span></dt>
+<dd><p>那个<span class="xref">object</span>比较一下此实例。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定<span class="xref">object</span>与此实例相同；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.GetHashCode*" id="Stride_Core_Mathematics_Color4_GetHashCode_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.GetHashCode" id="Stride_Core_Mathematics_Color4_GetHashCode">
+  GetHashCode()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L953" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回此实例的散列代码。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly int GetHashCode()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>适合用于散列算法的散列代码和像散列表这样的数据结构。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Lerp*" id="Stride_Core_Mathematics_Color4_Lerp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Lerp(Stride.Core.Mathematics.Color4,Stride.Core.Mathematics.Color4,System.Single)" id="Stride_Core_Mathematics_Color4_Lerp_Stride_Core_Mathematics_Color4_Stride_Core_Mathematics_Color4_System_Single_">
+  Lerp(Color4, Color4, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L546" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在两种颜色之间进行线性插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 Lerp(Color4 start, Color4 end, float amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>开始颜色。</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>灭色。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>两色的线性插图。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Color4_Lerp_Stride_Core_Mathematics_Color4_Stride_Core_Mathematics_Color4_System_Single__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>通过<code class="paramref">amount</code>0 的值将导致<code class="paramref">start</code>待返回； 值为 1 将导致<code class="paramref">end</code>将返回。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Color4.Lerp*" id="Stride_Core_Mathematics_Color4_Lerp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Lerp(Stride.Core.Mathematics.Color4@,Stride.Core.Mathematics.Color4@,System.Single,Stride.Core.Mathematics.Color4@)" id="Stride_Core_Mathematics_Color4_Lerp_Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color4__System_Single_Stride_Core_Mathematics_Color4__">
+  Lerp(ref readonly Color4, ref readonly Color4, float, out Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L528" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在两种颜色之间进行线性插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Lerp(ref readonly Color4 start, ref readonly Color4 end, float amount, out Color4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>开始颜色。</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>灭色。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>当方法完成时，包含两种颜色的线性插值。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Color4_Lerp_Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color4__System_Single_Stride_Core_Mathematics_Color4___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>通过<code class="paramref">amount</code>0 的值将导致<code class="paramref">start</code>待返回； 值为 1 将导致<code class="paramref">end</code>将返回。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Color4.Max*" id="Stride_Core_Mathematics_Color4_Max_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Max(Stride.Core.Mathematics.Color4,Stride.Core.Mathematics.Color4)" id="Stride_Core_Mathematics_Color4_Max_Stride_Core_Mathematics_Color4_Stride_Core_Mathematics_Color4_">
+  Max(Color4, Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L598" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回含有指定颜色最大组件的颜色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 Max(Color4 left, Color4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第一义源色。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第二因缘色。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>包含源色最大成分的颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Max*" id="Stride_Core_Mathematics_Color4_Max_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Max(Stride.Core.Mathematics.Color4@,Stride.Core.Mathematics.Color4@,Stride.Core.Mathematics.Color4@)" id="Stride_Core_Mathematics_Color4_Max_Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color4__">
+  Max(ref readonly Color4, ref readonly Color4, out Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L584" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回包含指定颜色最小组件的颜色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Max(ref readonly Color4 left, ref readonly Color4 right, out Color4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第一义源色。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第二因缘色。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>方法完成后，包含由源色的最大组成部分组成的新颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Min*" id="Stride_Core_Mathematics_Color4_Min_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Min(Stride.Core.Mathematics.Color4,Stride.Core.Mathematics.Color4)" id="Stride_Core_Mathematics_Color4_Min_Stride_Core_Mathematics_Color4_Stride_Core_Mathematics_Color4_">
+  Min(Color4, Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L624" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回包含指定颜色最小组件的颜色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 Min(Color4 left, Color4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第一义源色。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第二因缘色。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>包含源颜色最小组件的颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Min*" id="Stride_Core_Mathematics_Color4_Min_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Min(Stride.Core.Mathematics.Color4@,Stride.Core.Mathematics.Color4@,Stride.Core.Mathematics.Color4@)" id="Stride_Core_Mathematics_Color4_Min_Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color4__">
+  Min(ref readonly Color4, ref readonly Color4, out Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L610" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回包含指定颜色最小组件的颜色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Min(ref readonly Color4 left, ref readonly Color4 right, out Color4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第一义源色。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第二因缘色。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>当方法完成时，包含由源色最小组件组成的新颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Modulate*" id="Stride_Core_Mathematics_Color4_Modulate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Modulate(Stride.Core.Mathematics.Color4,Stride.Core.Mathematics.Color4)" id="Stride_Core_Mathematics_Color4_Modulate_Stride_Core_Mathematics_Color4_Stride_Core_Mathematics_Color4_">
+  Modulate(Color4, Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L424" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>调伏二色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 Modulate(Color4 left, Color4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第一种调色。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第二色应调伏。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>调色者。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Modulate*" id="Stride_Core_Mathematics_Color4_Modulate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Modulate(Stride.Core.Mathematics.Color4@,Stride.Core.Mathematics.Color4@,Stride.Core.Mathematics.Color4@)" id="Stride_Core_Mathematics_Color4_Modulate_Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color4__">
+  Modulate(ref readonly Color4, ref readonly Color4, out Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L410" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>调伏二色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Modulate(ref readonly Color4 left, ref readonly Color4 right, out Color4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第一种调色。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第二色应调伏。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>方法完成后，包含调色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Negate*" id="Stride_Core_Mathematics_Color4_Negate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Negate(Stride.Core.Mathematics.Color4)" id="Stride_Core_Mathematics_Color4_Negate_Stride_Core_Mathematics_Color4_">
+  Negate(Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L472" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>抹去一个颜色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 Negate(Color4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>要否定的颜色。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>否定的颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Negate*" id="Stride_Core_Mathematics_Color4_Negate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Negate(Stride.Core.Mathematics.Color4@,Stride.Core.Mathematics.Color4@)" id="Stride_Core_Mathematics_Color4_Negate_Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color4__">
+  Negate(ref readonly Color4, out Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L459" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>抹去一个颜色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Negate(ref readonly Color4 value, out Color4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>要否定的颜色。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>当方法完成时，包含否定的颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.PremultiplyAlpha*" id="Stride_Core_Mathematics_Color4_PremultiplyAlpha_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.PremultiplyAlpha(Stride.Core.Mathematics.Color4)" id="Stride_Core_Mathematics_Color4_PremultiplyAlpha_Stride_Core_Mathematics_Color4_">
+  PremultiplyAlpha(Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L697" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以α值预乘颜色组件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 PremultiplyAlpha(Color4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>色以预乘。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>一种带有预多倍α的颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Scale*" id="Stride_Core_Mathematics_Color4_Scale_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Scale(Stride.Core.Mathematics.Color4,System.Single)" id="Stride_Core_Mathematics_Color4_Scale_Stride_Core_Mathematics_Color4_System_Single_">
+  Scale(Color4, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L449" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>缩放颜色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 Scale(Color4 value, float scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>以色为度。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>规模的金额。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>缩放的颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Scale*" id="Stride_Core_Mathematics_Color4_Scale_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Scale(Stride.Core.Mathematics.Color4@,System.Single,Stride.Core.Mathematics.Color4@)" id="Stride_Core_Mathematics_Color4_Scale_Stride_Core_Mathematics_Color4__System_Single_Stride_Core_Mathematics_Color4__">
+  Scale(ref readonly Color4, float, out Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L435" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>缩放颜色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Scale(ref readonly Color4 value, float scale, out Color4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>以色为度。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>规模的金额。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>当方法完成时，包含缩放的颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.SmoothStep*" id="Stride_Core_Mathematics_Color4_SmoothStep_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.SmoothStep(Stride.Core.Mathematics.Color4,Stride.Core.Mathematics.Color4,System.Single)" id="Stride_Core_Mathematics_Color4_SmoothStep_Stride_Core_Mathematics_Color4_Stride_Core_Mathematics_Color4_System_Single_">
+  SmoothStep(Color4, Color4, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L572" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在两种颜色之间进行立方插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 SmoothStep(Color4 start, Color4 end, float amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>开始颜色。</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>灭色。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>两色的立方插图。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.SmoothStep*" id="Stride_Core_Mathematics_Color4_SmoothStep_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.SmoothStep(Stride.Core.Mathematics.Color4@,Stride.Core.Mathematics.Color4@,System.Single,Stride.Core.Mathematics.Color4@)" id="Stride_Core_Mathematics_Color4_SmoothStep_Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color4__System_Single_Stride_Core_Mathematics_Color4__">
+  SmoothStep(ref readonly Color4, ref readonly Color4, float, out Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L559" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在两种颜色之间进行立方插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void SmoothStep(ref readonly Color4 start, ref readonly Color4 end, float amount, out Color4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>开始颜色。</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>灭色。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>当方法完成时，包含两种颜色的立方插值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Subtract*" id="Stride_Core_Mathematics_Color4_Subtract_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Subtract(Stride.Core.Mathematics.Color4,Stride.Core.Mathematics.Color4)" id="Stride_Core_Mathematics_Color4_Subtract_Stride_Core_Mathematics_Color4_Stride_Core_Mathematics_Color4_">
+  Subtract(Color4, Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L399" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>减二色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 Subtract(Color4 left, Color4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>初减色。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第二个要减去的颜色</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>两色之异。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.Subtract*" id="Stride_Core_Mathematics_Color4_Subtract_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.Subtract(Stride.Core.Mathematics.Color4@,Stride.Core.Mathematics.Color4@,Stride.Core.Mathematics.Color4@)" id="Stride_Core_Mathematics_Color4_Subtract_Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color4__">
+  Subtract(ref readonly Color4, ref readonly Color4, out Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L385" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>减二色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Subtract(ref readonly Color4 left, ref readonly Color4 right, out Color4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>初减色。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第二色应减。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>方法完成后，包含两种颜色的区别。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.ToArray*" id="Stride_Core_Mathematics_Color4_ToArray_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.ToArray" id="Stride_Core_Mathematics_Color4_ToArray">
+  ToArray()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L331" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建包含颜色元素的数组。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly float[] ToArray()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>[]</dt>
+<dd><p>包含颜色组件的四元素阵列。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.ToBgra*" id="Stride_Core_Mathematics_Color4_ToBgra_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.ToBgra" id="Stride_Core_Mathematics_Color4_ToBgra">
+  ToBgra()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L264" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将颜色转换成组合整数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly int ToBgra()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>包装的整数包含全部四个颜色组件。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.ToBgra*" id="Stride_Core_Mathematics_Color4_ToBgra_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.ToBgra(System.Byte@,System.Byte@,System.Byte@,System.Byte@)" id="Stride_Core_Mathematics_Color4_ToBgra_System_Byte__System_Byte__System_Byte__System_Byte__">
+  ToBgra(out byte, out byte, out byte, out byte)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L282" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将颜色转换成组合整数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly void ToBgra(out byte r, out byte g, out byte b, out byte a)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>r</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></dt>
+<dd></dd>
+<dt><code>g</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></dt>
+<dd></dd>
+<dt><code>b</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></dt>
+<dd></dd>
+<dt><code>a</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.ToColor3*" id="Stride_Core_Mathematics_Color4_ToColor3_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.ToColor3" id="Stride_Core_Mathematics_Color4_ToColor3">
+  ToColor3()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L897" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将此颜色转换为等效色<a class="xref" href="Stride.Core.Mathematics.Color3.html">Color3</a>,丢弃α通道。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly Color3 ToColor3()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color3.html">Color3</a></dt>
+<dd><p>一个等效的<a class="xref" href="Stride.Core.Mathematics.Color3.html">颜色3</a>,丢弃α通道。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.ToLinear*" id="Stride_Core_Mathematics_Color4_ToLinear_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.ToLinear" id="Stride_Core_Mathematics_Color4_ToLinear">
+  ToLinear()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L349" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从 SRGB 空间转换为线性空间。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly Color4 ToLinear()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>线性空间中的颜色 4。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.ToRgba*" id="Stride_Core_Mathematics_Color4_ToRgba_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.ToRgba" id="Stride_Core_Mathematics_Color4_ToRgba">
+  ToRgba()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L294" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将颜色转换成组合整数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly int ToRgba()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>包装的整数包含全部四个颜色组件。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.ToSRgb*" id="Stride_Core_Mathematics_Color4_ToSRgb_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.ToSRgb" id="Stride_Core_Mathematics_Color4_ToSRgb">
+  ToSRgb()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L340" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将此颜色从线性空间转换为 SRGB 空间。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly Color4 ToSRgb()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>SRGB 空间中的颜色 3。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.ToString*" id="Stride_Core_Mathematics_Color4_ToString_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.ToString" id="Stride_Core_Mathematics_Color4_ToString">
+  ToString()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L908" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>代表此实例。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly string ToString()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">字符串</a>代表此实例。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.ToString*" id="Stride_Core_Mathematics_Color4_ToString_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.ToString(System.String,System.IFormatProvider)" id="Stride_Core_Mathematics_Color4_ToString_System_String_System_IFormatProvider_">
+  ToString(string?, IFormatProvider?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L918" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>代表此实例。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly string ToString(string? format, IFormatProvider? formatProvider)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>format</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>这个格式</p>
+</dd>
+<dt><code>formatProvider</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iformatprovider">IFormatProvider</a></dt>
+<dd><p>格式提供者。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">字符串</a>代表此实例。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.ToVector3*" id="Stride_Core_Mathematics_Color4_ToVector3_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.ToVector3" id="Stride_Core_Mathematics_Color4_ToVector3">
+  ToVector3()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L313" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将颜色转换成三个组件向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly Vector3 ToVector3()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>含有红色、绿色和蓝色成分的三部分矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.ToVector4*" id="Stride_Core_Mathematics_Color4_ToVector4_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.ToVector4" id="Stride_Core_Mathematics_Color4_ToVector4">
+  ToVector4()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L322" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将颜色转换成四个组件向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly Vector4 ToVector4()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a></dt>
+<dd><p>包含全部四个颜色组件的四部分矢量。</p>
+</dd>
+</dl>
+<h2 class="section" id="operators">运算符</h2>
+<a data-uid="Stride.Core.Mathematics.Color4.op_Addition*" id="Stride_Core_Mathematics_Color4_op_Addition_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_Addition(Stride.Core.Mathematics.Color4,Stride.Core.Mathematics.Color4)" id="Stride_Core_Mathematics_Color4_op_Addition_Stride_Core_Mathematics_Color4_Stride_Core_Mathematics_Color4_">
+  operator +(Color4, Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L708" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加两种颜色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 operator +(Color4 left, Color4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>初补之色。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第二补色。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>二色之总。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.op_Equality*" id="Stride_Core_Mathematics_Color4_op_Equality_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_Equality(Stride.Core.Mathematics.Color4,Stride.Core.Mathematics.Color4)" id="Stride_Core_Mathematics_Color4_op_Equality_Stride_Core_Mathematics_Color4_Stride_Core_Mathematics_Color4_">
+  operator ==(Color4, Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L783" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>二物平等之验。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator ==(Color4 left, Color4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>比较的第一个值。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第二值相比较。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<code class="paramref">left</code>具有与<code class="paramref">right</code>否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.op_Explicit*" id="Stride_Core_Mathematics_Color4_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_Explicit(Stride.Core.Mathematics.Color4)~Stride.Core.Mathematics.Color3" id="Stride_Core_Mathematics_Color4_op_Explicit_Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Color3">
+  explicit operator Color3(Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L804" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>改为<a class="xref" href="Stride.Core.Mathematics.Color3.html">Color3</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Color3(Color4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color3.html">Color3</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.op_Explicit*" id="Stride_Core_Mathematics_Color4_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_Explicit(Stride.Core.Mathematics.Color4)~Stride.Core.Mathematics.ColorBGRA" id="Stride_Core_Mathematics_Color4_op_Explicit_Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_ColorBGRA">
+  explicit operator ColorBGRA(Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L864" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>改为<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator ColorBGRA(Color4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.ColorBGRA.html">ColorBGRA</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.op_Explicit*" id="Stride_Core_Mathematics_Color4_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_Explicit(Stride.Core.Mathematics.Color4)~Stride.Core.Mathematics.Vector3" id="Stride_Core_Mathematics_Color4_op_Explicit_Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Vector3">
+  explicit operator Vector3(Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L814" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>改为<a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Vector3(Color4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.op_Explicit*" id="Stride_Core_Mathematics_Color4_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_Explicit(Stride.Core.Mathematics.Color4)~System.Int32" id="Stride_Core_Mathematics_Color4_op_Explicit_Stride_Core_Mathematics_Color4__System_Int32">
+  explicit operator int(Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L876" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>改为<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator int(Color4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.op_Explicit*" id="Stride_Core_Mathematics_Color4_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_Explicit(Stride.Core.Mathematics.ColorBGRA)~Stride.Core.Mathematics.Color4" id="Stride_Core_Mathematics_Color4_op_Explicit_Stride_Core_Mathematics_ColorBGRA__Stride_Core_Mathematics_Color4">
+  explicit operator Color4(ColorBGRA)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L854" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>改为<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Color4(ColorBGRA value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.ColorBGRA.html">ColorBGRA</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.op_Explicit*" id="Stride_Core_Mathematics_Color4_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_Explicit(Stride.Core.Mathematics.Vector3)~Stride.Core.Mathematics.Color4" id="Stride_Core_Mathematics_Color4_op_Explicit_Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Color4">
+  explicit operator Color4(Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L834" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>改为<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Color4(Vector3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.op_Explicit*" id="Stride_Core_Mathematics_Color4_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_Explicit(Stride.Core.Mathematics.Vector4)~Stride.Core.Mathematics.Color4" id="Stride_Core_Mathematics_Color4_op_Explicit_Stride_Core_Mathematics_Vector4__Stride_Core_Mathematics_Color4">
+  explicit operator Color4(Vector4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L844" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>改为<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Color4(Vector4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.op_Explicit*" id="Stride_Core_Mathematics_Color4_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_Explicit(System.Int32)~Stride.Core.Mathematics.Color4" id="Stride_Core_Mathematics_Color4_op_Explicit_System_Int32__Stride_Core_Mathematics_Color4">
+  explicit operator Color4(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L888" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>改为<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Color4(int value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.op_Implicit*" id="Stride_Core_Mathematics_Color4_op_Implicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_Implicit(Stride.Core.Mathematics.Color4)~Stride.Core.Mathematics.Vector4" id="Stride_Core_Mathematics_Color4_op_Implicit_Stride_Core_Mathematics_Color4__Stride_Core_Mathematics_Vector4">
+  implicit operator Vector4(Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L824" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a>改为<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static implicit operator Vector4(Color4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.op_Inequality*" id="Stride_Core_Mathematics_Color4_op_Inequality_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_Inequality(Stride.Core.Mathematics.Color4,Stride.Core.Mathematics.Color4)" id="Stride_Core_Mathematics_Color4_op_Inequality_Stride_Core_Mathematics_Color4_Stride_Core_Mathematics_Color4_">
+  operator !=(Color4, Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L794" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>测试两个对象之间的不平等。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator !=(Color4 left, Color4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>比较的第一个值。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第二值相比较。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<code class="paramref">left</code>具有与<code class="paramref">right</code>否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.op_Multiply*" id="Stride_Core_Mathematics_Color4_op_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_Multiply(Stride.Core.Mathematics.Color4,Stride.Core.Mathematics.Color4)" id="Stride_Core_Mathematics_Color4_op_Multiply_Stride_Core_Mathematics_Color4_Stride_Core_Mathematics_Color4_">
+  operator *(Color4, Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L772" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>调伏二色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 operator *(Color4 left, Color4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第一种调色。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第二色应调伏。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>调色者。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.op_Multiply*" id="Stride_Core_Mathematics_Color4_op_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_Multiply(Stride.Core.Mathematics.Color4,System.Single)" id="Stride_Core_Mathematics_Color4_op_Multiply_Stride_Core_Mathematics_Color4_System_Single_">
+  operator *(Color4, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L761" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>缩放颜色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 operator *(Color4 value, float scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>放大颜色的因子。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>以色为度。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>缩放的颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.op_Multiply*" id="Stride_Core_Mathematics_Color4_op_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_Multiply(System.Single,Stride.Core.Mathematics.Color4)" id="Stride_Core_Mathematics_Color4_op_Multiply_System_Single_Stride_Core_Mathematics_Color4_">
+  operator *(float, Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L750" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>缩放颜色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 operator *(float scale, Color4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>放大颜色的因子。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>以色为度。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>缩放的颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.op_Subtraction*" id="Stride_Core_Mathematics_Color4_op_Subtraction_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_Subtraction(Stride.Core.Mathematics.Color4,Stride.Core.Mathematics.Color4)" id="Stride_Core_Mathematics_Color4_op_Subtraction_Stride_Core_Mathematics_Color4_Stride_Core_Mathematics_Color4_">
+  operator -(Color4, Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L729" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>减二色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 operator -(Color4 left, Color4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>初减色。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>第二色应减。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>两色之异。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.op_UnaryNegation*" id="Stride_Core_Mathematics_Color4_op_UnaryNegation_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_UnaryNegation(Stride.Core.Mathematics.Color4)" id="Stride_Core_Mathematics_Color4_op_UnaryNegation_Stride_Core_Mathematics_Color4_">
+  operator -(Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L739" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>抹去一个颜色。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 operator -(Color4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>要否定的颜色。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>一种否定的颜色。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Color4.op_UnaryPlus*" id="Stride_Core_Mathematics_Color4_op_UnaryPlus_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Color4.op_UnaryPlus(Stride.Core.Mathematics.Color4)" id="Stride_Core_Mathematics_Color4_op_UnaryPlus_Stride_Core_Mathematics_Color4_">
+  operator +(Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L718" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>显示颜色( 返回不变 )。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Color4 operator +(Color4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>要断言的颜色( 不变 )。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>所谓(不变)颜色。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Color4.cs/#L39">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

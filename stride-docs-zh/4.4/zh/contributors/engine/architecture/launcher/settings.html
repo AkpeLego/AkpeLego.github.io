@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>启动器设置 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="启动器设置 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="启动器设置">启动器设置</h1>
+
+<p>启动器持久化两类数据：</p>
+<ul>
+<li><strong>启动器自有的首选项</strong> —— <code>LauncherSettings.conf</code>，只由启动器读写。</li>
+<li><strong>Game Studio 共享数据</strong> —— MRU 列表和崩溃报告邮箱。这些位于 Game Studio 自己的设置文件中；启动器读取它们来填充&quot;最近项目&quot;选项卡，并在发生崩溃时把邮箱带过去。</li>
+</ul>
+<p>两者都经由 <a href="https://github.com/stride3d/stride/tree/master/../sources/core/Stride.Core.Design/Settings/">Stride.Core.Settings</a> 基础设施（<code>SettingsContainer</code> + 带类型的 <code>SettingsKey&lt;T&gt;</code>），与编辑器相同。</p>
+<h2 id="launchersettings">LauncherSettings</h2>
+<p><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/Services/LauncherSettings.cs">LauncherSettings.cs</a> 拥有启动器自身的状态。文件路径：<code>{EditorPath.UserDataPath}/LauncherSettings.conf</code>。</p>
+<p>与 Game Studio 中一样，路径说明了某个键是什么：用户选择的偏好用 <code>Launcher/</code>，启动器自己记住的状态用 <code>Internal/Launcher/</code>。</p>
+<p><strong>首选项</strong></p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>默认值</th>
+<th>写入时机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Launcher/CloseLauncherAutomatically</code></td>
+<td><code>false</code></td>
+<td>用户切换&quot;启动 Game Studio 后关闭启动器&quot;复选框。6.0.1 之前它是 <code>Internal/Launcher/CloseLauncherAutomatically</code>，在新键尚未保存时（从 5.x 升级后）仍会读取它，并在下次保存时移除</td>
+</tr>
+<tr>
+<td><code>Launcher/PreferredEditor</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>用户在编辑器下拉框中选择编辑器（Avalonia 或 WPF）—— 由 <code>MainView.EditorChanged</code> 设置</td>
+</tr>
+<tr>
+<td><code>Launcher/PreferredRuntime</code></td>
+<td><code>&quot;&quot;</code>（默认项）</td>
+<td>用户在运行时下拉框中选择 .NET 主版本 —— 由 <code>MainViewModel.SelectedRuntime</code> 设置</td>
+</tr>
+<tr>
+<td><code>Launcher/DeveloperVersions</code></td>
+<td><code>[]</code></td>
+<td>高级用户手动添加的开发版本（尚无 UI）—— 启动时消费以添加 <code>StrideDevVersionViewModel</code> 条目</td>
+</tr>
+<tr>
+<td><code>Launcher/IncludePrereleaseUpdates</code></td>
+<td><code>false</code></td>
+<td>用户在启动器设置（标题栏齿轮）中勾选&quot;接收启动器预发布版本&quot; —— 参见 <a href="self-update.html#%E9%A2%84%E5%8F%91%E5%B8%83%E7%89%88%E6%9C%AC">self-update.md</a></td>
+</tr>
+</tbody>
+</table>
+<p>同一面板中的&quot;显示 Stride 每夜构建&quot;不是启动器设置：它是在用户的 NuGet.config 中添加或移除每夜源（<code>Stride Nightly</code>，<code>https://packages.stride3d.net/nightly/index.json</code>），复选框显示的就是它。参见 <a href="versions.html#%E7%89%88%E6%9C%AC%E7%A7%8D%E7%B1%BB">versions.md</a>。
+| <code>Launcher/ThemeVariant</code> | 不保存（<code>Dark</code>） | 仅当用户在启动器设置（标题栏齿轮）中选择主题变体（&quot;主题&quot;）时保存，这样之后对默认值的更改才能传达到其他用户：<code>Dark</code>、<code>Light</code>（显示为预览：尚未调优）或 <code>System</code>（跟随系统的浅色或深色模式）。立即应用，并在启动时读取 |</p>
+<p><strong>状态</strong></p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>默认值</th>
+<th>写入时机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Internal/Launcher/ActiveVersion</code></td>
+<td><code>&quot;&quot;</code></td>
+<td><code>MainViewModel.StartStudio</code> —— 用于启动 Game Studio 的版本名称</td>
+</tr>
+<tr>
+<td><code>Internal/Launcher/CurrentTabSessions</code></td>
+<td><code>0</code></td>
+<td>用户更改活动选项卡</td>
+</tr>
+<tr>
+<td><code>Internal/Launcher/CompletedTasks</code></td>
+<td><code>[]</code></td>
+<td>某个一次性任务完成（<code>LauncherSettings.MarkTaskCompleted</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><code>LauncherSettings.Save()</code> 把每个字段写回。该类是静态的，因为启动器只有一个配置文件，没有用户账户的概念。</p>
+<p>已发布的键只有在带有类似 <code>CloseLauncherAutomatically</code> 那样的回退机制时才能重命名：否则用户会在更新时丢失它的值。</p>
+<h3 id="添加新首选项">添加新首选项</h3>
+<ol>
+<li>用一个唯一的路径声明 <code>SettingsKey&lt;T&gt;</code>：偏好用 <code>Launcher/</code>，状态用 <code>Internal/Launcher/</code>。</li>
+<li>添加一个与之对应的公共静态属性，并在静态初始化时读取。</li>
+<li>在 <code>Save()</code> 方法中提及它，以便用户操作时它被持久化。</li>
+<li>如果值必须能在会话中途的更改中保留，在拥有它的 setter 中调用 <code>LauncherSettings.Save()</code>。</li>
+</ol>
+<h2 id="gamestudiosettings">GameStudioSettings</h2>
+<p><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/Services/GameStudioSettings.cs">GameStudioSettings.cs</a> 读取 Game Studio 自己的设置文件：</p>
+<ul>
+<li><code>EditorPath.InternalConfigPath</code> —— <code>Internal/MostRecentlyUsedSessions</code>（MRU 字典）。还包含针对 1.3 时代纯列表格式的旧版反序列化器。</li>
+<li><code>EditorPath.EditorConfigPath</code> —— <code>Interface/StoreCrashEmail</code>（用户选择同意崩溃报告时填写的邮箱）。</li>
+</ul>
+<p>MRU 列表被包装在共享项目 <a href="https://github.com/stride3d/stride/tree/master/../sources/editor/Stride.Core.MostRecentlyUsedFiles/">Stride.Core.MostRecentlyUsedFiles</a> 的 <code>MostRecentlyUsedFileCollection</code> 中。</p>
+<p><strong>文件监视。</strong> 内部设置配置文件上设置了 <code>SettingsProfile.MonitorFileModification = true</code>。当 Game Studio 从另一个进程重写该文件时，<code>FileModified</code> 触发，<code>UpdateMostRecentlyUsed</code> 重新加载字典，并引发 <code>RecentProjectsUpdated</code>。<code>MainViewModel</code> 调度回 UI 线程并重建 <code>RecentProjects</code>。</p>
+<p><strong>变更。</strong> 只暴露 <code>RemoveMostRecentlyUsed</code> —— 用户可以从启动器中移除条目，但新条目只在 Game Studio 记录它们时才出现。</p>
+<h2 id="editorpath">EditorPath</h2>
+<p>路径解析经由 <a href="https://github.com/stride3d/stride/tree/master/../sources/editor/Stride.Core.Assets.Editor.Wpf/EditorPath.cs">Stride.Core.Assets.Editor.EditorPath</a>，该文件直接链接进启动器项目。在 Windows 上它解析为 <code>%APPDATA%\Stride\</code>（漫游）；在 Linux/macOS 上遵循 XDG 约定。</p>
+<h2 id="首次安装任务">首次安装任务</h2>
+<p><code>MainViewModel.HasDoneTask(name)</code> / <code>SaveTaskAsDone(name)</code> 在 Windows 上使用 <code>HKCU\SOFTWARE\Stride\</code> 来记住某个一次性任务是否已经运行过。这用于：</p>
+<ul>
+<li><code>PrerequisitesRun</code> —— 前置条件安装程序只在首次运行时自动启动。</li>
+<li>公告关闭 —— <code>AnnouncementViewModel</code> 按公告名称存储&quot;不再显示&quot;。</li>
+</ul>
+<p>在 Linux/macOS 上，<code>HasDoneTask</code> 目前无条件返回 <code>true</code>，这意味着公告从不显示、前置条件安装程序从不运行——这与目标平台相符（不需要 Windows DirectX 可再发行组件）。代码中的一条 <code>FIXME xplat-editor</code> 注释标记了这一点，等待未来基于文件的实现。参见 <a href="cross-platform.html">cross-platform.md</a>。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

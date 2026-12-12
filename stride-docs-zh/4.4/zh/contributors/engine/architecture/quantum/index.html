@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Quantum — 概述 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Quantum — 概述 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="quantum--概述">Quantum — 概述</h1>
+
+<p>Quantum 是 Stride 基于图的自省框架。它把任意 .NET 对象层次结构包装成一张带类型的节点图，而这张图是三件事的唯一真实来源：<strong>属性网格显示</strong>、<strong>撤销/重做</strong>和<strong>资产覆盖跟踪</strong>（即预制体/原型工作流中&quot;加粗 = 已覆盖&quot;的行为）。</p>
+<h2 id="分层">分层</h2>
+<pre><code>flowchart TD
+    A[&quot;Stride.Core.Quantum&lt;br/&gt;sources/presentation/Stride.Core.Quantum/&lt;br/&gt;基于 .NET 对象的实时节点图&quot;]
+    B[&quot;Stride.Core.Assets.Quantum&lt;br/&gt;sources/assets/Stride.Core.Assets.Quantum/&lt;br/&gt;覆盖跟踪、基础资产链接&quot;]
+    C[&quot;Stride.Core.Presentation.Quantum&lt;br/&gt;sources/presentation/Stride.Core.Presentation.Quantum/&lt;br/&gt;INodePresenter — 属性网格视图模型&quot;]
+    D[&quot;Stride.Core.Assets.Editor.Wpf&lt;br/&gt;sources/editor/Stride.Core.Assets.Editor.Wpf/Quantum/&lt;br/&gt;IAssetNodePresenter、AssetNodePresenterUpdaterBase&quot;]
+    E[&quot;Stride.Assets.Presentation&lt;br/&gt;sources/editor/Stride.Assets.Editor.Wpf/NodePresenters/&lt;br/&gt;每种资产类型的具体更新器&quot;]
+
+    A --&gt; B
+    B --&gt; C
+    C --&gt; D
+    D --&gt; E
+</code></pre>
+<h2 id="数据流">数据流</h2>
+<ol>
+<li><strong>打开资产</strong> —— <code>AssetPropertyGraph</code>（通过 <code>AssetQuantumRegistry.ConstructPropertyGraph</code> 与会话的 <code>AssetPropertyGraphContainer</code> 一起创建）在底层的 <code>NodeContainer</code> 上调用 <code>GetOrCreateNode(asset)</code> 来构建核心图。</li>
+<li><strong>覆盖语义</strong> —— <code>AssetPropertyGraph</code> 把每个节点链接到基础资产图中对应的节点（如果存在），并标记哪些是继承值、哪些是覆盖值。</li>
+<li><strong>呈现器树</strong> —— <code>AssetNodePresenterFactory</code> 遍历节点图，为每个节点创建一个 <code>IAssetNodePresenter</code>。</li>
+<li><strong>更新器运行</strong> —— 所有已注册的 <code>INodePresenterUpdater</code> 实现对每个节点调用一次 <code>UpdateNode()</code>，然后对整棵树调用一次 <code>FinalizeTree()</code>。</li>
+<li><strong>属性网格绑定</strong> —— WPF 属性网格绑定到呈现器树：<code>DisplayName</code> → 标签，<code>Value/UpdateValue</code> → 输入控件，<code>IsVisible/IsReadOnly</code> → 可见性与可编辑性，<code>AttachedProperties</code> → 输入约束。</li>
+</ol>
+<h2 id="何时需要-quantum">何时需要 Quantum</h2>
+<blockquote>
+<p><strong>决策树：</strong></p>
+<ul>
+<li>要新增一种资产类型并使用默认的属性网格显示？
+→ <strong>无需编写 Quantum 代码。</strong> 在资产类上使用 <code>[DataMember]</code> 和 <code>[Display]</code> 特性即可。参见 <a href="https://github.com/stride3d/stride/tree/master/asset-system/README.md">asset-system/README.md</a>。</li>
+<li>要为新的或现有的资产定制可见性、显示名称、数值约束或计算属性？
+→ <strong>编写一个 <code>INodePresenterUpdater</code>。</strong> 参见 <a href="property-grid.html">property-grid.md</a>。</li>
+<li>资产类包含指向其他内容对象（预制体、纹理）的成员？
+→ <strong>编写一个 <code>AssetPropertyGraphDefinition</code>。</strong> 参见 <a href="asset-graph.html">asset-graph.md</a>。</li>
+<li>需要自定义的覆盖或继承行为（很少见——场景和预制体已经涵盖）？
+→ <strong>继承 <code>AssetPropertyGraph</code>。</strong> 参见 <a href="asset-graph.html">asset-graph.md</a>。</li>
+</ul>
+</blockquote>
+<h2 id="分支文件">分支文件</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>涵盖内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="graph-model.html">graph-model.md</a></td>
+<td><code>IGraphNode</code>、<code>IObjectNode</code>、<code>IMemberNode</code>、<code>NodeContainer</code>、变更、变更监听器</td>
+</tr>
+<tr>
+<td><a href="asset-graph.html">asset-graph.md</a></td>
+<td><code>AssetPropertyGraph</code>、覆盖模型、<code>AssetPropertyGraphDefinition</code>、<code>AssetQuantumRegistry</code></td>
+</tr>
+<tr>
+<td><a href="property-grid.html">property-grid.md</a></td>
+<td><code>INodePresenter</code>、<code>IAssetNodePresenter</code>、更新器管线、<code>INodePresenterUpdater</code> 使用手册</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

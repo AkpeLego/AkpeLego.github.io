@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>管线状态 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="管线状态 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="管线状态">管线状态</h1>
+
+<p>Stride 让你完全控制图形管线状态，包括：</p>
+<ul>
+<li>光栅化器状态</li>
+<li>深度与模板状态</li>
+<li>混合状态</li>
+<li>效果</li>
+<li>输入布局</li>
+<li>输出描述</li>
+</ul>
+<p>状态会被编译为不可变的 @'Stride.Graphics.PipelineState' 对象，它们描述整条管线。然后使用 @'Stride.Graphics.CommandList' 绑定它们。</p>
+<p><strong>代码：</strong> 创建状态对象</p>
+<pre><code class="lang-cs">// 创建管线状态对象
+var pipelineStateDescription = new PipelineStateDescription();
+var pipelineState = PipelineState.New(GraphicsDevice, ref pipelineStateDescription);
+ 
+// 把状态应用到管线
+CommandList.SetPipelineState(pipelineState);
+</code></pre>
+<p>@'Stride.Graphics.MutablePipelineState' 类让你可以独立设置各项状态，同时缓存底层的管线状态。</p>
+<p><strong>代码：</strong> 可变管线状态</p>
+<pre><code class="lang-cs">// 创建管线状态对象
+var mutablePipelineState = new MutablePipelineState();
+
+// 设置数值并重建
+mutablePipelineState.State.BlendState = BlendStates.AlphaBlend;
+mutablePipelineState.Update();
+ 
+// 把状态应用到管线
+CommandList.SetPipelineState(mutablePipelineState.CurrentState);
+</code></pre>
+<h1 id="光栅化器状态">光栅化器状态</h1>
+<p>可以使用 @'Stride.Graphics.PipelineStateDescription.RasterizerState' 属性设置光栅化器。@'Stride.Graphics.RasterizerStates' 类持有一组预定义的描述。它们处理剔除模式，应足以满足大多数用例：</p>
+<ul>
+<li>@'Stride.Graphics.RasterizerStates.CullNone'：不剔除</li>
+<li>@'Stride.Graphics.RasterizerStates.CullFront'：剔除正面</li>
+<li>@'Stride.Graphics.RasterizerStates.CullBack'：剔除背面</li>
+</ul>
+<p><strong>代码：</strong> 设置剔除模式</p>
+<pre><code class="lang-cs">pipelineStateDescription.RasterizerState = RasterizerStates.CullNone;
+pipelineStateDescription.RasterizerState = RasterizerStates.CullFront;
+pipelineStateDescription.RasterizerState = RasterizerStates.CullBack;
+</code></pre>
+<p>你可以创建自己的自定义状态。选项和默认值的列表参见 @'Stride.Graphics.RasterizerStateDescription' API 文档。</p>
+<p><strong>代码：</strong> 自定义光栅化器状态</p>
+<pre><code class="lang-cs">var rasterizerStateDescription = new RasterizerStateDescription(CullMode.Front);
+rasterizerStateDescription.ScissorTestEnable = true; // 启用剪刀测试
+pipelineStateDescription.RasterizerState = rasterizerStateDescription;
+</code></pre>
+<h1 id="深度与模板状态">深度与模板状态</h1>
+<p>@'Stride.Graphics.PipelineStateDescription.DepthStencilState' 属性包含深度和模板状态。@'Stride.Graphics.DepthStencilStates' 类定义了一组常用状态：</p>
+<ul>
+<li>@'Stride.Graphics.DepthStencilStates.Default'：使用小于比较进行深度读写</li>
+<li>@'Stride.Graphics.DepthStencilStates.DefaultInverse'：使用大于等于比较进行读写</li>
+<li>@'Stride.Graphics.DepthStencilStates.DepthRead'：使用小于比较仅读取</li>
+<li>@'Stride.Graphics.DepthStencilStates.None'：既不读也不写</li>
+</ul>
+<p><strong>代码：</strong> 设置深度状态</p>
+<pre><code class="lang-cs">pipelineStateDescription.DepthStencilState = DepthStencilStates.Default;
+pipelineStateDescription.DepthStencilState = DepthStencilStates.DefaultInverse;
+pipelineStateDescription.DepthStencilState = DepthStencilStates.DepthRead;
+pipelineStateDescription.DepthStencilState = DepthStencilStates.None;
+</code></pre>
+<p>你也可以设置自定义的深度和模板状态。选项和默认值的列表参见 @'Stride.Graphics.DepthStencilStateDescription' API 文档。</p>
+<p><strong>代码：</strong> 自定义深度与模板状态</p>
+<pre><code class="lang-cs">// 深度测试已启用但不写入
+var depthStencilStateDescription = new DepthStencilStateDescription(true, false);
+pipelineStateDescription.DepthStencilState = depthStencilStateDescription;
+</code></pre>
+<p>模板参考值不属于 @'Stride.Graphics.PipelineState'。它通过 @'Stride.Graphics.CommandList.SetStencilReference(System.Int32)' 设置。</p>
+<p><strong>代码：</strong> 设置模板参考值</p>
+<pre><code class="lang-cs">CommandList.SetStencilReference(2);
+</code></pre>
+<h1 id="混合状态">混合状态</h1>
+<p>@'Stride.Graphics.PipelineStateDescription.BlendState' 和 @'Stride.Graphics.PipelineStateDescription.SampleMask' 属性控制混合。@'Stride.Graphics.BlendStates' 类定义了一组常用的混合状态：</p>
+<ul>
+<li>@'Stride.Graphics.BlendStates.Additive'：对颜色求和</li>
+<li>@'Stride.Graphics.BlendStates.AlphaBlend'：使用源颜色的 Alpha 对目标颜色求和</li>
+<li>@'Stride.Graphics.BlendStates.NonPremultiplied'：对两种颜色都使用源颜色的 Alpha 求和</li>
+<li>@'Stride.Graphics.BlendStates.Opaque'：替换颜色</li>
+</ul>
+<p><strong>代码：</strong> 设置混合状态</p>
+<pre><code class="lang-cs">// 设置常用混合状态
+pipelineStateDescription.BlendState = BlendStates.Additive;
+pipelineStateDescription.BlendState = BlendStates.AlphaBlend;
+pipelineStateDescription.BlendState = BlendStates.NonPremultiplied;
+pipelineStateDescription.BlendState = BlendStates.Opaque;
+
+// 设置采样遮罩
+pipelineStateDescription.SampleMask = 0xFFFFFFFF;
+</code></pre>
+<p>你可以设置自定义的深度和混合状态。选项和默认值的列表参见 @'Stride.Graphics.BlendStateDescription' API 文档。</p>
+<p><strong>代码：</strong> 自定义混合状态</p>
+<pre><code class="lang-cs">// 创建描述每个目标混合状态的对象
+var blendStateRenderTargetDescription = new BlendStateRenderTargetDescription();
+blendStateRenderTargetDescription.BlendEnable = true;
+blendStateRenderTargetDescription.ColorSourceBlend = Blend.SourceColor;
+// 等等
+
+// 创建 blendStateDescription 对象
+var blendStateDescription = new BlendStateDescription(Blend.SourceColor, Blend.InverseSourceColor);
+blendStateDescription.AlphaToCoverageEnable = true; // 启用 Alpha 到覆盖
+blendStateDescription.RenderTargets[0] = blendStateRenderTargetDescription;
+pipelineStateDescription.BlendState = blendStateDescription;
+</code></pre>
+<p>混合因子不属于 @'Stride.Graphics.PipelineState'。它通过 @'Stride.Graphics.CommandList.SetBlendFactor(Stride.Core.Mathematics.Color4)' 设置。</p>
+<p><strong>代码：</strong> 设置混合因子</p>
+<pre><code class="lang-cs">CommandList.SetBlendFactor(Color4.White);
+</code></pre>
+<h2 id="效果">效果</h2>
+<p>管线状态还包含你用于绘制的着色器。
+要把 @'Stride.Graphics.Effect' 绑定到管线，请把 @'Stride.Graphics.PipelineStateDescription' 的 @'Stride.Graphics.PipelineStateDescription.EffectBytecode' 和 @'Stride.Graphics.PipelineStateDescription.RootSignature' 属性设为该效果对应的值。</p>
+<p>@'Stride.Shaders.EffectBytecode' 包含实际的着色器程序。更多信息，参见<a href="../effects-and-shaders/index.html">效果与着色器</a>。</p>
+<p>@'Stride.Graphics.RootSignature' 描述该效果所期望资源的数量和种类。下一章介绍如何把<a href="resources.html">资源</a>绑定到管线。</p>
+<p><strong>代码：</strong> 绑定效果</p>
+<pre><code class="lang-cs">var effectInstance = new EffectInstance(EffectSystem.LoadEffect(&quot;MyEffect&quot;).WaitForResult());
+pipelineStateDescription.EffectBytecode = effectInstance.Effect.Bytecode;
+pipelineStateDescription.RootSignature = effectInstance.RootSignature;
+</code></pre>
+<h2 id="输入布局">输入布局</h2>
+<p>管线状态通过 @'Stride.Graphics.PipelineStateDescription.InputElements' 和 @'Stride.Graphics.PipelineStateDescription.PrimitiveType' 属性描述顶点送往设备的布局。</p>
+<p><a href="draw-vertices.html">绘制顶点</a>页面更详细地介绍了如何创建自定义顶点缓冲区及其 @'Stride.Graphics.VertexDeclaration'。</p>
+<p><strong>代码：</strong> 设置输入布局</p>
+<pre><code class="lang-cs">VertexDeclaration vertexDeclaration = new VertexDeclaration();
+pipelineStateDescription.InputElements = vertexDeclaration.CreateInputElements();
+pipelineStateDescription.PrimitiveType = PrimitiveType.TriangleStrip;
+</code></pre>
+<h2 id="输出描述">输出描述</h2>
+<p>@'Stride.Graphics.PipelineStateDescription' 的 @'Stride.Graphics.PipelineStateDescription.Output' 属性定义所有绑定的渲染纹理的数量和 @'Stride.Graphics.PixelFormat'。</p>
+<p>关于如何把渲染纹理绑定到管线的信息，参见<a href="textures-and-render-textures.html">纹理与渲染纹理</a>。</p>
+<p><strong>代码：</strong> 创建输出描述</p>
+<pre><code class="lang-cs">var renderOutputDescription = new RenderOutputDescription(GraphicsDevice.Presenter.BackBuffer.Format, GraphicsDevice.Presenter.DepthStencilBuffer.Format);
+pipelineStateDescription.Output = renderOutputDescription;
+</code></pre>
+<p>你可以使用 @'Stride.Graphics.RenderOutputDescription.CaptureState(Stride.Graphics.CommandList)' 获取最后一次在 @'Stride.Graphics.CommandList' 上设置的输出描述。当渲染目标事先未知时，这与 @'Stride.Graphics.MutablePipelineState' 配合尤其有用。</p>
+<p><strong>代码：</strong> 捕获输出描述</p>
+<pre><code class="lang-cs">mutablePipelineState.State.Output.CaptureState(CommandList);
+mutablePipelineState.Update();
+</code></pre>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 UnsafeUtilities | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 UnsafeUtilities | Stride API " name="title"/>
+<meta content="Provides a set of methods to supplement or replace  and , mainly for working with structs and unmanaged types." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_UnsafeExtensions_UnsafeUtilities.md&amp;value=---%0Auid%3A%20Stride.Core.UnsafeExtensions.UnsafeUtilities%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities">
+<h1 class="text-break" data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities" id="Stride_Core_UnsafeExtensions_UnsafeUtilities">
+类   UnsafeUtilities  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L20" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.UnsafeExtensions.html">UnsafeExtensions</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>提供一套补充或替换的方法<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.compilerservices.unsafe">Unsafe</a>和<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.runtime.interopservices.memorymarshal">MemoryMarshal</a>,主要用于与<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/struct">struct</a>s 和<a href="https://learn.microsoft.com/dotnet/csharp/programming-guide/generics/constraints-on-type-parameters#unmanaged-constraint">unmanaged</a>类型。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static class UnsafeUtilities</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">UnsafeUtilities</span></div>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsBytes*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsBytes_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsBytes``1(System.ReadOnlySpan{``0})" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsBytes__1_System_ReadOnlySpan___0__">
+  AsBytes&lt;T&gt;(ReadOnlySpan&lt;T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L275" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算 a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan&lt;T&gt;</a>一种原始类型，<code class="paramref">T</code>改为 a<code>ReadOnlySpan&lt;Byte&gt;</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ReadOnlySpan&lt;byte&gt; AsBytes&lt;T&gt;(this ReadOnlySpan&lt;T&gt; span) where T : struct</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>span</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;T&gt;</dt>
+<dd><p>要转换的源片。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+<dd><p>类型的只读跨度<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">字节</a>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>在只读间距中的项目类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">T</code>包含管理对象引用。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.overflowexception">OverflowException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1.length">长度</a>属性<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">仅读Span&lt;T&gt;</a>将超过<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32.maxvalue">Int32. 马克斯瓦卢</a></p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsBytes*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsBytes_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsBytes``1(System.Span{``0})" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsBytes__1_System_Span___0__">
+  AsBytes&lt;T&gt;(Span&lt;T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L280" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算 a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span&lt;T&gt;</a>一种原始类型，<code class="paramref">T</code>改为 a<code>Span&lt;Byte&gt;</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Span&lt;byte&gt; AsBytes&lt;T&gt;(this Span&lt;T&gt; span) where T : struct</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>span</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;T&gt;</dt>
+<dd><p>要转换的源片。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+<dd><p>类型间距<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">字节</a>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>跨度中的项目类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">T</code>包含管理对象引用。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.overflowexception">OverflowException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1.length">长度</a>属性<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">仅读Span&lt;T&gt;</a>将超过<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32.maxvalue">Int32. 马克斯瓦卢</a></p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsPointer*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsPointer_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsPointer``1(``0@)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsPointer__1___0__">
+  AsPointer&lt;T&gt;(ref T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L217" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将管理的指针转换为未管理的指针。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static T* AsPointer&lt;T&gt;(this ref T value) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <span class="xref">T</span></dt>
+<dd><p>要转换的管理指针。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt>T*</dt>
+<dd><p>与原始源指针相对应的未管理指针。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>管理指针的元素类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsReadOnlySpan*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsReadOnlySpan``1(``0[])" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__1___0___">
+  AsReadOnlySpan&lt;T&gt;(T[]?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L169" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在目标阵列上创建一个新的只读跨度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ReadOnlySpan&lt;T&gt; AsReadOnlySpan&lt;T&gt;(this T[]? array)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>array</code> T[]</dt>
+<dd><p>阵列。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;T&gt;</dt>
+<dd><p>只读的跨度<code class="paramref">array</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsReadOnlySpan*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsReadOnlySpan``2(``0@)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__">
+  AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L75" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将正则管理对象重新解释为其他类型元素的只读跨度。 如果一个被管理的对象代表一个"固定阵列",则这可以有用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ReadOnlySpan&lt;TTo&gt; AsReadOnlySpan&lt;TFrom, TTo&gt;(this scoped ref TFrom reference) where TFrom : unmanaged where TTo : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>reference</code> <span class="xref">TFrom</span></dt>
+<dd><p>数据参考。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;TTo&gt;</dt>
+<dd><p>表示指定引用为类型元素的仅读跨度<code class="typeparamref">TTo</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TFrom</code></dt>
+<dd></dd>
+<dt><code>TTo</code></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>应谨慎使用这种方法。 虽然<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/ref">ref</a>注释为：<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/statements/declarations#scoped-ref">scoped</a>,它将被存储到返回的跨度，而返回的跨度的寿命不会被验证为安全，即使使用跨度认知语言。</p>
+</div>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsReadOnlySpan*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsReadOnlySpan``2(``0@,System.Int32)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__System_Int32_">
+  AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L104" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>重新将正则管理对象解释为另一类型元素的数组，并在该数组的一部分上返回只读的间隔。 如果一个被管理的对象代表一个"固定阵列",则这可以有用。 这是危险的，因为<code class="paramref">elementCount</code>未选中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ReadOnlySpan&lt;TTo&gt; AsReadOnlySpan&lt;TFrom, TTo&gt;(this scoped ref TFrom reference, int elementCount) where TFrom : unmanaged where TTo : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>reference</code> <span class="xref">TFrom</span></dt>
+<dd><p>数据参考。</p>
+</dd>
+<dt><code>elementCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>数量<code class="typeparamref">TTo</code>元素内存包含。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;TTo&gt;</dt>
+<dd><p>表示指定参考文献的仅读跨度<code class="paramref">elementCount</code>类型元素<code class="typeparamref">TTo</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TFrom</code></dt>
+<dd></dd>
+<dt><code>TTo</code></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__System_Int32__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>应谨慎使用这种方法。 这是危险的，因为<code class="paramref">elementCount</code>参数不选中。 虽然<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/ref">ref</a>注释为：<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/statements/declarations#scoped-ref">scoped</a>,它将被存储到返回的跨度，而返回的跨度的寿命不会被验证为安全，即使使用跨度认知语言。</p>
+</div>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsReadOnlySpan*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsReadOnlySpan``2(``0[])" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0___">
+  AsReadOnlySpan&lt;TFrom, TTo&gt;(TFrom[]?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L181" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将正则数组重新解释为另一类型元素的只读跨度。 如果类型大小和可互换性相同，这可能会有用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ReadOnlySpan&lt;TTo&gt; AsReadOnlySpan&lt;TFrom, TTo&gt;(this TFrom[]? array) where TFrom : unmanaged where TTo : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>array</code> TFrom[]</dt>
+<dd><p>一系列数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;TTo&gt;</dt>
+<dd><p>代表数据<code class="paramref">array</code>重新解释为类型元素<code class="typeparamref">TTo</code>如果数组是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>，返回空的跨度。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TFrom</code></dt>
+<dd></dd>
+<dt><code>TTo</code></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsReadonlyPointer*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadonlyPointer_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsReadonlyPointer``1(``0@)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadonlyPointer__1___0__">
+  AsReadonlyPointer&lt;T&gt;(ref readonly T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L227" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将管理的指针转换为未管理的指针。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static T* AsReadonlyPointer&lt;T&gt;(ref readonly T value) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <span class="xref">T</span></dt>
+<dd><p>要转换的管理指针。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt>T*</dt>
+<dd><p>与原始源指针相对应的未管理指针。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>管理指针的元素类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsReadonly*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadonly_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsReadonly``2(``0@)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadonly__2___0__">
+  AsReadonly&lt;TFrom, TTo&gt;(ref readonly TFrom)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L222" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将给定的管理指针重新解释为类型值的新管理指针<code class="typeparamref">TTo</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ref readonly TTo AsReadonly&lt;TFrom, TTo&gt;(ref readonly TFrom source)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <span class="xref">TFrom</span></dt>
+<dd><p>重新解释的管理指针。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">TTo</span></dt>
+<dd><p>类型值的管理指针<code class="typeparamref">TTo</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TFrom</code></dt>
+<dd><p>要重新解释的管理指针类型。</p>
+</dd>
+<dt><code>TTo</code></dt>
+<dd><p>想要的一类管理指针。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsRef*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsRef_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsRef``1(System.IntPtr)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsRef__1_System_IntPtr_">
+  AsRef&lt;T&gt;(nint)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L237" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>重新解释给定的本地整数作为参考。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ref T AsRef&lt;T&gt;(nint source)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+<dd><p>重新解释的本地整数。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>类型值的引用<code class="typeparamref">T</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>参引之类。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsRef*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsRef_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsRef``1(System.UIntPtr)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsRef__1_System_UIntPtr_">
+  AsRef&lt;T&gt;(nuint)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L246" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>重新解释给定的本土无符号整数作为参考。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ref T AsRef&lt;T&gt;(nuint source)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uintptr">nuint</a></dt>
+<dd><p>本地无符号整数来重新解释。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>类型值的引用<code class="typeparamref">T</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>参引之类。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsRef*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsRef_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsRef``1(System.Void*)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsRef__1_System_Void__">
+  AsRef&lt;T&gt;(void*)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L262" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将未管理的指针转换为类型值的管理指针<code class="typeparamref">T</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ref T AsRef&lt;T&gt;(void* source)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.void">void</a>*</dt>
+<dd><p>需要转换的未管理指针。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>类型值的管理指针<code class="typeparamref">T</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>管理指针的元素类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsRef*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsRef_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsRef``1(``0@)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsRef__1___0__">
+  AsRef&lt;T&gt;(scoped ref readonly T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L250" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>重新解释给定的只读引用为可变引用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ref T AsRef&lt;T&gt;(scoped ref readonly T source)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <span class="xref">T</span></dt>
+<dd><p>只读引用重释。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>类型值的可变引用<code class="typeparamref">T</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>参考的基础类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsRef*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsRef_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsRef``2(``0@)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsRef__2___0__">
+  AsRef&lt;TFrom, TTo&gt;(scoped ref readonly TFrom)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L254" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>重新解释给定的只读引用为可变引用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ref TTo AsRef&lt;TFrom, TTo&gt;(scoped ref readonly TFrom source)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <span class="xref">TFrom</span></dt>
+<dd><p>只读引用重释。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">TTo</span></dt>
+<dd><p>类型值的可变引用<code class="typeparamref">T</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TFrom</code></dt>
+<dd></dd>
+<dt><code>TTo</code></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsSpan*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsSpan``1(System.ReadOnlySpan{``0})" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__1_System_ReadOnlySpan___0__">
+  AsSpan&lt;T&gt;(ReadOnlySpan&lt;T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L271" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>重新将只读跨度解释为可写入跨度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Span&lt;T&gt; AsSpan&lt;T&gt;(this ReadOnlySpan&lt;T&gt; span)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>span</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;T&gt;</dt>
+<dd><p>只读的跨度以重新解释。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;T&gt;</dt>
+<dd><p>可写入的跨度指向相同的项目<code class="paramref">span</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>包含的项目类型<code class="paramref">span</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsSpan*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsSpan``2(``0@)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__">
+  AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L128" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将正则管理的对象重新解释为另一类型元素的跨度。 如果一个被管理的对象代表一个"固定阵列",则这可以有用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Span&lt;TTo&gt; AsSpan&lt;TFrom, TTo&gt;(this scoped ref TFrom reference) where TFrom : unmanaged where TTo : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>reference</code> <span class="xref">TFrom</span></dt>
+<dd><p>数据参考。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;TTo&gt;</dt>
+<dd><p>作为类型要素的指定参考的跨度<code class="typeparamref">TTo</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TFrom</code></dt>
+<dd></dd>
+<dt><code>TTo</code></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>应谨慎使用这种方法。 虽然<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/ref">ref</a>注释为：<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/statements/declarations#scoped-ref">scoped</a>,它将被存储到返回的跨度，而返回的跨度的寿命不会被验证为安全，即使使用跨度认知语言。</p>
+</div>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsSpan*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsSpan``2(``0@,System.Int32)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__System_Int32_">
+  AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L154" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>重新将一个正则管理对象解释为另一类型元素的数组，并在该数组的一部分中返回一个跨度。 如果一个被管理的对象代表一个"固定阵列",则这可以有用。 这是危险的，因为<code class="paramref">elementCount</code>未选中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Span&lt;TTo&gt; AsSpan&lt;TFrom, TTo&gt;(this scoped ref TFrom reference, int elementCount) where TFrom : unmanaged where TTo : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>reference</code> <span class="xref">TFrom</span></dt>
+<dd><p>数据参考。</p>
+</dd>
+<dt><code>elementCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>数量<code class="typeparamref">TTo</code>元素内存包含。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;TTo&gt;</dt>
+<dd><p>表示指定参考的跨度为<code class="paramref">elementCount</code>类型元素<code class="typeparamref">TTo</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TFrom</code></dt>
+<dd></dd>
+<dt><code>TTo</code></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__System_Int32__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>应谨慎使用这种方法。 这是危险的，因为<code class="paramref">elementCount</code>参数不选中。 虽然<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/ref">ref</a>注释为：<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/statements/declarations#scoped-ref">scoped</a>,它将被存储到返回的跨度，而返回的跨度的寿命不会被验证为安全，即使使用跨度认知语言。</p>
+</div>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsSpan*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.AsSpan``2(``0[])" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0___">
+  AsSpan&lt;TFrom, TTo&gt;(TFrom[]?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L203" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将正则数组重新解释为另一类型元素的跨度。 如果类型大小和可互换性相同，这可能会有用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Span&lt;TTo&gt; AsSpan&lt;TFrom, TTo&gt;(this TFrom[]? array) where TFrom : unmanaged where TTo : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>array</code> TFrom[]</dt>
+<dd><p>一系列数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;TTo&gt;</dt>
+<dd><p>代表下列数据的跨度：<code class="paramref">array</code>重新解释为类型元素<code class="typeparamref">TTo</code>如果数组是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>，返回空的跨度。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TFrom</code></dt>
+<dd></dd>
+<dt><code>TTo</code></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.As*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_As_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.As``1(System.Object)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">
+  As&lt;T&gt;(object?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L23" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将给定对象铸成指定的类型。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static T? As&lt;T&gt;(this object? o) where T : class?</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>o</code> <span class="xref">object</span></dt>
+<dd><p>铸造对象。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>原始对象， 投到给定类型。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>对象将被投放的类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.As*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_As_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.As``2(System.ReadOnlySpan{``0})" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_As__2_System_ReadOnlySpan___0__">
+  As&lt;TFrom, TTo&gt;(ReadOnlySpan&lt;TFrom&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L54" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将给定的管理指针重新解释为类型值的新管理指针<code class="typeparamref">TTo</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ReadOnlySpan&lt;TTo&gt; As&lt;TFrom, TTo&gt;(this ReadOnlySpan&lt;TFrom&gt; span) where TFrom : unmanaged where TTo : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>span</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;TFrom&gt;</dt>
+<dd><p>要重新解释的跨度。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;TTo&gt;</dt>
+<dd><p>类型值的管理指针<code class="typeparamref">TTo</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TFrom</code></dt>
+<dd><p>要重新解释的管理指针类型。</p>
+</dd>
+<dt><code>TTo</code></dt>
+<dd><p>想要的一类管理指针。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.As*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_As_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.As``2(System.Span{``0})" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_As__2_System_Span___0__">
+  As&lt;TFrom, TTo&gt;(Span&lt;TFrom&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L42" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将给定的管理指针重新解释为类型值的新管理指针<code class="typeparamref">TTo</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Span&lt;TTo&gt; As&lt;TFrom, TTo&gt;(this Span&lt;TFrom&gt; span) where TFrom : unmanaged where TTo : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>span</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;TFrom&gt;</dt>
+<dd><p>要重新解释的跨度。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;TTo&gt;</dt>
+<dd><p>类型值的管理指针<code class="typeparamref">TTo</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TFrom</code></dt>
+<dd><p>要重新解释的管理指针类型。</p>
+</dd>
+<dt><code>TTo</code></dt>
+<dd><p>想要的一类管理指针。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.As*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_As_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.As``2(``0@)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_As__2___0__">
+  As&lt;TFrom, TTo&gt;(ref TFrom)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L34" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将给定的管理指针重新解释为类型值的新管理指针<code class="typeparamref">TTo</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ref TTo As&lt;TFrom, TTo&gt;(this ref TFrom source) where TFrom : unmanaged where TTo : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <span class="xref">TFrom</span></dt>
+<dd><p>重新解释的管理指针。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">TTo</span></dt>
+<dd><p>类型值的管理指针<code class="typeparamref">TTo</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TFrom</code></dt>
+<dd><p>要重新解释的管理指针类型。</p>
+</dd>
+<dt><code>TTo</code></dt>
+<dd><p>想要的一类管理指针。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.BitCast*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_BitCast_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.BitCast``2(``0)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_BitCast__2___0_">
+  BitCast&lt;TFrom, TTo&gt;(TFrom)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L285" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>重新解释类型给定的值<code class="typeparamref">TFrom</code>作为类型值<code class="typeparamref">TTo</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static TTo BitCast&lt;TFrom, TTo&gt;(this TFrom source) where TFrom : struct where TTo : struct</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <span class="xref">TFrom</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">TTo</span></dt>
+<dd><p>类型值<code class="typeparamref">TTo</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TFrom</code></dt>
+<dd></dd>
+<dt><code>TTo</code></dt>
+<dd></dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>规模<code class="typeparamref">TFrom</code>和<code class="typeparamref">TTo</code>不一样。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.Cast*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_Cast_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.Cast``2(System.ReadOnlySpan{``0})" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_Cast__2_System_ReadOnlySpan___0__">
+  Cast&lt;TFrom, TTo&gt;(ReadOnlySpan&lt;TFrom&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L302" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将一个只读的跨度从一个原始类型铸成另一个只读的跨度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ReadOnlySpan&lt;TTo&gt; Cast&lt;TFrom, TTo&gt;(this ReadOnlySpan&lt;TFrom&gt; span) where TFrom : struct where TTo : struct</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>span</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;TFrom&gt;</dt>
+<dd><p>要转换的源片。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;TTo&gt;</dt>
+<dd><p>转换为只读跨度。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TFrom</code></dt>
+<dd><p>源的类型横跨。</p>
+</dd>
+<dt><code>TTo</code></dt>
+<dd><p>目标范围的类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">TFrom</code>或<code class="paramref">TTo</code>包含管理对象引用。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.overflowexception">OverflowException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1.length">长度</a>属性<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">仅读Span&lt;T&gt;</a>将超过<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32.maxvalue">最大数值</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.Cast*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_Cast_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.Cast``2(System.Span{``0})" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_Cast__2_System_Span___0__">
+  Cast&lt;TFrom, TTo&gt;(Span&lt;TFrom&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L294" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>铸造一个原始类型到另一个原始类型</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Span&lt;TTo&gt; Cast&lt;TFrom, TTo&gt;(this Span&lt;TFrom&gt; span) where TFrom : struct where TTo : struct</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>span</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;TFrom&gt;</dt>
+<dd><p>要转换的源片。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;TTo&gt;</dt>
+<dd><p>转换的跨度。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TFrom</code></dt>
+<dd><p>源的类型横跨。</p>
+</dd>
+<dt><code>TTo</code></dt>
+<dd><p>目标范围的类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">TFrom</code>或<code class="paramref">TTo</code>包含管理对象引用。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.overflowexception">OverflowException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1.length">长度</a>属性<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">仅读Span&lt;T&gt;</a>将超过<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32.maxvalue">最大数值</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.CopyBlockUnaligned*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_CopyBlockUnaligned_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.CopyBlockUnaligned``2(``0@,``1@,System.UInt32)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_CopyBlockUnaligned__2___0____1__System_UInt32_">
+  CopyBlockUnaligned&lt;TDestination, TSource&gt;(ref TDestination, ref readonly TSource, uint)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L319" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从源地址复制到目的地地址的字节，而不假定地址的架构依赖对齐。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void CopyBlockUnaligned&lt;TDestination, TSource&gt;(ref TDestination destination, ref readonly TSource source, uint byteCount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>destination</code> <span class="xref">TDestination</span></dt>
+<dd><p>与要复制的目标地址相对应的管理指针。</p>
+</dd>
+<dt><code>source</code> <span class="xref">TSource</span></dt>
+<dd><p>与要复制的源地址相对应的管理指针。</p>
+</dd>
+<dt><code>byteCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+<dd><p>要复制的字节数。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TDestination</code></dt>
+<dd></dd>
+<dt><code>TSource</code></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.CopyBlock*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_CopyBlock_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.CopyBlock``2(``0@,``1@,System.UInt32)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_CopyBlock__2___0____1__System_UInt32_">
+  CopyBlock&lt;TDestination, TSource&gt;(ref TDestination, ref readonly TSource, uint)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L311" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从源地址复制字节到目的地地址。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void CopyBlock&lt;TDestination, TSource&gt;(ref TDestination destination, ref readonly TSource source, uint byteCount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>destination</code> <span class="xref">TDestination</span></dt>
+<dd><p>与要复制的目标地址相对应的管理指针。</p>
+</dd>
+<dt><code>source</code> <span class="xref">TSource</span></dt>
+<dd><p>与要复制的源地址相对应的管理指针。</p>
+</dd>
+<dt><code>byteCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+<dd><p>要复制的字节数。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TDestination</code></dt>
+<dd></dd>
+<dt><code>TSource</code></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.CreateReadOnlySpan*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_CreateReadOnlySpan_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.CreateReadOnlySpan``1(``0@,System.Int32)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_CreateReadOnlySpan__1___0__System_Int32_">
+  CreateReadOnlySpan&lt;T&gt;(scoped ref readonly T, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L332" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在正则管理对象的某一部分上创建新的只读跨度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ReadOnlySpan&lt;T&gt; CreateReadOnlySpan&lt;T&gt;(scoped ref readonly T reference, int length)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>reference</code> <span class="xref">T</span></dt>
+<dd><p>数据参考。</p>
+</dd>
+<dt><code>length</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>数量<code class="paramref">T</code>要素<code class="paramref">reference</code>包含。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;T&gt;</dt>
+<dd><p>一个只读的跨度。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>数据项目类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.CreateSpan*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_CreateSpan_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.CreateSpan``1(``0@,System.Int32)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_CreateSpan__1___0__System_Int32_">
+  CreateSpan&lt;T&gt;(scoped ref T, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L328" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在正则管理对象的某一部分上创建新跨度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Span&lt;T&gt; CreateSpan&lt;T&gt;(scoped ref T reference, int length)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>reference</code> <span class="xref">T</span></dt>
+<dd><p>数据参考。</p>
+</dd>
+<dt><code>length</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>数量<code class="paramref">T</code>要素<code class="paramref">reference</code>包含。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;T&gt;</dt>
+<dd><p>一段时间</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>数据项目类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference``1(System.ReadOnlySpan{``0})" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference__1_System_ReadOnlySpan___0__">
+  GetReference&lt;T&gt;(ReadOnlySpan&lt;T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L394" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回索引 0 的只读间距元素的引用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ref readonly T GetReference&lt;T&gt;(this ReadOnlySpan&lt;T&gt; span)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>span</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;T&gt;</dt>
+<dd><p>检索参考文献的只读跨度。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>参考索引 0 中的元素。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>跨度中的项目类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference``1(System.ReadOnlySpan{``0},System.Int32)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference__1_System_ReadOnlySpan___0__System_Int32_">
+  GetReference&lt;T&gt;(ReadOnlySpan&lt;T&gt;, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L406" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回索引 0 的只读间距元素的引用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ref readonly T GetReference&lt;T&gt;(this ReadOnlySpan&lt;T&gt; span, int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>span</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;T&gt;</dt>
+<dd><p>检索参考文献的只读跨度。</p>
+</dd>
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素索引<code class="paramref">span</code>以此为参考。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>参考索引 0 中的元素。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>跨度中的项目类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference``1(System.ReadOnlySpan{``0},System.UIntPtr)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference__1_System_ReadOnlySpan___0__System_UIntPtr_">
+  GetReference&lt;T&gt;(ReadOnlySpan&lt;T&gt;, nuint)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L418" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回索引 0 的只读间距元素的引用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ref readonly T GetReference&lt;T&gt;(this ReadOnlySpan&lt;T&gt; span, nuint index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>span</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;T&gt;</dt>
+<dd><p>检索参考文献的只读跨度。</p>
+</dd>
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uintptr">nuint</a></dt>
+<dd><p>元素索引<code class="paramref">span</code>以此为参考。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>参考索引 0 中的元素。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>跨度中的项目类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference``1(System.Span{``0})" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference__1_System_Span___0__">
+  GetReference&lt;T&gt;(Span&lt;T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L365" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回索引 0 中跨度元素的引用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ref T GetReference&lt;T&gt;(this Span&lt;T&gt; span)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>span</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;T&gt;</dt>
+<dd><p>检索引用的间隔。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>参考索引 0 中的元素。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>跨度中的项目类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference``1(System.Span{``0},System.Int32)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference__1_System_Span___0__System_Int32_">
+  GetReference&lt;T&gt;(Span&lt;T&gt;, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L377" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回索引 0 中跨度元素的引用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ref T GetReference&lt;T&gt;(this Span&lt;T&gt; span, int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>span</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;T&gt;</dt>
+<dd><p>检索引用的间隔。</p>
+</dd>
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素索引<code class="paramref">span</code>以此为参考。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>参考索引 0 中的元素。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>跨度中的项目类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference``1(System.Span{``0},System.UIntPtr)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference__1_System_Span___0__System_UIntPtr_">
+  GetReference&lt;T&gt;(Span&lt;T&gt;, nuint)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L389" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回索引 0 中跨度元素的引用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ref T GetReference&lt;T&gt;(this Span&lt;T&gt; span, nuint index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>span</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;T&gt;</dt>
+<dd><p>检索引用的间隔。</p>
+</dd>
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uintptr">nuint</a></dt>
+<dd><p>元素索引<code class="paramref">span</code>以此为参考。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>参考索引 0 中的元素。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>跨度中的项目类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference``1(``0[])" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference__1___0___">
+  GetReference&lt;T&gt;(T[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L337" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回引用<code class="paramref">array</code>。如果数组是空的，则返回关于第0项存储位置的引用。 这种提法可用于标注，但绝不能贬低。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ref T GetReference&lt;T&gt;(this T[] array)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>array</code> T[]</dt>
+<dd><p>分析的阵列。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>参考 0 元素<code class="paramref">array</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>数组元素的类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.nullreferenceexception">NullReferenceException</a></dt>
+<dd><p><code class="paramref">array</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference``1(``0[],System.Int32)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference__1___0___System_Int32_">
+  GetReference&lt;T&gt;(T[], int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L349" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回引用<code class="paramref">array</code>。如果数组是空的，则返回关于第0项存储位置的引用。 这种提法可用于标注，但绝不能贬低。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ref T GetReference&lt;T&gt;(this T[] array, int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>array</code> T[]</dt>
+<dd><p>分析的阵列。</p>
+</dd>
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素索引<code class="paramref">array</code>以此为参考。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>参考 0 元素<code class="paramref">array</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>数组元素的类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.nullreferenceexception">NullReferenceException</a></dt>
+<dd><p><code class="paramref">array</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.GetReference``1(``0[],System.UIntPtr)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_GetReference__1___0___System_UIntPtr_">
+  GetReference&lt;T&gt;(T[], nuint)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L361" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回引用<code class="paramref">array</code>。如果数组是空的，则返回关于第0项存储位置的引用。 这种提法可用于标注，但绝不能贬低。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ref T GetReference&lt;T&gt;(this T[] array, nuint index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>array</code> T[]</dt>
+<dd><p>分析的阵列。</p>
+</dd>
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uintptr">nuint</a></dt>
+<dd><p>元素索引<code class="paramref">array</code>以此为参考。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>参考 0 元素<code class="paramref">array</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>数组元素的类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.nullreferenceexception">NullReferenceException</a></dt>
+<dd><p><code class="paramref">array</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.IsNotNullRef*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_IsNotNullRef_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.IsNotNullRef``1(``0@)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_IsNotNullRef__1___0__">
+  IsNotNullRef&lt;T&gt;(ref readonly T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L432" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定类型值的给定引用<code class="typeparamref">T</code>不是无效的参考。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsNotNullRef&lt;T&gt;(ref readonly T source)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <span class="xref">T</span></dt>
+<dd><p>查询参考文献。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>若为<code class="paramref">source</code>这不是一个无效的参考；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>参引之类。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.IsNullRef*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_IsNullRef_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.IsNullRef``1(``0@)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_IsNullRef__1___0__">
+  IsNullRef&lt;T&gt;(ref readonly T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L436" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定类型值的给定管理指针<code class="typeparamref">T</code>是一个无效的引用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsNullRef&lt;T&gt;(ref readonly T source)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <span class="xref">T</span></dt>
+<dd><p>管理指示器来检查。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>若为<code class="paramref">source</code>这是无效的引用，否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>管理指针的元素类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.NullRef*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_NullRef_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.NullRef``1" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_NullRef__1">
+  NullRef&lt;T&gt;()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L440" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回类型值的无效管理指针<code class="typeparamref">T</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ref T NullRef&lt;T&gt;()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>类型值的无效管理指针<code class="typeparamref">T</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>管理指针的元素类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.ReadUnaligned*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_ReadUnaligned_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.ReadUnaligned``1(System.Void*)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_ReadUnaligned__1_System_Void__">
+  ReadUnaligned&lt;T&gt;(void*)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L445" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>读取类型值<code class="typeparamref">T</code>从给定位置开始，而不假设依赖架构对源地址的对齐。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static T ReadUnaligned&lt;T&gt;(void* source) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.void">void</a>*</dt>
+<dd><p>包含要读取地址的未管理指针。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>类型值<code class="typeparamref">T</code>从指定位置读取。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>要读的值类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.ReadUnaligned*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_ReadUnaligned_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.ReadUnaligned``1(System.Void*,System.UIntPtr)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_ReadUnaligned__1_System_Void__System_UIntPtr_">
+  ReadUnaligned&lt;T&gt;(void*, nuint)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L452" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>读取类型值<code class="typeparamref">T</code>从给定位置开始，而不假设依赖架构对源地址的对齐。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static T ReadUnaligned&lt;T&gt;(void* source, nuint offset) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.void">void</a>*</dt>
+<dd><p>包含要读取地址的未管理指针。</p>
+</dd>
+<dt><code>offset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uintptr">nuint</a></dt>
+<dd><p>从下列地点的字节中抵消：<code class="paramref">source</code>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>类型值<code class="typeparamref">T</code>从指定位置读取。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>要读的值类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.SizeOf*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_SizeOf_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.SizeOf``1" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_SizeOf__1">
+  SizeOf&lt;T&gt;()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L473" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回给定类型参数的值大小。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static uint SizeOf&lt;T&gt;()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+<dd><p>类型值的大小， 以字节表示<code class="typeparamref">T</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>大小要检索的类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.WriteUnaligned*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_WriteUnaligned_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.WriteUnaligned``1(System.Void*,System.UIntPtr,``0)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_WriteUnaligned__1_System_Void__System_UIntPtr___0_">
+  WriteUnaligned&lt;T&gt;(void*, nuint, T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L466" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>写入类型值<code class="typeparamref">T</code>以至指定位置，而不假定目标地址的架构依赖对齐。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void WriteUnaligned&lt;T&gt;(void* destination, nuint offset, T value) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>destination</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.void">void</a>*</dt>
+<dd><p>包含要写入的地址的管理指针。</p>
+</dd>
+<dt><code>offset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uintptr">nuint</a></dt>
+<dd><p>从下列地点的字节中抵消：<code class="paramref">destination</code>。</p>
+</dd>
+<dt><code>value</code> <span class="xref">T</span></dt>
+<dd><p>要写的值。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>要写入的值的类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.WriteUnaligned*" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_WriteUnaligned_"></a>
+<h3 data-uid="Stride.Core.UnsafeExtensions.UnsafeUtilities.WriteUnaligned``1(System.Void*,``0)" id="Stride_Core_UnsafeExtensions_UnsafeUtilities_WriteUnaligned__1_System_Void____0_">
+  WriteUnaligned&lt;T&gt;(void*, T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L458" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>写入类型值<code class="typeparamref">T</code>以至指定位置，而不假定目标地址的架构依赖对齐。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void WriteUnaligned&lt;T&gt;(void* destination, T value) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>destination</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.void">void</a>*</dt>
+<dd><p>包含要写入的地址的管理指针。</p>
+</dd>
+<dt><code>value</code> <span class="xref">T</span></dt>
+<dd><p>要写的值。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>要写入的值的类型。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Unsafe/UnsafeUtilities.cs/#L20">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

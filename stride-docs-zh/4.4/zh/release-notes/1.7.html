@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Xenko 1.7 发行说明 | Stride 发行说明 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Xenko 1.7 发行说明 | Stride 发行说明 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="xenko-17-发行说明">Xenko 1.7 发行说明</h1>
+
+<h2 id="亮点">亮点</h2>
+<h3 id="渲染">渲染</h3>
+<h4 id="forward">Forward+</h4>
+<p>Xenko 现在支持<a href="http://www.humus.name/Articles/PracticalClusteredShading.pdf">实用集群着色</a>，这是一种类似 Forward+ 渲染的技术。</p>
+<p>它让你同时使用大量点光源和聚光灯。
+你可以在需要的地方添加灯光，从而更好地控制场景光照。
+它也开箱即用地支持透明物体，就像普通的前向渲染一样。</p>
+<p><a href="https://www.youtube.com/watch?v=QWZqNT9xD5Q" title="数百盏灯"><img src="media/1.7/launcher_lights.jpg" alt="数百盏灯"></a></p>
+<p>如果你的游戏要求 Direct3D10+（或等效的 OpenGL），这将是默认设置——无需任何更改！额外的好处是，你会看到编译时间和着色器排列数量都有所减少。</p>
+<p>我们还借此机会重写了大部分光照代码，以提高性能和可扩展性。</p>
+<h4 id="vulkan">Vulkan</h4>
+<p><a href="https://www.khronos.org/vulkan/">Vulkan</a> 加入了我们图形平台大家庭！
+同时增加了对 Windows 和 Linux 的实验性支持。Android 很快也会跟上。</p>
+<p><img src="media/1.7/Vulkan.png" alt="Vulkan"></p>
+<p>结合 Direct3D12 和最近对渲染管线的改造，这是让 Xenko 为下一代图形做好准备又迈出的一步。敬请关注近期的性能改进和具体数据。</p>
+<p>要在 Vulkan 上运行工程，请在<strong>游戏设置</strong>资产的<strong>渲染设置</strong>中选择它作为<strong>首选图形平台</strong>。</p>
+<h3 id="gamestudio-改进">GameStudio 改进</h3>
+<h4 id="简化的资产创建">简化的资产创建</h4>
+<p>创建资产的工作流已简化！新的资产创建菜单针对每种资产类型包含多个模板。你现在可以更直接地从文件导入资产。借助 Xenko 高效的搜索功能，创建资产比以往更快、更轻松！</p>
+<p><img src="media/1.7/NewAddAsset.png" alt="新的添加资产菜单"></p>
+<h4 id="相机预览">相机预览</h4>
+<p>我们更新了 GameStudio 的相机预览，现在只显示当前选中的相机。它还会显示边框和相机名称，让相机及其设置更容易查看。</p>
+<p><img src="media/1.7/CameraPreview.png" alt="相机预览"></p>
+<h4 id="将资产拖放到属性面板">将资产拖放到属性面板</h4>
+<p>到目前为止，你可以将资产拖放到场景或树视图中。</p>
+<p>本次发布的新特性是，只需将匹配的资产拖放到属性面板中，就可以向实体添加组件。</p>
+<p><img src="media/1.7/dragdrop_propertyview.gif" alt="拖放到属性面板"></p>
+<h4 id="拖放脚本">拖放脚本</h4>
+<p>你还可以将脚本直接拖放到场景、树视图和属性视图中：</p>
+<p><img src="media/1.7/dragdrop_scripts.gif" alt="拖放到属性面板"></p>
+<h3 id="linux">Linux</h3>
+<p>Linux 用户欢呼吧！Linux 现在已成为 Xenko 支持平台之一，与 Windows、Android、iOS 等并列！你只需要一台运行 Linux Ubuntu 16.04 x64 或等效系统、显卡支持 OpenGL 4.2 或 Vulkan 1.0 的 PC。Mono 或 .NET Core（需单独安装）将驱动你的游戏。</p>
+<p>要使用 <strong>Linux</strong> 平台，请在 GameStudio 的平台列表中勾选 <strong>Linux</strong>，然后编译。</p>
+<p><img src="media/1.7/linux2.png" alt="选择平台对话框"></p>
+<p>从 GameStudio 运行工程时，会通过 SSH 部署到远程 Linux 机器。</p>
+<p><img src="media/1.7/Platform_selector.png" alt="平台选择器"></p>
+<p>要了解更多关于 Linux 支持的信息，请阅读 <a href="../manual/platforms/linux/index.html">Linux 文档</a></p>
+<h3 id="音频">音频</h3>
+<p>我们重写了音频引擎！
+虽然大部分更改在内部，但公共 API 已得到改进，我们仍在努力让它变得更好！</p>
+<p><code>SoundEffect</code> 和 <code>SoundMusic</code> 类已合并为 <code>Sound</code>，<code>SoundEffectInstance</code> 现在为 <code>SoundInstance</code>。声音格式现在使用 <a href="https://ffmpeg.org/">FFmpeg</a> 转换。由于这些更新，支持的格式范围也得到了改善。</p>
+<p>在底层，现在使用 <a href="http://celt-codec.org/">CELT</a> 编解码器（<a href="https://www.opus-codec.org/">Opus</a> 的一部分）。我们很高兴地说，性能从此飙升！音乐现在可以在流式传输和直接从磁盘解压的同时进行混音和交叉淡入淡出。</p>
+<p>Xenko 的 API 现在在 Linux/macOS/iOS 上基于 OpenAL，在 Android 上基于 OpenSLES，在 Windows 平台上基于 XAudio2。</p>
+<h2 id="如何升级">如何升级</h2>
+<p>本节介绍如何将工程从 1.6.x 迁移到 1.7.x。</p>
+<h3 id="uicomponent">UIComponent</h3>
+<ul>
+<li><code>VirtualResolution</code> 属性已重命名为 <code>Resolution</code></li>
+<li><code>VirtualResolutionMode</code> 属性已重命名为 <code>ResolutionStretch</code></li>
+</ul>
+<h3 id="ispriteprovider">ISpriteProvider</h3>
+<p><code>Sprite</code> 类型的属性已更改为 <code>ISpriteProvider</code> 类型的属性。目前有两种 <code>ISpriteProvider</code> 实现：</p>
+<ul>
+<li><code>SpriteFromSheet</code>，用于 <code>SpriteSheet</code>（即 <code>Sprite</code> 的集合）</li>
+<li><code>SpriteFromTexture</code>，用于单个 <code>Texture</code></li>
+</ul>
+<p>要升级以前使用单个 Sprite 的地方，请按以下方式强制转换赋值（<code>SpriteFromTexture</code> 提供了从 <code>Sprite</code> 的便捷显式转换器）。</p>
+<pre><code>var button = new Button
+{
+  PressedImage = (SpriteFromTexture)new Sprite(Content.Load&lt;Texture&gt;(&quot;ImageButtonPressed&quot;))
+}
+</code></pre>
+<p>要升级以前使用 SpriteSheet 中 Sprite 的地方：
+新建一个 <code>SpriteFromSheet</code>，并提供对 <code>SpriteSheet</code> 实例的引用以及相应的帧索引。</p>
+<pre><code>var button = new Button
+{
+  PressedImage = new SpriteFromSheet
+  {
+    Sheet = sprites,
+    CurrentFrame = sprites.FindImageIndex(&quot;ButtonPressed&quot;)
+  }
+}
+</code></pre>
+<p>为方便起见，我们提供了一个辅助方法，其执行的操作完全相同：<code>SpriteFromSheet.Create(sprites, &quot;ButtonPressed&quot;)</code>。</p>
+<p>要更改 <code>CurrentFrame</code>（现在仅存在于 <code>SpriteFromSheet</code> 中），需要进行强制转换：</p>
+<pre><code>var provider = Entity.Get&lt;SpriteComponent&gt;().SpriteProvider as SpriteFromSheet;
+if (provider != null)
+  provider.CurrentFrame = SomeIndex;
+</code></pre>
+<h3 id="soundeffect-instance-和-soundmusic-改为-soundinstance">SoundEffect (Instance) 和 SoundMusic 改为 Sound(Instance)</h3>
+<p>请注意，<code>SoundMusic</code> 不再存在。现在，你应该对任何声音都使用 <code>Sound</code> 和 <code>SoundInstance</code>。</p>
+<p>在 Game Studio 中，你现在可以设置压缩比、空间化，或者选择直接从磁盘流式播放声音。
+你现在需要一个 <code>SoundInstance</code> 来播放声音，<code>Sound</code> 中的辅助方法虽然方便，但有些令人困惑。
+你仍然可以像以前一样把 <code>Sound</code> 资产赋值给脚本：</p>
+<pre><code>public Sound MySound;
+private SoundInstance mySoundInstance;
+</code></pre>
+<p>另外注意，使用方式发生了变化。
+以前：</p>
+<pre><code>MySound.Play();
+</code></pre>
+<p>现在：</p>
+<pre><code>mySoundInstance = MySound.CreateInstance();
+mySoundInstance.Play();
+</code></pre>
+<p>最后，你不再需要在代码中注册（<code>AddListener</code>/<code>RemoveListener</code>）<code>AudioListenerComponent</code>。</p>
+<h2 id="破坏性变更">破坏性变更</h2>
+<h3 id="音频-1">音频</h3>
+<ul>
+<li>移除了 <code>DistanceScale</code> 和 <code>DopplerScale</code>，因为内部并非所有后端都支持它们（如有需要，我们未来可能会将其作为全局系数加回）</li>
+<li><code>DynamicSoundEffectInstance</code> 已移除，现在可以使用 <code>DynamicSoundSource</code> 流式播放自定义声源。适用于所有平台</li>
+<li>移除了 <code>SoundEffect</code>、<code>SoundEffectInstance</code>、<code>SoundMusic</code>。所有声音请使用 <code>Sound</code> 和 <code>SoundInstance</code></li>
+<li>从 <code>AudioSystem</code> 中移除了 <code>AddListener</code>、<code>RemoveListener</code></li>
+<li>许多签名中包含 <code>SoundEffect</code> 或 <code>SoundMusic</code> 的方法现在只使用 <code>Sound</code>，例如 <code>AudioEmitterComponent.AttachSound</code></li>
+</ul>
+<h3 id="ui">UI</h3>
+<ul>
+<li>字体大小已完全改为像素高度。现有的 Sprite Font 资产将自动更新</li>
+<li><code>Sprite</code> 类型的属性已更改为 <code>ISpriteProvider</code> 类型的属性</li>
+</ul>
+<h2 id="更新日志">更新日志</h2>
+<h3 id="版本-170-beta">版本 1.7.0-Beta</h3>
+<p>发布日期：2016/07/01</p>
+<h4 id="增强">增强</h4>
+<h5 id="通用">通用</h5>
+<ul>
+<li>由于 Mono.Cecil 处理，调试局部变量在某些情况下显示不正确。此问题已修复，现在应能正常工作。</li>
+</ul>
+<h5 id="音频-2">音频</h5>
+<ul>
+<li>你现在可以更改 <code>SoundInstance</code> 的音高/速度！</li>
+<li>在 <code>AudioEngine</code> 中添加主音量控制（<code>AudioEngine.MasterVolume</code>）</li>
+</ul>
+<h5 id="粒子">粒子</h5>
+<p>此版本为粒子引擎带来许多改进。</p>
+<ul>
+<li>借助弧线位置初始化器和跟随两个目标点的能力，你现在可以创建闪电和激光效果</li>
+<li>增加了子粒子支持和属性继承，使一个发射器的粒子可以跟随并继承另一个发射器粒子的属性</li>
+<li>子粒子带示例展示如何在单个特效中创建缥缈的粒子轨迹</li>
+<li>软边粒子让你在靠近不透明物体渲染粒子时平滑广告牌边缘</li>
+<li>更多生成器类型，包括 Burst、On-Hit 以及其他一些条件生成器</li>
+<li>颜色更新器现在使用 Color4 曲线</li>
+</ul>
+<h5 id="game-studio">Game Studio</h5>
+<ul>
+<li>选择历史功能已重写。现在它由所有编辑器和资产视图共享。导航选择历史的按钮已移至属性面板</li>
+<li>重新导入操作已替换为“从源文件更新资产”，它直接把源文件的更改应用到资产，而不显示导入 UI。（适用于骨架、模型、Sprite Studio 资产……）</li>
+<li>拖放大量文件进行导入现在快得多</li>
+<li>当某些资产的源文件发生变化时，通知现在显示为对话框消息，而不是屏幕角落的弹出通知</li>
+<li>你现在可以直接把资产拖放到属性面板来创建组件</li>
+</ul>
+<h5 id="ui-1">UI</h5>
+<ul>
+<li>添加了有向距离场 Sprite Font 资产类型，使用户可以创建清晰、可缩放的字体，并可在运行时免费调整大小</li>
+<li>增加了对 Windows 10、Windows Store 和 Windows Phone 平台上 EditText 的支持</li>
+</ul>
+<h5 id="资产">资产</h5>
+<ul>
+<li>SceneAsset 和 PrefabAsset 的内部 YAML 格式已更新，在资产组合方面更加通用。</li>
+<li>特别是，资产源文件的跟踪得到了改进和修复</li>
+</ul>
+<h5 id="图形">图形</h5>
+<ul>
+<li>增加了一种在渲染相机中保持受限宽高比的方法，当屏幕比例不同时会自动生成黑边/上下黑边</li>
+<li>添加了“LogicalGroup”概念，便于对常量缓冲区和资源进行部分更新</li>
+<li>改进了 OpenGL 支持：纹理缓冲区、更多纹理格式、调试标记等。</li>
+<li>统一了 OpenTK：我们现在为 Windows、iOS 和 Android 编译自己的 OpenTK。这意味着我们的 OpenGL 渲染器代码现已统一，应该会有更少的 bug</li>
+<li>相机不再受缩放影响</li>
+<li>实现了允许渲染到 Oculus Rift 设备所需的更改。此外，我们已经开始在 API 中包含 Oculus Rift SDK 的原生接口。更多信息请参见 <a href="../manual/virtual-reality/index.html">VR 文档</a>。</li>
+</ul>
+<h5 id="输入">输入</h5>
+<ul>
+<li>添加了辅助方法 <code>InputManager.TransformPosition</code>，允许在存在多个视口时转换输入事件。</li>
+</ul>
+<h4 id="已修复的问题">已修复的问题</h4>
+<h5 id="game-studio-1">Game Studio</h5>
+<ul>
+<li>许多场景中的撤销/重做已修复</li>
+<li>创建新游戏与之前（但已删除）游戏同名时的 GameStudio 布局问题</li>
+<li>新创建的脚本无法标记为已保存的问题</li>
+<li>1.6.5 中引入的回归问题：源图像更改时 Sprite 的纹理区域未正确调整大小</li>
+<li>创建名称中含连字符的工程时发生编译错误。已添加额外检查以替换脚本名称中的非法字符</li>
+<li>预制体修改未传播到其实例的多种情况</li>
+<li>“保留节点”工作不正常</li>
+<li>精灵图编辑器中源图像的更改跟踪</li>
+<li>某些情况下缩略图始终无法构建完成</li>
+<li>改进创建/导入资产时的名称冲突处理</li>
+<li>场景编辑器中实体选择的问题（从树视图取消选择后，从属性面板角度看某些实体仍处于选中状态）</li>
+<li>多个模态对话框以错误顺序显示、导致无法关闭的窗口问题</li>
+<li>修改实体属性时发生的若干崩溃</li>
+<li>拖放有时难以拖到正确资产或实体的问题</li>
+</ul>
+<h3 id="版本-171-beta">版本 1.7.1-Beta</h3>
+<p>发布日期：2016/07/04</p>
+<h4 id="增强-1">增强</h4>
+<ul>
+<li>提高操作来自预制体的实体的速度</li>
+</ul>
+<h4 id="已修复的问题-1">已修复的问题</h4>
+<ul>
+<li>修复刚添加的组件更改属性时场景编辑器不刷新的问题</li>
+<li>修复 32 位 Windows 7 上音频引擎创建问题</li>
+<li>缺少 zlib1.dll 导致无法使用 SDF 字体</li>
+<li>修复粒子系统的随时间旋转更新器</li>
+<li>修复添加或移除相机组件时相机预览处理不当的问题</li>
+</ul>
+<h3 id="版本-172-beta">版本 1.7.2-Beta</h3>
+<p>发布日期：2016/07/09</p>
+<h4 id="增强-2">增强</h4>
+<ul>
+<li>字体加载失败时添加错误消息。</li>
+<li>为 Linux 部署添加新的标识方案</li>
+<li>略微调快 Game Studio 中工程的初始化速度</li>
+</ul>
+<h4 id="已修复的问题-2">已修复的问题</h4>
+<ul>
+<li>修复计算曲线属性在 Game Studio 中显示不正确的问题。</li>
+<li>修复 SourceKeepSideBySide 设为 true 的资产升级问题</li>
+<li>修复使用预制体的场景的序列化问题</li>
+<li>修复浏览选择历史时可能发生的崩溃</li>
+<li>修复 UI 中的边框厚度未考虑不透明度的问题</li>
+<li>修复 glslangValidator 的复制</li>
+<li>修复 GameProfilingSystem 的深度模板状态</li>
+</ul>
+<h3 id="版本-173-beta">版本 1.7.3-Beta</h3>
+<p>发布日期：2016/07/16</p>
+<h4 id="增强-3">增强</h4>
+<ul>
+<li>防止图形合成器中未设置相机时发生未识别的异常</li>
+</ul>
+<h4 id="已修复的问题-3">已修复的问题</h4>
+<ul>
+<li>修复某些类型操作后属性面板工作不正常的问题</li>
+<li>修复来自预制体的更新有时未传播到该预制体实例的问题</li>
+<li>修复源代码资产缩略图有时未正确生成的问题</li>
+<li>DDS 保存 Cubemap 时现在会正确设置头部标志</li>
+</ul>
+<h3 id="版本-174-beta">版本 1.7.4-Beta</h3>
+<ul>
+<li>热修复版本（编辑器中的严重崩溃）</li>
+</ul>
+<h3 id="版本-175-beta">版本 1.7.5-Beta</h3>
+<p>发布日期：2016/07/21</p>
+<h4 id="新特性">新特性</h4>
+<ul>
+<li>特效现在可以直接由运行时编译，无需连接开发计算机和 Connection Router。这仍然很慢（之后会优化），但至少解决了之前工作流带来的许多问题。你仍然可以在“包属性”（在解决方案资源管理器中右键单击包）中切回之前的模式，并设置“远程编译器”</li>
+</ul>
+<h4 id="增强-4">增强</h4>
+<ul>
+<li>更快的启动时间（序列化代码更延迟地初始化和 JIT）</li>
+<li>兼容最新的 Xamarin iOS Alpha（符号为静态链接，因此需要移除未使用的 P/Invoke）</li>
+</ul>
+<h4 id="已修复的问题-4">已修复的问题</h4>
+<ul>
+<li>某些字体在新的有向距离场功能下工作不正常（<a href="https://github.com/SiliconStudio/xenko/issues/436">#436</a>）</li>
+<li>颜色曲线编辑器中绿色和蓝色通道被反转</li>
+</ul>
+<h3 id="版本-176-beta">版本 1.7.6-Beta</h3>
+<p>发布日期：2016/07/22</p>
+<h4 id="新特性-1">新特性</h4>
+<ul>
+<li>在 Sprite 组件中，你现在可以选择采样器：线性、点（最近）或各向异性（<a href="https://github.com/SiliconStudio/xenko/issues/409">#409</a>）</li>
+</ul>
+<h4 id="已修复的问题-5">已修复的问题</h4>
+<ul>
+<li>默认的 SpriteBatch 和其他预编译着色器缺少整数精度，导致 iOS 上着色器链接错误</li>
+<li>粒子：带状几何体现在可以拆分，便于发射多个独立的粒子组</li>
+<li>D3D11：检查 DebugDevice 的 QueryInterface 是否真的成功（有时不会，例如使用 RenderDoc 时）</li>
+<li>加法动画的各种修复</li>
+<li>修复 AudioLayer 初始化中错误的异常文本</li>
+</ul>
+<h3 id="版本-177-beta">版本 1.7.7-Beta</h3>
+<p>发布日期：2016/07/29</p>
+<h4 id="新特性-2">新特性</h4>
+<ul>
+<li>FBX：在 ModelAsset 中添加 PivotPosition（以防模型未正确居中）</li>
+<li>引擎：添加实验性“DebugConsoleSystem”，便于显示文本（API 可能会变化）</li>
+</ul>
+<h4 id="已修复的问题-6">已修复的问题</h4>
+<ul>
+<li>GameStudio：第一次更改时撤销工作不正常（由于撤销标志未正确重置）</li>
+<li>GameStudio：撤销/重做时某些资产变更通知未正确发送</li>
+<li>GameStudio：某些情况下实体聚焦不起作用</li>
+<li>GameStudio：修复程序集重载后 EntityComponent 的重新加载</li>
+<li>GameStudio：某些 AMD 显卡上 GameStudio 的拾取工作不正常</li>
+<li>GameStudio：字符串不能用作字典的值端（在属性面板中）</li>
+<li>音频：即使启动了多个游戏，也只创建一个音频引擎</li>
+<li>FBX：修复某些材质未正确设置的情况</li>
+<li>各种错误修复</li>
+</ul>
+<h3 id="版本-178-beta">版本 1.7.8-Beta</h3>
+<p>发布日期：2016/08/05</p>
+<h4 id="新特性-3">新特性</h4>
+<ul>
+<li>大幅提升构建资产（尤其是无更改时）和加载 Visual Studio 解决方案的性能；原因是构建目标文件中的通配符模式迫使 MSBuild 递归列出文件</li>
+<li>序列化代码的热路径现在无锁（启动更快）</li>
+<li>图形配置文件现在在 D3D 上缓存，使在 GameStudio 中打开新的 3D 窗口更快</li>
+</ul>
+<h4 id="已修复的问题-7">已修复的问题</h4>
+<ul>
+<li>物理错误修复与优化（禁用时不处理骨骼，并在编辑器中禁用）</li>
+<li>面向 OpenGL 时缺少 SDL2.dll</li>
+<li>Vulkan：有时纹理像素大小计算不正确，导致纹理 CPU 读回无效</li>
+<li>修复创建新包时发生的崩溃</li>
+<li>D3D12：ClearState 和 CommandList 重置时管线状态未正确重置</li>
+<li>D3D12：重写纹理和缓冲区初始数据上传，该操作在 AMD 硬件上失败</li>
+<li>D3D12：优化以避免调用不必要的状态更改</li>
+</ul>
+<h3 id="版本-179-beta">版本 1.7.9-Beta</h3>
+<p>发布日期：2016/08/05</p>
+<p>注意：1.7.8 版本的紧急错误修复，该版本未正确复制原生库。</p>
+<h2 id="已知问题">已知问题</h2>
+<ul>
+<li>物理引擎有时会检测到重复接触。</li>
+<li>在 Linux 上切换底层图形平台时，渲染将不会发生。删除 Linux 主机上的 cache、local 和 roaming 文件夹并重新启动游戏应可解决此问题。</li>
+<li>Linux Mono 对新特效编译器（自 1.7.5-Beta 起）有一些问题。请暂时使用“包属性”中的“远程编译器”（在解决方案资源管理器中右键单击包），或使用 Linux CoreCLR。</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

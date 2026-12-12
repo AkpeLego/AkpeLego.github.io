@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 GraphicsDevice | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 GraphicsDevice | Stride API " name="title"/>
+<meta content="A virtual adapter that can be used for creating GPU resources (buffers, textures, states, shaders, etc), and to manipulate s." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Graphics_GraphicsDevice.md&amp;value=---%0Auid%3A%20Stride.Graphics.GraphicsDevice%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Graphics.GraphicsDevice">
+<h1 class="text-break" data-uid="Stride.Graphics.GraphicsDevice" id="Stride_Graphics_GraphicsDevice">
+类   GraphicsDevice  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.DebugScope.cs/#L21" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Graphics.html">Graphics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Graphics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>一个虚拟适配器，可用于创建 GPU 资源( buffers, textures, States, Shadowers等) ， 并用于操纵<a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a>编号</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class GraphicsDevice : ComponentBase, IDisposable, IComponent, IReferencable, ICollectorHolder</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><span class="xref">GraphicsDevice</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_OnNameChanged">ComponentBase.OnNameChanged()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_ToString">ComponentBase.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsDeviceExtensions.html#Stride_Graphics_GraphicsDeviceExtensions_GetSharedDepthTexture_Stride_Graphics_GraphicsDevice_">GraphicsDeviceExtensions.GetSharedDepthTexture(GraphicsDevice)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsDeviceExtensions.html#Stride_Graphics_GraphicsDeviceExtensions_GetSharedWhiteTexture_Stride_Graphics_GraphicsDevice_">GraphicsDeviceExtensions.GetSharedWhiteTexture(GraphicsDevice)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Graphics.GraphicsDevice.#ctor*" id="Stride_Graphics_GraphicsDevice__ctor_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.#ctor(Stride.Graphics.GraphicsAdapter,Stride.Graphics.GraphicsProfile[],Stride.Graphics.DeviceCreationFlags,Stride.Graphics.WindowHandle)" id="Stride_Graphics_GraphicsDevice__ctor_Stride_Graphics_GraphicsAdapter_Stride_Graphics_GraphicsProfile___Stride_Graphics_DeviceCreationFlags_Stride_Graphics_WindowHandle_">
+  GraphicsDevice(GraphicsAdapter, GraphicsProfile[], DeviceCreationFlags, WindowHandle)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L140" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected GraphicsDevice(GraphicsAdapter adapter, GraphicsProfile[] graphicsProfiles, DeviceCreationFlags creationFlags, WindowHandle windowHandle)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>adapter</code> <a class="xref" href="Stride.Graphics.GraphicsAdapter.html">GraphicsAdapter</a></dt>
+<dd><p>用于创建图形设备的物理图形适配器。</p>
+</dd>
+<dt><code>graphicsProfiles</code> <span class="xref">GraphicsProfile</span>[]</dt>
+<dd><p>按偏好顺序列出要尝试的图形配置。 此参数不能是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>，但如果一个空数组通过，则将使用默认的倒置配置文件。</p>
+<p>默认后退配置文件为：<span class="xref">Stride.Graphics.GraphicsProfile.Level_11_0</span>, <span class="xref">Stride.Graphics.GraphicsProfile.Level_10_1</span>,
+  <span class="xref">Stride.Graphics.GraphicsProfile.Level_10_0</span>, <span class="xref">Stride.Graphics.GraphicsProfile.Level_9_3</span>, <span class="xref">Stride.Graphics.GraphicsProfile.Level_9_2</span>,以及<span class="xref">Stride.Graphics.GraphicsProfile.Level_9_1</span>。
+</p>
+</dd>
+<dt><code>creationFlags</code> <a class="xref" href="Stride.Graphics.DeviceCreationFlags.html">DeviceCreationFlags</a></dt>
+<dd><p>组合<a class="xref" href="Stride.Graphics.DeviceCreationFlags.html">设备创建标记</a>决定图形设备将如何创建的旗帜。</p>
+</dd>
+<dt><code>windowHandle</code> <a class="xref" href="Stride.Graphics.WindowHandle.html">WindowHandle</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.WindowHandle.html">窗口处理</a>指定图形设备将显示的窗口，或<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>如果设备不依赖于窗口。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">adapter</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">graphicsProfiles</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.DebugLogModule" id="Stride_Graphics_GraphicsDevice_DebugLogModule">
+  DebugLogModule
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.DebugScope.cs/#L27" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>后端验证/调试层信件的日志模块(参见<span class="xref">Stride.Graphics.GraphicsDevice.DebugLog</span>). 一般设备消息的使用<code>nameof(GraphicsDevice)</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public const string DebugLogModule = "GraphicsDebug"</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.FrameDrawCalls" id="Stride_Graphics_GraphicsDevice_FrameDrawCalls">
+  FrameDrawCalls
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L77" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>最后一帧的绘图呼叫次数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public uint FrameDrawCalls</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.FrameTriangleCount" id="Stride_Graphics_GraphicsDevice_FrameTriangleCount">
+  FrameTriangleCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L73" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>上框绘制的三角形数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public uint FrameTriangleCount</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Graphics.GraphicsDevice.Adapter*" id="Stride_Graphics_GraphicsDevice_Adapter_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.Adapter" id="Stride_Graphics_GraphicsDevice_Adapter">
+  Adapter
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L323" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取附着在图形设备上的物理图形适应器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public GraphicsAdapter Adapter { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.GraphicsAdapter.html">GraphicsAdapter</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.BuffersMemory*" id="Stride_Graphics_GraphicsDevice_BuffersMemory_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.BuffersMemory" id="Stride_Graphics_GraphicsDevice_BuffersMemory">
+  BuffersMemory
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L85" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取当前分配给缓冲器的 GPU 内存量， 以字节计。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public long BuffersMemory { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.ColorSpace*" id="Stride_Graphics_GraphicsDevice_ColorSpace_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.ColorSpace" id="Stride_Graphics_GraphicsDevice_ColorSpace">
+  ColorSpace
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L353" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置图形设备的默认颜色空间。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ColorSpace ColorSpace { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">ColorSpace</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.DebugGpuValidationEnabled*" id="Stride_Graphics_GraphicsDevice_DebugGpuValidationEnabled_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.DebugGpuValidationEnabled" id="Stride_Graphics_GraphicsDevice_DebugGpuValidationEnabled">
+  DebugGpuValidationEnabled
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.DebugScope.cs/#L52" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>杀死切换器， 强制将每个验证消息作为 GPU 侧面处理， 并跳过叶归属 / 树跳触发。 后端已经检测到 GPU 侧面消息/ 消息( 通过 D3D11/ D3D12)<code>D3D*<em>MESSAGE_ID_GPU_BASED_VALIDATION</em>*</code>enum 条目； Vulkan 通过<code>pMessageIdName</code>))，所以只有在那些休眠症患者错过了后端的性别暴力命名空间，并产生吵闹的错配垃圾堆时，才需要这个。 默认为<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>; 斯特里德今天没有启用任何基于性别的暴力模式。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool DebugGpuValidationEnabled { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.Features*" id="Stride_Graphics_GraphicsDevice_Features_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.Features" id="Stride_Graphics_GraphicsDevice_Features">
+  Features
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L34" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得图形设备支持的特性。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ref readonly GraphicsDeviceFeatures Features { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.GraphicsDeviceFeatures.html">GraphicsDeviceFeatures</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.GraphicsDeviceStatus*" id="Stride_Graphics_GraphicsDevice_GraphicsDeviceStatus_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.GraphicsDeviceStatus" id="Stride_Graphics_GraphicsDevice_GraphicsDeviceStatus">
+  GraphicsDeviceStatus
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/GraphicsDevice.Direct3D11.cs/#L113" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得图形设备的当前状态。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public GraphicsDeviceStatus GraphicsDeviceStatus { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.GraphicsDeviceStatus.html">GraphicsDeviceStatus</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.IsDebugMode*" id="Stride_Graphics_GraphicsDevice_IsDebugMode_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.IsDebugMode" id="Stride_Graphics_GraphicsDevice_IsDebugMode">
+  IsDebugMode
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L331" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个表示图形设备是否处于“调试模式”的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsDebugMode { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果图形设备在“调试模式”中初始化；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.IsDeferred*" id="Stride_Graphics_GraphicsDevice_IsDeferred_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.IsDeferred" id="Stride_Graphics_GraphicsDevice_IsDeferred">
+  IsDeferred
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L340" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个值，表示图形设备允许同时构建并推迟提交<a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a>编号</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsDeferred { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果图形设备允许推迟执行； 否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.IsProfilingSupported*" id="Stride_Graphics_GraphicsDevice_IsProfilingSupported_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.IsProfilingSupported" id="Stride_Graphics_GraphicsDevice_IsProfilingSupported">
+  IsProfilingSupported
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L348" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个表示图形设备是否支持GPU标记和剖析的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsProfilingSupported { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果图形设备允许剖析并创建GPU标记；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.NativeDevice*" id="Stride_Graphics_GraphicsDevice_NativeDevice_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.NativeDevice" id="Stride_Graphics_GraphicsDevice_NativeDevice">
+  NativeDevice
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/GraphicsDevice.Direct3D11.cs/#L66" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得内部Direct3D 11设备。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ComPtr&lt;ID3D11Device&gt; NativeDevice { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">ComPtr</span>&lt;<span class="xref">ID3D11Device</span>&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_GraphicsDevice_NativeDevice_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>如果引用要保留，请使用<code>AddRef()</code>在COM指针上增加内部参考数，以及<span class="xref">Silk.NET.Core.Native.ComPtr&lt;T&gt;.Dispose()</span>当不再需要释放对象时。</p>
+</div>
+<a data-uid="Stride.Graphics.GraphicsDevice.Platform*" id="Stride_Graphics_GraphicsDevice_Platform_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.Platform" id="Stride_Graphics_GraphicsDevice_Platform">
+  Platform
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L95" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取图形设备正在使用的图形平台(和图形 API)。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static GraphicsPlatform Platform { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">GraphicsPlatform</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.Presenter*" id="Stride_Graphics_GraphicsDevice_Presenter_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.Presenter" id="Stride_Graphics_GraphicsDevice_Presenter">
+  Presenter
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L362" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置用于用图形设备显示帧的当前显示器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual GraphicsPresenter Presenter { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.GraphicsPresenter.html">GraphicsPresenter</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.RendererName*" id="Stride_Graphics_GraphicsDevice_RendererName_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.RendererName" id="Stride_Graphics_GraphicsDevice_RendererName">
+  RendererName
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L104" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个字符串，以识别图形设备用于渲染的基础设备。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public string RendererName { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_GraphicsDevice_RendererName_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>例如Direct3D和Vulkan,这将会返回图形适配器的名称(例如。<code>"nVIDIA GeForce RTX 2080"</code>). 其他平台可能返回不同的字符串。</p>
+</div>
+<a data-uid="Stride.Graphics.GraphicsDevice.SamplerStates*" id="Stride_Graphics_GraphicsDevice_SamplerStates_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.SamplerStates" id="Stride_Graphics_GraphicsDevice_SamplerStates">
+  SamplerStates
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L367" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得可用于检索常用的采样器状态的工厂。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public SamplerStateFactory SamplerStates { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.SamplerStateFactory.html">SamplerStateFactory</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.TextureMemory*" id="Stride_Graphics_GraphicsDevice_TextureMemory_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.TextureMemory" id="Stride_Graphics_GraphicsDevice_TextureMemory">
+  TextureMemory
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L90" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得当前分配给纹理的GPU内存量，以字节表示。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public long TextureMemory { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.TimestampFrequency*" id="Stride_Graphics_GraphicsDevice_TimestampFrequency_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.TimestampFrequency" id="Stride_Graphics_GraphicsDevice_TimestampFrequency">
+  TimestampFrequency
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/GraphicsDevice.Direct3D11.cs/#L108" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在赫兹语中，时间戳的查询非常频繁。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public long TimestampFrequency { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Graphics.GraphicsDevice.Begin*" id="Stride_Graphics_GraphicsDevice_Begin_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.Begin" id="Stride_Graphics_GraphicsDevice_Begin">
+  Begin()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/GraphicsDevice.Direct3D11.cs/#L144" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将图形设备上下文标记为<strong>活动</strong>在当前线程上。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Begin()</code></pre>
+</div>
+<a data-uid="Stride.Graphics.GraphicsDevice.Destroy*" id="Stride_Graphics_GraphicsDevice_Destroy_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.Destroy" id="Stride_Graphics_GraphicsDevice_Destroy">
+  Destroy()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L188" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>处置对象的资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void Destroy()</code></pre>
+</div>
+<h4 class="section" id="Stride_Graphics_GraphicsDevice_Destroy_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>覆盖到一个衍生类别中，以实施它特有的处置逻辑。</p>
+<p>此方法在每次呼叫时自动调用<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">Dispose()</a>(或改为)<a class="xref" href="Stride.Core.IReferencable.html#Stride_Core_IReferencable_Release">Release()</a>)将内部引用数降低到零，这意味着没有其它对象(希望)持有这个引用，其资源可以安全释放。</p>
+</div>
+<a data-uid="Stride.Graphics.GraphicsDevice.DestroyPlatformDevice*" id="Stride_Graphics_GraphicsDevice_DestroyPlatformDevice_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.DestroyPlatformDevice" id="Stride_Graphics_GraphicsDevice_DestroyPlatformDevice">
+  DestroyPlatformDevice()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L250" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>发布平台专用图形设备及其所有相关资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void DestroyPlatformDevice()</code></pre>
+</div>
+<a data-uid="Stride.Graphics.GraphicsDevice.EnableProfile*" id="Stride_Graphics_GraphicsDevice_EnableProfile_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.EnableProfile(System.Boolean)" id="Stride_Graphics_GraphicsDevice_EnableProfile_System_Boolean_">
+  EnableProfile(bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/GraphicsDevice.Direct3D11.cs/#L211" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>启用或禁用配置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void EnableProfile(bool enabledFlag)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>enabledFlag</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>能够进行剖析；<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>以禁用它。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.End*" id="Stride_Graphics_GraphicsDevice_End_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.End" id="Stride_Graphics_GraphicsDevice_End">
+  End()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/GraphicsDevice.Direct3D11.cs/#L216" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将图形设备上下文标记为<strong>不活动</strong>在当前线程上。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void End()</code></pre>
+</div>
+<a data-uid="Stride.Graphics.GraphicsDevice.ExecuteCommandList*" id="Stride_Graphics_GraphicsDevice_ExecuteCommandList_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.ExecuteCommandList(Stride.Graphics.CompiledCommandList)" id="Stride_Graphics_GraphicsDevice_ExecuteCommandList_Stride_Graphics_CompiledCommandList_">
+  ExecuteCommandList(CompiledCommandList)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/GraphicsDevice.Direct3D11.cs/#L239" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行一个编译的命令列表。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ExecuteCommandList(CompiledCommandList commandList)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CompiledCommandList.html">CompiledCommandList</a></dt>
+<dd><p>要执行的编译命令列表。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_GraphicsDevice_ExecuteCommandList_Stride_Graphics_CompiledCommandList__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>编译命令列表是已记录在Graphics设备上待日后执行的命令列表。 此方法执行列表中的命令。 这叫做<em>推迟执行</em>。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notimplementedexception">NotImplementedException</a></dt>
+<dd><p>Direct3D 11. 推迟命令列表执行未执行。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.ExecuteCommandLists*" id="Stride_Graphics_GraphicsDevice_ExecuteCommandLists_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.ExecuteCommandLists(System.Int32,Stride.Graphics.CompiledCommandList[])" id="Stride_Graphics_GraphicsDevice_ExecuteCommandLists_System_Int32_Stride_Graphics_CompiledCommandList___">
+  ExecuteCommandLists(int, CompiledCommandList[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/GraphicsDevice.Direct3D11.cs/#L251" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行多个编译命令列表。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ExecuteCommandLists(int count, CompiledCommandList[] commandLists)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>count</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要执行的编译命令列表的数目。</p>
+</dd>
+<dt><code>commandLists</code> <a class="xref" href="Stride.Graphics.CompiledCommandList.html">CompiledCommandList</a>[]</dt>
+<dd><p>要执行的编译命令列表。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_GraphicsDevice_ExecuteCommandLists_System_Int32_Stride_Graphics_CompiledCommandList____remarks">备注</h4>
+<div class="markdown level1 remarks"><p>编译命令列表是已记录在Graphics设备上待日后执行的命令列表。 此方法执行列表中的命令。 这叫做<em>推迟执行</em>。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notimplementedexception">NotImplementedException</a></dt>
+<dd><p>Direct3D 11. 推迟命令列表执行未执行。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.GetOrCreateSharedData*" id="Stride_Graphics_GraphicsDevice_GetOrCreateSharedData_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.GetOrCreateSharedData``1(System.Object,Stride.Graphics.GraphicsDevice.CreateSharedData{``0})" id="Stride_Graphics_GraphicsDevice_GetOrCreateSharedData__1_System_Object_Stride_Graphics_GraphicsDevice_CreateSharedData___0__">
+  GetOrCreateSharedData&lt;T&gt;(object, CreateSharedData&lt;T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L489" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取图形设备上下文的共享数据对象，以创建共享数据，如果该数据不存在。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public T GetOrCreateSharedData&lt;T&gt;(object key, GraphicsDevice.CreateSharedData&lt;T&gt; sharedDataCreator) where T : class, IDisposable</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <span class="xref">object</span></dt>
+<dd><p>识别共享数据的密钥。</p>
+</dd>
+<dt><code>sharedDataCreator</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>.<a class="xref" href="Stride.Graphics.GraphicsDevice.CreateSharedData-1.html">CreateSharedData</a>&lt;T&gt;</dt>
+<dd><p>将召集一名代表创建共享数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>共享数据的一个例子。 由这个处理<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>举个例子。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>要获取或创建的共享数据类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.GetPipelineCacheData*" id="Stride_Graphics_GraphicsDevice_GetPipelineCacheData_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.GetPipelineCacheData" id="Stride_Graphics_GraphicsDevice_GetPipelineCacheData">
+  GetPipelineCacheData()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L287" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>得到设备的管道缓存， 管道建造到 司机序列化，<a class="xref" href="Stride.Graphics.GraphicsDevice.html#Stride_Graphics_GraphicsDevice_MergePipelineCache_System_Byte___">MergePipelineCache(byte[])</a>以后的运行。 数据不透明，对于同样设备<a class="xref" href="Stride.Graphics.AdapterDriverInfo.html#Stride_Graphics_AdapterDriverInfo_PipelineCacheUuid">PipelineCacheUuid</a>和<a class="xref" href="Stride.Graphics.AdapterDriverInfo.html#Stride_Graphics_AdapterDriverInfo_DriverVersion">DriverVersion</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public byte[] GetPipelineCacheData()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+<dd><p>串行式管道缓存；空在一个没有暴露的管道缓存(Direct3D)的API上。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_GraphicsDevice_GetPipelineCacheData_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>可以随时从任何线程中调用设备的生命。</p>
+</div>
+<a data-uid="Stride.Graphics.GraphicsDevice.MergePipelineCache*" id="Stride_Graphics_GraphicsDevice_MergePipelineCache_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.MergePipelineCache(System.Byte[])" id="Stride_Graphics_GraphicsDevice_MergePipelineCache_System_Byte___">
+  MergePipelineCache(byte[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L269" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将较早运行的管道添加到设备的管道缓存中， 如<a class="xref" href="Stride.Graphics.GraphicsDevice.html#Stride_Graphics_GraphicsDevice_GetPipelineCacheData">GetPipelineCacheData()</a>所以当从这里开始为他们建立一个管道状态时 司机就不会再建造这些管道了 不属于此设备和驱动程序的数据( N)<a class="xref" href="Stride.Graphics.AdapterDriverInfo.html#Stride_Graphics_AdapterDriverInfo_PipelineCacheUuid">PipelineCacheUuid</a>在它的这一版本(<a class="xref" href="Stride.Graphics.AdapterDriverInfo.html#Stride_Graphics_AdapterDriverInfo_DriverVersion">DriverVersion</a>)，或自归还后损坏的，被丢弃，从未交给司机。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool MergePipelineCache(byte[] data)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>data</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+<dd><p>较早运行的数据；<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>或空为无。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果数据被合并；<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>如果投放，或者在没有暴露的管道缓存(Direct3D)的API上。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_GraphicsDevice_MergePipelineCache_System_Byte____remarks">备注</h4>
+<div class="markdown level1 remarks"><p>可以在设备生命的任何时候从任何线程中调用：它需要锁管状态在下面产生。 合并前建造的管道已经处于缓存中；合并后制造的管道是多余的。</p>
+</div>
+<a data-uid="Stride.Graphics.GraphicsDevice.New*" id="Stride_Graphics_GraphicsDevice_New_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.New(Stride.Graphics.DeviceCreationFlags,Stride.Graphics.GraphicsProfile[])" id="Stride_Graphics_GraphicsDevice_New_Stride_Graphics_DeviceCreationFlags_Stride_Graphics_GraphicsProfile___">
+  New(DeviceCreationFlags, params GraphicsProfile[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L414" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static GraphicsDevice New(DeviceCreationFlags creationFlags = DeviceCreationFlags.None, params GraphicsProfile[] graphicsProfiles)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>creationFlags</code> <a class="xref" href="Stride.Graphics.DeviceCreationFlags.html">DeviceCreationFlags</a></dt>
+<dd><p>组合<a class="xref" href="Stride.Graphics.DeviceCreationFlags.html">设备创建标记</a>决定图形设备将如何创建的旗帜。</p>
+</dd>
+<dt><code>graphicsProfiles</code> <span class="xref">GraphicsProfile</span>[]</dt>
+<dd><p>按偏好顺序列出要尝试的图形配置。 此参数不能是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>，但如果一个空数组通过，则将使用默认的倒置配置文件。</p>
+<p>默认后退配置文件为：<span class="xref">Stride.Graphics.GraphicsProfile.Level_11_0</span>, <span class="xref">Stride.Graphics.GraphicsProfile.Level_10_1</span>,
+  <span class="xref">Stride.Graphics.GraphicsProfile.Level_10_0</span>, <span class="xref">Stride.Graphics.GraphicsProfile.Level_9_3</span>, <span class="xref">Stride.Graphics.GraphicsProfile.Level_9_2</span>,以及<span class="xref">Stride.Graphics.GraphicsProfile.Level_9_1</span>。
+</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>新实例<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">graphicsProfiles</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.New*" id="Stride_Graphics_GraphicsDevice_New_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.New(Stride.Graphics.GraphicsAdapter,Stride.Graphics.DeviceCreationFlags,Stride.Graphics.GraphicsProfile[])" id="Stride_Graphics_GraphicsDevice_New_Stride_Graphics_GraphicsAdapter_Stride_Graphics_DeviceCreationFlags_Stride_Graphics_GraphicsProfile___">
+  New(GraphicsAdapter, DeviceCreationFlags, params GraphicsProfile[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L442" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static GraphicsDevice New(GraphicsAdapter adapter, DeviceCreationFlags creationFlags = DeviceCreationFlags.None, params GraphicsProfile[] graphicsProfiles)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>adapter</code> <a class="xref" href="Stride.Graphics.GraphicsAdapter.html">GraphicsAdapter</a></dt>
+<dd><p>新设备将使用的图形适配器，或<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>以使用系统的默认适配器。</p>
+</dd>
+<dt><code>creationFlags</code> <a class="xref" href="Stride.Graphics.DeviceCreationFlags.html">DeviceCreationFlags</a></dt>
+<dd><p>组合<a class="xref" href="Stride.Graphics.DeviceCreationFlags.html">设备创建标记</a>决定图形设备将如何创建的旗帜。</p>
+</dd>
+<dt><code>graphicsProfiles</code> <span class="xref">GraphicsProfile</span>[]</dt>
+<dd><p>按偏好顺序列出要尝试的图形配置。 此参数不能是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>，但如果一个空数组通过，则将使用默认的倒置配置文件。</p>
+<p>默认后退配置文件为：<span class="xref">Stride.Graphics.GraphicsProfile.Level_11_0</span>, <span class="xref">Stride.Graphics.GraphicsProfile.Level_10_1</span>,
+  <span class="xref">Stride.Graphics.GraphicsProfile.Level_10_0</span>, <span class="xref">Stride.Graphics.GraphicsProfile.Level_9_3</span>, <span class="xref">Stride.Graphics.GraphicsProfile.Level_9_2</span>,以及<span class="xref">Stride.Graphics.GraphicsProfile.Level_9_1</span>。
+</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>新实例<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">adapter</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">graphicsProfiles</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.New*" id="Stride_Graphics_GraphicsDevice_New_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.New(Stride.Graphics.GraphicsAdapter,Stride.Graphics.DeviceCreationFlags,Stride.Graphics.WindowHandle,Stride.Graphics.GraphicsProfile[])" id="Stride_Graphics_GraphicsDevice_New_Stride_Graphics_GraphicsAdapter_Stride_Graphics_DeviceCreationFlags_Stride_Graphics_WindowHandle_Stride_Graphics_GraphicsProfile___">
+  New(GraphicsAdapter, DeviceCreationFlags, WindowHandle, params GraphicsProfile[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L474" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static GraphicsDevice New(GraphicsAdapter adapter, DeviceCreationFlags creationFlags = DeviceCreationFlags.None, WindowHandle windowHandle = null, params GraphicsProfile[] graphicsProfiles)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>adapter</code> <a class="xref" href="Stride.Graphics.GraphicsAdapter.html">GraphicsAdapter</a></dt>
+<dd><p>新设备将使用的图形适配器，或<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>以使用系统的默认适配器。</p>
+</dd>
+<dt><code>creationFlags</code> <a class="xref" href="Stride.Graphics.DeviceCreationFlags.html">DeviceCreationFlags</a></dt>
+<dd><p>组合<a class="xref" href="Stride.Graphics.DeviceCreationFlags.html">设备创建标记</a>决定图形设备将如何创建的旗帜。</p>
+</dd>
+<dt><code>windowHandle</code> <a class="xref" href="Stride.Graphics.WindowHandle.html">WindowHandle</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.WindowHandle.html">窗口处理</a>指定图形设备将显示的窗口，或<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>如果设备不依赖于窗口。</p>
+</dd>
+<dt><code>graphicsProfiles</code> <span class="xref">GraphicsProfile</span>[]</dt>
+<dd><p>按偏好顺序列出要尝试的图形配置。 此参数不能是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>，但如果一个空数组通过，则将使用默认的倒置配置文件。</p>
+<p>默认后退配置文件为：<span class="xref">Stride.Graphics.GraphicsProfile.Level_11_0</span>, <span class="xref">Stride.Graphics.GraphicsProfile.Level_10_1</span>,
+  <span class="xref">Stride.Graphics.GraphicsProfile.Level_10_0</span>, <span class="xref">Stride.Graphics.GraphicsProfile.Level_9_3</span>, <span class="xref">Stride.Graphics.GraphicsProfile.Level_9_2</span>,以及<span class="xref">Stride.Graphics.GraphicsProfile.Level_9_1</span>。
+</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>新实例<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">adapter</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">graphicsProfiles</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsDevice.SimulateReset*" id="Stride_Graphics_GraphicsDevice_SimulateReset_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.SimulateReset" id="Stride_Graphics_GraphicsDevice_SimulateReset">
+  SimulateReset()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/GraphicsDevice.Direct3D11.cs/#L256" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>模拟设备丢失： 从现在开始，状态是<a class="xref" href="Stride.Graphics.GraphicsDeviceStatus.html#Stride_Graphics_GraphicsDeviceStatus_Reset">Reset</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SimulateReset()</code></pre>
+</div>
+<a data-uid="Stride.Graphics.GraphicsDevice.WaitForGpuIdle*" id="Stride_Graphics_GraphicsDevice_WaitForGpuIdle_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.WaitForGpuIdle" id="Stride_Graphics_GraphicsDevice_WaitForGpuIdle">
+  WaitForGpuIdle()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L245" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在飞行中GPU全部工作完成前设置屏蔽。 在OS暂停前被移动平台使用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void WaitForGpuIdle()</code></pre>
+</div>
+<h2 class="section" id="events">事件</h2>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.DeviceInfoQueueMessage" id="Stride_Graphics_GraphicsDevice_DeviceInfoQueueMessage">
+  DeviceInfoQueueMessage
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/GraphicsDevice.Direct3D11.cs/#L660" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在 Graphics 设备信息队列中收到消息时的操作。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event GraphicsDevice.GraphicsDeviceInfoMessageHandler? DeviceInfoQueueMessage</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>.<a class="xref" href="Stride.Graphics.GraphicsDevice.GraphicsDeviceInfoMessageHandler.html">GraphicsDeviceInfoMessageHandler</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_GraphicsDevice_DeviceInfoQueueMessage_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>当 Direct3D 11 InfoQue 接收到消息时，此事件会被触发。 只有在图形设备与<a class="xref" href="Stride.Graphics.DeviceCreationFlags.html#Stride_Graphics_DeviceCreationFlags_Debug">Debug</a>旗帜。</p>
+<p>订阅此事件可处理与图形设备信息相关的信件。 事件处理器收到类型参数<span class="xref">Silk.NET.Direct3D11.Message</span>,其中包含消息数据。</p>
+</div>
+<h3 data-uid="Stride.Graphics.GraphicsDevice.Disposing" id="Stride_Graphics_GraphicsDevice_Disposing">
+  Disposing
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.cs/#L308" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>此组件正在处置时但待处置时发生。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;EventArgs&gt; Disposing</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsDevice.DebugScope.cs/#L21">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

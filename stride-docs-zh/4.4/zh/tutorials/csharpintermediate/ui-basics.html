@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>UI 基础 | Stride 教程 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="UI 基础 | Stride 教程 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="ui-基础">UI 基础</h1>
+
+<p>这是第一篇 C# 进阶教程，介绍使用 Stride 创建 UI 的基础知识。</p>
+<h2 id="说明">说明</h2>
+<p>我们将学习 UI 编辑器、访问 UI 页面元素，甚至如何完全通过代码设置 UI。Stride 编辑器自带 UI 编辑器，我们可以用它创建 UI 页面。然后可以向这些页面添加 UI 元素，例如按钮和文本框。</p>
+<p>这些 UI 元素可以在代码中引用，从而可以设置 <code>button-clicked</code> 或 <code>text-changed</code> 等事件。</p>
+<div class="embeddedvideo"><iframe src="https://www.youtube-nocookie.com/embed/rB5duwfs1mU?rel=0" frameborder="0" allowfullscreen="true"></iframe></div>
+<div class="embeddedvideo"><iframe src="https://www.youtube-nocookie.com/embed/NnnbHn9LQUU?rel=0" frameborder="0" allowfullscreen="true"></iframe></div>
+<h2 id="stride-编辑器中的-ui-页面">Stride 编辑器中的 UI 页面</h2>
+<p>下面的代码会查找已添加到当前实体的 Page 组件。在该页面上，我们查找按钮和文本框等 UI 元素。然后告诉这些 UI 元素点击时会发生什么，或者文本值变化时需要做什么。</p>
+<pre><code class="lang-csharp" name="editorpages">// Copyright (c) .NET Foundation and Contributors (https://dotnetfoundation.org/ &amp; https://stride3d.net)
+// Distributed under the MIT license. See the LICENSE.md file in the project root for more information.
+using Stride.Engine;
+using Stride.Graphics;
+using Stride.UI;
+using Stride.UI.Controls;
+using Stride.UI.Events;
+
+namespace CSharpIntermediate.Code
+{
+    public class UIByEditor : StartupScript
+    {
+        public SpriteFont Font;
+
+        private TextBlock textBlock;
+        private EditText editText;
+
+        public override void Start()
+        {
+            // 从 UI 组件中获取 page 属性
+            var page = Entity.Get&lt;UIComponent&gt;().Page;
+
+            // 按类型和名称检索 UI 元素
+            textBlock = page.RootElement.FindVisualChildOfType&lt;TextBlock&gt;(&quot;MyTextBlock&quot;);
+            editText = page.RootElement.FindVisualChildOfType&lt;EditText&gt;(&quot;MyEditText&quot;);
+
+            // 文本变化时，更新文本块
+            editText.TextChanged += (s, e) =&gt;
+            {
+                textBlock.Text = &quot;My name is: &quot; + editText.Text;
+            };
+
+            // 点击按钮时，执行清空文本框的方法
+            var button = page.RootElement.FindVisualChildOfType&lt;Button&gt;(&quot;MyButton&quot;);
+            button.Click += ButtonClicked;
+        }
+
+        private void ButtonClicked(object sender, RoutedEventArgs e)
+        {
+            // 更改文本会再次触发 TextChanged 事件
+            editText.Text = &quot;&quot;;
+
+            // 我们还想重置文本块中的文本
+            textBlock.Text = &quot;...&quot;;
+        }
+    }
+}
+</code></pre><h2 id="完全通过代码创建的-ui-页面">完全通过代码创建的 UI 页面</h2>
+<p>这个脚本会从头创建一切：UI 页面、StackPanel、按钮、文本框及其背后的交互逻辑。</p>
+<pre><code class="lang-csharp" name="uibycode">// Copyright (c) .NET Foundation and Contributors (https://dotnetfoundation.org/ &amp; https://stride3d.net)
+// Distributed under the MIT license. See the LICENSE.md file in the project root for more information.
+using System;
+using Stride.Core.Mathematics;
+using Stride.Engine;
+using Stride.Graphics;
+using Stride.UI;
+using Stride.UI.Controls;
+using Stride.UI.Panels;
+
+namespace CSharpIntermediate.Code
+{
+    public class UIByCode : StartupScript
+    {
+        private SpriteFont font;
+        private Button button;
+        private TextBlock textBlock;
+
+        public override void Start()
+        {
+            font = Content.Load&lt;SpriteFont&gt;(&quot;UI/OpenSans-font&quot;);
+            button = CreateButton(&quot;Show me the time!&quot;);
+            textBlock = CreateTextBlock(&quot;...&quot;);
+
+            // 获取或创建 UI 组件，并创建一个包含各种元素的页面
+            var uiComponent = Entity.GetOrCreate&lt;UIComponent&gt;();
+
+            uiComponent.Page = new UIPage
+            {
+                RootElement = new StackPanel
+                {
+                    Height = 200,
+                    Width = 400,
+                    Margin = new Thickness(0, 0, 10, 10),
+                    VerticalAlignment = VerticalAlignment.Bottom,
+                    HorizontalAlignment = HorizontalAlignment.Right,
+                    BackgroundColor = new Color(0, 1, 0, 0.1f),
+                    Children =
+                    {
+                        button,
+                        textBlock
+                    }
+                }
+            };
+        }
+
+        private Button CreateButton(string buttonText)
+        {
+            // 创建一个新按钮。按钮的内容是一个 TextBlock
+            var button = new Button
+            {
+                Name = &quot;ButtonByCode&quot;,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                BackgroundColor = Color.DarkKhaki,
+                Content = new TextBlock {
+                    Text = buttonText, 
+                    Font = font,
+                    TextSize = 16, 
+                    TextColor = Color.Black,
+                    VerticalAlignment = VerticalAlignment.Center
+                }
+            };
+
+            // 触发按钮的点击事件
+            button.Click += (sender, args) =&gt;
+            {
+                textBlock.Text = $&quot;Date: {DateTime.Now.ToShortTimeString()}&quot;;
+            };
+
+            return button;
+        }
+
+        private TextBlock CreateTextBlock(string defaultText)
+        {
+            var textBlock = new TextBlock
+            {
+                Name = &quot;TextBlockByCode&quot;,
+                Text = defaultText,
+                Font = font,
+                TextColor = Color.Yellow,
+                BackgroundColor = Color.OrangeRed,
+                HorizontalAlignment = HorizontalAlignment.Center
+            };
+
+            return textBlock;
+        }
+    }
+}
+</code></pre>
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

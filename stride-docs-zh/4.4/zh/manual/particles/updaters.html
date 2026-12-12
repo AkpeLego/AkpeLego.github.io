@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>粒子更新器 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="粒子更新器 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="粒子更新器">粒子更新器</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>粒子生成后，在消失之前会随时间发生变化。<strong>更新器</strong>作用于所有存活的粒子，随时间改变它们的属性，例如位置、速度、颜色等。例如，重力会以恒定速率更新粒子的速度，使其加速落向地面。</p>
+<p>Stride 提供了若干内置更新器。<a href="tutorials/custom-particles.html">自定义粒子</a>示例演示了如何向引擎添加更新器。</p>
+<h2 id="通用属性">通用属性</h2>
+<p>许多更新器都有一些共同的属性。</p>
+<p><img src="media/particles-reference-updaters-11.png" alt="media/particles-reference-updaters-11.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>调试绘制</td>
+<td>在场景中绘制调试线框，以显示更新器的边界。此功能仅在编辑器中有效，运行游戏时会被忽略。</td>
+</tr>
+<tr>
+<td>位置继承</td>
+<td>继承粒子系统组件的位置，如变换字段中所定义</td>
+</tr>
+<tr>
+<td>位置偏移</td>
+<td>模块的额外平移。如果继承了父级位置，它会叠加在继承的位置上。</td>
+</tr>
+<tr>
+<td>旋转继承</td>
+<td>继承粒子系统组件的旋转，如变换字段中所定义</td>
+</tr>
+<tr>
+<td>旋转偏移</td>
+<td>模块的额外旋转。如果继承了父级旋转，它会叠加在继承的旋转上。</td>
+</tr>
+<tr>
+<td>缩放继承</td>
+<td>继承粒子系统组件的缩放，如变换字段中所定义</td>
+</tr>
+<tr>
+<td>缩放偏移</td>
+<td>模块的额外缩放。如果继承了父级缩放，它会叠加在继承的缩放上。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="碰撞体">碰撞体</h2>
+<p><img src="media/particles-reference-updaters-5.gif" alt="media/particles-reference-updaters-5.gif"></p>
+<p><strong>碰撞体</strong>更新器使粒子在撞击到形状时发生反弹。</p>
+<p><img src="media/particles-reference-updaters-3.png" alt="media/particles-reference-updaters-3.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>形状</td>
+<td>粒子碰撞的形状（球体、圆柱体、立方体或圆环体）</td>
+</tr>
+<tr>
+<td>是否中空</td>
+<td>禁用时，形状是实心的，粒子会从其表面弹开。启用时，形状像容器一样是空心的，粒子会留在体积内部。</td>
+</tr>
+<tr>
+<td>杀死粒子</td>
+<td>启用后，粒子与形状碰撞时会立即被杀死。</td>
+</tr>
+<tr>
+<td>恢复系数</td>
+<td>恢复系数是粒子在碰撞后保留的速度与碰撞前速度的比值。在此更新器中，恢复系数用作<em>仅垂直</em>方向的速度。它不影响沿表面运动的速度。</td>
+</tr>
+<tr>
+<td>摩擦力</td>
+<td>粒子与形状碰撞时损失的水平速度量。它只影响沿表面运动的速度，不改变粒子弹起的高度。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="力场">力场</h2>
+<p><img src="media/particles-reference-updaters-6.gif" alt="media/particles-reference-updaters-6.gif"></p>
+<p><strong>力场</strong>由一个包围形状和若干个力向量定义，这些力向量根据粒子与包围形状的相对位置作用于粒子。</p>
+<p><img src="media/particles-reference-updaters-1.png" alt="media/particles-reference-updaters-1.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>形状</td>
+<td>包围形状（球体、圆柱体、立方体或圆环体）</td>
+</tr>
+<tr>
+<td>衰减</td>
+<td>衰减是一个简单的线性函数，决定施加在粒子上的力的强度。它基于粒子与中心的距离。内部强度是粒子距中心<em>衰减起点</em>距离以内时适用的量值大小。外部强度是粒子距中心超过<em>衰减终点</em>距离时适用的量值大小。两个值都相对于包围形状的尺寸；中间的值会在两个量值之间插值。中心的值仍可以是 0，使力只在包围形状<em>外部</em>起作用。</td>
+</tr>
+<tr>
+<td>能量守恒</td>
+<td>粒子保留力能量的哪一部分。守恒的能量会存储为粒子速度，导致速度逐渐增加。不守恒的能量直接作用于粒子的位置，并在力消失时丢失。</td>
+</tr>
+<tr>
+<td>定向力</td>
+<td>使粒子沿力场中心轴（通常向上）运动的向量力</td>
+</tr>
+<tr>
+<td>涡流力</td>
+<td>使粒子围绕力场中心轴运动的力，旋转遵循右手定则</td>
+</tr>
+<tr>
+<td>排斥力</td>
+<td>使粒子远离力场中心的力；若为负值，则使粒子靠近中心</td>
+</tr>
+<tr>
+<td>固定力</td>
+<td>使粒子沿固定的、不旋转且不缩放的轴运动的力</td>
+</tr>
+</tbody>
+</table>
+<h3 id="衰减">衰减</h3>
+<p><strong>衰减</strong>是指力的强度随粒子与形状中心的距离而变化。衰减是相对距离的函数，其中距离 <code>0</code> 表示中心，1 表示形状的边界，大于 1 表示粒子在形状外部。</p>
+<p>比衰减起点更近的粒子始终受“内部强度”系数的影响。比衰减终点更远的粒子始终受“外部强度”系数的影响。</p>
+<p>介于两者之间的粒子的系数呈线性变化：</p>
+<p><img src="media/particles-reference-updaters-2.png" alt="media/particles-reference-updaters-2.png"></p>
+<p>例如，如果包围形状是半径为 10m 的球体，距其中心 1m 以内（0.1 x 10m）的粒子会以全强度移动。超过 1m 后，强度线性下降，直到 9m 距离（0.9 x 10m）处降为零。超过该点后，力不再影响粒子。</p>
+<h3 id="包围形状">包围形状</h3>
+<h4 id="球体">球体</h4>
+<p><img src="media/particles-reference-updaters-7.png" alt="media/particles-reference-updaters-7.png"></p>
+<p><sub>Image license: <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC-BY-SA 4.0</a>, sphere image from the <a href="https://commons.wikimedia.org/wiki/File:Sphere_wireframe_10deg_6r.svg">&quot;Sphere wireframe&quot; work</a> by <a href="https://commons.wikimedia.org/wiki/User:Geek3">Geek3</a> under <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC-BY-SA 3.0</a></sub></p>
+<p>当包围形状为球体时，衰减距离基于粒子到球心的径向距离。如果球体被缩放为椭球体，该距离也会随之缩放。距离是相对于半径而言的，1.0 表示球体表面。</p>
+<p>定向力向量平行于球体的局部 Y 轴。排斥力向量从中心指向粒子。涡流力向量在粒子所在位置绕球体的 Y 轴旋转（遵循右手定则）。</p>
+<h4 id="立方体">立方体</h4>
+<p><img src="media/particles-reference-updaters-8.png" alt="media/particles-reference-updaters-8.png"></p>
+<p>当包围形状为立方体时，衰减距离取 X、Y 和 Z 轴上三个距离中的最大值。距离是相对于立方体尺寸而言的，1.0 表示立方体表面。</p>
+<p>定向力向量平行于立方体的局部 Y 轴。排斥力向量从中心指向粒子。涡流力向量在粒子所在位置绕立方体的 Y 轴旋转（遵循右手定则）。</p>
+<h4 id="圆柱体">圆柱体</h4>
+<p><img src="media/particles-reference-updaters-9.png" alt="media/particles-reference-updaters-9.png"></p>
+<p>当包围形状为圆柱体时，衰减距离基于粒子到圆柱体局部 Y 轴的径向距离。粒子的高度（Y 轴上的位置）会被忽略，除非粒子在圆柱体外部，此时距离始终为 1。</p>
+<p>定向力向量平行于圆柱体的局部 Y 轴。排斥力向量从圆柱体的局部 Y 轴指向粒子，因此排斥力始终是水平的。涡流力向量在粒子所在位置绕圆柱体的 Y 轴旋转（遵循右手定则）。</p>
+<h4 id="圆环体">圆环体</h4>
+<p><img src="media/particles-reference-updaters-10.png" alt="media/particles-reference-updaters-10.png"></p>
+<p><sub>Image license: <a href="https://gnu.org/licenses/fdl.html">GFDL</a>, <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC-BY-SA 4.0</a>, torus image from the <a href="https://commons.wikimedia.org/wiki/File:Simple_Torus.svg">&quot;A simple Torus&quot; work</a> by Yassine Mrabet under GFDL, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC-BY-SA 3.0</a></sub></p>
+<p>当包围形状为圆环体时，力场的性质完全不同。衰减距离基于粒子到圆环体内圆（旋转轴，图中显示为红色）的径向距离，并选取圆上离粒子最近的点。</p>
+<p>定向力向量在离粒子最近的点处与旋转轴相切。排斥力向量从轴指向粒子。涡流力向量使用粒子相对于轴的位置，绕定向力向量旋转（遵循右手定则）。</p>
+<p>虽然数学计算有点复杂，但使用圆环体力场并不难。试试看！</p>
+<h2 id="重力">重力</h2>
+<p><strong>重力更新器</strong>是一种简化的力，它影响所有粒子而不考虑其位置，使用不缩放也不旋转的恒定力向量。它是可编辑的，因此你可以在不同尺度和行为的工程中使用它。</p>
+<p><img src="media/particles-reference-updaters-4.png" alt="media/particles-reference-updaters-4.png"></p>
+<p>重力忽略大多数属性，例如偏移和继承，只使用以下特性：</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重力加速度</td>
+<td>定义所有受影响粒子加速度的重力向量。默认值与地球上的平均重力一致。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="根据速度确定方向">根据速度确定方向</h2>
+<p><strong>根据速度确定方向</strong>是一种后更新器，这意味着它会在非后更新器之后解析，即使它们在列表中出现得更晚。</p>
+<p>它没有任何属性，只是更新粒子的方向以匹配其速度。它使用粒子在上一帧和当前帧位置之间的差异，并不直接依赖速度。这意味着即使粒子自身的速度为 0 且只受外力移动，根据速度确定方向也能正确解析。</p>
+<p>方向不是归一化向量，它会改变大小以匹配位移距离。它会覆盖之前任何方向参数，例如来自初始化器的参数。</p>
+<h2 id="颜色动画">颜色动画</h2>
+<p><strong>颜色动画</strong>是一种后更新器，这意味着它会在非后更新器之后解析，即使它们在列表中出现得更晚。</p>
+<p>颜色动画通过在粒子的归一化生命周期（0 到 1）上采样曲线来更新粒子的颜色字段。你可以设置一条次级曲线，这样粒子的颜色会略有变化。颜色动画会覆盖之前任何颜色参数，例如初始颜色。</p>
+<p>曲线值以 Vector4 给出，对应 RGBA，标准值介于 0 和 1 之间。大于 1 的值仅对 RGB 有效（不适用于 Alpha），可用于 HDR 渲染。</p>
+<h2 id="旋转动画">旋转动画</h2>
+<p><strong>旋转动画</strong>是一种后更新器，这意味着它会在非后更新器之后解析，即使它们在列表中出现得更晚。它严格只做单轴旋转，用于公告板粒子。</p>
+<p>旋转动画通过在粒子的归一化生命周期（0 到 1）上采样曲线来更新粒子的旋转字段。你可以设置一条次级曲线，这样粒子的旋转会略有变化。</p>
+<p>旋转动画会覆盖之前任何旋转参数，例如初始旋转。如果需要叠加式动画，请检查形状构建器是否支持它（在形状构建器的属性中）。叠加动画不会保留在粒子字段中，也不会持久化，但可以叠加在粒子已有的任何字段之上。</p>
+<h2 id="尺寸动画">尺寸动画</h2>
+<p><strong>尺寸动画</strong>是一种后更新器，这意味着它会在非后更新器之后解析，即使它们在列表中出现得更晚。</p>
+<p>它严格只做均匀尺寸。尺寸动画通过在粒子的归一化生命周期（0 到 1）上采样曲线来更新粒子的尺寸字段。你可以设置一条次级曲线，这样粒子的尺寸会略有变化。</p>
+<p>尺寸动画会覆盖之前任何尺寸参数，例如初始尺寸。如果需要叠加式动画，请检查形状构建器是否支持它（在形状构建器的属性中）。叠加动画不会保留在粒子字段中，也不会持久化，但可以叠加在粒子已有的任何字段之上。</p>
+<ul>
+<li><a href="create-particles.html">创建粒子</a></li>
+<li><a href="emitters.html">发射器</a></li>
+<li><a href="shapes.html">形状</a></li>
+<li><a href="materials.html">材质</a></li>
+<li><a href="spawners.html">生成器</a></li>
+<li><a href="initializers.html">初始化器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

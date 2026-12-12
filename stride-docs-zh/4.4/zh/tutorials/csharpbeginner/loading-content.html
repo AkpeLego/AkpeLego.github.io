@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>加载内容 | Stride 教程 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="加载内容 | Stride 教程 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="加载内容">加载内容</h1>
+
+<p>你可以在教程工程中找到这个示例：<strong>菜单</strong> → <strong>通过代码加载内容</strong></p>
+<h2 id="说明">说明</h2>
+<p>这篇 C# 入门教程介绍如何通过代码加载内容。</p>
+<p>模型、纹理、声音等资产可以在运行时加载。此时我们不再称它们为资产，而是称为“内容”。</p>
+<p>本教程专门加载 <code>Model</code> 类型的内容。场景中不再需要已加载的内容时，应卸载它以节省内存。有关资产的更多信息，请参阅<a href="../../manual/assets/use-an-asset-in-code.html">在代码中使用资产</a>。</p>
+<p><img src="media/loading-content.webp" alt="加载内容"></p>
+<div class="embeddedvideo"><iframe src="https://www.youtube-nocookie.com/embed/_c4Cv4k3YyI?rel=0" frameborder="0" allowfullscreen="true"></iframe></div>
+<h2 id="代码">代码</h2>
+<p>按 <strong>L</strong> 和 <strong>U</strong> 键可以分别加载或卸载人体模型。如果已经加载了模型，可以按 <strong>S</strong> 键生成一个使用已加载人体模型的新实体。</p>
+<p><strong>C</strong> 键会清除场景中所有生成的实体。这个演示说明：当模型被卸载后，引用该模型的实体仍会留在场景中。</p>
+<pre><code class="lang-csharp" name="Loading content">using System;
+using System.Collections.Generic;
+using Stride.Core.Mathematics;
+using Stride.Engine;
+using Stride.Input;
+using Stride.Rendering;
+
+namespace CSharpBeginner.Code
+{
+    /// &lt;summary&gt;
+    /// 该脚本演示如何通过代码加载内容并把它附加到实体上
+    /// &lt;para&gt;
+    /// https://doc.stride3d.net/latest/en/tutorials/csharpbeginner/loading-content.html
+    /// &lt;/para&gt;
+    /// &lt;/summary&gt;
+    public class LoadingContentDemo : SyncScript
+    {
+        private Model loadedMannequinModel = null;
+        private Stack&lt;Entity&gt; spawnedEntities = new Stack&lt;Entity&gt;();
+        private Random random = new Random();
+
+        public override void Start() { }
+
+        public override void Update()
+        {
+            // 要加载内容，我们使用 Load 方法。先在 &#x27;&lt; &gt;&#x27; 中指定类型，然后提供 URL
+            if (Input.IsKeyPressed(Keys.L))
+            {
+                loadedMannequinModel = Content.Load&lt;Model&gt;(&quot;/mannequinModel/Models/mannequinModel&quot;);
+            }
+
+            // 要卸载已加载的内容，使用 Unload 方法从场景中移除所有现有模型。
+            // 注意：卸载内容后我们再也看不到模型，但实体仍存在于场景中
+            if (Input.IsKeyPressed(Keys.U))
+            {
+                Content.Unload(loadedMannequinModel);
+                loadedMannequinModel = null;
+            }
+
+            // 如果模型已加载，就创建新实体并把它随机放置在场景中
+            if (Input.IsKeyPressed(Keys.S))
+            {
+                CreateEntityWithModelAndRandomlyPositionInScene();
+            }
+
+            // 清除教程场景中的所有实体。这不会卸载模型
+            if (Input.IsKeyPressed(Keys.C))
+            {
+                while (spawnedEntities.Count &gt; 0)
+                {
+                    Entity.Scene.Entities.Remove(spawnedEntities.Pop());
+                }
+            }
+
+            DebugText.Print(&quot;Model is &quot; + (loadedMannequinModel == null ? &quot;not loaded&quot; : &quot;loaded&quot;), new Int2(340, 580));
+            DebugText.Print(&quot;Press L to load the manequin model&quot;, new Int2(340, 600));
+            DebugText.Print(&quot;Press U to unload the mannequin model&quot;, new Int2(340, 620));
+            DebugText.Print(&quot;Press S to spawn an entity if the model has been loaded&quot;, new Int2(340, 660));
+            DebugText.Print(&quot;Press C to clear all spawned entities&quot;, new Int2(340, 680));
+            DebugText.Print(&quot;Spawned entities count: &quot; + spawnedEntities.Count, new Int2(340, 700));
+        }
+
+        private void CreateEntityWithModelAndRandomlyPositionInScene()
+        {
+            if (loadedMannequinModel != null)
+            {
+                // 创建一个新的模型组件，引用已加载的人体模型
+                var modelComponent = new ModelComponent(loadedMannequinModel);
+
+                // 获取场景中心附近的一个随机位置
+                var randomPosition = new Vector3(random.Next(-2, 4), 0, random.Next(-2, 2));
+
+                // 创建新实体并附加模型组件
+                var entity = new Entity(&quot;My new entity with a model component&quot;, randomPosition);
+                entity.Add(modelComponent);
+
+                // 把新实体添加到当前教程场景中
+                Entity.Scene.Entities.Add(entity);
+
+                // 把生成的实体加入栈，以便跟踪它们
+                spawnedEntities.Push(entity);
+            }
+        }
+    }
+}
+</code></pre>
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 SerializerSelector | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 SerializerSelector | Stride API " name="title"/>
+<meta content="Serializer context. It holds DataSerializer{T} objects and their factories." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Serialization_SerializerSelector.md&amp;value=---%0Auid%3A%20Stride.Core.Serialization.SerializerSelector%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Serialization.SerializerSelector">
+<h1 class="text-break" data-uid="Stride.Core.Serialization.SerializerSelector" id="Stride_Core_Serialization_SerializerSelector">
+类   SerializerSelector  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Serialization/SerializerSelector.cs/#L13" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Serialization.html">Serialization</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>序列器上下文。 它持有数据序列器{T}对象及其工厂。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class SerializerSelector</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">SerializerSelector</span></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Serialization.SerializerSelector.#ctor*" id="Stride_Core_Serialization_SerializerSelector__ctor_"></a>
+<h3 data-uid="Stride.Core.Serialization.SerializerSelector.#ctor(System.Boolean,System.Boolean,System.String[])" id="Stride_Core_Serialization_SerializerSelector__ctor_System_Boolean_System_Boolean_System_String___">
+  SerializerSelector(bool, bool, params string[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Serialization/SerializerSelector.cs/#L58" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Serialization.SerializerSelector.html">SerializerSelector</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public SerializerSelector(bool reuseReferences, bool externalIdentifiableAsGuid, params string[] profiles)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>reuseReferences</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果设置为<code>true</code>重复使用参考(对象图中的循环减少).</p>
+</dd>
+<dt><code>externalIdentifiableAsGuid</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>是否将外部可识别对象序列化为 GUID。</p>
+</dd>
+<dt><code>profiles</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+<dd><p>简介。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.SerializerSelector.#ctor*" id="Stride_Core_Serialization_SerializerSelector__ctor_"></a>
+<h3 data-uid="Stride.Core.Serialization.SerializerSelector.#ctor(System.String[])" id="Stride_Core_Serialization_SerializerSelector__ctor_System_String___">
+  SerializerSelector(params string[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Serialization/SerializerSelector.cs/#L68" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public SerializerSelector(params string[] profiles)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>profiles</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.Serialization.SerializerSelector.SelectorOverride" id="Stride_Core_Serialization_SerializerSelector_SelectorOverride">
+  SelectorOverride
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Serialization/SerializerSelector.cs/#L34" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public SerializerSelector? SelectorOverride</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Serialization.SerializerSelector.html">SerializerSelector</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Serialization.SerializerSelector.Asset*" id="Stride_Core_Serialization_SerializerSelector_Asset_"></a>
+<h3 data-uid="Stride.Core.Serialization.SerializerSelector.Asset" id="Stride_Core_Serialization_SerializerSelector_Asset">
+  Asset
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Serialization/SerializerSelector.cs/#L28" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static SerializerSelector Asset { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Serialization.SerializerSelector.html">SerializerSelector</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.SerializerSelector.AssetWithReuse*" id="Stride_Core_Serialization_SerializerSelector_AssetWithReuse_"></a>
+<h3 data-uid="Stride.Core.Serialization.SerializerSelector.AssetWithReuse" id="Stride_Core_Serialization_SerializerSelector_AssetWithReuse">
+  AssetWithReuse
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Serialization/SerializerSelector.cs/#L30" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static SerializerSelector AssetWithReuse { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Serialization.SerializerSelector.html">SerializerSelector</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.SerializerSelector.Default*" id="Stride_Core_Serialization_SerializerSelector_Default_"></a>
+<h3 data-uid="Stride.Core.Serialization.SerializerSelector.Default" id="Stride_Core_Serialization_SerializerSelector_Default">
+  Default
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Serialization/SerializerSelector.cs/#L26" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得序列器的默认实例。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static SerializerSelector Default { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Serialization.SerializerSelector.html">SerializerSelector</a></dt>
+<dd><p>默认实例。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.SerializerSelector.ExternalIdentifiableAsGuid*" id="Stride_Core_Serialization_SerializerSelector_ExternalIdentifiableAsGuid_"></a>
+<h3 data-uid="Stride.Core.Serialization.SerializerSelector.ExternalIdentifiableAsGuid" id="Stride_Core_Serialization_SerializerSelector_ExternalIdentifiableAsGuid">
+  ExternalIdentifiableAsGuid
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Serialization/SerializerSelector.cs/#L111" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得是否<a class="xref" href="Stride.Core.IIdentifiable.html">IIdentifiable</a>标为外部的事件将只有<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a>存储。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool ExternalIdentifiableAsGuid { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.SerializerSelector.Profiles*" id="Stride_Core_Serialization_SerializerSelector_Profiles_"></a>
+<h3 data-uid="Stride.Core.Serialization.SerializerSelector.Profiles" id="Stride_Core_Serialization_SerializerSelector_Profiles">
+  Profiles
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Serialization/SerializerSelector.cs/#L32" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IEnumerable&lt;string&gt; Profiles { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.SerializerSelector.ReuseReferences*" id="Stride_Core_Serialization_SerializerSelector_ReuseReferences_"></a>
+<h3 data-uid="Stride.Core.Serialization.SerializerSelector.ReuseReferences" id="Stride_Core_Serialization_SerializerSelector_ReuseReferences">
+  ReuseReferences
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Serialization/SerializerSelector.cs/#L106" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得序列化是否重复使用引用，每个引用被分配一个ID,如果再次被序列化，同一实例会被重复使用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool ReuseReferences { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.SerializerSelector.SerializerFactories*" id="Stride_Core_Serialization_SerializerSelector_SerializerFactories_"></a>
+<h3 data-uid="Stride.Core.Serialization.SerializerSelector.SerializerFactories" id="Stride_Core_Serialization_SerializerSelector_SerializerFactories">
+  SerializerFactories
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Serialization/SerializerSelector.cs/#L113" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public List&lt;SerializerFactory&gt; SerializerFactories { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Stride.Core.Serialization.SerializerFactory.html">SerializerFactory</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Serialization.SerializerSelector.EnsureInitialized*" id="Stride_Core_Serialization_SerializerSelector_EnsureInitialized_"></a>
+<h3 data-uid="Stride.Core.Serialization.SerializerSelector.EnsureInitialized(Stride.Core.Serialization.DataSerializer)" id="Stride_Core_Serialization_SerializerSelector_EnsureInitialized_Stride_Core_Serialization_DataSerializer_">
+  EnsureInitialized(DataSerializer)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Serialization/SerializerSelector.cs/#L164" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>内部功能，供<a class="xref" href="Stride.Core.Serialization.SerializerFactory.html">SerializerFactory</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void EnsureInitialized(DataSerializer dataSerializer)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>dataSerializer</code> <a class="xref" href="Stride.Core.Serialization.DataSerializer.html">DataSerializer</a></dt>
+<dd><p>要初始化的数据序列器( 尚未完成)</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.SerializerSelector.GetSerializer*" id="Stride_Core_Serialization_SerializerSelector_GetSerializer_"></a>
+<h3 data-uid="Stride.Core.Serialization.SerializerSelector.GetSerializer(Stride.Core.Storage.ObjectId@)" id="Stride_Core_Serialization_SerializerSelector_GetSerializer_Stride_Core_Storage_ObjectId__">
+  GetSerializer(ref ObjectId)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Serialization/SerializerSelector.cs/#L115" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public DataSerializer? GetSerializer(ref ObjectId typeId)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>typeId</code> <a class="xref" href="Stride.Core.Storage.ObjectId.html">ObjectId</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Serialization.DataSerializer.html">DataSerializer</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.SerializerSelector.GetSerializer*" id="Stride_Core_Serialization_SerializerSelector_GetSerializer_"></a>
+<h3 data-uid="Stride.Core.Serialization.SerializerSelector.GetSerializer(System.Type)" id="Stride_Core_Serialization_SerializerSelector_GetSerializer_System_Type_">
+  GetSerializer(Type)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Serialization/SerializerSelector.cs/#L140" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>得到的序列器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public DataSerializer? GetSerializer(Type type)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>type</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>要将类型( 解) 序列化。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Serialization.DataSerializer.html">DataSerializer</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Serialization.DataSerializer-1.html">数据序列器&lt;T&gt;</a>如果该类型存在或可以创建，否则无效。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.SerializerSelector.GetSerializer*" id="Stride_Core_Serialization_SerializerSelector_GetSerializer_"></a>
+<h3 data-uid="Stride.Core.Serialization.SerializerSelector.GetSerializer``1" id="Stride_Core_Serialization_SerializerSelector_GetSerializer__1">
+  GetSerializer&lt;T&gt;()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Serialization/SerializerSelector.cs/#L210" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>得到的序列器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public DataSerializer&lt;T&gt;? GetSerializer&lt;T&gt;()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Serialization.DataSerializer-1.html">DataSerializer</a>&lt;T&gt;</dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Serialization.DataSerializer-1.html">数据序列器&lt;T&gt;</a>如果该类型存在或可以创建，否则无效。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>要将类型( 解) 序列化。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.SerializerSelector.HasProfile*" id="Stride_Core_Serialization_SerializerSelector_HasProfile_"></a>
+<h3 data-uid="Stride.Core.Serialization.SerializerSelector.HasProfile(System.String)" id="Stride_Core_Serialization_SerializerSelector_HasProfile_System_String_">
+  HasProfile(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Serialization/SerializerSelector.cs/#L77" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>检查此实例是否支持指定的序列化配置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool HasProfile(string profile)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>profile</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>配置文件名称</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果此实例支持指定的序列化配置文件</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Serialization/SerializerSelector.cs/#L13">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

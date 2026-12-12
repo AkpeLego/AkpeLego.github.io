@@ -1,0 +1,2440 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>结构体 Double4 | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="结构体 Double4 | Stride API " name="title"/>
+<meta content="Represents a four dimensional mathematical vector with double-precision floats." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Mathematics_Double4.md&amp;value=---%0Auid%3A%20Stride.Core.Mathematics.Double4%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Mathematics.Double4">
+<h1 class="text-break" data-uid="Stride.Core.Mathematics.Double4" id="Stride_Core_Mathematics_Double4">
+结构体   Double4  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L13" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Mathematics.html">Mathematics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.Mathematics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>代表带有双精度浮点的四维数学矢量。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataContract("double4")]
+[DataStyle(DataStyle.Compact)]
+public struct Double4 : IEquatable&lt;Double4&gt;, ISpanFormattable, IFormattable</code></pre>
+</div>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.ispanformattable">ISpanFormattable</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iformattable">IFormattable</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsPointer__1___0__">UnsafeUtilities.AsPointer&lt;T&gt;(ref T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__System_Int32_">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__System_Int32_">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__2___0__">UnsafeUtilities.As&lt;TFrom, TTo&gt;(ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_BitCast__2___0_">UnsafeUtilities.BitCast&lt;TFrom, TTo&gt;(TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Mathematics.Double4.#ctor*" id="Stride_Core_Mathematics_Double4__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.#ctor(Stride.Core.Mathematics.Double2,System.Double,System.Double)" id="Stride_Core_Mathematics_Double4__ctor_Stride_Core_Mathematics_Double2_System_Double_System_Double_">
+  Double4(Double2, double, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L123" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Double4(Double2 value, double z, double w)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double2.html">Double2</a></dt>
+<dd><p>含有初始化 X 和 Y 组件的值的矢量。</p>
+</dd>
+<dt><code>z</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>矢量的 Z 组件的初始值。</p>
+</dd>
+<dt><code>w</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>矢量的W部分的初始值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.#ctor*" id="Stride_Core_Mathematics_Double4__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.#ctor(Stride.Core.Mathematics.Double3,System.Double)" id="Stride_Core_Mathematics_Double4__ctor_Stride_Core_Mathematics_Double3_System_Double_">
+  Double4(Double3, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L109" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Double4(Double3 value, double w)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>含有初始化 X、 Y和 Z 组件的值的矢量。</p>
+</dd>
+<dt><code>w</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>矢量的W部分的初始值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.#ctor*" id="Stride_Core_Mathematics_Double4__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.#ctor(Stride.Core.Mathematics.Vector4)" id="Stride_Core_Mathematics_Double4__ctor_Stride_Core_Mathematics_Vector4_">
+  Double4(Vector4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L153" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Double4(Vector4 v)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>v</code> <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a></dt>
+<dd><p>矢量4用来构造双4从。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.#ctor*" id="Stride_Core_Mathematics_Double4__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.#ctor(System.Double)" id="Stride_Core_Mathematics_Double4__ctor_System_Double_">
+  Double4(double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L81" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Double4(double value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>为所有组件分配的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.#ctor*" id="Stride_Core_Mathematics_Double4__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.#ctor(System.Double,System.Double,System.Double,System.Double)" id="Stride_Core_Mathematics_Double4__ctor_System_Double_System_Double_System_Double_System_Double_">
+  Double4(double, double, double, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L96" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Double4(double x, double y, double z, double w)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>矢量的 X 组件的初始值。</p>
+</dd>
+<dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>矢量的 Y 组件的初始值。</p>
+</dd>
+<dt><code>z</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>矢量的 Z 组件的初始值。</p>
+</dd>
+<dt><code>w</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>矢量的W部分的初始值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.#ctor*" id="Stride_Core_Mathematics_Double4__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.#ctor(System.Double[])" id="Stride_Core_Mathematics_Double4__ctor_System_Double___">
+  Double4(double[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L137" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Double4(double[] values)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a>[]</dt>
+<dd><p>指定向量的 X, Y, Z, 和 W 组件的值。 这必须是一个包含四个元素的阵列。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">values</code>这是<code>null</code>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>丢弃时<code class="paramref">values</code>包含多或少四个元素。</p>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.Mathematics.Double4.One" id="Stride_Core_Mathematics_Double4_One">
+  One
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L51" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>将全部部件设置为一。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Double4 One</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double4.SizeInBytes" id="Stride_Core_Mathematics_Double4_SizeInBytes">
+  SizeInBytes
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L21" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>面积<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>类型，以字节表示。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly int SizeInBytes</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double4.UnitW" id="Stride_Core_Mathematics_Double4_UnitW">
+  UnitW
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L46" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>W股<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>(0,0,1).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Double4 UnitW</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double4.UnitX" id="Stride_Core_Mathematics_Double4_UnitX">
+  UnitX
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L31" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>X单位<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>[1,0,0,0].</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Double4 UnitX</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double4.UnitY" id="Stride_Core_Mathematics_Double4_UnitY">
+  UnitY
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L36" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>Y股<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>(0, 1, 0, 0).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Double4 UnitY</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double4.UnitZ" id="Stride_Core_Mathematics_Double4_UnitZ">
+  UnitZ
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L41" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>Z单位<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>(0,0,1,0).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Double4 UnitZ</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double4.W" id="Stride_Core_Mathematics_Double4_W">
+  W
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L75" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>矢量的W组件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(3)]
+public double W</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double4.X" id="Stride_Core_Mathematics_Double4_X">
+  X
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L57" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>矢量的X组件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(0)]
+public double X</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Y" id="Stride_Core_Mathematics_Double4_Y">
+  Y
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L63" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>矢量的Y部分。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(1)]
+public double Y</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Z" id="Stride_Core_Mathematics_Double4_Z">
+  Z
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L69" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>矢量的 Z 组件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(2)]
+public double Z</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Zero" id="Stride_Core_Mathematics_Double4_Zero">
+  Zero
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L26" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>其所有组件设置为零。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Double4 Zero</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Mathematics.Double4.IsNormalized*" id="Stride_Core_Mathematics_Double4_IsNormalized_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.IsNormalized" id="Stride_Core_Mathematics_Double4_IsNormalized">
+  IsNormalized
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L164" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个值， 用于起诉此事件是否正常化。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool IsNormalized { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Item*" id="Stride_Core_Mathematics_Double4_Item_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Item(System.Int32)" id="Stride_Core_Mathematics_Double4_Item_System_Int32_">
+  this[int]
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L176" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在指定的索引中获取或设置组件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public double this[int index] { readonly get; set; }</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>访问组件的索引。 0用于X组件，1用于Y组件，2用于Z组件，3用于W组件。</p>
+</dd>
+</dl>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>X,Y,Z或W组件的值取决于指数。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>扔的时候<code class="paramref">index</code>范围 [0, 3]。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Mathematics.Double4.Add*" id="Stride_Core_Mathematics_Double4_Add_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Add(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_Add_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_">
+  Add(Double4, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L299" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加两个向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 Add(Double4 left, Double4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>初标向量加。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二向量所加。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>两向量之和。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Add*" id="Stride_Core_Mathematics_Double4_Add_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Add(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_Add_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__">
+  Add(ref readonly Double4, ref readonly Double4, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L287" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加两个向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Add(ref readonly Double4 left, ref readonly Double4 right, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>初标向量加。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二向量所加。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成时，包含两个向量的总和。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Barycentric*" id="Stride_Core_Mathematics_Double4_Barycentric_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Barycentric(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4,System.Double,System.Double)" id="Stride_Core_Mathematics_Double4_Barycentric_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_System_Double_System_Double_">
+  Barycentric(Double4, Double4, Double4, double, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L473" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>包含Barycentral坐标中指定的一个点相对于一个4D三角形的4D笛卡尔坐标。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 Barycentric(Double4 value1, Double4 value2, Double4 value3, double amount1, double amount2)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Double4.html">双倍4</a>包含三角形顶点1的4D笛卡尔坐标。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Double4.html">双倍4</a>包含三角形顶点2的4D笛卡尔坐标。</p>
+</dd>
+<dt><code>value3</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Double4.html">双倍4</a>包含三角形顶点3的4D笛卡尔坐标。</p>
+</dd>
+<dt><code>amount1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>Barycentral 坐标b2,表示对顶点2的加权系数(详见<code class="paramref">value2</code>).</p>
+</dd>
+<dt><code>amount2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>Barycentral 坐标b3,表示对顶点3的加权因子(详见<code class="paramref">value3</code>).</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>一个新的<a class="xref" href="Stride.Core.Mathematics.Double4.html">双倍4</a>包含指定点的4D笛卡尔坐标。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Barycentric*" id="Stride_Core_Mathematics_Double4_Barycentric_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Barycentric(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,System.Double,System.Double,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_Barycentric_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__System_Double_System_Double_Stride_Core_Mathematics_Double4__">
+  Barycentric(ref readonly Double4, ref readonly Double4, ref readonly Double4, double, double, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L456" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>包含Barycentral坐标中指定的一个点相对于一个4D三角形的4D笛卡尔坐标。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Barycentric(ref readonly Double4 value1, ref readonly Double4 value2, ref readonly Double4 value3, double amount1, double amount2, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Double4.html">双倍4</a>包含三角形顶点1的4D笛卡尔坐标。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Double4.html">双倍4</a>包含三角形顶点2的4D笛卡尔坐标。</p>
+</dd>
+<dt><code>value3</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Double4.html">双倍4</a>包含三角形顶点3的4D笛卡尔坐标。</p>
+</dd>
+<dt><code>amount1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>Barycentral 坐标b2,表示对顶点2的加权系数(详见<code class="paramref">value2</code>).</p>
+</dd>
+<dt><code>amount2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>Barycentral 坐标b3,表示对顶点3的加权因子(详见<code class="paramref">value3</code>).</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成时，包含指定点的4D笛卡尔坐标。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.CatmullRom*" id="Stride_Core_Mathematics_Double4_CatmullRom_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.CatmullRom(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4,System.Double)" id="Stride_Core_Mathematics_Double4_CatmullRom_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_System_Double_">
+  CatmullRom(Double4, Double4, Double4, Double4, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L792" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用指定的位置进行 Catmull-Rom 插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 CatmullRom(Double4 value1, Double4 value2, Double4 value3, Double4 value4, double amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>内插中的第一个位置。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>插图中的第二个位置。</p>
+</dd>
+<dt><code>value3</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>内经第三位。</p>
+</dd>
+<dt><code>value4</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>插图中的第四位置。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>加权因子。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>由Catmull-Rom插值产生的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.CatmullRom*" id="Stride_Core_Mathematics_Double4_CatmullRom_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.CatmullRom(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,System.Double,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_CatmullRom_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__System_Double_Stride_Core_Mathematics_Double4__">
+  CatmullRom(ref readonly Double4, ref readonly Double4, ref readonly Double4, ref readonly Double4, double, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L772" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用指定的位置进行 Catmull-Rom 插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void CatmullRom(ref readonly Double4 value1, ref readonly Double4 value2, ref readonly Double4 value3, ref readonly Double4 value4, double amount, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>内插中的第一个位置。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>插图中的第二个位置。</p>
+</dd>
+<dt><code>value3</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>内经第三位。</p>
+</dd>
+<dt><code>value4</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>插图中的第四位置。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>加权因子。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成后，包含Catmull-Rom插值的结果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Clamp*" id="Stride_Core_Mathematics_Double4_Clamp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Clamp(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_Clamp_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_">
+  Clamp(Double4, Double4, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L514" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>限制在指定范围内的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 Clamp(Double4 value, Double4 min, Double4 max)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>夹的值。</p>
+</dd>
+<dt><code>min</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>最低数值。</p>
+</dd>
+<dt><code>max</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>最大值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>夹着的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Clamp*" id="Stride_Core_Mathematics_Double4_Clamp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Clamp(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_Clamp_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__">
+  Clamp(ref readonly Double4, ref readonly Double4, ref readonly Double4, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L486" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>限制在指定范围内的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Clamp(ref readonly Double4 value, ref readonly Double4 min, ref readonly Double4 max, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>夹的值。</p>
+</dd>
+<dt><code>min</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>最低数值。</p>
+</dd>
+<dt><code>max</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>最大值。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成时，包含被夹的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Deconstruct*" id="Stride_Core_Mathematics_Double4_Deconstruct_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Deconstruct(System.Double@,System.Double@,System.Double@,System.Double@)" id="Stride_Core_Mathematics_Double4_Deconstruct_System_Double__System_Double__System_Double__System_Double__">
+  Deconstruct(out double, out double, out double, out double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1371" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将矢量的组件解析成命名变量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly void Deconstruct(out double x, out double y, out double z, out double w)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>X部分</p>
+</dd>
+<dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>Y部分</p>
+</dd>
+<dt><code>z</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>Z部分</p>
+</dd>
+<dt><code>w</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>W部分</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Demodulate*" id="Stride_Core_Mathematics_Double4_Demodulate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Demodulate(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_Demodulate_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_">
+  Demodulate(Double4, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L419" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过按组件进行分割来调制一个矢量和另一个矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 Demodulate(Double4 left, Double4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>降级的第一个向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>降级的第二个矢量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>降级矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Demodulate*" id="Stride_Core_Mathematics_Double4_Demodulate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Demodulate(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_Demodulate_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__">
+  Demodulate(ref readonly Double4, ref readonly Double4, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L407" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过按组件进行分割来调制一个矢量和另一个矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Demodulate(ref readonly Double4 left, ref readonly Double4 right, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>降级的第一个向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>降级的第二个矢量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成时，包含降级矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Distance*" id="Stride_Core_Mathematics_Double4_Distance_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Distance(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_Distance_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_">
+  Distance(Double4, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L550" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个向量之间的距离。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static double Distance(Double4 value1, Double4 value2)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一向量者。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二载体。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>两个向量之间的距离。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double4_Distance_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4__remarks">备注</h4>
+<div class="markdown level1 remarks"><p><a class="xref" href="Stride.Core.Mathematics.Double4.html#Stride_Core_Mathematics_Double4_DistanceSquared_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_">DistanceSquared(Double4, Double4)</a>如果只需要相对距离，速度是关键，则可能更可取。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double4.Distance*" id="Stride_Core_Mathematics_Double4_Distance_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Distance(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,System.Double@)" id="Stride_Core_Mathematics_Double4_Distance_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__System_Double__">
+  Distance(ref readonly Double4, ref readonly Double4, out double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L530" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个向量之间的距离。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Distance(ref readonly Double4 value1, ref readonly Double4 value2, out double result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一向量者。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二载体。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>当方法完成时，包含两个向量之间的距离。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double4_Distance_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__System_Double___remarks">备注</h4>
+<div class="markdown level1 remarks"><p><a class="xref" href="Stride.Core.Mathematics.Double4.html#Stride_Core_Mathematics_Double4_DistanceSquared_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__System_Double__">DistanceSquared(ref readonly Double4, ref readonly Double4, out double)</a>如果只需要相对距离，速度是关键，则可能更可取。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double4.DistanceSquared*" id="Stride_Core_Mathematics_Double4_DistanceSquared_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.DistanceSquared(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_DistanceSquared_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_">
+  DistanceSquared(Double4, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L596" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个向量之间的平方距离。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static double DistanceSquared(Double4 value1, Double4 value2)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一向量者。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二载体。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>两个向量之间的平方距离。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double4_DistanceSquared_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>距离平方是取方根之前的值。 如果进行相对比较，通常可以使用距离平方。 例如，考虑三点A、B和C。 为了确定B或C是否比A更远，将A和B之间的距离与A和C之间的距离进行比较。 计算这两个距离涉及两个平方根，计算成本昂贵。 然而，使用距离平方提供了相同的信息，避免了计算两个平方根。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double4.DistanceSquared*" id="Stride_Core_Mathematics_Double4_DistanceSquared_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.DistanceSquared(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,System.Double@)" id="Stride_Core_Mathematics_Double4_DistanceSquared_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__System_Double__">
+  DistanceSquared(ref readonly Double4, ref readonly Double4, out double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L573" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个向量之间的平方距离。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void DistanceSquared(ref readonly Double4 value1, ref readonly Double4 value2, out double result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一向量者。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二载体。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>当方法完成时，包含两个向量之间的平方距离。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double4_DistanceSquared_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__System_Double___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>距离平方是取方根之前的值。 如果进行相对比较，通常可以使用距离平方。 例如，考虑三点A、B和C。 为了确定B或C是否比A更远，将A和B之间的距离与A和C之间的距离进行比较。 计算这两个距离涉及两个平方根，计算成本昂贵。 然而，使用距离平方提供了相同的信息，避免了计算两个平方根。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double4.Divide*" id="Stride_Core_Mathematics_Double4_Divide_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Divide(Stride.Core.Mathematics.Double4,System.Double)" id="Stride_Core_Mathematics_Double4_Divide_Stride_Core_Mathematics_Double4_System_Double_">
+  Divide(Double4, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L395" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 Divide(Double4 value, double scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Divide*" id="Stride_Core_Mathematics_Double4_Divide_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Divide(Stride.Core.Mathematics.Double4@,System.Double,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_Divide_Stride_Core_Mathematics_Double4__System_Double_Stride_Core_Mathematics_Double4__">
+  Divide(ref readonly Double4, double, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L383" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Divide(ref readonly Double4 value, double scale, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成时，包含缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Dot*" id="Stride_Core_Mathematics_Double4_Dot_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Dot(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_Dot_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_">
+  Dot(Double4, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L624" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个向量的点产品。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static double Dot(Double4 left, Double4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>两个向量的点产品。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Dot*" id="Stride_Core_Mathematics_Double4_Dot_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Dot(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,System.Double@)" id="Stride_Core_Mathematics_Double4_Dot_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__System_Double__">
+  Dot(ref readonly Double4, ref readonly Double4, out double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L612" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个向量的点产品。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Dot(ref readonly Double4 left, ref readonly Double4 right, out double result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一个源矢量</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>当方法完成时，包含两个向量的点产物。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Equals*" id="Stride_Core_Mathematics_Double4_Equals_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Equals(Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_Equals_Stride_Core_Mathematics_Double4_">
+  Equals(Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1344" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否指定<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>与此实例相同。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool Equals(Double4 other)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>other</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Mathematics.Double4.html">双倍4</a>比较一下此实例。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定<a class="xref" href="Stride.Core.Mathematics.Double4.html">双倍4</a>与此实例相同；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Equals*" id="Stride_Core_Mathematics_Double4_Equals_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Equals(System.Object)" id="Stride_Core_Mathematics_Double4_Equals_System_Object_">
+  Equals(object?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1359" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否指定<span class="xref">object</span>与此实例相同。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly bool Equals(object? value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <span class="xref">object</span></dt>
+<dd><p>那个<span class="xref">object</span>比较一下此实例。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定<span class="xref">object</span>与此实例相同；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.GetHashCode*" id="Stride_Core_Mathematics_Double4_GetHashCode_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.GetHashCode" id="Stride_Core_Mathematics_Double4_GetHashCode">
+  GetHashCode()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1332" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回此实例的散列代码。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly int GetHashCode()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>适合用于散列算法的散列代码和像散列表这样的数据结构。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Hermite*" id="Stride_Core_Mathematics_Double4_Hermite_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Hermite(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4,System.Double)" id="Stride_Core_Mathematics_Double4_Hermite_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_System_Double_">
+  Hermite(Double4, Double4, Double4, Double4, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L757" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行一个赫米特线性插图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 Hermite(Double4 value1, Double4 tangent1, Double4 value2, Double4 tangent2, double amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一源位向量。</p>
+</dd>
+<dt><code>tangent1</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一源正切矢量。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二源位向量。</p>
+</dd>
+<dt><code>tangent2</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二源正切矢量。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>加权因子。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>赫米特斜线插图的结果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Hermite*" id="Stride_Core_Mathematics_Double4_Hermite_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Hermite(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,System.Double,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_Hermite_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__System_Double_Stride_Core_Mathematics_Double4__">
+  Hermite(ref readonly Double4, ref readonly Double4, ref readonly Double4, ref readonly Double4, double, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L733" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行一个赫米特线性插图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Hermite(ref readonly Double4 value1, ref readonly Double4 tangent1, ref readonly Double4 value2, ref readonly Double4 tangent2, double amount, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一源位向量。</p>
+</dd>
+<dt><code>tangent1</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一源正切矢量。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二源位向量。</p>
+</dd>
+<dt><code>tangent2</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二源正切矢量。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>加权因子。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成时，包含赫米特斜线插值的结果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Length*" id="Stride_Core_Mathematics_Double4_Length_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Length" id="Stride_Core_Mathematics_Double4_Length">
+  Length()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L223" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算矢量的长度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly double Length()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的长度。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double4_Length_remarks">备注</h4>
+<div class="markdown level1 remarks"><p><a class="xref" href="Stride.Core.Mathematics.Double4.html#Stride_Core_Mathematics_Double4_LengthSquared">LengthSquared()</a>如果只需要相对长度，速度是关键，则可能更可取。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double4.LengthSquared*" id="Stride_Core_Mathematics_Double4_LengthSquared_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.LengthSquared" id="Stride_Core_Mathematics_Double4_LengthSquared">
+  LengthSquared()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L237" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算矢量的平方长度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly double LengthSquared()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的平方长度。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double4_LengthSquared_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法可能更可取<a class="xref" href="Stride.Core.Mathematics.Double4.html#Stride_Core_Mathematics_Double4_Length">Length()</a>当只需要一个相对长度，速度是关键的时候。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double4.Lerp*" id="Stride_Core_Mathematics_Double4_Lerp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Lerp(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4,System.Double)" id="Stride_Core_Mathematics_Double4_Lerp_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_System_Double_">
+  Lerp(Double4, Double4, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L687" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行两个向量之间的线性插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 Lerp(Double4 start, Double4 end, double amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>开始向量。</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>结束向量。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>两个向量的线性插值。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double4_Lerp_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_System_Double__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法根据以下公式进行线性插值。<code>start + (end - start) * amount</code>通过<code class="paramref">amount</code>0 的值将导致<code class="paramref">start</code>待返回； 值为 1 将导致<code class="paramref">end</code>将返回。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double4.Lerp*" id="Stride_Core_Mathematics_Double4_Lerp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Lerp(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,System.Double,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_Lerp_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__System_Double_Stride_Core_Mathematics_Double4__">
+  Lerp(ref readonly Double4, ref readonly Double4, double, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L667" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行两个向量之间的线性插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Lerp(ref readonly Double4 start, ref readonly Double4 end, double amount, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>开始向量。</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>结束向量。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成时，包含两个向量的线性插值。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double4_Lerp_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__System_Double_Stride_Core_Mathematics_Double4___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法根据以下公式进行线性插值。<code>start + (end - start) * amount</code>通过<code class="paramref">amount</code>0 的值将导致<code class="paramref">start</code>待返回； 值为 1 将导致<code class="paramref">end</code>将返回。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double4.Max*" id="Stride_Core_Mathematics_Double4_Max_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Max(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_Max_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_">
+  Max(Double4, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L819" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回含有指定矢量最大组件的矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 Max(Double4 left, Double4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>含有源矢量最大组件的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Max*" id="Stride_Core_Mathematics_Double4_Max_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Max(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_Max_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__">
+  Max(ref readonly Double4, ref readonly Double4, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L804" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回含有指定矢量最小组件的矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Max(ref readonly Double4 left, ref readonly Double4 right, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成后，包含一个由源矢量最大组成部分组成的新矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Min*" id="Stride_Core_Mathematics_Double4_Min_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Min(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_Min_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_">
+  Min(Double4, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L847" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回含有指定矢量最小组件的矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 Min(Double4 left, Double4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>含有源矢量最小组件的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Min*" id="Stride_Core_Mathematics_Double4_Min_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Min(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_Min_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__">
+  Min(ref readonly Double4, ref readonly Double4, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L832" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回含有指定矢量最小组件的矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Min(ref readonly Double4 left, ref readonly Double4 right, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成时，包含一个由源矢量最小的成分组成的新矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Modulate*" id="Stride_Core_Mathematics_Double4_Modulate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Modulate(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_Modulate_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_">
+  Modulate(Double4, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L371" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过执行组件的乘法使矢量与另一个矢量发生移动。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 Modulate(Double4 left, Double4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一个调制矢量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二向量调伏。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>调性向量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Modulate*" id="Stride_Core_Mathematics_Double4_Modulate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Modulate(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_Modulate_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__">
+  Modulate(ref readonly Double4, ref readonly Double4, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L359" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过执行组件的乘法使矢量与另一个矢量发生移动。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Modulate(ref readonly Double4 left, ref readonly Double4 right, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一个调制矢量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二向量调伏。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成时，包含调制矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Multiply*" id="Stride_Core_Mathematics_Double4_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Multiply(Stride.Core.Mathematics.Double4,System.Double)" id="Stride_Core_Mathematics_Double4_Multiply_Stride_Core_Mathematics_Double4_System_Double_">
+  Multiply(Double4, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L347" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 Multiply(Double4 value, double scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Multiply*" id="Stride_Core_Mathematics_Double4_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Multiply(Stride.Core.Mathematics.Double4@,System.Double,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_Multiply_Stride_Core_Mathematics_Double4__System_Double_Stride_Core_Mathematics_Double4__">
+  Multiply(ref readonly Double4, double, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L335" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Multiply(ref readonly Double4 value, double scale, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成时，包含缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Negate*" id="Stride_Core_Mathematics_Double4_Negate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Negate(Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_Negate_Stride_Core_Mathematics_Double4_">
+  Negate(Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L441" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>反转给定向量的方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 Negate(Double4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>矢量否定。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>向相反方向面对的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Negate*" id="Stride_Core_Mathematics_Double4_Negate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Negate(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_Negate_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__">
+  Negate(ref readonly Double4, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L430" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>反转给定向量的方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Negate(ref readonly Double4 value, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>矢量否定。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成时，包含一个向相反方向面对的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Normalize*" id="Stride_Core_Mathematics_Double4_Normalize_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Normalize" id="Stride_Core_Mathematics_Double4_Normalize">
+  Normalize()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L246" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将矢量转换成单位矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Normalize()</code></pre>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double4.Normalize*" id="Stride_Core_Mathematics_Double4_Normalize_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Normalize(Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_Normalize_Stride_Core_Mathematics_Double4_">
+  Normalize(Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L648" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将矢量转换成单位矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 Normalize(Double4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>向量正常化。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>正常化的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Normalize*" id="Stride_Core_Mathematics_Double4_Normalize_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Normalize(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_Normalize_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__">
+  Normalize(ref readonly Double4, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L635" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将矢量转换成单位矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Normalize(ref readonly Double4 value, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>向量正常化。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成时，包含正态矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Orthogonalize*" id="Stride_Core_Mathematics_Double4_Orthogonalize_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Orthogonalize(Stride.Core.Mathematics.Double4[],Stride.Core.Mathematics.Double4[])" id="Stride_Core_Mathematics_Double4_Orthogonalize_Stride_Core_Mathematics_Double4___Stride_Core_Mathematics_Double4___">
+  Orthogonalize(Double4[], params Double4[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L870" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>整形化一个向量列表。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Orthogonalize(Double4[] destination, params Double4[] source)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>destination</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>[]</dt>
+<dd><p>正交矢量列表。</p>
+</dd>
+<dt><code>source</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>[]</dt>
+<dd><p>向量列表为正向化。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double4_Orthogonalize_Stride_Core_Mathematics_Double4___Stride_Core_Mathematics_Double4____remarks">备注</h4>
+<div class="markdown level1 remarks"><p>正交化是使所有向量正交对彼此的过程。 这意味着列表中任何给定的矢量都会对应于列表中任何其他给定的矢量。</p>
+<p>由于这种方法采用了经过修改的Gram-Schmidt过程，因此所产生的矢量往往在数值上不稳定。 数值稳定性根据列表中的矢量位置降低，这样第一个矢量是最稳定的，最后一个矢量是最不稳定的。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">source</code>或<code class="paramref">destination</code>这是<code>null</code>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>丢弃时<code class="paramref">destination</code>长度短于<code class="paramref">source</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Orthonormalize*" id="Stride_Core_Mathematics_Double4_Orthonormalize_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Orthonormalize(Stride.Core.Mathematics.Double4[],Stride.Core.Mathematics.Double4[])" id="Stride_Core_Mathematics_Double4_Orthonormalize_Stride_Core_Mathematics_Double4___Stride_Core_Mathematics_Double4___">
+  Orthonormalize(Double4[], params Double4[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L913" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>向量列表的正态化。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Orthonormalize(Double4[] destination, params Double4[] source)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>destination</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>[]</dt>
+<dd><p>正统矢量列表。</p>
+</dd>
+<dt><code>source</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>[]</dt>
+<dd><p>向量列表为正态。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double4_Orthonormalize_Stride_Core_Mathematics_Double4___Stride_Core_Mathematics_Double4____remarks">备注</h4>
+<div class="markdown level1 remarks"><p>整形化(英語：orthoralization)是使所有矢量正向相互交替，使所有单位长度的矢量相互交替的过程。 这意味着任何给定的矢量都会对列表中其他给定的矢量进行正交。</p>
+<p>由于这种方法采用了经过修改的Gram-Schmidt过程，因此所产生的矢量往往在数值上不稳定。 数值稳定性根据列表中的矢量位置降低，这样第一个矢量是最稳定的，最后一个矢量是最不稳定的。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">source</code>或<code class="paramref">destination</code>这是<code>null</code>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>丢弃时<code class="paramref">destination</code>长度短于<code class="paramref">source</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Pow*" id="Stride_Core_Mathematics_Double4_Pow_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Pow(System.Double)" id="Stride_Core_Mathematics_Double4_Pow_System_Double_">
+  Pow(double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L264" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>提高每个组件的参数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Pow(double exponent)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>exponent</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>释者。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.SmoothStep*" id="Stride_Core_Mathematics_Double4_SmoothStep_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.SmoothStep(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4,System.Double)" id="Stride_Core_Mathematics_Double4_SmoothStep_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_System_Double_">
+  SmoothStep(Double4, Double4, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L718" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在两个向量之间进行立方插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 SmoothStep(Double4 start, Double4 end, double amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>开始向量。</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>结束向量。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>两个向量的立方内插。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.SmoothStep*" id="Stride_Core_Mathematics_Double4_SmoothStep_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.SmoothStep(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,System.Double,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_SmoothStep_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__System_Double_Stride_Core_Mathematics_Double4__">
+  SmoothStep(ref readonly Double4, ref readonly Double4, double, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L700" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在两个向量之间进行立方插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void SmoothStep(ref readonly Double4 start, ref readonly Double4 end, double amount, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>开始向量。</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>结束向量。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成时，包含两个向量的立方插值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Subtract*" id="Stride_Core_Mathematics_Double4_Subtract_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Subtract(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_Subtract_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_">
+  Subtract(Double4, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L323" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>减二向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 Subtract(Double4 left, Double4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一个要减去的矢量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二向量减。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>二向量之别。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Subtract*" id="Stride_Core_Mathematics_Double4_Subtract_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Subtract(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_Subtract_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double4__">
+  Subtract(ref readonly Double4, ref readonly Double4, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L311" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>减二向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Subtract(ref readonly Double4 left, ref readonly Double4 right, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一个要减去的矢量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二向量减。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成时，包含两个向量的区别。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.ToArray*" id="Stride_Core_Mathematics_Double4_ToArray_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.ToArray" id="Stride_Core_Mathematics_Double4_ToArray">
+  ToArray()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L276" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建包含向量元素的数组。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly double[] ToArray()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a>[]</dt>
+<dd><p>一个包含矢量组件的四元素阵列。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.ToString*" id="Stride_Core_Mathematics_Double4_ToString_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.ToString" id="Stride_Core_Mathematics_Double4_ToString">
+  ToString()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1287" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>代表此实例。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly string ToString()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">字符串</a>代表此实例。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.ToString*" id="Stride_Core_Mathematics_Double4_ToString_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.ToString(System.String,System.IFormatProvider)" id="Stride_Core_Mathematics_Double4_ToString_System_String_System_IFormatProvider_">
+  ToString(string?, IFormatProvider?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1297" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>代表此实例。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly string ToString(string? format, IFormatProvider? formatProvider)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>format</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>这个格式</p>
+</dd>
+<dt><code>formatProvider</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iformatprovider">IFormatProvider</a></dt>
+<dd><p>格式提供者。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">字符串</a>代表此实例。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Transform*" id="Stride_Core_Mathematics_Double4_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Transform(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Matrix)" id="Stride_Core_Mathematics_Double4_Transform_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Matrix_">
+  Transform(Double4, Matrix)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1053" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>用给定的转换 4D 向量<a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 Transform(Double4 vector, Matrix transform)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vector</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>源向量。</p>
+</dd>
+<dt><code>transform</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>转变<a class="xref" href="Stride.Core.Mathematics.Matrix.html">矩阵</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>转变<a class="xref" href="Stride.Core.Mathematics.Double4.html">双倍4</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Transform*" id="Stride_Core_Mathematics_Double4_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Transform(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Quaternion)" id="Stride_Core_Mathematics_Double4_Transform_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Quaternion_">
+  Transform(Double4, Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L977" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>用给定的转换 4D 向量<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>旋转。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 Transform(Double4 vector, Quaternion rotation)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vector</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>向量旋转。</p>
+</dd>
+<dt><code>rotation</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>旋转应用。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>转变<a class="xref" href="Stride.Core.Mathematics.Double4.html">双倍4</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Transform*" id="Stride_Core_Mathematics_Double4_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Transform(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Matrix@,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_Transform_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Double4__">
+  Transform(ref readonly Double4, ref readonly Matrix, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1038" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>用给定的转换 4D 向量<a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Transform(ref readonly Double4 vector, ref readonly Matrix transform, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vector</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>源向量。</p>
+</dd>
+<dt><code>transform</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>转变<a class="xref" href="Stride.Core.Mathematics.Matrix.html">矩阵</a>。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成时，包含转换<a class="xref" href="Stride.Core.Mathematics.Double4.html">双倍4</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Transform*" id="Stride_Core_Mathematics_Double4_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Transform(Stride.Core.Mathematics.Double4@,Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double4_Transform_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Double4__">
+  Transform(ref readonly Double4, ref readonly Quaternion, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L949" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>用给定的转换 4D 向量<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>旋转。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Transform(ref readonly Double4 vector, ref readonly Quaternion rotation, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vector</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>向量旋转。</p>
+</dd>
+<dt><code>rotation</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>旋转应用。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成时，包含转换<a class="xref" href="Stride.Core.Mathematics.Double4.html">双倍4</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Transform*" id="Stride_Core_Mathematics_Double4_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Transform(Stride.Core.Mathematics.Double4[],Stride.Core.Mathematics.Matrix@,Stride.Core.Mathematics.Double4[])" id="Stride_Core_Mathematics_Double4_Transform_Stride_Core_Mathematics_Double4___Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Double4___">
+  Transform(Double4[], ref readonly Matrix, Double4[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1068" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>由给定的 4D 向量转换数组<a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Transform(Double4[] source, ref readonly Matrix transform, Double4[] destination)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>[]</dt>
+<dd><p>要变换的矢量阵列。</p>
+</dd>
+<dt><code>transform</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>转变<a class="xref" href="Stride.Core.Mathematics.Matrix.html">矩阵</a>。</p>
+</dd>
+<dt><code>destination</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>[]</dt>
+<dd><p>用于存储变换矢量的阵列。 此数组可能与<code class="paramref">source</code>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">source</code>或<code class="paramref">destination</code>这是<code>null</code>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>丢弃时<code class="paramref">destination</code>长度短于<code class="paramref">source</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.Transform*" id="Stride_Core_Mathematics_Double4_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.Transform(Stride.Core.Mathematics.Double4[],Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Double4[])" id="Stride_Core_Mathematics_Double4_Transform_Stride_Core_Mathematics_Double4___Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Double4___">
+  Transform(Double4[], ref readonly Quaternion, Double4[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L992" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>由给定的向量数组转换<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>旋转。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Transform(Double4[] source, ref readonly Quaternion rotation, Double4[] destination)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>[]</dt>
+<dd><p>要变换的矢量阵列。</p>
+</dd>
+<dt><code>rotation</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>旋转应用。</p>
+</dd>
+<dt><code>destination</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>[]</dt>
+<dd><p>用于存储变换矢量的阵列。 此数组可能与<code class="paramref">source</code>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">source</code>或<code class="paramref">destination</code>这是<code>null</code>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>丢弃时<code class="paramref">destination</code>长度短于<code class="paramref">source</code>。</p>
+</dd>
+</dl>
+<h2 class="section" id="operators">运算符</h2>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Addition*" id="Stride_Core_Mathematics_Double4_op_Addition_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Addition(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_op_Addition_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_">
+  operator +(Double4, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1087" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加两个向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 operator +(Double4 left, Double4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>初标向量加。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二向量所加。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>两向量之和。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Division*" id="Stride_Core_Mathematics_Double4_op_Division_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Division(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_op_Division_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_">
+  operator /(Double4, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1193" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定的矢量按组件除以矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 operator /(Double4 value, Double4 by)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>by</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>路边。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Division*" id="Stride_Core_Mathematics_Double4_op_Division_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Division(Stride.Core.Mathematics.Double4,System.Double)" id="Stride_Core_Mathematics_Double4_op_Division_Stride_Core_Mathematics_Double4_System_Double_">
+  operator /(Double4, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1169" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 operator /(Double4 value, double scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Division*" id="Stride_Core_Mathematics_Double4_op_Division_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Division(System.Double,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_op_Division_System_Double_Stride_Core_Mathematics_Double4_">
+  operator /(double, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1181" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以向量除以数字。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 operator /(double numerator, Double4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>numerator</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>数者。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Equality*" id="Stride_Core_Mathematics_Double4_op_Equality_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Equality(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_op_Equality_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_">
+  operator ==(Double4, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1205" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>二物平等之验。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator ==(Double4 left, Double4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>比较的第一个值。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二值相比较。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<code class="paramref">left</code>具有与<code class="paramref">right</code>否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Explicit*" id="Stride_Core_Mathematics_Double4_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Explicit(Stride.Core.Mathematics.Double4)~Stride.Core.Mathematics.Double2" id="Stride_Core_Mathematics_Double4_op_Explicit_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double2">
+  explicit operator Double2(Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1266" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>改为<a class="xref" href="Stride.Core.Mathematics.Double2.html">Double2</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Double2(Double4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double2.html">Double2</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Explicit*" id="Stride_Core_Mathematics_Double4_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Explicit(Stride.Core.Mathematics.Double4)~Stride.Core.Mathematics.Double3" id="Stride_Core_Mathematics_Double4_op_Explicit_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Double3">
+  explicit operator Double3(Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1276" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>改为<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Double3(Double4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Explicit*" id="Stride_Core_Mathematics_Double4_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Explicit(Stride.Core.Mathematics.Double4)~Stride.Core.Mathematics.Half4" id="Stride_Core_Mathematics_Double4_op_Explicit_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Half4">
+  explicit operator Half4(Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1246" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>改为<a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Half4(Double4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Explicit*" id="Stride_Core_Mathematics_Double4_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Explicit(Stride.Core.Mathematics.Double4)~Stride.Core.Mathematics.Vector4" id="Stride_Core_Mathematics_Double4_op_Explicit_Stride_Core_Mathematics_Double4__Stride_Core_Mathematics_Vector4">
+  explicit operator Vector4(Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1226" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>改为<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Vector4(Double4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Explicit*" id="Stride_Core_Mathematics_Double4_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Explicit(Stride.Core.Mathematics.Double4)~System.Numerics.Vector4" id="Stride_Core_Mathematics_Double4_op_Explicit_Stride_Core_Mathematics_Double4__System_Numerics_Vector4">
+  explicit operator Vector4(Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L213" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>斯特里德的铸造品 数学到系统。 数字向量</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Vector4(Double4 v)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>v</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>要铸造的值</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Explicit*" id="Stride_Core_Mathematics_Double4_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Explicit(Stride.Core.Mathematics.Half4)~Stride.Core.Mathematics.Double4" id="Stride_Core_Mathematics_Double4_op_Explicit_Stride_Core_Mathematics_Half4__Stride_Core_Mathematics_Double4">
+  explicit operator Double4(Half4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1256" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a>改为<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Double4(Half4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Half4.html">Half4</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Implicit*" id="Stride_Core_Mathematics_Double4_op_Implicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Implicit(Stride.Core.Mathematics.Vector4)~Stride.Core.Mathematics.Double4" id="Stride_Core_Mathematics_Double4_op_Implicit_Stride_Core_Mathematics_Vector4__Stride_Core_Mathematics_Double4">
+  implicit operator Double4(Vector4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1236" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>改为<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static implicit operator Double4(Vector4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Implicit*" id="Stride_Core_Mathematics_Double4_op_Implicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Implicit(System.Numerics.Vector4)~Stride.Core.Mathematics.Double4" id="Stride_Core_Mathematics_Double4_op_Implicit_System_Numerics_Vector4__Stride_Core_Mathematics_Double4">
+  implicit operator Double4(Vector4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L207" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>系统铸造品 数字到斯特里德。 数学向量</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static implicit operator Double4(Vector4 v)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>v</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+<dd><p>要铸造的值</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Inequality*" id="Stride_Core_Mathematics_Double4_op_Inequality_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Inequality(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_op_Inequality_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_">
+  operator !=(Double4, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1216" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>测试两个对象之间的不平等。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator !=(Double4 left, Double4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>比较的第一个值。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二值相比较。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<code class="paramref">left</code>具有与<code class="paramref">right</code>否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Multiply*" id="Stride_Core_Mathematics_Double4_op_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Multiply(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_op_Multiply_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_">
+  operator *(Double4, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1157" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过执行组件的乘法使矢量与另一个矢量发生移动。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 operator *(Double4 left, Double4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>初向量倍增者。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二向量增益。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>两向量的乘法。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Multiply*" id="Stride_Core_Mathematics_Double4_op_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Multiply(Stride.Core.Mathematics.Double4,System.Double)" id="Stride_Core_Mathematics_Double4_op_Multiply_Stride_Core_Mathematics_Double4_System_Double_">
+  operator *(Double4, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1145" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 operator *(Double4 value, double scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Multiply*" id="Stride_Core_Mathematics_Double4_op_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Multiply(System.Double,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_op_Multiply_System_Double_Stride_Core_Mathematics_Double4_">
+  operator *(double, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1133" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 operator *(double scale, Double4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_Subtraction*" id="Stride_Core_Mathematics_Double4_op_Subtraction_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_Subtraction(Stride.Core.Mathematics.Double4,Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_op_Subtraction_Stride_Core_Mathematics_Double4_Stride_Core_Mathematics_Double4_">
+  operator -(Double4, Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1110" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>减二向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 operator -(Double4 left, Double4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第一个要减去的矢量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>第二向量减。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>二向量之别。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_UnaryNegation*" id="Stride_Core_Mathematics_Double4_op_UnaryNegation_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_UnaryNegation(Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_op_UnaryNegation_Stride_Core_Mathematics_Double4_">
+  operator -(Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1121" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>反转给定向量的方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 operator -(Double4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>矢量否定。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>向相反方向面对的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double4.op_UnaryPlus*" id="Stride_Core_Mathematics_Double4_op_UnaryPlus_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double4.op_UnaryPlus(Stride.Core.Mathematics.Double4)" id="Stride_Core_Mathematics_Double4_op_UnaryPlus_Stride_Core_Mathematics_Double4_">
+  operator +(Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L1098" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>显示一个向量( 返回它 )。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 operator +(Double4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>要断言的矢量( 不变 )。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>所谓(未改变)矢量。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double4.cs/#L13">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

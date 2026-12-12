@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>单元测试 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="单元测试 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="单元测试">单元测试</h1>
+
+<p>Stride 中的单元测试与 dotnet 中的其他单元测试设置方式相同：
+你专门为单元测试新建一个工程，然后在不同的 C# 文件中编写测试。</p>
+<p>下面是一个最小可用的工程，供你起步：
+<code>YOUR_PROJECT_NAME.Windows.Tests.csproj</code></p>
+<pre><code class="lang-xml">&lt;Project Sdk=&quot;Microsoft.NET.Sdk&quot;&gt;
+    &lt;PropertyGroup&gt;
+        &lt;!-- 把这个框架改成与你的 *.Windows.csproj 中指定的一致 --&gt;
+        &lt;TargetFramework&gt;net8.0-windows&lt;/TargetFramework&gt;
+        &lt;RuntimeIdentifier&gt;win-x64&lt;/RuntimeIdentifier&gt;
+        &lt;OutputType&gt;WinExe&lt;/OutputType&gt;
+
+        &lt;OutputPath&gt;..\Bin\Tests\Windows\$(Configuration)\&lt;/OutputPath&gt;
+        &lt;AppendTargetFrameworkToOutputPath&gt;false&lt;/AppendTargetFrameworkToOutputPath&gt;
+
+        &lt;!-- 强制 msbuild 检查并重新生成此程序集，而不是让 VS IDE 去猜 --&gt;
+        &lt;DisableFastUpToDateCheck&gt;true&lt;/DisableFastUpToDateCheck&gt;
+        
+        &lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;
+        &lt;Nullable&gt;enable&lt;/Nullable&gt;
+
+        &lt;IsPackable&gt;false&lt;/IsPackable&gt;
+        &lt;IsTestProject&gt;true&lt;/IsTestProject&gt;
+    &lt;/PropertyGroup&gt;
+    &lt;ItemGroup&gt;
+        &lt;!-- 在这里添加对你的游戏工程的引用，不要在这里引用 windows 工程 --&gt;
+        &lt;PackageReference Include=&quot;coverlet.collector&quot; Version=&quot;6.0.0&quot;/&gt;
+        &lt;PackageReference Include=&quot;Microsoft.NET.Test.Sdk&quot; Version=&quot;17.8.0&quot;/&gt;
+        &lt;PackageReference Include=&quot;xunit&quot; Version=&quot;2.5.3&quot;/&gt;
+        &lt;PackageReference Include=&quot;xunit.runner.visualstudio&quot; Version=&quot;2.5.3&quot;/&gt;
+    &lt;/ItemGroup&gt;
+    &lt;ItemGroup&gt;
+        &lt;Using Include=&quot;Xunit&quot;/&gt;
+    &lt;/ItemGroup&gt;
+&lt;/Project&gt;
+</code></pre>
+<p>以及一个示例 C# 文件：</p>
+<pre><code class="lang-cs">using Stride.Engine;
+
+public class Tests
+{
+    [Fact]
+    public void MyBareboneTest()
+    {
+        Assert.NotEqual(1, 2);
+    }
+    
+    [Fact]
+    public void MyGameTest()
+    {
+        RunGameTest(async (game, scene) =&gt;
+        {
+            var myEntity = new Entity();
+            scene.Entities.Add(myEntity);
+
+            Assert.NotEmpty(scene.Entities);
+
+            await game.Script.NextFrame(); // 如果需要，等待一帧
+
+            myEntity.Scene = null;
+
+            Assert.Empty(scene.Entities);
+        });
+    }
+
+    /// &lt;summary&gt;
+    /// 在游戏中运行给定的函数，为需要 ECS、物理模拟、图形等支持的测试提供支持。
+    /// &lt;/summary&gt;
+    private static void RunGameTest(Func&lt;Game, Scene, Task&gt; asyncFunction)
+    {
+        using var game = new Game();
+        
+        // 固定时间步长，以减少帧率差异
+        game.IsFixedTimeStep = true;
+        game.IsDrawDesynchronized = false;
+        game.TargetElapsedTime = TimeSpan.FromTicks(10000000 / 60); // 60hz，60fps
+        
+        game.Script.AddTask(async () =&gt;
+        {
+            await asyncFunction(game, game.SceneSystem.SceneInstance.RootScene);
+            game.Exit();
+        });
+        game.Run();
+    }
+}
+</code></pre>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

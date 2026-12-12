@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>流式加载 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="流式加载 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="流式加载">流式加载</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>当你对纹理启用<strong>流式加载</strong>时，Stride 只在需要时才加载它们。这会显著缩短加载游戏或场景所需的时间、减少内存占用，并使你的游戏更容易扩展。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>目前只有纹理可以流式加载。</p>
+</div>
+<h2 id="stride-如何流式加载纹理">Stride 如何流式加载纹理</h2>
+<p>Stride 不会在加载场景时就加载纹理（连同其所有 mipmap），而只在纹理被使用时才加载（例如使用该纹理的模型出现在屏幕上时）。</p>
+<p>当纹理不再被需要时（即屏幕上没有使用该纹理的对象），Stride 会卸载它。</p>
+<p>目前纹理没有加载优先级。例如，Stride 不会根据距离来加载纹理，而是按顺序逐个加载。</p>
+<h3 id="结合-mipmap-使用流式加载">结合 mipmap 使用流式加载</h3>
+<p>如果在 <a href="index.html">纹理属性</a> 中启用了 mipmap（在不同距离显示的不同分辨率版本的纹理），则较低分辨率的 mipmap 会先加载，因为它们的尺寸更小。下方的 gif 以慢动作展示了这一过程。</p>
+<p><img src="media/loading-texture.gif" alt="纹理加载"></p>
+<p>在大多数情况下，这个过程非常快。建议你为流式加载启用 mipmap，因为这意味着在高质量版本加载完成之前，低分辨率版本的纹理会充当占位符，从而减少弹出感。</p>
+<h2 id="何时不要使用流式加载">何时<strong>不要</strong>使用流式加载</h2>
+<p>流式加载对所有纹理默认启用。对于你希望始终立即以高质量显示的重要纹理，你可能想禁用流式加载，例如：</p>
+<ul>
+<li><p><a href="../../game-studio/splash-screen.html">启动画面</a></p>
+</li>
+<li><p>玩家模型上的纹理</p>
+</li>
+<li><p>用于 <a href="../../particles/index.html">粒子</a> 的纹理（粒子通常生命周期很短，可能在纹理加载完成之前就消失了）</p>
+</li>
+</ul>
+<h2 id="在纹理上启用或禁用流式加载">在纹理上启用或禁用流式加载</h2>
+<ol>
+<li><p>在<strong>资产视图</strong>中，选择该纹理。</p>
+<p><img src="media/select-texture.png" alt="选择法线贴图纹理"></p>
+</li>
+<li><p>在<strong>属性面板</strong>中，在<strong>格式</strong>下使用<strong>流式加载</strong>复选框。</p>
+<p><img src="media/enable-streaming.png" alt="启用流式加载"></p>
+</li>
+</ol>
+<h2 id="全局流式加载设置">全局流式加载设置</h2>
+<p>你可以在游戏设置资产中访问全局流式加载设置。这些设置会应用于所有启用了流式加载的纹理。</p>
+<p>关于如何访问全局流式加载设置的说明，参见 <a href="../../game-studio/game-settings.html">游戏设置</a> 页面。</p>
+<h3 id="属性">属性</h3>
+<p><img src="../../game-studio/media/streaming-settings.png" alt="流式加载设置"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>流式加载</td>
+<td>启用流式加载</td>
+</tr>
+<tr>
+<td>更新间隔</td>
+<td>Stride 更新流式加载的频率。间隔越小，流式加载系统反应越快，但会占用更多 CPU 并造成更多内存波动。</td>
+</tr>
+<tr>
+<td>每次更新的最大资源数</td>
+<td>每次流式加载更新时加载或卸载的纹理数量上限。数值越大越能减少弹出感，但可能降低帧率。</td>
+</tr>
+<tr>
+<td>资源超时（毫秒）</td>
+<td>资源在不再被使用后仍保持加载的时长（当超出<strong>内存预算</strong>时）</td>
+</tr>
+<tr>
+<td>内存预算（MB）</td>
+<td>当流式加载使用的内存超出该预算时，Stride 会卸载未使用的纹理。如果你有富余内存，可以调高该值以保持更多纹理处于加载状态，反之亦然。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="在代码中访问流式加载管理器">在代码中访问流式加载管理器</h2>
+<p>使用 <a href="xref:Stride.Streaming">Streaming</a>。</p>
+<p>例如，要全局禁用流式加载，请使用：</p>
+<pre><code class="lang-cs">Streaming.EnableStreaming = false;
+</code></pre>
+<p>要开始流式加载某个纹理：</p>
+<pre><code class="lang-cs">Streaming.StreamResources(myTexture);
+</code></pre>
+<p>要在加载时禁用流式加载：</p>
+<pre><code class="lang-cs">var texture = Content.Load&lt;Texture&gt;(&quot;myTexture&quot;, ContentManagerLoaderSettings.StreamingDisabled);
+</code></pre>
+<h3 id="选项">选项</h3>
+<p>共有三种 <a href="xref:Stride.Streaming.StreamingOptions">StreamingOptions</a>：</p>
+<ul>
+<li><p><code>KeepLoaded</code> 选项让纹理即使在超出内存预算时也保留在内存中。</p>
+</li>
+<li><p>如果启用了 mipmap，<code>ForceHighestQuality</code> 选项只加载纹理的最高质量版本。</p>
+</li>
+<li><p><code>KeepLoaded</code> 选项让纹理即使在不被使用时也保留在内存中。</p>
+</li>
+</ul>
+<p>例如：</p>
+<pre><code class="lang-cs">var myOptions = new StreamingOptions() { KeepLoaded = true };
+Streaming.StreamResources(myTexture, myOptions);
+</code></pre>
+<p>要在运行时更改 <code>StreamingOptions</code>，请使用 <code>SetResourceStreamingOptions</code>。例如：</p>
+<pre><code class="lang-cs">var myNewOptions = new StreamingOptions() { KeepLoaded = false };
+Streaming.SetResourceStreamingOptions(myTexture, myNewOptions);
+</code></pre>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="xref:Stride.Streaming.StreamingManager">StreamingManager API</a></li>
+<li><a href="index.html">纹理索引</a></li>
+<li><a href="compression.html">纹理压缩</a></li>
+<li><a href="../../game-studio/game-settings.html">游戏设置</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

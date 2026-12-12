@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>教程：自定义粒子 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="教程：自定义粒子 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="教程自定义粒子">教程：自定义粒子</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>本演练介绍如何为粒子系统创建自定义扩展，以提供核心引擎不具备的功能。</p>
+<p>如果你不熟悉编辑粒子，请参阅<a href="../create-particles.html">创建粒子</a>。</p>
+<p>首先创建一个新的 <strong>Sample: Particles</strong> 工程。</p>
+<p><img src="media/select-particles-sample-project.png" alt="粒子示例工程"></p>
+<p>这个工程包含不同的场景，演示粒子的不同使用方式。打开 <strong>CustomParticles</strong> 场景。</p>
+<p>场景中有三个粒子实体：<strong>ConeEmitter15</strong>、<strong>ConeEmitter30</strong> 和 <strong>ConeEmitter45</strong>。</p>
+<p>选择其中一个粒子实体。在属性面板中，导航到它的源粒子系统并展开发射器。</p>
+<p><img src="media/particles-samples-custom-1.png" alt="media/particles-samples-custom-1.png"></p>
+<p>这个发射器中有四个自定义元素：</p>
+<ul>
+<li><p>自定义<a href="../spawners.html">生成器</a>类似于每秒生成生成器，但每次循环时还会爆发性地发射一批粒子。</p>
+</li>
+<li><p>自定义<a href="../initializers.html">初始化器</a>最初把粒子放置成圆锥形，并相应地设置它们的速度。</p>
+</li>
+<li><p>自定义<a href="../updaters.html">更新器</a>作用于一个名为 <strong>RactangleXY</strong> 的新粒子字段，使形状构建器在构建公告板时可以使用非均匀尺寸。</p>
+</li>
+<li><p>自定义<a href="../shapes.html">形状构建器</a>类似于公告板，但有两处不同。它可以创建非均匀的矩形，而不是标准正方形，而且它可以把矩形的 Y 轴对齐（固定）到世界的 Y 轴，而不是相机空间。</p>
+</li>
+</ul>
+<h2 id="生成器">生成器</h2>
+<p>我们将创建一个生成器，它既每秒发射粒子，<strong>又</strong>每隔几秒爆发性地发射粒子。我们可以通过添加两个不同的生成器来做到这一点，但在本示例中我们要把它们组合起来。</p>
+<pre><code class="lang-cs">  [DataContract(&quot;CustomParticleSpawner&quot;)] // 用于序列化，一个好的做法是让数据契约与类同名
+  [Display(&quot;CustomParticleSpawner&quot;)]
+  public sealed class CustomParticleSpawner : ParticleSpawner
+  {
+      [DataMemberIgnore]
+      private float carryOver;    // 私有成员不会出现在属性面板上
+
+      [DataMember(100)]                // 数据序列化时，此特性决定其优先级
+      [Display(&quot;Number of particles&quot;)] // 这是将显示在属性面板上的名称
+      public float SpawnCount { get; set; }
+
+      [DataMemberIgnore]
+      private float burstTimer;    // 私有成员不会出现在属性面板上
+
+      [DataMember(200)]                // 数据序列化时，此特性决定其优先级
+      [Display(&quot;Burst particles&quot;)]     // 这是将显示在属性面板上的名称
+      public float BurstCount {get;set;}
+
+      ...
+
+      public override int GetMaxParticlesPerSecond()
+      {
+          return (int)Math.Ceiling(SpawnCount) + (int)Math.Ceiling(BurstCount);
+      }
+
+      public override void SpawnNew(float dt, ParticleEmitter emitter)
+      {
+          // 状态由基类处理。通常你只希望在活动状态下生成粒子
+          var spawnerState = GetUpdatedState(dt, emitter);
+          if (spawnerState != SpawnerState.Active)
+              return;
+
+          // 计算每秒粒子数
+          var toSpawn = spawnCount * dt + carryOver;
+          var integerPart = (int)Math.Floor(toSpawn);
+          carryOver = toSpawn - integerPart;
+
+          // 计算爆发粒子
+          burstTimer -= dt;
+          if (burstTimer &lt; 0)
+          {
+              burstTimer += 1f;
+              integerPart += (int)Math.Floor(BurstCount);
+          }
+
+          // 最后，告诉发射器本帧要生成多少个新粒子
+          emitter.EmitParticles(integerPart);
+      }
+  }
+</code></pre>
+<p>这个类模仿了 @'Stride.Particles.Spawners.ParticleSpawner'，并增加了 <code>BurstCount</code> 和 <code>burstTimer</code>，用来控制爆发式粒子的生成频率和数量。</p>
+<p><code>SpawnNew</code> 方法每帧都会被调用，让生成器根据经过的时间计算应该向发射器发射多少新粒子。</p>
+<p>作为练习，尝试实现以下改动：</p>
+<ul>
+<li>不采用每秒一次的爆发，而是创建一个属性让用户控制爆发时机。</li>
+<li>移除每秒生成的字段，把它变成一个纯粹的爆发式生成器。</li>
+</ul>
+<p>我们的生成器只发射粒子，但不设置任何字段。这由初始化器完成。</p>
+<h2 id="初始化器">初始化器</h2>
+<p>我们希望把粒子放置成圆锥形，并在它们生成时向外射出。</p>
+<pre><code class="lang-cs">  [DataContract(&quot;CustomParticleInitializer&quot;)]
+  [Display(&quot;Cone Initializer&quot;)]
+  public class CustomParticleInitializer : ParticleInitializer
+  {
+      [DataMember(100)]
+      [DataMemberRange(0, 120, 0.01, 0.1)]
+      [Display(&quot;Arc&quot;)]
+      public float Angle = 20f;
+
+      [DataMember(200)]
+      [Display(&quot;Velocity&quot;)]
+      public float Strength = 1f;
+
+      public CustomParticleInitializer()
+      {
+          RequiredFields.Add(ParticleFields.Position);
+          RequiredFields.Add(ParticleFields.Velocity);
+          RequiredFields.Add(ParticleFields.RandomSeed);
+      }
+
+      public unsafe override void Initialize(ParticlePool pool, int startIdx, int endIdx, int maxCapacity)
+      {
+          ...
+      }
+  }
+</code></pre>
+<p>我们的初始化器只定义圆锥的角度和速度强度。圆锥的任何缩放和旋转都来自位置继承与偏移，这些是所有初始化器和更新器共有的，可以直接使用。有关更多信息，请参阅 @'Stride.Particles.Initializers.ParticleInitializer'。</p>
+<p>初始化器的构造函数很重要，因为它设置了我们将要使用的必需字段列表。初始化器会设置粒子的位置和速度，所以要把它们加进去；同时它需要生成一些随机数，所以还要加上将要使用的随机种子。所有粒子在生成时都有 <code>Life</code> 和 <code>RandomSeed</code> 字段。</p>
+<pre><code class="lang-cs">// 一旦把初始化器添加到发射器，这个方法就会对所有新粒子调用。我们不是更新所有粒子，而是得到起始和结束索引，必须只使用指定范围内的粒子。
+public unsafe override void Initialize(ParticlePool pool, int startIdx, int endIdx, int maxCapacity)
+{
+  // 确保字段存在，避免非法内存访问
+  if (!pool.FieldExists(ParticleFields.Position) || !pool.FieldExists(ParticleFields.Velocity) || !pool.FieldExists(ParticleFields.RandomSeed))
+      return;
+
+  var posField = pool.GetField(ParticleFields.Position);
+  var velField = pool.GetField(ParticleFields.Velocity);
+  var rndField = pool.GetField(ParticleFields.RandomSeed);
+
+  var range = (float) (Angle*Math.PI/180f);
+  var magnitude = WorldScale.X;
+
+  var i = startIdx;
+  while (i != endIdx)
+  {
+      var particle = pool.FromIndex(i);
+      var randSeed = particle.Get(rndField);
+
+      var x = (randSeed.GetFloat(RandomOffset.Offset2A + SeedOffset) - 0.5f)*range;
+      var z = (randSeed.GetFloat(RandomOffset.Offset2B + SeedOffset) - 0.5f) * range;
+
+      var u = (randSeed.GetFloat(RandomOffset.Offset2A + SeedOffset) - 0.5f) * range;
+      var v = (randSeed.GetFloat(RandomOffset.Offset2B + SeedOffset) - 0.5f) * Math.PI;
+
+      var xz = (float) Math.Sin(u);
+      var particleRandPos = new Vector3((float) Math.Cos(v) * xz, (float)Math.Sqrt(1 - u*u), (float)Math.Sin(v) * xz);
+      particleRandPos.Normalize();
+
+      particleRandPos *= magnitude;
+      WorldRotation.Rotate(ref particleRandPos); // WorldRotation 是初始化器当前的旋转。由于继承和偏移已经被考虑在内，我们可以直接使用它。
+
+      (*((Vector3*) particle[posField])) = particleRandPos + WorldPosition; // WorldPosition 是初始化器当前的位置。由于继承和偏移已经被考虑在内，我们可以直接使用它。
+
+      (*((Vector3*) particle[velField])) = particleRandPos * Strength;
+
+      i = (i + 1) % maxCapacity;
+  }
+}
+</code></pre>
+<h2 id="更新器">更新器</h2>
+<p>我们希望更新器根据粒子生命周期上的简单正弦函数，每帧改变粒子的宽度和高度。</p>
+<p>由于还没有这样的字段，首先要创建一个新的粒子字段。我们把它命名为 <code>RactangleXY</code>：</p>
+<pre><code class="lang-cs">  public static class CustomParticleFields
+  {
+      public static readonly ParticleFieldDescription&lt;Vector2&gt; RectangleXY = new ParticleFieldDescription&lt;Vector2&gt;(&quot;RectangleXY&quot;, new Vector2(1, 1));
+  }
+</code></pre>
+<p>该字段的类型是 @'Stride.Core.Mathematics.Vector2'，因为我们只需要宽度和高度两个值。字段不会自动添加到粒子上，所以即使你做了很多声明，粒子大小也不会改变。只有当我们接入需要这些字段的模块时，字段才会被添加，例如下面的自定义更新器。</p>
+<p>关于 API 参考，请参阅 @'Stride.Particles.Modules.ParticleUpdater'。</p>
+<pre><code class="lang-cs">  [DataContract(&quot;CustomParticleUpdater&quot;)] // 用于序列化，以便保存我们的自定义对象。一个好的做法是让数据契约与类名相同。
+  [Display(&quot;CustomUpdater&quot;)]				// 如果未指定显示名称，将使用数据契约的名称。有时我们希望隐藏它，改为显示更简单的名称。
+  public class CustomParticleUpdater : ParticleUpdater
+  {
+      [DataMemberIgnore]	// 公共字段和属性会被序列化。在某些情况下我们希望避免这种情况，可以使用 DataMemberIgnore 特性。
+      public override bool IsPostUpdater =&gt; true; // 通过让这个更新器成为后更新器，我们可以确保无论对新生成的粒子还是旧粒子（1 帧或更老）都会调用它
+
+      [DataMember(10)]	// 这个公共字段会被序列化。通过 DataMember 特性，我们可以指定序列化和显示顺序。
+      public AnimatedCurveEnum Curve; // 关于 AnimatedCurveEnum 请参阅实际示例代码
+
+      // 在构造函数中，我们必须指定此更新器需要的所有字段。
+      // 它利用粒子的生命周期计算我们新创建的字段，所以我们需要 &quot;RectangleXY&quot; 和 &quot;Life&quot;
+      public CustomParticleUpdater()
+      {
+          // 这将是我们的“输入”字段
+          RequiredFields.Add(ParticleFields.Life);
+
+          // 这是我们要更新的字段
+          // 它不是基础字段的一部分——我们专门为这个更新器创建了它
+          RequiredFields.Add(CustomParticleFields.RectangleXY);
+      }
+
+      // 更新方法每帧调用一次，要求更新器遍历池中的所有粒子并更新它们的字段。
+      // 如果更新器是后更新器，它会在本帧生成新粒子**之后**被调用，并可能在同一个帧覆盖它们的初始值
+      // 如果更新器不是后更新器，它会在本帧生成新粒子**之前**被调用，无法覆盖第一帧的初始值
+      public override void Update(float dt, ParticlePool pool)
+      {
+          ...
+      }
+  }
+</code></pre>
+<p>我们来看 <code>Update</code> 方法。示例代码更长，但为了简洁，这里做了精简。</p>
+<pre><code class="lang-cs">public override void Update(float dt, ParticlePool pool)
+{
+  // 确保字段存在，避免非法内存访问
+  if (!pool.FieldExists(ParticleFields.Life) || !pool.FieldExists(CustomParticleFields.RectangleXY))
+      return;
+
+  var lifeField = pool.GetField(ParticleFields.Life);
+  var rectangleField = pool.GetField(CustomParticleFields.RectangleXY);
+
+  // X 和 Y 边依赖于 sin(time) 和 cos(time)
+  foreach (var particle in pool)
+  {
+      // 获取粒子的剩余生命周期。它已经被归一化到 0 和 1 之间
+      var lifePi = particle.Get(lifeField) * MathUtil.Pi;
+
+      // 用一个简单的随时间变化的函数设置矩形
+      particle.Set(rectangleField, new Vector2((float)Math.Sin(lifePi), (float)Math.Cos(lifePi)));
+  }
+}
+</code></pre>
+<p>更新器会用简单的正弦和余弦函数，根据粒子生命周期为所有粒子的 RectangleXY 字段设置动画。</p>
+<p>下一步，我们将演示如何显示创建出来的值。</p>
+<h2 id="形状构建器">形状构建器</h2>
+<p><code>形状构建器</code>是获取所有粒子字段并创建我们要渲染的实际形状的类。它稍微有点长，所以我们分段来看。</p>
+<pre><code class="lang-cs">  public override int QuadsPerParticle { get; protected set; } = 1;
+</code></pre>
+<p>引擎用 1 个四边形 = 4 个顶点 = 6 个索引来绘制四边形，但我们只需要指定所需四边形的数量。对于一个矩形，只需要一个。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>四边形数量很重要，因为顶点缓冲区是在写出顶点数据之前分配和映射的。如果分配的缓冲区太小，可能导致非法内存访问和数据损坏。</p>
+</div>
+<pre><code class="lang-cs">public unsafe override int BuildVertexBuffer(ParticleVertexBuilder vtxBuilder, Vector3 inverseViewX, Vector3 inverseViewY,
+  ref Vector3 spaceTranslation, ref Quaternion spaceRotation, float spaceScale, ParticleSorter sorter)
+</code></pre>
+<p>当需要我们的形状构建器遍历所有粒子并构建形状时，就会调用这个方法。@'Stride.Particles.VertexLayouts.ParticleVertexBuilder' 是我们顶点流的包装器。我们会用它写出粒子的顶点数据。</p>
+<p><code>inverseViewX</code> 和 <code>inverseViewY</code> 是传入形状构建器的相机空间单位向量，当我们需要生成面向相机的形状时会用到它们。</p>
+<pre><code class="lang-cs">  foreach (var particle in sorter)
+  {
+      var centralPos = particle.Get(positionField);
+
+      var particleSize = sizeField.IsValid() ? particle.Get(sizeField) : 1f;
+      var rectangleSize = rectangleField.IsValid() ? particle.Get(rectangleField) : new Vector2(1, 1);
+      var unitX = invViewX * (particleSize * 0.5f) * rectangleSize.X;
+      var unitY = invViewY * (particleSize * 0.5f) * rectangleSize.Y;
+
+      // 粒子旋转。正值表示顺时针旋转。
+      if (hasAngle) { ... }
+
+      var particlePos = centralPos - unitX + unitY;
+      var uvCoord = new Vector2(0, 0);
+
+      // 0f 0f
+      vtxBuilder.SetAttribute(posAttribute, (IntPtr)(&amp;particlePos));
+      vtxBuilder.SetAttribute(texAttribute, (IntPtr)(&amp;uvCoord));
+      vtxBuilder.NextVertex();
+
+      // 1f 0f
+      particlePos += unitX * 2;
+      uvCoord.X = 1;
+      vtxBuilder.SetAttribute(posAttribute, (IntPtr)(&amp;particlePos));
+      vtxBuilder.SetAttribute(texAttribute, (IntPtr)(&amp;uvCoord));
+      vtxBuilder.NextVertex();
+
+      // 1f 1f
+      particlePos -= unitY * 2;
+      uvCoord.Y = 1;
+      vtxBuilder.SetAttribute(posAttribute, (IntPtr)(&amp;particlePos));
+      vtxBuilder.SetAttribute(texAttribute, (IntPtr)(&amp;uvCoord));
+      vtxBuilder.NextVertex();
+
+      // 0f 1f
+      particlePos -= unitX * 2;
+      uvCoord.X = 0;
+      vtxBuilder.SetAttribute(posAttribute, (IntPtr)(&amp;particlePos));
+      vtxBuilder.SetAttribute(texAttribute, (IntPtr)(&amp;uvCoord));
+      vtxBuilder.NextVertex();
+
+      renderedParticles++;
+  }
+</code></pre>
+<p>粒子的宽度和高度既取决于均匀尺寸字段 <code>Size</code>，也取决于我们在本演练前面创建的字段 <code>RectangleXY</code>。接下来，我们需要为四边形的四个角顶点设置位置和纹理坐标。每个粒子需要设置的顶点数是所请求四边形数量的四倍。</p>
+<p>如果你的游戏需要，可以在这里添加更复杂的形状或属性。</p>
+<h2 id="结论">结论</h2>
+<p>有了这 4 个自定义模块，你可以为粒子引擎添加大量功能，并根据需要定制行为。因为它们都会在 Game Studio 中序列化和加载，所以一旦创建好，就可以直接在 Game Studio 里和核心模块一起使用。</p>
+<p>如果你想试验这些模块，可以尝试向 <code>CustomParticles.Game</code> 工程添加一个新的 <code>.cs</code> 文件。你可以复制现有类中的一个，但别忘了更改类名和数据契约，以避免冲突。</p>
+<p>然后可以在 Game Studio 中重新加载脚本。如果没有加载，请重新启动工程。如果代码中没有编译错误，你应该能在生成器、初始化器、更新器和形状构建器列表中看到新模块。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="create-a-trail.html">教程：创建拖尾</a></li>
+<li><a href="particle-materials.html">教程：粒子材质</a></li>
+<li><a href="inheritance.html">教程：继承</a></li>
+<li><a href="lasers-and-lightning.html">教程：激光与闪电</a></li>
+<li><a href="../index.html">粒子</a></li>
+<li><a href="../create-particles.html">创建粒子</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

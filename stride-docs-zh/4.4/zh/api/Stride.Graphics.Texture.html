@@ -1,0 +1,2879 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 Texture | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 Texture | Stride API " name="title"/>
+<meta content="All-in-one GPU Texture that is able to represent many types of textures (1D, 2D, 3D, Depth-Stencil Buffers, Render Targets, etc), as well as Texture Views over a parent Texture." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Graphics_Texture.md&amp;value=---%0Auid%3A%20Stride.Graphics.Texture%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Graphics.Texture">
+<h1 class="text-break" data-uid="Stride.Graphics.Texture" id="Stride_Graphics_Texture">
+类   Texture  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.KeyedMutex.cs/#L14" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Graphics.html">Graphics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Graphics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>全连<strong>GPU 纹理</strong>能够代表多种纹理(1D,2D,3D,深度-恒星缓冲器，Render目标等)以及<strong>纹理视图</strong>超过母纹理。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataSerializerGlobal(typeof(ReferenceSerializer&lt;Texture&gt;), null, DataSerializerGenericMode.None, false, false, Profile = "Content")]
+[ContentSerializer(typeof(TextureContentSerializer))]
+[ContentSerializer(typeof(TextureImageSerializer))]
+[DataSerializer(typeof(TextureSerializer))]
+public sealed class Texture : GraphicsResource, IDisposable, IComponent, IReferencable, ICollectorHolder</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><a class="xref" href="Stride.Graphics.GraphicsResourceBase.html">GraphicsResourceBase</a></div>
+<div><a class="xref" href="Stride.Graphics.GraphicsResource.html">GraphicsResource</a></div>
+<div><span class="xref">Texture</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_GraphicsDevice">GraphicsResourceBase.GraphicsDevice</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_Destroyed">GraphicsResourceBase.Destroyed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_ToString">ComponentBase.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Data.GraphicsSerializerExtensions.html#Stride_Graphics_Data_GraphicsSerializerExtensions_GetSerializationData_Stride_Graphics_Texture_">GraphicsSerializerExtensions.GetSerializationData(Texture)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Data.GraphicsSerializerExtensions.html#Stride_Graphics_Data_GraphicsSerializerExtensions_SetSerializationData_Stride_Graphics_Texture_Stride_Graphics_Data_TextureSerializationData_">GraphicsSerializerExtensions.SetSerializationData(Texture, TextureSerializationData)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Data.GraphicsSerializerExtensions.html#Stride_Graphics_Data_GraphicsSerializerExtensions_SetSerializationData_Stride_Graphics_Texture_Stride_Graphics_Image_">GraphicsSerializerExtensions.SetSerializationData(Texture, Image)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.TextureExtensions.html#Stride_Graphics_TextureExtensions_CreateDepthTextureCompatible_Stride_Graphics_Texture_">TextureExtensions.CreateDepthTextureCompatible(Texture)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.TextureExtensions.html#Stride_Graphics_TextureExtensions_EnsureRenderTarget_Stride_Graphics_Texture_">TextureExtensions.EnsureRenderTarget(Texture)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.TextureExtensions.html#Stride_Graphics_TextureExtensions_ToDepthStencilReadOnlyTexture_Stride_Graphics_Texture_">TextureExtensions.ToDepthStencilReadOnlyTexture(Texture)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.TextureExtensions.html#Stride_Graphics_TextureExtensions_ToTextureView_Stride_Graphics_Texture_Stride_Graphics_ViewType_System_Int32_System_Int32_">TextureExtensions.ToTextureView(Texture, ViewType, int, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 id="Stride_Graphics_Texture_remarks">备注</h2>
+<div class="markdown level0 remarks"><p><a class="xref" href="Stride.Graphics.Texture.html">Texture</a>通过指定新的纹理的所有特性来保存创建新纹理的静态方法。</p>
+<p>还要寻找下列静态方法，协助创建特定类型的缓冲器：<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_New1D_Stride_Graphics_GraphicsDevice_System_Int32_Stride_Graphics_PixelFormat_Stride_Graphics_TextureFlags_System_Int32_Stride_Graphics_GraphicsResourceUsage_">New1D(GraphicsDevice, int, PixelFormat, TextureFlags, int, GraphicsResourceUsage)</a>(单位：千美元)<strong>一维纹理</strong>)，.<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_New2D_Stride_Graphics_GraphicsDevice_System_Int32_System_Int32_Stride_Graphics_PixelFormat_Stride_Graphics_TextureFlags_System_Int32_Stride_Graphics_GraphicsResourceUsage_Stride_Graphics_TextureOptions_">New2D(GraphicsDevice, int, int, PixelFormat, TextureFlags, int, GraphicsResourceUsage, TextureOptions)</a>(单位：千美元)<strong>二维纹理</strong>)，.<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_New3D_Stride_Graphics_GraphicsDevice_System_Int32_System_Int32_System_Int32_Stride_Graphics_PixelFormat_Stride_Graphics_TextureFlags_Stride_Graphics_GraphicsResourceUsage_">New3D(GraphicsDevice, int, int, int, PixelFormat, TextureFlags, GraphicsResourceUsage)</a>(单位：千美元)<strong>三维纹理</strong>)，以及<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_NewCube_Stride_Graphics_GraphicsDevice_System_Int32_Stride_Graphics_PixelFormat_Stride_Graphics_TextureFlags_Stride_Graphics_GraphicsResourceUsage_">NewCube(GraphicsDevice, int, PixelFormat, TextureFlags, GraphicsResourceUsage)</a>(单位：千美元)<strong>六边形二维立方图</strong>).</p>
+<p>查看您的图形 API 的文档，了解每种纹理的更多信息。</p>
+</div>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Graphics.Texture.#ctor*" id="Stride_Graphics_Texture__ctor_"></a>
+<h3 data-uid="Stride.Graphics.Texture.#ctor" id="Stride_Graphics_Texture__ctor">
+  Texture()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L342" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Texture()</code></pre>
+</div>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Graphics.Texture.ArraySize*" id="Stride_Graphics_Texture_ArraySize_"></a>
+<h3 data-uid="Stride.Graphics.Texture.ArraySize" id="Stride_Graphics_Texture_ArraySize">
+  ArraySize
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L172" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得阵列中的纹理数量(如果这是纹理阵列)。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int ArraySize { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>数组的最大尺寸。 如果这不是纹理阵列， 它会返回 1。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_ArraySize_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>此字段只对 1D、 2D 和 Cube 有效<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>编号</p>
+</div>
+<a data-uid="Stride.Graphics.Texture.ArraySlice*" id="Stride_Graphics_Texture_ArraySlice_"></a>
+<h3 data-uid="Stride.Graphics.Texture.ArraySlice" id="Stride_Graphics_Texture_ArraySlice">
+  ArraySlice
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L147" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得数组切片的索引 纹理视图是引用的。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int ArraySlice { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>阵列索引 纹理视图 引用。 如果母纹理不是纹理阵列或立方图，则只有单数组切片存在指数0.</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_ArraySlice_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a class="xref" href="Stride.Graphics.ViewType.html">ViewType</a>欲了解更多信息，说明如何<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_MipLevel">MipLevel</a>和<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_ArraySlice">ArraySlice</a>根据<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_ViewType">ViewType</a>。</p>
+</div>
+<a data-uid="Stride.Graphics.Texture.Depth*" id="Stride_Graphics_Texture_Depth_"></a>
+<h3 data-uid="Stride.Graphics.Texture.Depth" id="Stride_Graphics_Texture_Depth">
+  Depth
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L165" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得纹理的深度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int Depth { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理在像素中的深度。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.Description*" id="Stride_Graphics_Texture_Description_"></a>
+<h3 data-uid="Stride.Graphics.Texture.Description" id="Stride_Graphics_Texture_Description">
+  Description
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L70" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得原始纹理的通用描述。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ref readonly TextureDescription Description { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.TextureDescription.html">TextureDescription</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.Dimension*" id="Stride_Graphics_Texture_Dimension_"></a>
+<h3 data-uid="Stride.Graphics.Texture.Dimension" id="Stride_Graphics_Texture_Dimension">
+  Dimension
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L80" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得纹理的类型。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public TextureDimension Dimension { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">TextureDimension</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.Flags*" id="Stride_Graphics_Texture_Flags_"></a>
+<h3 data-uid="Stride.Graphics.Texture.Flags" id="Stride_Graphics_Texture_Flags">
+  Flags
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L200" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得组合旗表示纹理如何与图形管道绑定。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public TextureFlags Flags { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.Format*" id="Stride_Graphics_Texture_Format_"></a>
+<h3 data-uid="Stride.Graphics.Texture.Format" id="Stride_Graphics_Texture_Format">
+  Format
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L182" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得纹理的像素格式。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PixelFormat Format { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">PixelFormat</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.FullQualitySize*" id="Stride_Graphics_Texture_FullQualitySize_"></a>
+<h3 data-uid="Stride.Graphics.Texture.FullQualitySize" id="Stride_Graphics_Texture_FullQualitySize">
+  FullQualitySize
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L312" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在装满质量时获得最大纹理大小<em>纹理流</em>已启用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Size3 FullQualitySize { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Size3.html">Size3</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.HasKeyedMutex*" id="Stride_Graphics_Texture_HasKeyedMutex_"></a>
+<h3 data-uid="Stride.Graphics.Texture.HasKeyedMutex" id="Stride_Graphics_Texture_HasKeyedMutex">
+  HasKeyedMutex
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.KeyedMutex.cs/#L23" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个值，表明此纹理是否可以通过按键的 mutex 与另一个设备同步( )<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_TryAcquireSync_System_UInt64_System_TimeSpan_">TryAcquireSync(ulong, TimeSpan)</a>和<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_ReleaseSync_System_UInt64_">ReleaseSync(ulong)</a>).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool HasKeyedMutex { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_HasKeyedMutex_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>只有直接3D 11 纹理与<code>SharedKeyedMutex</code>选项有一个按键的 mutex。</p>
+</div>
+<a data-uid="Stride.Graphics.Texture.Height*" id="Stride_Graphics_Texture_Height_"></a>
+<h3 data-uid="Stride.Graphics.Texture.Height" id="Stride_Graphics_Texture_Height">
+  Height
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L159" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得纹理的高度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int Height { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理在像素中的高度。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.IsBlockCompressed*" id="Stride_Graphics_Texture_IsBlockCompressed_"></a>
+<h3 data-uid="Stride.Graphics.Texture.IsBlockCompressed" id="Stride_Graphics_Texture_IsBlockCompressed">
+  IsBlockCompressed
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L301" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个值，表示纹理是否使用块压缩格式(BC1,BC2,BC3,BC4,BC5,BC6H,BC7).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsBlockCompressed { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<dl class="typelist seealso">
+<dt>另请参阅</dt>
+<dd>
+<div><a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_Format">Format</a></div>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.IsDepthStencil*" id="Stride_Graphics_Texture_IsDepthStencil_"></a>
+<h3 data-uid="Stride.Graphics.Texture.IsDepthStencil" id="Stride_Graphics_Texture_IsDepthStencil">
+  IsDepthStencil
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L245" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个值，以表示纹理视图是否为深度-恒温视图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsDepthStencil { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果纹理视图是深度-恒温视图；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.IsDepthStencilReadOnly*" id="Stride_Graphics_Texture_IsDepthStencilReadOnly_"></a>
+<h3 data-uid="Stride.Graphics.Texture.IsDepthStencilReadOnly" id="Stride_Graphics_Texture_IsDepthStencilReadOnly">
+  IsDepthStencilReadOnly
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L253" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个值，以表示纹理视图是否是一个只读的深度-恒星视图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsDepthStencilReadOnly { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果纹理视图是只读的深度-恒温视图；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.IsMultiSampled*" id="Stride_Graphics_Texture_IsMultiSampled_"></a>
+<h3 data-uid="Stride.Graphics.Texture.IsMultiSampled" id="Stride_Graphics_Texture_IsMultiSampled">
+  IsMultiSampled
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L295" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个值，表示纹理是否是一个多样的纹理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsMultiSampled { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果纹理是多样的；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.IsRenderTarget*" id="Stride_Graphics_Texture_IsRenderTarget_"></a>
+<h3 data-uid="Stride.Graphics.Texture.IsRenderTarget" id="Stride_Graphics_Texture_IsRenderTarget">
+  IsRenderTarget
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L237" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个值，以表示纹理视图是否为Render目标视图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsRenderTarget { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果纹理视图是Render目标视图；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.IsShaderResource*" id="Stride_Graphics_Texture_IsShaderResource_"></a>
+<h3 data-uid="Stride.Graphics.Texture.IsShaderResource" id="Stride_Graphics_Texture_IsShaderResource">
+  IsShaderResource
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L261" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个数值，以显示纹理视图是否是Shader资源视图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsShaderResource { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果纹理视图是Shader资源视图；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.IsUnorderedAccess*" id="Stride_Graphics_Texture_IsUnorderedAccess_"></a>
+<h3 data-uid="Stride.Graphics.Texture.IsUnorderedAccess" id="Stride_Graphics_Texture_IsUnorderedAccess">
+  IsUnorderedAccess
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L269" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个数值，显示纹理视图是否为无序访问视图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsUnorderedAccess { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果纹理视图是无序访问视图；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.MipLevel*" id="Stride_Graphics_Texture_MipLevel_"></a>
+<h3 data-uid="Stride.Graphics.Texture.MipLevel" id="Stride_Graphics_Texture_MipLevel">
+  MipLevel
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L134" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取 MIP 级的索引 纹理视图正在引用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int MipLevel { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Mip级索引 纹理视图参考文献。 第一个(最大的)Miplevel总是指数0.</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_MipLevel_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a class="xref" href="Stride.Graphics.ViewType.html">ViewType</a>欲了解更多信息，说明如何<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_MipLevel">MipLevel</a>和<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_ArraySlice">ArraySlice</a>根据<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_ViewType">ViewType</a>。</p>
+</div>
+<a data-uid="Stride.Graphics.Texture.MipLevelCount*" id="Stride_Graphics_Texture_MipLevelCount_"></a>
+<h3 data-uid="Stride.Graphics.Texture.MipLevelCount" id="Stride_Graphics_Texture_MipLevelCount">
+  MipLevelCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L177" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取纹理中 mip-levels 的最大数量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int MipLevelCount { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.MultisampleCount*" id="Stride_Graphics_Texture_MultisampleCount_"></a>
+<h3 data-uid="Stride.Graphics.Texture.MultisampleCount" id="Stride_Graphics_Texture_MultisampleCount">
+  MultisampleCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L189" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>为纹理获得多样样本。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public MultisampleCount MultisampleCount { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.MultisampleCount.html">MultisampleCount</a></dt>
+<dd><p>价值<a class="xref" href="Stride.Graphics.MultisampleCount.html">多样本</a>指定每个像素的样本数量。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_MultisampleCount_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>此字段只对 2D 有效<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>编号</p>
+</div>
+<a data-uid="Stride.Graphics.Texture.Options*" id="Stride_Graphics_Texture_Options_"></a>
+<h3 data-uid="Stride.Graphics.Texture.Options" id="Stride_Graphics_Texture_Options">
+  Options
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L205" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得显示纹理特殊选项的旗帜组合， 如共享。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public TextureOptions Options { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.TextureOptions.html">TextureOptions</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.SharedHandle*" id="Stride_Graphics_Texture_SharedHandle_"></a>
+<h3 data-uid="Stride.Graphics.Texture.SharedHandle" id="Stride_Graphics_Texture_SharedHandle">
+  SharedHandle
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L219" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个可选择的将纹理确定为共享资源的控件<a class="xref" href="Stride.Graphics.TextureOptions.html#Stride_Graphics_TextureOptions_Shared">Shared</a>或 Direct3D 特定纹理选项。 共享NtHandle选项(在Direct3D 11,<a class="xref" href="Stride.Graphics.TextureOptions.html#Stride_Graphics_TextureOptions_SharedKeyedMutex">SharedKeyedMutex</a>单靠自己就能掌握全球。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public nint SharedHandle { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+<dd><p>识别共享纹理的手柄，或<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr.zero">无</a>如果这不是共享资源。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_SharedHandle_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>NT 手柄( T)<a class="xref" href="Stride.Graphics.TextureOptions.html#Stride_Graphics_TextureOptions_SharedNtHandle">SharedNtHandle</a>)属于纹理，它被破坏时会关闭： 消费者在此之前会用它打开自己对资源的引用。</p>
+</div>
+<a data-uid="Stride.Graphics.Texture.SharedNtHandleName*" id="Stride_Graphics_Texture_SharedNtHandleName_"></a>
+<h3 data-uid="Stride.Graphics.Texture.SharedNtHandleName" id="Stride_Graphics_Texture_SharedNtHandleName">
+  SharedNtHandleName
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L229" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取共享 NT 手柄的名称， 当它有选项时将纹理识别为共享资源<a class="xref" href="Stride.Graphics.TextureOptions.html#Stride_Graphics_TextureOptions_SharedNtHandle">SharedNtHandle</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public string SharedNtHandleName { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>共享纹理 NT 控件的名称，或<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string.empty">空</a>如果这不是共享资源。 只有Direct3D 11创建了共享的NT手柄，所以在其他图形API上总是空的。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.Size*" id="Stride_Graphics_Texture_Size_"></a>
+<h3 data-uid="Stride.Graphics.Texture.Size" id="Stride_Graphics_Texture_Size">
+  Size
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L307" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得纹理或纹理视图的最大尺寸。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Size3 Size { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Size3.html">Size3</a></dt>
+<dd><p>纹理或纹理视图的最大尺寸为(Width, Height, Depth).</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.Usage*" id="Stride_Graphics_Texture_Usage_"></a>
+<h3 data-uid="Stride.Graphics.Texture.Usage" id="Stride_Graphics_Texture_Usage">
+  Usage
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L195" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得纹理的预定用途。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public GraphicsResourceUsage Usage { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>确定纹理如何从中读取和写入的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.ViewDepth*" id="Stride_Graphics_Texture_ViewDepth_"></a>
+<h3 data-uid="Stride.Graphics.Texture.ViewDepth" id="Stride_Graphics_Texture_ViewDepth">
+  ViewDepth
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L101" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得纹理视图的深度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int ViewDepth { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.ViewDescription*" id="Stride_Graphics_Texture_ViewDescription_"></a>
+<h3 data-uid="Stride.Graphics.Texture.ViewDescription" id="Stride_Graphics_Texture_ViewDescription">
+  ViewDescription
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L75" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得视图描述。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ref readonly TextureViewDescription ViewDescription { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.TextureViewDescription.html">TextureViewDescription</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.ViewDimension*" id="Stride_Graphics_Texture_ViewDimension_"></a>
+<h3 data-uid="Stride.Graphics.Texture.ViewDimension" id="Stride_Graphics_Texture_ViewDimension">
+  ViewDimension
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L121" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得纹理视图的类型。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public TextureDimension ViewDimension { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">TextureDimension</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.ViewFlags*" id="Stride_Graphics_Texture_ViewFlags_"></a>
+<h3 data-uid="Stride.Graphics.Texture.ViewFlags" id="Stride_Graphics_Texture_ViewFlags">
+  ViewFlags
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L111" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得描述纹理视图类型以及如何与图形管道绑定的旗帜组合。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public TextureFlags ViewFlags { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.ViewFormat*" id="Stride_Graphics_Texture_ViewFormat_"></a>
+<h3 data-uid="Stride.Graphics.Texture.ViewFormat" id="Stride_Graphics_Texture_ViewFormat">
+  ViewFormat
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L106" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得纹理视图的像素格式。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PixelFormat ViewFormat { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">PixelFormat</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.ViewHeight*" id="Stride_Graphics_Texture_ViewHeight_"></a>
+<h3 data-uid="Stride.Graphics.Texture.ViewHeight" id="Stride_Graphics_Texture_ViewHeight">
+  ViewHeight
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L96" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得纹理视图的高度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int ViewHeight { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.ViewType*" id="Stride_Graphics_Texture_ViewType_"></a>
+<h3 data-uid="Stride.Graphics.Texture.ViewType" id="Stride_Graphics_Texture_ViewType">
+  ViewType
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L116" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个值，说明通过纹理视图可访问纹理的子资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ViewType ViewType { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.ViewType.html">ViewType</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.ViewWidth*" id="Stride_Graphics_Texture_ViewWidth_"></a>
+<h3 data-uid="Stride.Graphics.Texture.ViewWidth" id="Stride_Graphics_Texture_ViewWidth">
+  ViewWidth
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L91" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得纹理视图的宽度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int ViewWidth { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.Width*" id="Stride_Graphics_Texture_Width_"></a>
+<h3 data-uid="Stride.Graphics.Texture.Width" id="Stride_Graphics_Texture_Width">
+  Width
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L153" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得纹理的宽度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int Width { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理以像素表示的宽度。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Graphics.Texture.CalculateMipSize*" id="Stride_Graphics_Texture_CalculateMipSize_"></a>
+<h3 data-uid="Stride.Graphics.Texture.CalculateMipSize(System.Int32,System.Int32)" id="Stride_Graphics_Texture_CalculateMipSize_System_Int32_System_Int32_">
+  CalculateMipSize(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L617" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算特定 mip 级的最大大小。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int CalculateMipSize(int size, int mipLevel)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>size</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>原最大Size从中计算mip级最大Size,在texels中。</p>
+</dd>
+<dt><code>mipLevel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>MIP级指数。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>最大范围<code class="paramref">mipLevel</code>在特克塞尔。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_CalculateMipSize_System_Int32_System_Int32__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>每一级米普逐渐缩小，因为<code class="paramref">mipLevel</code>增长。</p>
+</div>
+<a data-uid="Stride.Graphics.Texture.CalculatePixelDataCount*" id="Stride_Graphics_Texture_CalculatePixelDataCount_"></a>
+<h3 data-uid="Stride.Graphics.Texture.CalculatePixelDataCount``1(System.Int32)" id="Stride_Graphics_Texture_CalculatePixelDataCount__1_System_Int32_">
+  CalculatePixelDataCount&lt;TData&gt;(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L884" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算类型中的像素元素数量<code class="typeparamref">TData</code>纹理对特定线段的要求。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int CalculatePixelDataCount&lt;TData&gt;(int mipLevel = 0) where TData : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>mipLevel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>用于计算宽度的 mip 级别。 默认情况下，选择了指数0的第一个mip级，这是最详细的一级。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>预计数目<code class="typeparamref">TData</code>用于 mip 级的纹理元素<code class="paramref">mipLevel</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TData</code></dt>
+<dd><p>像素数据的类型。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_CalculatePixelDataCount__1_System_Int32__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法可用于分配纹理数据缓冲器，以持有类型像素数据<code class="typeparamref">TData</code>内容如下：</p>
+<pre><code class="lang-csharp">var textureData = new TData[ texture.CalculatePixelDataCount&lt;TData&gt;() ];</code></pre>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>最大规模<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_Format">格式</a>与 <code class="typeparamref">TData</code> 的最大尺寸不匹配。 两者之间的比例必须是整数，否则会有剩下的字节。</p>
+</dd>
+</dl>
+<dl class="typelist seealso">
+<dt>另请参阅</dt>
+<dd>
+<div><a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_CalculateWidth__1_System_Int32_">CalculateWidth&lt;TData&gt;(int)</a></div>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.CalculateWidth*" id="Stride_Graphics_Texture_CalculateWidth_"></a>
+<h3 data-uid="Stride.Graphics.Texture.CalculateWidth``1(System.Int32)" id="Stride_Graphics_Texture_CalculateWidth__1_System_Int32_">
+  CalculateWidth&lt;TData&gt;(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L846" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算特定米普级纹理的预期宽度，单位：<code class="typeparamref">TData</code>要素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int CalculateWidth&lt;TData&gt;(int mipLevel = 0) where TData : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>mipLevel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>用于计算宽度的 mip 级别。 默认情况下，选择了指数0的第一个mip级，这是最详细的一级。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>指定 mip 级别纹理的预期宽度<code class="paramref">mipLevel</code>，即<code class="typeparamref">TData</code>横跨纹理宽度的元素。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TData</code></dt>
+<dd><p>像素数据的类型。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_CalculateWidth__1_System_Int32__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>纹理的预期宽度取决于最大<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_Format">Format</a>最大数量<code class="typeparamref">TData</code>。这是关系(必须是一个整数比率)来定义它们如何改变原来的 mip 级别宽度。</p>
+<p>例如，对于宽度为100像素和格式的纹理<span class="xref">Stride.Graphics.PixelFormat.R8G8B8A8_UNorm</span>(每像素4字节)，这种方法可以将宽度解释为不同类型：<pre><code class="lang-csharp">int widthAsUInts = texture.CalculateWidth&lt;uint&gt;();   // 100 uints
+int widthAsBytes = texture.CalculateWidth&lt;byte&gt;();   // 400 bytes
+int widthAsFloats = texture.CalculateWidth&lt;float&gt;(); // 100 floats</code></pre>
+</p></div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>最大规模<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_Format">格式</a>与 <code class="typeparamref">TData</code> 的最大尺寸不匹配。 两者之间的比例必须是整数，否则会有剩下的字节。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.Clone*" id="Stride_Graphics_Texture_Clone_"></a>
+<h3 data-uid="Stride.Graphics.Texture.Clone" id="Stride_Graphics_Texture_Clone">
+  Clone()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1552" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建纹理副本。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Texture Clone()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>纹理抄本。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_Clone_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法创造了一种具有完全相同特性的新纹理，但<strong>不复制内容</strong>纹理到新的。</p>
+</div>
+<a data-uid="Stride.Graphics.Texture.CountMipLevels*" id="Stride_Graphics_Texture_CountMipLevels_"></a>
+<h3 data-uid="Stride.Graphics.Texture.CountMipLevels(System.Int32)" id="Stride_Graphics_Texture_CountMipLevels_System_Int32_">
+  CountMipLevels(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L666" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算单维纹理的米普级数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int CountMipLevels(int width)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的宽度，用Texels表示。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>可为 <code class="paramref">width</code> 创建的 mip 级别数量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.CountMipLevels*" id="Stride_Graphics_Texture_CountMipLevels_"></a>
+<h3 data-uid="Stride.Graphics.Texture.CountMipLevels(System.Int32,Stride.Graphics.MipMapCount)" id="Stride_Graphics_Texture_CountMipLevels_System_Int32_Stride_Graphics_MipMapCount_">
+  CountMipLevels(int, MipMapCount)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L643" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算单维纹理的米普级数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int CountMipLevels(int width, MipMapCount mipLevels)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的宽度，用Texels表示。</p>
+</dd>
+<dt><code>mipLevels</code> <span class="xref">MipMapCount</span></dt>
+<dd><p>
+  A <span class="xref">Stride.Graphics.MipMapCount</span>结构描述纹理的 mipmaps 数量。 指定<span class="xref">Stride.Graphics.MipMapCount.Auto</span>拥有<strong>所有缩写</strong>，或<span class="xref">Stride.Graphics.MipMapCount.One</span>表示一个<strong>单缩略图</strong>，或任何大于1的数字。</p>
+<p>也可以指定一个数字(将隐含转换)或一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">嘘</a>。见<span class="xref">Stride.Graphics.MipMapCount</span>需要更多关于公认价值的信息。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>可为 <code class="paramref">width</code> 创建的 mip 级别数量。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">mipLevels</code>大于提供的 mip 级别的最大数量。<code class="paramref">width</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.CountMipLevels*" id="Stride_Graphics_Texture_CountMipLevels_"></a>
+<h3 data-uid="Stride.Graphics.Texture.CountMipLevels(System.Int32,System.Int32)" id="Stride_Graphics_Texture_CountMipLevels_System_Int32_System_Int32_">
+  CountMipLevels(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L726" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算二维纹理的米普级数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int CountMipLevels(int width, int height)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的宽度，用Texels表示。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的高度，在特克塞尔斯语中。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>可为 <code class="paramref">width</code> 和 <code class="paramref">height</code> 创建的 mip 级别数量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.CountMipLevels*" id="Stride_Graphics_Texture_CountMipLevels_"></a>
+<h3 data-uid="Stride.Graphics.Texture.CountMipLevels(System.Int32,System.Int32,Stride.Graphics.MipMapCount)" id="Stride_Graphics_Texture_CountMipLevels_System_Int32_System_Int32_Stride_Graphics_MipMapCount_">
+  CountMipLevels(int, int, MipMapCount)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L702" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算二维纹理的米普级数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int CountMipLevels(int width, int height, MipMapCount mipLevels)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的宽度，用Texels表示。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的高度，在特克塞尔斯语中。</p>
+</dd>
+<dt><code>mipLevels</code> <span class="xref">MipMapCount</span></dt>
+<dd><p>
+  A <span class="xref">Stride.Graphics.MipMapCount</span>结构描述纹理的 mipmaps 数量。 指定<span class="xref">Stride.Graphics.MipMapCount.Auto</span>拥有<strong>所有缩写</strong>，或<span class="xref">Stride.Graphics.MipMapCount.One</span>表示一个<strong>单缩略图</strong>，或任何大于1的数字。</p>
+<p>也可以指定一个数字(将隐含转换)或一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">嘘</a>。见<span class="xref">Stride.Graphics.MipMapCount</span>需要更多关于公认价值的信息。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>可为 <code class="paramref">width</code> 和 <code class="paramref">height</code> 创建的 mip 级别数量。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">mipLevels</code>大于提供的 mip 级别的最大数量。<code class="paramref">width</code>和<code class="paramref">height</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.CountMipLevels*" id="Stride_Graphics_Texture_CountMipLevels_"></a>
+<h3 data-uid="Stride.Graphics.Texture.CountMipLevels(System.Int32,System.Int32,System.Int32)" id="Stride_Graphics_Texture_CountMipLevels_System_Int32_System_Int32_System_Int32_">
+  CountMipLevels(int, int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L798" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算三维纹理的米普级数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int CountMipLevels(int width, int height, int depth)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的宽度，用Texels表示。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的高度，在特克塞尔斯语中。</p>
+</dd>
+<dt><code>depth</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的深度，在特克斯尔斯语中。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>可为 <code class="paramref">width</code>、<code class="paramref">height</code> 和 <code class="paramref">depth</code> 创建的 mip 级别数量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.CountMipLevels*" id="Stride_Graphics_Texture_CountMipLevels_"></a>
+<h3 data-uid="Stride.Graphics.Texture.CountMipLevels(System.Int32,System.Int32,System.Int32,Stride.Graphics.MipMapCount)" id="Stride_Graphics_Texture_CountMipLevels_System_Int32_System_Int32_System_Int32_Stride_Graphics_MipMapCount_">
+  CountMipLevels(int, int, int, MipMapCount)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L764" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算三维纹理的米普级数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int CountMipLevels(int width, int height, int depth, MipMapCount mipLevels)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的宽度，用Texels表示。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的高度，在特克塞尔斯语中。</p>
+</dd>
+<dt><code>depth</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的深度，在特克斯尔斯语中。</p>
+</dd>
+<dt><code>mipLevels</code> <span class="xref">MipMapCount</span></dt>
+<dd><p>
+  A <span class="xref">Stride.Graphics.MipMapCount</span>结构描述纹理的 mipmaps 数量。 指定<span class="xref">Stride.Graphics.MipMapCount.Auto</span>拥有<strong>所有缩写</strong>，或<span class="xref">Stride.Graphics.MipMapCount.One</span>表示一个<strong>单缩略图</strong>，或任何大于1的数字。</p>
+<p>也可以指定一个数字(将隐含转换)或一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">嘘</a>。见<span class="xref">Stride.Graphics.MipMapCount</span>需要更多关于公认价值的信息。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>可为 <code class="paramref">width</code>、<code class="paramref">height</code> 和 <code class="paramref">depth</code> 创建的 mip 级别数量。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">mipLevels</code>大于提供的 mip 级别的最大数量。<code class="paramref">width</code>, <code class="paramref">height</code>,以及<code class="paramref">depth</code>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">width</code>, <code class="paramref">height</code>,以及<code class="paramref">depth</code>一定是两个力量</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd><p>维度必须是<strong>双功率(2^n)</strong>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.CountMips*" id="Stride_Graphics_Texture_CountMips_"></a>
+<h3 data-uid="Stride.Graphics.Texture.CountMips(System.Int32)" id="Stride_Graphics_Texture_CountMips_System_Int32_">
+  CountMips(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L2097" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算带有指定大小的纹理的 mip 级数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int CountMips(int width)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的宽度，以像素表示。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>给定大小的最大 mip 级数。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.CountMips*" id="Stride_Graphics_Texture_CountMips_"></a>
+<h3 data-uid="Stride.Graphics.Texture.CountMips(System.Int32,System.Int32)" id="Stride_Graphics_Texture_CountMips_System_Int32_System_Int32_">
+  CountMips(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L2119" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算带有指定大小的纹理的 mip 级数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int CountMips(int width, int height)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的宽度，以像素表示。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的高度，以像素表示。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>给定大小的最大 mip 级数。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.CountMips*" id="Stride_Graphics_Texture_CountMips_"></a>
+<h3 data-uid="Stride.Graphics.Texture.CountMips(System.Int32,System.Int32,System.Int32)" id="Stride_Graphics_Texture_CountMips_System_Int32_System_Int32_System_Int32_">
+  CountMips(int, int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L2132" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算带有指定大小的纹理的 mip 级数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int CountMips(int width, int height, int depth)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的宽度，以像素表示。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的高度，以像素表示。</p>
+</dd>
+<dt><code>depth</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的深度，以像素表示。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>给定大小的最大 mip 级数。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.Destroy*" id="Stride_Graphics_Texture_Destroy_"></a>
+<h3 data-uid="Stride.Graphics.Texture.Destroy" id="Stride_Graphics_Texture_Destroy">
+  Destroy()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L362" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>处理与图形资源相关的资源，从<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_GraphicsDevice">GraphicsDevice</a>资源注册和向<a class="xref" href="Stride.Graphics.GraphicsResourceLifetimeState.html#Stride_Graphics_GraphicsResourceLifetimeState_Destroyed">Destroyed</a>状态。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void Destroy()</code></pre>
+</div>
+<a data-uid="Stride.Graphics.Texture.GetData*" id="Stride_Graphics_Texture_GetData_"></a>
+<h3 data-uid="Stride.Graphics.Texture.GetData(Stride.Graphics.CommandList,Stride.Graphics.Texture,Stride.Graphics.DataPointer,System.Int32,System.Int32,System.Boolean)" id="Stride_Graphics_Texture_GetData_Stride_Graphics_CommandList_Stride_Graphics_Texture_Stride_Graphics_DataPointer_System_Int32_System_Int32_System_Boolean_">
+  GetData(CommandList, Texture, DataPointer, int, int, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1195" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用特定的中键资源将 GPU 内存中的纹理复制到 CPU 内存。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Obsolete("This method is obsolete. Use the Span-based methods instead")]
+public bool GetData(CommandList commandList, Texture stagingTexture, DataPointer toData, int arrayIndex = 0, int mipLevel = 0, bool doNotWait = false)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>在哪里注册命令。</p>
+</dd>
+<dt><code>stagingTexture</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>用于将纹理内装物传输到的中转纹理。</p>
+</dd>
+<dt><code>toData</code> <span class="xref">DataPointer</span></dt>
+<dd><p>一个 ptrFromData 到 CPU 内存中的数据缓冲器，可以将纹理内容复制到其中。</p>
+</dd>
+<dt><code>arrayIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>数组索引。 如果纹理不是纹理阵列或立方图，则只有单一的阵列切片会存在指数0,这是默认值。</p>
+<p>三维纹理的索引必须是 0。</p>
+</dd>
+<dt><code>mipLevel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>微波层来获取数据 默认情况下，选择了指数0的第一个mip级，这是最详细的一级。</p>
+</dd>
+<dt><code>doNotWait</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>若为<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果 GPU 仍在使用资源进行写入， 此方法将立即返回。<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>使这种方法等待操作完成。 默认值是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>(等待时间).</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果数据被正确检索；<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>若为<code class="paramref">doNotWait</code>旗帜是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>而资源仍然被GPU用于写入。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>目的地缓冲的长度<code class="paramref">toData</code>与预期的最大数据大小不兼容<code class="paramref">arrayIndex</code>和<code class="paramref">mipLevel</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.GetDataAsImage*" id="Stride_Graphics_Texture_GetDataAsImage_"></a>
+<h3 data-uid="Stride.Graphics.Texture.GetDataAsImage(Stride.Graphics.CommandList)" id="Stride_Graphics_Texture_GetDataAsImage_Stride_Graphics_CommandList_">
+  GetDataAsImage(CommandList)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1701" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将 GPU 内存上的纹理内容复制到一个<span class="xref">Stride.Graphics.Image</span>在CPU上。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Image GetDataAsImage(CommandList commandList)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>在哪里注册命令。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">Image</span></dt>
+<dd><p>CPU内存上的图像。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.GetDataAsImage*" id="Stride_Graphics_Texture_GetDataAsImage_"></a>
+<h3 data-uid="Stride.Graphics.Texture.GetDataAsImage(Stride.Graphics.CommandList,Stride.Graphics.Texture)" id="Stride_Graphics_Texture_GetDataAsImage_Stride_Graphics_CommandList_Stride_Graphics_Texture_">
+  GetDataAsImage(CommandList, Texture)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1721" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取 GPU 内存上的纹理内容为<span class="xref">Stride.Graphics.Image</span>在CPU上。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Image GetDataAsImage(CommandList commandList, Texture stagingTexture)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>在哪里注册命令。</p>
+</dd>
+<dt><code>stagingTexture</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>装配纹理用于将图像从GPU内存临时转移到CPU内存。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">Image</span></dt>
+<dd><p>CPU内存上的图像。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">stagingTexture</code>不是装腔作势</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">stagingTexture</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.GetData*" id="Stride_Graphics_Texture_GetData_"></a>
+<h3 data-uid="Stride.Graphics.Texture.GetData``1(Stride.Graphics.CommandList,Stride.Graphics.Texture,System.Span{``0},System.Int32,System.Int32,System.Boolean)" id="Stride_Graphics_Texture_GetData__1_Stride_Graphics_CommandList_Stride_Graphics_Texture_System_Span___0__System_Int32_System_Int32_System_Boolean_">
+  GetData&lt;T&gt;(CommandList, Texture, Span&lt;T&gt;, int, int, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1230" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用特定的中键资源将 GPU 内存中的纹理复制到 CPU 内存。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool GetData&lt;T&gt;(CommandList commandList, Texture stagingTexture, Span&lt;T&gt; toData, int arrayIndex = 0, int mipLevel = 0, bool doNotWait = false) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>在哪里注册命令。</p>
+</dd>
+<dt><code>stagingTexture</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>用于将纹理内装物传输到的中转纹理。</p>
+</dd>
+<dt><code>toData</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;T&gt;</dt>
+<dd><p>CPU内存中的数据缓冲器将纹理内容复制到其中。</p>
+</dd>
+<dt><code>arrayIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>数组索引。 如果纹理不是纹理阵列或立方图，则只有单一的阵列切片会存在指数0,这是默认值。</p>
+<p>三维纹理的索引必须是 0。</p>
+</dd>
+<dt><code>mipLevel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>微波层来获取数据 默认情况下，选择了指数0的第一个mip级，这是最详细的一级。</p>
+</dd>
+<dt><code>doNotWait</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>若为<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果 GPU 仍在使用资源进行写入， 此方法将立即返回。<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>使这种方法等待操作完成。 默认值是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>(等待时间).</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果数据被正确检索；<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>若为<code class="paramref">doNotWait</code>旗帜是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>而资源仍然被GPU用于写入。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd></dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>目的地缓冲的长度<code class="paramref">toData</code>与预期的最大数据大小不兼容<code class="paramref">arrayIndex</code>和<code class="paramref">mipLevel</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.GetData*" id="Stride_Graphics_Texture_GetData_"></a>
+<h3 data-uid="Stride.Graphics.Texture.GetData``1(Stride.Graphics.CommandList,Stride.Graphics.Texture,``0[],System.Int32,System.Int32,System.Boolean)" id="Stride_Graphics_Texture_GetData__1_Stride_Graphics_CommandList_Stride_Graphics_Texture___0___System_Int32_System_Int32_System_Boolean_">
+  GetData&lt;TData&gt;(CommandList, Texture, TData[], int, int, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1161" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用特定的中键资源将 GPU 内存中的纹理复制到 CPU 内存。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool GetData&lt;TData&gt;(CommandList commandList, Texture stagingTexture, TData[] toData, int arrayIndex = 0, int mipLevel = 0, bool doNotWait = false) where TData : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>在哪里注册命令。</p>
+</dd>
+<dt><code>stagingTexture</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>用于将纹理内装物传输到的中转纹理。</p>
+</dd>
+<dt><code>toData</code> TData[]</dt>
+<dd><p>复制纹理数据的目的地缓冲器。</p>
+</dd>
+<dt><code>arrayIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>数组索引。 如果纹理不是纹理阵列或立方图，则只有单一的阵列切片会存在指数0,这是默认值。</p>
+<p>三维纹理的索引必须是 0。</p>
+</dd>
+<dt><code>mipLevel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>微波层来获取数据 默认情况下，选择了指数0的第一个mip级，这是最详细的一级。</p>
+</dd>
+<dt><code>doNotWait</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>若为<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果 GPU 仍在使用资源进行写入， 此方法将立即返回。<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>使这种方法等待操作完成。 默认值是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>(等待时间).</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果数据被正确检索；<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>若为<code class="paramref">doNotWait</code>旗帜是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>而资源仍然被GPU用于写入。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TData</code></dt>
+<dd><p>像素数据的类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>目的地缓冲的长度<code class="paramref">toData</code>与预期的最大数据大小不兼容<code class="paramref">arrayIndex</code>和<code class="paramref">mipLevel</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.GetData*" id="Stride_Graphics_Texture_GetData_"></a>
+<h3 data-uid="Stride.Graphics.Texture.GetData``1(Stride.Graphics.CommandList,System.Int32,System.Int32)" id="Stride_Graphics_Texture_GetData__1_Stride_Graphics_CommandList_System_Int32_System_Int32_">
+  GetData&lt;TData&gt;(CommandList, int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1077" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将纹理的内容从GPU内存复制到CPU内存。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public TData[] GetData&lt;TData&gt;(CommandList commandList, int arrayIndex = 0, int mipLevel = 0) where TData : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>在哪里注册命令。</p>
+</dd>
+<dt><code>arrayIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>数组索引。 如果纹理不是纹理阵列或立方图，则只有单一的阵列切片会存在指数0,这是默认值。</p>
+<p>三维纹理的索引必须是 0。</p>
+</dd>
+<dt><code>mipLevel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>微波层来获取数据 默认情况下，选择了指数0的第一个mip级，这是最详细的一级。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt>TData[]</dt>
+<dd><p>数组<code class="typeparamref">TData</code>与纹理的数据。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TData</code></dt>
+<dd><p>像素数据的类型。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_GetData__1_Stride_Graphics_CommandList_System_Int32_System_Int32__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>此方法只有在从访问主线程调用时才有效。<a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>。</p>
+<p>此方法在内部生成 a<em>中继资源</em>，将数据复制到其中，并将其映射到CPU内存。 您可以使用其中一种方法来指定一个清晰的组合资源， 以便更好的性能。</p>
+</div>
+<a data-uid="Stride.Graphics.Texture.GetData*" id="Stride_Graphics_Texture_GetData_"></a>
+<h3 data-uid="Stride.Graphics.Texture.GetData``1(Stride.Graphics.CommandList,``0[],System.Int32,System.Int32,System.Boolean)" id="Stride_Graphics_Texture_GetData__1_Stride_Graphics_CommandList___0___System_Int32_System_Int32_System_Boolean_">
+  GetData&lt;TData&gt;(CommandList, TData[], int, int, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1116" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将纹理的内容从GPU内存复制到CPU内存。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool GetData&lt;TData&gt;(CommandList commandList, TData[] toData, int arrayIndex = 0, int mipLevel = 0, bool doNotWait = false) where TData : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>在哪里注册命令。</p>
+</dd>
+<dt><code>toData</code> TData[]</dt>
+<dd><p>复制纹理数据的目的地缓冲器。</p>
+</dd>
+<dt><code>arrayIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>数组索引。 如果纹理不是纹理阵列或立方图，则只有单一的阵列切片会存在指数0,这是默认值。</p>
+<p>三维纹理的索引必须是 0。</p>
+</dd>
+<dt><code>mipLevel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>微波层来获取数据 默认情况下，选择了指数0的第一个mip级，这是最详细的一级。</p>
+</dd>
+<dt><code>doNotWait</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>若为<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果 GPU 仍在使用资源进行写入， 此方法将立即返回。<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>使这种方法等待操作完成。 默认值是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>(等待时间).</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果数据被正确检索；<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>若为<code class="paramref">doNotWait</code>旗帜是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>而资源仍然被GPU用于写入。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TData</code></dt>
+<dd><p>像素数据的类型。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_GetData__1_Stride_Graphics_CommandList___0___System_Int32_System_Int32_System_Boolean__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>此方法只有在从访问主线程调用时才有效。<a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>。</p>
+<p>此方法在内部生成 a<em>中继资源</em>，将数据复制到其中，并将其映射到CPU内存。 您可以使用其中一种方法来指定一个清晰的组合资源， 以便更好的性能。</p>
+</div>
+<a data-uid="Stride.Graphics.Texture.GetMipMapDescription*" id="Stride_Graphics_Texture_GetMipMapDescription_"></a>
+<h3 data-uid="Stride.Graphics.Texture.GetMipMapDescription(System.Int32)" id="Stride_Graphics_Texture_GetMipMapDescription_System_Int32_">
+  GetMipMapDescription(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L603" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得纹理的特定缩写。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ref readonly MipMapDescription GetMipMapDescription(int mipLevel)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>mipLevel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要查询的 mipmap 级别。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">MipMapDescription</span></dt>
+<dd><p>A <span class="xref">Stride.Graphics.MipMapDescription</span>描述请求的缩写。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.GetSubResourceIndex*" id="Stride_Graphics_Texture_GetSubResourceIndex_"></a>
+<h3 data-uid="Stride.Graphics.Texture.GetSubResourceIndex(System.Int32,System.Int32)" id="Stride_Graphics_Texture_GetSubResourceIndex_System_Int32_System_Int32_">
+  GetSubResourceIndex(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L809" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从数组切片和 mip 级别返回绝对子资源索引。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int GetSubResourceIndex(int arrayIndex, int mipLevel)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>arrayIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>数组索引。</p>
+</dd>
+<dt><code>mipLevel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>MIP切片指数。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>次级资源绝对指数，计算为<code>arrayIndex * Description.MipLevelCount + mipLevel</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.IsDepthStencilReadOnlySupported*" id="Stride_Graphics_Texture_IsDepthStencilReadOnlySupported_"></a>
+<h3 data-uid="Stride.Graphics.Texture.IsDepthStencilReadOnlySupported(Stride.Graphics.GraphicsDevice)" id="Stride_Graphics_Texture_IsDepthStencilReadOnlySupported_Stride_Graphics_GraphicsDevice_">
+  IsDepthStencilReadOnlySupported(GraphicsDevice)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/Texture.Direct3D11.cs/#L138" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>检查是否指定<a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>支持将深度-天线缓冲器绑定为只读的Render目标。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsDepthStencilReadOnlySupported(GraphicsDevice device)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>图形设备。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果<code class="paramref">device</code>支持绑定一个深度-天线缓冲器作为只读的Render目标视图；<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>否则。</p>
+</dd>
+</dl>
+<dl class="typelist seealso">
+<dt>另请参阅</dt>
+<dd>
+<div><a class="xref" href="Stride.Graphics.GraphicsDeviceFeatures.html#Stride_Graphics_GraphicsDeviceFeatures_HasDepthAsReadOnlyRT">HasDepthAsReadOnlyRT</a></div>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.Load*" id="Stride_Graphics_Texture_Load_"></a>
+<h3 data-uid="Stride.Graphics.Texture.Load(Stride.Graphics.GraphicsDevice,System.IO.Stream,Stride.Graphics.TextureFlags,Stride.Graphics.GraphicsResourceUsage,System.Boolean,Stride.Graphics.AlphaLoadMode)" id="Stride_Graphics_Texture_Load_Stride_Graphics_GraphicsDevice_System_IO_Stream_Stride_Graphics_TextureFlags_Stride_Graphics_GraphicsResourceUsage_System_Boolean_Stride_Graphics_AlphaLoadMode_">
+  Load(GraphicsDevice, Stream, TextureFlags, GraphicsResourceUsage, bool, AlphaLoadMode)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1599" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从溪流装入纹理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture Load(GraphicsDevice device, Stream stream, TextureFlags textureFlags = TextureFlags.ShaderResource, GraphicsResourceUsage usage = GraphicsResourceUsage.Immutable, bool loadAsSrgb = false, AlphaLoadMode alphaLoadMode = AlphaLoadMode.Preserve)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+<dd><p>用来装入纹理的溪流。</p>
+</dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Immutable">不可改变</a>，意思是它需要读取 GPU 的访问。</p>
+</dd>
+<dt><code>loadAsSrgb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果纹理应作为SRGB纹理加载；<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>以默认格式加载。</p>
+</dd>
+<dt><code>alphaLoadMode</code> <span class="xref">AlphaLoadMode</span></dt>
+<dd><p>请求的α转换模式。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>装满的纹理。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.New*" id="Stride_Graphics_Texture_New_"></a>
+<h3 data-uid="Stride.Graphics.Texture.New(Stride.Graphics.GraphicsDevice,Stride.Graphics.Image,Stride.Graphics.TextureFlags,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Texture_New_Stride_Graphics_GraphicsDevice_Stride_Graphics_Image_Stride_Graphics_TextureFlags_Stride_Graphics_GraphicsResourceUsage_">
+  New(GraphicsDevice, Image, TextureFlags, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1625" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从 a 创建新纹理<span class="xref">Stride.Graphics.Image</span>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture New(GraphicsDevice device, Image image, TextureFlags textureFlags = TextureFlags.ShaderResource, GraphicsResourceUsage usage = GraphicsResourceUsage.Immutable)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>image</code> <span class="xref">Image</span></dt>
+<dd><p>一个<span class="xref">Stride.Graphics.Image</span>以创建纹理。</p>
+</dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Immutable">不可改变</a>，意思是它需要读取 GPU 的访问。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>装满的纹理。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">device</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>，或<code class="paramref">image</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.New*" id="Stride_Graphics_Texture_New_"></a>
+<h3 data-uid="Stride.Graphics.Texture.New(Stride.Graphics.GraphicsDevice,Stride.Graphics.TextureDescription,Stride.Graphics.DataBox[])" id="Stride_Graphics_Texture_New_Stride_Graphics_GraphicsDevice_Stride_Graphics_TextureDescription_Stride_Graphics_DataBox___">
+  New(GraphicsDevice, TextureDescription, params DataBox[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1643" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个带有指定描述的新纹理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture New(GraphicsDevice graphicsDevice, TextureDescription description, params DataBox[] boxes)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>graphicsDevice</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>description</code> <a class="xref" href="Stride.Graphics.TextureDescription.html">TextureDescription</a></dt>
+<dd><p>A <a class="xref" href="Stride.Graphics.TextureDescription.html">纹理描述</a>为新纹理。</p>
+</dd>
+<dt><code>boxes</code> <span class="xref">DataBox</span>[]</dt>
+<dd><p>可选数组<span class="xref">Stride.Graphics.DataBox</span>结构，描述新纹理的所有子源的初始数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新纹理。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>图形设备</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.New*" id="Stride_Graphics_Texture_New_"></a>
+<h3 data-uid="Stride.Graphics.Texture.New(Stride.Graphics.GraphicsDevice,Stride.Graphics.TextureDescription,Stride.Graphics.TextureViewDescription,Stride.Graphics.DataBox[])" id="Stride_Graphics_Texture_New_Stride_Graphics_GraphicsDevice_Stride_Graphics_TextureDescription_Stride_Graphics_TextureViewDescription_Stride_Graphics_DataBox___">
+  New(GraphicsDevice, TextureDescription, TextureViewDescription, params DataBox[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1670" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个带有指定描述的新纹理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture New(GraphicsDevice graphicsDevice, TextureDescription description, TextureViewDescription viewDescription, params DataBox[] boxes)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>graphicsDevice</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>description</code> <a class="xref" href="Stride.Graphics.TextureDescription.html">TextureDescription</a></dt>
+<dd><p>A <a class="xref" href="Stride.Graphics.TextureDescription.html">纹理描述</a>为新纹理。</p>
+</dd>
+<dt><code>viewDescription</code> <a class="xref" href="Stride.Graphics.TextureViewDescription.html">TextureViewDescription</a></dt>
+<dd><p>A <a class="xref" href="Stride.Graphics.TextureViewDescription.html">纹理维ew 描述</a>描述将同时创建的纹理视图。</p>
+</dd>
+<dt><code>boxes</code> <span class="xref">DataBox</span>[]</dt>
+<dd><p>可选数组<span class="xref">Stride.Graphics.DataBox</span>结构，描述新纹理的所有子源的初始数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新纹理。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">graphicsDevice</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>纹理<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_Flags">旗帜</a><a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_ViewFlags">视图标签</a>无法兼容。 母纹理必须包含纹理视图定义的所有旗帜，或者</p>
+<p>那个<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_MultisampleCount">多样本</a>不支持指定的<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_Format">格式</a>检查<a class="xref" href="Stride.Graphics.GraphicsDevice.html#Stride_Graphics_GraphicsDevice_Features">特征</a>用于提供所支持的像素格式和兼容的多样本计数的信息。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.New1D*" id="Stride_Graphics_Texture_New1D_"></a>
+<h3 data-uid="Stride.Graphics.Texture.New1D(Stride.Graphics.GraphicsDevice,System.Int32,Stride.Graphics.MipMapCount,Stride.Graphics.PixelFormat,Stride.Graphics.TextureFlags,System.Int32,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Texture_New1D_Stride_Graphics_GraphicsDevice_System_Int32_Stride_Graphics_MipMapCount_Stride_Graphics_PixelFormat_Stride_Graphics_TextureFlags_System_Int32_Stride_Graphics_GraphicsResourceUsage_">
+  New1D(GraphicsDevice, int, MipMapCount, PixelFormat, TextureFlags, int, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.Extensions1D.cs/#L87" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新的一维(1D)<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture New1D(GraphicsDevice device, int width, MipMapCount mipCount, PixelFormat format, TextureFlags textureFlags = TextureFlags.ShaderResource, int arraySize = 1, GraphicsResourceUsage usage = GraphicsResourceUsage.Default)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Texels中纹理的宽度。</p>
+</dd>
+<dt><code>mipCount</code> <span class="xref">MipMapCount</span></dt>
+<dd><p>
+  A <span class="xref">Stride.Graphics.MipMapCount</span>结构描述纹理的 mipmaps 数量。 指定<span class="xref">Stride.Graphics.MipMapCount.Auto</span>拥有<strong>所有缩写</strong>，或<span class="xref">Stride.Graphics.MipMapCount.One</span>表示一个<strong>单缩略图</strong>，或任何大于1的数字。</p>
+<p>也可以指定一个数字(将隐含转换)或一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">嘘</a>。见<span class="xref">Stride.Graphics.MipMapCount</span>需要更多关于公认价值的信息。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>要使用的格式。</p>
+</dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>arraySize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的阵列切片数。 默认值为 1, 表示纹理不是纹理矩阵。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>，表示它需要GPU读/写访问。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新的一维纹理。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.New1D*" id="Stride_Graphics_Texture_New1D_"></a>
+<h3 data-uid="Stride.Graphics.Texture.New1D(Stride.Graphics.GraphicsDevice,System.Int32,Stride.Graphics.PixelFormat,Stride.Graphics.TextureFlags,System.Int32,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Texture_New1D_Stride_Graphics_GraphicsDevice_System_Int32_Stride_Graphics_PixelFormat_Stride_Graphics_TextureFlags_System_Int32_Stride_Graphics_GraphicsResourceUsage_">
+  New1D(GraphicsDevice, int, PixelFormat, TextureFlags, int, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.Extensions1D.cs/#L50" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新的一维(1D)<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>只有一个缩影。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture New1D(GraphicsDevice device, int width, PixelFormat format, TextureFlags textureFlags = TextureFlags.ShaderResource, int arraySize = 1, GraphicsResourceUsage usage = GraphicsResourceUsage.Default)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Texels中纹理的宽度。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>要使用的格式。</p>
+</dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>arraySize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的阵列切片数。 默认值为 1, 表示纹理不是纹理矩阵。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>，表示它需要GPU读/写访问。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新的一维纹理。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.New1D*" id="Stride_Graphics_Texture_New1D_"></a>
+<h3 data-uid="Stride.Graphics.Texture.New1D(Stride.Graphics.GraphicsDevice,System.Int32,Stride.Graphics.PixelFormat,System.IntPtr,Stride.Graphics.TextureFlags,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Texture_New1D_Stride_Graphics_GraphicsDevice_System_Int32_Stride_Graphics_PixelFormat_System_IntPtr_Stride_Graphics_TextureFlags_Stride_Graphics_GraphicsResourceUsage_">
+  New1D(GraphicsDevice, int, PixelFormat, nint, TextureFlags, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.Extensions1D.cs/#L148" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新的一维(1D)<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>带有初始数据和一个单缩图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture New1D(GraphicsDevice device, int width, PixelFormat format, nint dataPtr, TextureFlags textureFlags = TextureFlags.ShaderResource, GraphicsResourceUsage usage = GraphicsResourceUsage.Immutable)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Texels中纹理的宽度。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>要使用的格式。</p>
+</dd>
+<dt><code>dataPtr</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+<dd><p>要上传到纹理的数据的指针。</p>
+</dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Immutable">不可改变</a>，意思是它需要读取 GPU 的访问。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新的一维纹理。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.New1D*" id="Stride_Graphics_Texture_New1D_"></a>
+<h3 data-uid="Stride.Graphics.Texture.New1D``1(Stride.Graphics.GraphicsDevice,System.Int32,Stride.Graphics.PixelFormat,``0[],Stride.Graphics.TextureFlags,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Texture_New1D__1_Stride_Graphics_GraphicsDevice_System_Int32_Stride_Graphics_PixelFormat___0___Stride_Graphics_TextureFlags_Stride_Graphics_GraphicsResourceUsage_">
+  New1D&lt;T&gt;(GraphicsDevice, int, PixelFormat, T[], TextureFlags, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.Extensions1D.cs/#L120" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新的一维(1D)<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>带有初始数据和一个单缩图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture New1D&lt;T&gt;(GraphicsDevice device, int width, PixelFormat format, T[] textureData, TextureFlags textureFlags = TextureFlags.ShaderResource, GraphicsResourceUsage usage = GraphicsResourceUsage.Immutable) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Texels中纹理的宽度。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>要使用的格式。</p>
+</dd>
+<dt><code>textureData</code> T[]</dt>
+<dd><p>要上传到纹理的初始数据阵列。 它必须有一个大小(以字节表示，而不是元素)等于<code class="paramref">format</code>时间<code class="paramref">width</code>。
+</p>
+<p>见<code>SizeInBytes</code>扩展成员在<span class="xref">Stride.Graphics.PixelFormatExtensions</span>用于计算像素格式的大小。</p>
+</dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Immutable">不可改变</a>，意思是它需要读取 GPU 的访问。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新的一维纹理。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>要上传到纹理的初始数据类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.New2D*" id="Stride_Graphics_Texture_New2D_"></a>
+<h3 data-uid="Stride.Graphics.Texture.New2D(Stride.Graphics.GraphicsDevice,System.Int32,System.Int32,Stride.Graphics.MipMapCount,Stride.Graphics.PixelFormat,Stride.Graphics.DataBox[],Stride.Graphics.TextureFlags,System.Int32,Stride.Graphics.GraphicsResourceUsage,Stride.Graphics.MultisampleCount,Stride.Graphics.TextureOptions)" id="Stride_Graphics_Texture_New2D_Stride_Graphics_GraphicsDevice_System_Int32_System_Int32_Stride_Graphics_MipMapCount_Stride_Graphics_PixelFormat_Stride_Graphics_DataBox___Stride_Graphics_TextureFlags_System_Int32_Stride_Graphics_GraphicsResourceUsage_Stride_Graphics_MultisampleCount_Stride_Graphics_TextureOptions_">
+  New2D(GraphicsDevice, int, int, MipMapCount, PixelFormat, DataBox[], TextureFlags, int, GraphicsResourceUsage, MultisampleCount, TextureOptions)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.Extensions2D.cs/#L192" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新的二维(2D)<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>带有初始数据。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture New2D(GraphicsDevice device, int width, int height, MipMapCount mipCount, PixelFormat format, DataBox[] textureData, TextureFlags textureFlags = TextureFlags.ShaderResource, int arraySize = 1, GraphicsResourceUsage usage = GraphicsResourceUsage.Default, MultisampleCount multisampleCount = MultisampleCount.None, TextureOptions options = TextureOptions.None)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Texels中纹理的宽度。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>特克塞尔斯纹理的高度。</p>
+</dd>
+<dt><code>mipCount</code> <span class="xref">MipMapCount</span></dt>
+<dd><p>
+  A <span class="xref">Stride.Graphics.MipMapCount</span>结构描述纹理的 mipmaps 数量。 指定<span class="xref">Stride.Graphics.MipMapCount.Auto</span>拥有<strong>所有缩写</strong>，或<span class="xref">Stride.Graphics.MipMapCount.One</span>表示一个<strong>单缩略图</strong>，或任何大于1的数字。</p>
+<p>也可以指定一个数字(将隐含转换)或一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">嘘</a>。见<span class="xref">Stride.Graphics.MipMapCount</span>需要更多关于公认价值的信息。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>要使用的格式。</p>
+</dd>
+<dt><code>textureData</code> <span class="xref">DataBox</span>[]</dt>
+<dd><p>数组<span class="xref">Stride.Graphics.DataBox</span>指向每个缩影的初始纹理数据。</p>
+</dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>arraySize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的阵列切片数。 默认值为 1, 表示纹理不是纹理矩阵。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>，表示它需要GPU读/写访问。</p>
+</dd>
+<dt><code>multisampleCount</code> <a class="xref" href="Stride.Graphics.MultisampleCount.html">MultisampleCount</a></dt>
+<dd><p>纹理的样本数量 默认值是<a class="xref" href="Stride.Graphics.MultisampleCount.html#Stride_Graphics_MultisampleCount_None">无</a>，表示非多样纹理。</p>
+</dd>
+<dt><code>options</code> <a class="xref" href="Stride.Graphics.TextureOptions.html">TextureOptions</a></dt>
+<dd><p>组合旗表示关于创建纹理的选项，如创建它作为共享资源。 默认值是<a class="xref" href="Stride.Graphics.TextureOptions.html#Stride_Graphics_TextureOptions_None">无</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新二维纹理。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.New2D*" id="Stride_Graphics_Texture_New2D_"></a>
+<h3 data-uid="Stride.Graphics.Texture.New2D(Stride.Graphics.GraphicsDevice,System.Int32,System.Int32,Stride.Graphics.MipMapCount,Stride.Graphics.PixelFormat,Stride.Graphics.TextureFlags,System.Int32,Stride.Graphics.GraphicsResourceUsage,Stride.Graphics.TextureOptions)" id="Stride_Graphics_Texture_New2D_Stride_Graphics_GraphicsDevice_System_Int32_System_Int32_Stride_Graphics_MipMapCount_Stride_Graphics_PixelFormat_Stride_Graphics_TextureFlags_System_Int32_Stride_Graphics_GraphicsResourceUsage_Stride_Graphics_TextureOptions_">
+  New2D(GraphicsDevice, int, int, MipMapCount, PixelFormat, TextureFlags, int, GraphicsResourceUsage, TextureOptions)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.Extensions2D.cs/#L95" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新的二维(2D)<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture New2D(GraphicsDevice device, int width, int height, MipMapCount mipCount, PixelFormat format, TextureFlags textureFlags = TextureFlags.ShaderResource, int arraySize = 1, GraphicsResourceUsage usage = GraphicsResourceUsage.Default, TextureOptions options = TextureOptions.None)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Texels中纹理的宽度。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>特克塞尔斯纹理的高度。</p>
+</dd>
+<dt><code>mipCount</code> <span class="xref">MipMapCount</span></dt>
+<dd><p>
+  A <span class="xref">Stride.Graphics.MipMapCount</span>结构描述纹理的 mipmaps 数量。 指定<span class="xref">Stride.Graphics.MipMapCount.Auto</span>拥有<strong>所有缩写</strong>，或<span class="xref">Stride.Graphics.MipMapCount.One</span>表示一个<strong>单缩略图</strong>，或任何大于1的数字。</p>
+<p>也可以指定一个数字(将隐含转换)或一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">嘘</a>。见<span class="xref">Stride.Graphics.MipMapCount</span>需要更多关于公认价值的信息。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>要使用的格式。</p>
+</dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>arraySize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的阵列切片数。 默认值为 1, 表示纹理不是纹理矩阵。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>，表示它需要GPU读/写访问。</p>
+</dd>
+<dt><code>options</code> <a class="xref" href="Stride.Graphics.TextureOptions.html">TextureOptions</a></dt>
+<dd><p>组合旗表示关于创建纹理的选项，如创建它作为共享资源。 默认值是<a class="xref" href="Stride.Graphics.TextureOptions.html#Stride_Graphics_TextureOptions_None">无</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新二维纹理。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.New2D*" id="Stride_Graphics_Texture_New2D_"></a>
+<h3 data-uid="Stride.Graphics.Texture.New2D(Stride.Graphics.GraphicsDevice,System.Int32,System.Int32,Stride.Graphics.PixelFormat,Stride.Graphics.TextureFlags,System.Int32,Stride.Graphics.GraphicsResourceUsage,Stride.Graphics.TextureOptions)" id="Stride_Graphics_Texture_New2D_Stride_Graphics_GraphicsDevice_System_Int32_System_Int32_Stride_Graphics_PixelFormat_Stride_Graphics_TextureFlags_System_Int32_Stride_Graphics_GraphicsResourceUsage_Stride_Graphics_TextureOptions_">
+  New2D(GraphicsDevice, int, int, PixelFormat, TextureFlags, int, GraphicsResourceUsage, TextureOptions)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.Extensions2D.cs/#L53" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新的二维(2D)<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>只有一个缩影。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture New2D(GraphicsDevice device, int width, int height, PixelFormat format, TextureFlags textureFlags = TextureFlags.ShaderResource, int arraySize = 1, GraphicsResourceUsage usage = GraphicsResourceUsage.Default, TextureOptions options = TextureOptions.None)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Texels中纹理的宽度。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>特克塞尔斯纹理的高度。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>要使用的格式。</p>
+</dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>arraySize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理的阵列切片数。 默认值为 1, 表示纹理不是纹理矩阵。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>，表示它需要GPU读/写访问。</p>
+</dd>
+<dt><code>options</code> <a class="xref" href="Stride.Graphics.TextureOptions.html">TextureOptions</a></dt>
+<dd><p>组合旗表示关于创建纹理的选项，如创建它作为共享资源。 默认值是<a class="xref" href="Stride.Graphics.TextureOptions.html#Stride_Graphics_TextureOptions_None">无</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新二维纹理。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.New2D*" id="Stride_Graphics_Texture_New2D_"></a>
+<h3 data-uid="Stride.Graphics.Texture.New2D``1(Stride.Graphics.GraphicsDevice,System.Int32,System.Int32,Stride.Graphics.PixelFormat,``0[],Stride.Graphics.TextureFlags,Stride.Graphics.GraphicsResourceUsage,Stride.Graphics.TextureOptions)" id="Stride_Graphics_Texture_New2D__1_Stride_Graphics_GraphicsDevice_System_Int32_System_Int32_Stride_Graphics_PixelFormat___0___Stride_Graphics_TextureFlags_Stride_Graphics_GraphicsResourceUsage_Stride_Graphics_TextureOptions_">
+  New2D&lt;T&gt;(GraphicsDevice, int, int, PixelFormat, T[], TextureFlags, GraphicsResourceUsage, TextureOptions)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.Extensions2D.cs/#L137" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新的二维(2D)<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>带有初始数据和一个单缩图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture New2D&lt;T&gt;(GraphicsDevice device, int width, int height, PixelFormat format, T[] textureData, TextureFlags textureFlags = TextureFlags.ShaderResource, GraphicsResourceUsage usage = GraphicsResourceUsage.Immutable, TextureOptions options = TextureOptions.None) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Texels中纹理的宽度。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>特克塞尔斯纹理的高度。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>要使用的格式。</p>
+</dd>
+<dt><code>textureData</code> T[]</dt>
+<dd><p>用于单个 mipmap 和单个阵列切片的上传到纹理的初始数据阵列。 它必须有一个大小(以字节表示，而不是元素)等于<code class="paramref">format</code>时间(<code class="paramref">width</code> * <code class="paramref">height</code>).
+</p>
+<p>见<code>SizeInBytes</code>扩展成员在<span class="xref">Stride.Graphics.PixelFormatExtensions</span>用于计算像素格式的大小。</p>
+<p>数据阵列中的每个值都将是目的地纹理中的texel.</p>
+</dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Immutable">不可改变</a>，意思是它需要读取 GPU 的访问。</p>
+</dd>
+<dt><code>options</code> <a class="xref" href="Stride.Graphics.TextureOptions.html">TextureOptions</a></dt>
+<dd><p>组合旗表示关于创建纹理的选项，如创建它作为共享资源。 默认值是<a class="xref" href="Stride.Graphics.TextureOptions.html#Stride_Graphics_TextureOptions_None">无</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新二维纹理。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>要上传到纹理的初始数据类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.New3D*" id="Stride_Graphics_Texture_New3D_"></a>
+<h3 data-uid="Stride.Graphics.Texture.New3D(Stride.Graphics.GraphicsDevice,System.Int32,System.Int32,System.Int32,Stride.Graphics.MipMapCount,Stride.Graphics.PixelFormat,Stride.Graphics.DataBox[],Stride.Graphics.TextureFlags,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Texture_New3D_Stride_Graphics_GraphicsDevice_System_Int32_System_Int32_System_Int32_Stride_Graphics_MipMapCount_Stride_Graphics_PixelFormat_Stride_Graphics_DataBox___Stride_Graphics_TextureFlags_Stride_Graphics_GraphicsResourceUsage_">
+  New3D(GraphicsDevice, int, int, int, MipMapCount, PixelFormat, DataBox[], TextureFlags, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.Extensions3D.cs/#L165" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个新的三维( 3D)<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>(又称<em>音量纹理</em>有初始数据。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture New3D(GraphicsDevice device, int width, int height, int depth, MipMapCount mipCount, PixelFormat format, DataBox[] textureData, TextureFlags textureFlags = TextureFlags.ShaderResource, GraphicsResourceUsage usage = GraphicsResourceUsage.Default)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Texels中纹理的宽度。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>特克塞尔斯纹理的高度。</p>
+</dd>
+<dt><code>depth</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>特克塞尔斯纹理的深度。</p>
+</dd>
+<dt><code>mipCount</code> <span class="xref">MipMapCount</span></dt>
+<dd><p>
+  A <span class="xref">Stride.Graphics.MipMapCount</span>结构描述纹理的 mipmaps 数量。 指定<span class="xref">Stride.Graphics.MipMapCount.Auto</span>拥有<strong>所有缩写</strong>，或<span class="xref">Stride.Graphics.MipMapCount.One</span>表示一个<strong>单缩略图</strong>，或任何大于1的数字。</p>
+<p>也可以指定一个数字(将隐含转换)或一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">嘘</a>。见<span class="xref">Stride.Graphics.MipMapCount</span>需要更多关于公认价值的信息。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>要使用的格式。</p>
+</dd>
+<dt><code>textureData</code> <span class="xref">DataBox</span>[]</dt>
+<dd><p>数组<span class="xref">Stride.Graphics.DataBox</span>指向每个缩写的初始数据。 第一个元件将是最大的mipmap,每个连续的元件都是为较小的元件。</p>
+</dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>，表示它需要GPU读/写访问。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新三维纹理。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.New3D*" id="Stride_Graphics_Texture_New3D_"></a>
+<h3 data-uid="Stride.Graphics.Texture.New3D(Stride.Graphics.GraphicsDevice,System.Int32,System.Int32,System.Int32,Stride.Graphics.MipMapCount,Stride.Graphics.PixelFormat,Stride.Graphics.TextureFlags,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Texture_New3D_Stride_Graphics_GraphicsDevice_System_Int32_System_Int32_System_Int32_Stride_Graphics_MipMapCount_Stride_Graphics_PixelFormat_Stride_Graphics_TextureFlags_Stride_Graphics_GraphicsResourceUsage_">
+  New3D(GraphicsDevice, int, int, int, MipMapCount, PixelFormat, TextureFlags, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.Extensions3D.cs/#L81" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个新的三维( 3D)<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>(又称<em>音量纹理</em>).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture New3D(GraphicsDevice device, int width, int height, int depth, MipMapCount mipCount, PixelFormat format, TextureFlags textureFlags = TextureFlags.ShaderResource, GraphicsResourceUsage usage = GraphicsResourceUsage.Default)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Texels中纹理的宽度。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>特克塞尔斯纹理的高度。</p>
+</dd>
+<dt><code>depth</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>特克塞尔斯纹理的深度。</p>
+</dd>
+<dt><code>mipCount</code> <span class="xref">MipMapCount</span></dt>
+<dd><p>
+  A <span class="xref">Stride.Graphics.MipMapCount</span>结构描述纹理的 mipmaps 数量。 指定<span class="xref">Stride.Graphics.MipMapCount.Auto</span>拥有<strong>所有缩写</strong>，或<span class="xref">Stride.Graphics.MipMapCount.One</span>表示一个<strong>单缩略图</strong>，或任何大于1的数字。</p>
+<p>也可以指定一个数字(将隐含转换)或一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">嘘</a>。见<span class="xref">Stride.Graphics.MipMapCount</span>需要更多关于公认价值的信息。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>要使用的格式。</p>
+</dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>，表示它需要GPU读/写访问。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新三维纹理。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.New3D*" id="Stride_Graphics_Texture_New3D_"></a>
+<h3 data-uid="Stride.Graphics.Texture.New3D(Stride.Graphics.GraphicsDevice,System.Int32,System.Int32,System.Int32,Stride.Graphics.PixelFormat,Stride.Graphics.TextureFlags,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Texture_New3D_Stride_Graphics_GraphicsDevice_System_Int32_System_Int32_System_Int32_Stride_Graphics_PixelFormat_Stride_Graphics_TextureFlags_Stride_Graphics_GraphicsResourceUsage_">
+  New3D(GraphicsDevice, int, int, int, PixelFormat, TextureFlags, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.Extensions3D.cs/#L46" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个新的三维( 3D)<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>(又称<em>音量纹理</em>)用单缩图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture New3D(GraphicsDevice device, int width, int height, int depth, PixelFormat format, TextureFlags textureFlags = TextureFlags.ShaderResource, GraphicsResourceUsage usage = GraphicsResourceUsage.Default)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Texels中纹理的宽度。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>特克塞尔斯纹理的高度。</p>
+</dd>
+<dt><code>depth</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>特克塞尔斯纹理的深度。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>要使用的格式。</p>
+</dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>，表示它需要GPU读/写访问。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新三维纹理。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.New3D*" id="Stride_Graphics_Texture_New3D_"></a>
+<h3 data-uid="Stride.Graphics.Texture.New3D``1(Stride.Graphics.GraphicsDevice,System.Int32,System.Int32,System.Int32,Stride.Graphics.PixelFormat,``0[],Stride.Graphics.TextureFlags,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Texture_New3D__1_Stride_Graphics_GraphicsDevice_System_Int32_System_Int32_System_Int32_Stride_Graphics_PixelFormat___0___Stride_Graphics_TextureFlags_Stride_Graphics_GraphicsResourceUsage_">
+  New3D&lt;T&gt;(GraphicsDevice, int, int, int, PixelFormat, T[], TextureFlags, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.Extensions3D.cs/#L121" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个新的三维( 3D)<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>(又称<em>音量纹理</em>)，具有初始数据以及单缩图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture New3D&lt;T&gt;(GraphicsDevice device, int width, int height, int depth, PixelFormat format, T[] textureData, TextureFlags textureFlags = TextureFlags.ShaderResource, GraphicsResourceUsage usage = GraphicsResourceUsage.Immutable) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Texels中纹理的宽度。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>特克塞尔斯纹理的高度。</p>
+</dd>
+<dt><code>depth</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>特克塞尔斯纹理的深度。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>要使用的格式。</p>
+</dd>
+<dt><code>textureData</code> T[]</dt>
+<dd><p>用于单个 mipmap 和单个阵列切片的上传到纹理的初始数据阵列。 它必须有一个大小(以字节表示，而不是元素)等于<code class="paramref">format</code>时间(<code class="paramref">width</code> * <code class="paramref">height</code> * <code class="paramref">depth</code>).
+</p>
+<p>见<code>SizeInBytes</code>扩展成员在<span class="xref">Stride.Graphics.PixelFormatExtensions</span>用于计算像素格式的大小。</p>
+<p>数据阵列中的每个值都将是目的地纹理中的texel.</p>
+</dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Immutable">不可改变</a>，意思是它需要读取 GPU 的访问。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新三维纹理。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>要上传到纹理的初始数据类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.NewCube*" id="Stride_Graphics_Texture_NewCube_"></a>
+<h3 data-uid="Stride.Graphics.Texture.NewCube(Stride.Graphics.GraphicsDevice,System.Int32,Stride.Graphics.MipMapCount,Stride.Graphics.PixelFormat,Stride.Graphics.TextureFlags,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Texture_NewCube_Stride_Graphics_GraphicsDevice_System_Int32_Stride_Graphics_MipMapCount_Stride_Graphics_PixelFormat_Stride_Graphics_TextureFlags_Stride_Graphics_GraphicsResourceUsage_">
+  NewCube(GraphicsDevice, int, MipMapCount, PixelFormat, TextureFlags, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.ExtensionsCube.cs/#L85" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个由六个二维(2D)组成的新立方图<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>编号</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture NewCube(GraphicsDevice device, int size, MipMapCount mipCount, PixelFormat format, TextureFlags textureFlags = TextureFlags.ShaderResource, GraphicsResourceUsage usage = GraphicsResourceUsage.Default)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>size</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>立方体纹理面部的Texels大小。 由于纹理是一个立方体，这个单值既指定宽度，也指定高度。</p>
+</dd>
+<dt><code>mipCount</code> <span class="xref">MipMapCount</span></dt>
+<dd><p>
+  A <span class="xref">Stride.Graphics.MipMapCount</span>结构描述纹理的 mipmaps 数量。 指定<span class="xref">Stride.Graphics.MipMapCount.Auto</span>拥有<strong>所有缩写</strong>，或<span class="xref">Stride.Graphics.MipMapCount.One</span>表示一个<strong>单缩略图</strong>，或任何大于1的数字。</p>
+<p>也可以指定一个数字(将隐含转换)或一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">嘘</a>。见<span class="xref">Stride.Graphics.MipMapCount</span>需要更多关于公认价值的信息。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>要使用的格式。</p>
+</dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>，表示它需要GPU读/写访问。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新立方体图纹理。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.NewCube*" id="Stride_Graphics_Texture_NewCube_"></a>
+<h3 data-uid="Stride.Graphics.Texture.NewCube(Stride.Graphics.GraphicsDevice,System.Int32,Stride.Graphics.PixelFormat,Stride.Graphics.DataBox[],Stride.Graphics.TextureFlags,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Texture_NewCube_Stride_Graphics_GraphicsDevice_System_Int32_Stride_Graphics_PixelFormat_Stride_Graphics_DataBox___Stride_Graphics_TextureFlags_Stride_Graphics_GraphicsResourceUsage_">
+  NewCube(GraphicsDevice, int, PixelFormat, DataBox[], TextureFlags, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.ExtensionsCube.cs/#L178" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个由六个二维(2D)组成的新立方图<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>s来自初始数据。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture NewCube(GraphicsDevice device, int size, PixelFormat format, DataBox[] textureData, TextureFlags textureFlags = TextureFlags.ShaderResource, GraphicsResourceUsage usage = GraphicsResourceUsage.Immutable)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>size</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>立方体纹理面部的Texels大小。 由于纹理是一个立方体，这个单值既指定宽度，也指定高度。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>要使用的格式。</p>
+</dd>
+<dt><code>textureData</code> <span class="xref">DataBox</span>[]</dt>
+<dd><p>数组<span class="xref">Stride.Graphics.DataBox</span>指向每个立方体面的初始纹理数据。 一定有六个</p>
+</dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Immutable">不可改变</a>，意思是它需要读取 GPU 的访问。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新立方体图纹理。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_NewCube_Stride_Graphics_GraphicsDevice_System_Int32_Stride_Graphics_PixelFormat_Stride_Graphics_DataBox___Stride_Graphics_TextureFlags_Stride_Graphics_GraphicsResourceUsage__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>mipMapTextures的第一个维度描述了阵列的数量(TextureCube Array)，第二个是特定立方体面的纹理数据。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>纹理数据无效。 阵列中必须完全有六个元素。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.NewCube*" id="Stride_Graphics_Texture_NewCube_"></a>
+<h3 data-uid="Stride.Graphics.Texture.NewCube(Stride.Graphics.GraphicsDevice,System.Int32,Stride.Graphics.PixelFormat,Stride.Graphics.TextureFlags,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Texture_NewCube_Stride_Graphics_GraphicsDevice_System_Int32_Stride_Graphics_PixelFormat_Stride_Graphics_TextureFlags_Stride_Graphics_GraphicsResourceUsage_">
+  NewCube(GraphicsDevice, int, PixelFormat, TextureFlags, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.ExtensionsCube.cs/#L49" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个由六个二维(2D)组成的新立方图<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>编号</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture NewCube(GraphicsDevice device, int size, PixelFormat format, TextureFlags textureFlags = TextureFlags.ShaderResource, GraphicsResourceUsage usage = GraphicsResourceUsage.Default)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>size</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>立方体纹理面部的Texels大小。 由于纹理是一个立方体，这个单值既指定宽度，也指定高度。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>要使用的格式。</p>
+</dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>，表示它需要GPU读/写访问。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新立方体图纹理。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.NewCube*" id="Stride_Graphics_Texture_NewCube_"></a>
+<h3 data-uid="Stride.Graphics.Texture.NewCube``1(Stride.Graphics.GraphicsDevice,System.Int32,Stride.Graphics.PixelFormat,``0[][],Stride.Graphics.TextureFlags,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Texture_NewCube__1_Stride_Graphics_GraphicsDevice_System_Int32_Stride_Graphics_PixelFormat___0_____Stride_Graphics_TextureFlags_Stride_Graphics_GraphicsResourceUsage_">
+  NewCube&lt;T&gt;(GraphicsDevice, int, PixelFormat, T[][], TextureFlags, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.ExtensionsCube.cs/#L133" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个由六个二维(2D)组成的新立方图<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>s来自初始数据。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture NewCube&lt;T&gt;(GraphicsDevice device, int size, PixelFormat format, T[][] textureData, TextureFlags textureFlags = TextureFlags.ShaderResource, GraphicsResourceUsage usage = GraphicsResourceUsage.Immutable) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>size</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>立方体纹理面部的Texels大小。 由于纹理是一个立方体，这个单值既指定宽度，也指定高度。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>要使用的格式。</p>
+</dd>
+<dt><code>textureData</code> T[][]</dt>
+<dd><p>要上传到纹理的初始数据阵列， 用于单个 mipmap。 它是一组阵列(两个维度)：<ul><li>阵列的第一个维是立方体面的索引。<strong>一定有六个</strong>。</li><li>第二个维度是每个立方体面的数据。 它必须有一个大小(以字节表示，而不是元素)等于<code class="paramref">format</code>时间(<code class="paramref">size</code> * <code class="paramref">size</code>).
+    </li></ul>
+<p>见<code>SizeInBytes</code>扩展成员在<span class="xref">Stride.Graphics.PixelFormatExtensions</span>用于计算像素格式的大小。</p>
+<p>每个立方体面部的数据阵列中的每个值将是目的地纹理中的texel.</p>
+</p></dd>
+<dt><code>textureFlags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>组合旗帜来决定纹理的种类和行为方式(即如何约束，如何读/写等). 默认是<a class="xref" href="Stride.Graphics.TextureFlags.html#Stride_Graphics_TextureFlags_ShaderResource">阴影资源</a>。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>组合旗帜决定在渲染过程中如何使用纹理。 默认是<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Immutable">不可改变</a>，意思是它需要读取 GPU 的访问。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新立方体图纹理。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>要上传到纹理的初始数据类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>纹理数据无效。 第一维度<code class="paramref">textureData</code>数组必须等于 6。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.OnDestroyed*" id="Stride_Graphics_Texture_OnDestroyed_"></a>
+<h3 data-uid="Stride.Graphics.Texture.OnDestroyed(System.Boolean)" id="Stride_Graphics_Texture_OnDestroyed_System_Boolean_">
+  OnDestroyed(bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/Texture.Direct3D11.cs/#L445" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>打电话的时候<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_GraphicsDevice">GraphicsDevice</a>已检测到内部销毁，或当<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_Destroy">Destroy()</a>Methad被叫来了。 提高<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_Destroyed">Destroyed</a>活动。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void OnDestroyed(bool immediately = false)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>immediately</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>表明是否应立即销毁纹理的值( Q)<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>)，或者如果可以推迟，直到安全完成(.<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>).</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_OnDestroyed_System_Boolean__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法释放出与纹理有关的所有本土资源：</p>
+<ul><li>如果是<strong>纹理</strong>，这释放了基本的原生纹理资源以及相关的“观点”。</li><li>如果是<strong>纹理视图</strong>，它只释放与视图相关的资源，而不是母纹理的。</li></ul>
+</div>
+<a data-uid="Stride.Graphics.Texture.Recreate*" id="Stride_Graphics_Texture_Recreate_"></a>
+<h3 data-uid="Stride.Graphics.Texture.Recreate(Stride.Graphics.DataBox[])" id="Stride_Graphics_Texture_Recreate_Stride_Graphics_DataBox___">
+  Recreate(DataBox[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/Texture.Direct3D11.cs/#L123" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从指定数据重现纹理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Recreate(DataBox[] dataBoxes = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>dataBoxes</code> <span class="xref">DataBox</span>[]</dt>
+<dd><p>数组<span class="xref">Stride.Graphics.DataBox</span>结构指向所有子资源为纹理初始化的数据。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.ReleaseData*" id="Stride_Graphics_Texture_ReleaseData_"></a>
+<h3 data-uid="Stride.Graphics.Texture.ReleaseData" id="Stride_Graphics_Texture_ReleaseData">
+  ReleaseData()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L559" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>释放纹理数据。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ReleaseData()</code></pre>
+</div>
+<a data-uid="Stride.Graphics.Texture.ReleaseSync*" id="Stride_Graphics_Texture_ReleaseSync_"></a>
+<h3 data-uid="Stride.Graphics.Texture.ReleaseSync(System.UInt64)" id="Stride_Graphics_Texture_ReleaseSync_System_UInt64_">
+  ReleaseSync(ulong)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.KeyedMutex.cs/#L78" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>释放共享纹理的密钥突变，以便获取该纹理的设备<code class="paramref">key</code>可以使用纹理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ReleaseSync(ulong key)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+<dd><p>其他设备的钥匙会用它来获取变种人</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>纹理没有按键的 mutex( 见<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_HasKeyedMutex">哈斯凯德Mutex公司</a>).</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.Save*" id="Stride_Graphics_Texture_Save_"></a>
+<h3 data-uid="Stride.Graphics.Texture.Save(Stride.Graphics.CommandList,System.IO.Stream,Stride.Graphics.ImageFileType)" id="Stride_Graphics_Texture_Save_Stride_Graphics_CommandList_System_IO_Stream_Stride_Graphics_ImageFileType_">
+  Save(CommandList, Stream, ImageFileType)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1688" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将纹理保存为带有指定图像格式的流。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Save(CommandList commandList, Stream stream, ImageFileType fileType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>在哪里注册命令。</p>
+</dd>
+<dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+<dd><p>将纹理内容写入的流。</p>
+</dd>
+<dt><code>fileType</code> <span class="xref">ImageFileType</span></dt>
+<dd><p>要创建的图像文件的类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">stream</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.Save*" id="Stride_Graphics_Texture_Save_"></a>
+<h3 data-uid="Stride.Graphics.Texture.Save(Stride.Graphics.CommandList,System.IO.Stream,Stride.Graphics.Texture,Stride.Graphics.ImageFileType)" id="Stride_Graphics_Texture_Save_Stride_Graphics_CommandList_System_IO_Stream_Stride_Graphics_Texture_Stride_Graphics_ImageFileType_">
+  Save(CommandList, Stream, Texture, ImageFileType)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1759" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将纹理保存到有指定格式的流中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Save(CommandList commandList, Stream stream, Texture stagingTexture, ImageFileType fileType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>在哪里注册命令。</p>
+</dd>
+<dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+<dd><p>写纹理的溪流</p>
+</dd>
+<dt><code>stagingTexture</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>装配纹理用于将图像从GPU内存临时转移到CPU内存。</p>
+</dd>
+<dt><code>fileType</code> <span class="xref">ImageFileType</span></dt>
+<dd><p>要创建的图像文件的类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">stagingTexture</code>不是装腔作势</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.SetData*" id="Stride_Graphics_Texture_SetData_"></a>
+<h3 data-uid="Stride.Graphics.Texture.SetData(Stride.Graphics.CommandList,Stride.Graphics.DataPointer,System.Int32,System.Int32,System.Nullable{Stride.Graphics.ResourceRegion})" id="Stride_Graphics_Texture_SetData_Stride_Graphics_CommandList_Stride_Graphics_DataPointer_System_Int32_System_Int32_System_Nullable_Stride_Graphics_ResourceRegion__">
+  SetData(CommandList, DataPointer, int, int, ResourceRegion?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1400" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将CPU内存上的数据缓冲器的内容复制到GPU内存中的Texture中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Obsolete("This method is obsolete. Use the Span-based methods instead")]
+public void SetData(CommandList commandList, DataPointer fromData, int arrayIndex = 0, int mipLevel = 0, ResourceRegion? region = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>在哪里注册命令。</p>
+</dd>
+<dt><code>fromData</code> <span class="xref">DataPointer</span></dt>
+<dd><p>一个 ptrFromData 到数据缓冲器从。</p>
+</dd>
+<dt><code>arrayIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>数组索引。 如果纹理不是纹理阵列或立方图，则只有单一的阵列切片会存在指数0,这是默认值。</p>
+<p>三维纹理的索引必须是 0。</p>
+</dd>
+<dt><code>mipLevel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>将数据复制到 mip 级别。 默认情况下，选择了指数0的第一个mip级，这是最详细的一级。</p>
+</dd>
+<dt><code>region</code> <a class="xref" href="Stride.Graphics.ResourceRegion.html">ResourceRegion</a>?</dt>
+<dd><p>选项<a class="xref" href="Stride.Graphics.ResourceRegion.html">资源区域</a>描述要复制的纹理数据区域。 指定<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>复制到整个子资源<code class="paramref">arrayIndex</code>/<code class="paramref">mipLevel</code>。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_SetData_Stride_Graphics_CommandList_Stride_Graphics_DataPointer_System_Int32_System_Int32_System_Nullable_Stride_Graphics_ResourceRegion___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32_">MapSubResource(GraphicsResource, int, MapMode, bool, int, int)</a>和<a class="xref" href="Stride.Graphics.GraphicsResource.html">CommandList.UpdateSubResource</a>关于使用和限制的更多信息。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>长度<code class="paramref">fromData</code>与预期的最大数据大小不兼容<code class="paramref">arrayIndex</code>和<code class="paramref">mipLevel</code>。缓冲器必须包含足够的选定区域的字节，包括其行投注。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">region</code>只能指定(非<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>用于纹理<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>那个<code class="paramref">region</code>最大Size(在任何一个维度上)不能大于最大Size。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.SetData*" id="Stride_Graphics_Texture_SetData_"></a>
+<h3 data-uid="Stride.Graphics.Texture.SetData``1(Stride.Graphics.CommandList,System.ReadOnlySpan{``0},System.Int32,System.Int32,System.Nullable{Stride.Graphics.ResourceRegion})" id="Stride_Graphics_Texture_SetData__1_Stride_Graphics_CommandList_System_ReadOnlySpan___0__System_Int32_System_Int32_System_Nullable_Stride_Graphics_ResourceRegion__">
+  SetData&lt;TData&gt;(CommandList, ReadOnlySpan&lt;TData&gt;, int, int, ResourceRegion?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1443" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将CPU内存上的数据缓冲器的内容复制到GPU内存中的Texture中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetData&lt;TData&gt;(CommandList commandList, ReadOnlySpan&lt;TData&gt; fromData, int arrayIndex = 0, int mipLevel = 0, ResourceRegion? region = null) where TData : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>在哪里注册命令。</p>
+</dd>
+<dt><code>fromData</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;TData&gt;</dt>
+<dd><p>要复制的数据缓冲器。</p>
+</dd>
+<dt><code>arrayIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>数组索引。 如果纹理不是纹理阵列或立方图，则只有单一的阵列切片会存在指数0,这是默认值。</p>
+<p>三维纹理的索引必须是 0。</p>
+</dd>
+<dt><code>mipLevel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>将数据复制到 mip 级别。 默认情况下，选择了指数0的第一个mip级，这是最详细的一级。</p>
+</dd>
+<dt><code>region</code> <a class="xref" href="Stride.Graphics.ResourceRegion.html">ResourceRegion</a>?</dt>
+<dd><p>选项<a class="xref" href="Stride.Graphics.ResourceRegion.html">资源区域</a>描述要复制的纹理数据区域。 指定<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>复制到整个子资源<code class="paramref">arrayIndex</code>/<code class="paramref">mipLevel</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TData</code></dt>
+<dd><p>像素数据的类型。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_SetData__1_Stride_Graphics_CommandList_System_ReadOnlySpan___0__System_Int32_System_Int32_System_Nullable_Stride_Graphics_ResourceRegion___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32_">MapSubResource(GraphicsResource, int, MapMode, bool, int, int)</a>和<a class="xref" href="Stride.Graphics.GraphicsResource.html">CommandList.UpdateSubResource</a>关于使用和限制的更多信息。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>长度<code class="paramref">fromData</code>与预期的最大数据大小不兼容<code class="paramref">arrayIndex</code>和<code class="paramref">mipLevel</code>当步态与最佳步态不同时，也可能出现这种情况，<code class="typeparamref">TData</code>大小不等于<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_Format">格式</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">region</code>只能指定(非<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>用于纹理<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>那个<code class="paramref">region</code>最大Size(在任何一个维度上)不能大于最大Size。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.SetData*" id="Stride_Graphics_Texture_SetData_"></a>
+<h3 data-uid="Stride.Graphics.Texture.SetData``1(Stride.Graphics.CommandList,``0[],System.Int32,System.Int32,System.Nullable{Stride.Graphics.ResourceRegion})" id="Stride_Graphics_Texture_SetData__1_Stride_Graphics_CommandList___0___System_Int32_System_Int32_System_Nullable_Stride_Graphics_ResourceRegion__">
+  SetData&lt;TData&gt;(CommandList, TData[], int, int, ResourceRegion?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1360" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将CPU内存上一系列数据的内容复制到GPU内存中的Texture中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetData&lt;TData&gt;(CommandList commandList, TData[] fromData, int arrayIndex = 0, int mipLevel = 0, ResourceRegion? region = null) where TData : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>在哪里注册命令。</p>
+</dd>
+<dt><code>fromData</code> TData[]</dt>
+<dd><p>要复制的数据缓冲器。</p>
+</dd>
+<dt><code>arrayIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>数组索引。 如果纹理不是纹理阵列或立方图，则只有单一的阵列切片会存在指数0,这是默认值。</p>
+<p>三维纹理的索引必须是 0。</p>
+</dd>
+<dt><code>mipLevel</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>将数据复制到 mip 级别。 默认情况下，选择了指数0的第一个mip级，这是最详细的一级。</p>
+</dd>
+<dt><code>region</code> <a class="xref" href="Stride.Graphics.ResourceRegion.html">ResourceRegion</a>?</dt>
+<dd><p>选项<a class="xref" href="Stride.Graphics.ResourceRegion.html">资源区域</a>描述要复制的纹理数据区域。 指定<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>复制到整个子资源<code class="paramref">arrayIndex</code>/<code class="paramref">mipLevel</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TData</code></dt>
+<dd><p>像素数据的类型。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_SetData__1_Stride_Graphics_CommandList___0___System_Int32_System_Int32_System_Nullable_Stride_Graphics_ResourceRegion___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32_">MapSubResource(GraphicsResource, int, MapMode, bool, int, int)</a>和<a class="xref" href="Stride.Graphics.GraphicsResource.html">CommandList.UpdateSubResource</a>关于使用和限制的更多信息。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>长度<code class="paramref">fromData</code>与预期的最大数据大小不兼容<code class="paramref">arrayIndex</code>和<code class="paramref">mipLevel</code>当步态与最佳步态不同时，也可能出现这种情况，<code class="typeparamref">TData</code>大小不等于<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_Format">格式</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">region</code>只能指定(非<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>用于纹理<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>那个<code class="paramref">region</code>最大Size(在任何一个维度上)不能大于最大Size。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.Swap*" id="Stride_Graphics_Texture_Swap_"></a>
+<h3 data-uid="Stride.Graphics.Texture.Swap(Stride.Graphics.Texture)" id="Stride_Graphics_Texture_Swap_Stride_Graphics_Texture_">
+  Swap(Texture)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1823" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>用另一种纹理来交换纹理的描述和本土资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Swap(Texture other)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>other</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>另一个纹理。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_Swap_Stride_Graphics_Texture__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>只有本地资源才能移动：关于Tenture 中任何一种资源所创建的视图可以保留。 流式纹理在流式系统管理时不得互换。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">other</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>纹理属于不同的图形设备。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>纹理之一为观。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.ToStaging*" id="Stride_Graphics_Texture_ToStaging_"></a>
+<h3 data-uid="Stride.Graphics.Texture.ToStaging" id="Stride_Graphics_Texture_ToStaging">
+  ToStaging()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L1567" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建带有所需修改的新纹理， 以作为可读 / 由 CPU 编写的中继纹理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Texture ToStaging()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>等效的纹理</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.ToTextureView*" id="Stride_Graphics_Texture_ToTextureView_"></a>
+<h3 data-uid="Stride.Graphics.Texture.ToTextureView(Stride.Graphics.TextureViewDescription)" id="Stride_Graphics_Texture_ToTextureView_Stride_Graphics_TextureViewDescription_">
+  ToTextureView(TextureViewDescription)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.cs/#L589" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取此纹理上的纹理视图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Texture ToTextureView(TextureViewDescription viewDescription)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>viewDescription</code> <a class="xref" href="Stride.Graphics.TextureViewDescription.html">TextureViewDescription</a></dt>
+<dd><p>要创建的纹理视图描述。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>一个新的<a class="xref" href="Stride.Graphics.Texture.html">纹理</a>代表请求的纹理视图。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>纹理<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_Flags">旗帜</a><a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_ViewFlags">视图标签</a>无法兼容。 母纹理必须包含纹理视图定义的所有旗帜，或者</p>
+<p>那个<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_MultisampleCount">多样本</a>不支持指定的<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_Format">格式</a>检查<a class="xref" href="Stride.Graphics.GraphicsDevice.html#Stride_Graphics_GraphicsDevice_Features">特征</a>用于提供所支持的像素格式和兼容的多样本计数的信息。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Texture.TryAcquireSync*" id="Stride_Graphics_Texture_TryAcquireSync_"></a>
+<h3 data-uid="Stride.Graphics.Texture.TryAcquireSync(System.UInt64,System.TimeSpan)" id="Stride_Graphics_Texture_TryAcquireSync_System_UInt64_System_TimeSpan_">
+  TryAcquireSync(ulong, TimeSpan)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.KeyedMutex.cs/#L51" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取共享纹理的密钥变种， 这样设备就可以使用纹理， 直到<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_ReleaseSync_System_UInt64_">ReleaseSync(ulong)</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool TryAcquireSync(ulong key, TimeSpan timeout)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+<dd><p>其他设备释放的Mutex的密钥有(<code>0</code>还没有人用过的纹理。</p>
+</dd>
+<dt><code>timeout</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+<dd><p>等待其他设备多久(<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan.zero">无</a>尝试不等待，<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.timeout.infinitetimespan">无限时间</a>等待它释放的mutex。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果mutex被收购；<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>暂停了</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Texture_TryAcquireSync_System_UInt64_System_TimeSpan__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>一个将纹理与另一个纹理共享的设备(一个UI compositor,另一个Direct3D设备)在它的命令使用纹理之前就获取了mutex,并在之后释放出来，而其他设备的密钥在等待。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">timeout</code>是负的(不是无限的)或太长的。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>纹理没有按键的 mutex( 见<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_HasKeyedMutex">哈斯凯德Mutex公司</a>).</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Texture.KeyedMutex.cs/#L14">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

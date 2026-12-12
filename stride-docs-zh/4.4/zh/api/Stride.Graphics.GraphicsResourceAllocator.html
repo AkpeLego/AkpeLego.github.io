@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 GraphicsResourceAllocator | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 GraphicsResourceAllocator | Stride API " name="title"/>
+<meta content="A  allocator tracking usage references and allowing to recycle unused resources based on a recycle policy." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Graphics_GraphicsResourceAllocator.md&amp;value=---%0Auid%3A%20Stride.Graphics.GraphicsResourceAllocator%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Graphics.GraphicsResourceAllocator">
+<h1 class="text-break" data-uid="Stride.Graphics.GraphicsResourceAllocator" id="Stride_Graphics_GraphicsResourceAllocator">
+类   GraphicsResourceAllocator  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceAllocator.cs/#L32" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Graphics.html">Graphics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Graphics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p><a class="xref" href="Stride.Graphics.GraphicsResource.html">GraphicsResource</a>分配器跟踪使用情况参考，并允许根据回收政策回收未使用的资源。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class GraphicsResourceAllocator : ComponentBase, IDisposable, IComponent, IReferencable, ICollectorHolder</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><span class="xref">GraphicsResourceAllocator</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_OnNameChanged">ComponentBase.OnNameChanged()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_ToString">ComponentBase.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceAllocatorExtensions.html#Stride_Graphics_GraphicsResourceAllocatorExtensions_GetTemporaryTexture2D_Stride_Graphics_GraphicsResourceAllocator_Stride_Graphics_TextureDescription_">GraphicsResourceAllocatorExtensions.GetTemporaryTexture2D(GraphicsResourceAllocator, TextureDescription)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceAllocatorExtensions.html#Stride_Graphics_GraphicsResourceAllocatorExtensions_GetTemporaryTexture2D_Stride_Graphics_GraphicsResourceAllocator_System_Int32_System_Int32_Stride_Graphics_PixelFormat_Stride_Graphics_MipMapCount_Stride_Graphics_TextureFlags_System_Int32_">GraphicsResourceAllocatorExtensions.GetTemporaryTexture2D(GraphicsResourceAllocator, int, int, PixelFormat, MipMapCount, TextureFlags, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceAllocatorExtensions.html#Stride_Graphics_GraphicsResourceAllocatorExtensions_GetTemporaryTexture2D_Stride_Graphics_GraphicsResourceAllocator_System_Int32_System_Int32_Stride_Graphics_PixelFormat_Stride_Graphics_TextureFlags_System_Int32_">GraphicsResourceAllocatorExtensions.GetTemporaryTexture2D(GraphicsResourceAllocator, int, int, PixelFormat, TextureFlags, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 id="Stride_Graphics_GraphicsResourceAllocator_remarks">备注</h2>
+<div class="markdown level0 remarks"><p>这个课很安全 接触任何成员都会获得全球对此案的锁定。</p>
+</div>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Graphics.GraphicsResourceAllocator.#ctor*" id="Stride_Graphics_GraphicsResourceAllocator__ctor_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceAllocator.#ctor(Stride.Graphics.GraphicsDevice)" id="Stride_Graphics_GraphicsResourceAllocator__ctor_Stride_Graphics_GraphicsDevice_">
+  GraphicsResourceAllocator(GraphicsDevice)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceAllocator.cs/#L87" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Graphics.GraphicsResourceAllocator.html">GraphicsResourceAllocator</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public GraphicsResourceAllocator(GraphicsDevice graphicsDevice)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>graphicsDevice</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>图形设备。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">graphicsDevice</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Graphics.GraphicsResourceAllocator.RecyclePolicy*" id="Stride_Graphics_GraphicsResourceAllocator_RecyclePolicy_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceAllocator.RecyclePolicy" id="Stride_Graphics_GraphicsResourceAllocator_RecyclePolicy">
+  RecyclePolicy
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceAllocator.cs/#L123" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置默认回收政策。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public GraphicsResourceRecyclePolicyDelegate RecyclePolicy { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.GraphicsResourceRecyclePolicyDelegate.html">GraphicsResourceRecyclePolicyDelegate</a></dt>
+<dd><p>图形资源配置器默认应用的循环策略。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_GraphicsResourceAllocator_RecyclePolicy_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>回收政策是代表检查一个图形资源以及一些分配和存取信息，并确定是否应该回收(处置)。</p>
+<p>默认回收政策( E)<a class="xref" href="Stride.Graphics.GraphicsResourceLink.html">DefaultRecyclePolicy(GraphicsResourceLink)</a>)是总是回收图形资源，而不论其状态如何。</p>
+</div>
+<a data-uid="Stride.Graphics.GraphicsResourceAllocator.Services*" id="Stride_Graphics_GraphicsResourceAllocator_Services_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceAllocator.Services" id="Stride_Graphics_GraphicsResourceAllocator_Services">
+  Services
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceAllocator.cs/#L107" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取服务注册。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IServiceRegistry Services { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.IServiceRegistry.html">IServiceRegistry</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Graphics.GraphicsResourceAllocator.AddReference*" id="Stride_Graphics_GraphicsResourceAllocator_AddReference_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceAllocator.AddReference(Stride.Graphics.GraphicsResource)" id="Stride_Graphics_GraphicsResourceAllocator_AddReference_Stride_Graphics_GraphicsResource_">
+  AddReference(GraphicsResource)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceAllocator.cs/#L256" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加此分配符跟踪的图形资源引用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void AddReference(GraphicsResource resource)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>resource</code> <a class="xref" href="Stride.Graphics.GraphicsResource.html">GraphicsResource</a></dt>
+<dd><p>图形资源。 内部参考数将会增加。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>丢弃，如果<code class="paramref">resource</code>该分配方没有分配。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsResourceAllocator.CreateBuffer*" id="Stride_Graphics_GraphicsResourceAllocator_CreateBuffer_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceAllocator.CreateBuffer(Stride.Graphics.BufferDescription,Stride.Graphics.PixelFormat)" id="Stride_Graphics_GraphicsResourceAllocator_CreateBuffer_Stride_Graphics_BufferDescription_Stride_Graphics_PixelFormat_">
+  CreateBuffer(BufferDescription, PixelFormat)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceAllocator.cs/#L305" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建缓冲器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual Buffer CreateBuffer(BufferDescription description, PixelFormat viewFormat)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>description</code> <a class="xref" href="Stride.Graphics.BufferDescription.html">BufferDescription</a></dt>
+<dd><p>关于缓冲器所需特性的说明。</p>
+</dd>
+<dt><code>viewFormat</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>Shaders将看到的视图的数据格式。 指定<span class="xref">Stride.Graphics.PixelFormat.None</span>来使用缓冲器的默认格式。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>带有指定的缓冲<code class="paramref">description</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsResourceAllocator.CreateQueryPool*" id="Stride_Graphics_GraphicsResourceAllocator_CreateQueryPool_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceAllocator.CreateQueryPool(Stride.Graphics.GraphicsResourceAllocator.QueryPoolDescription,Stride.Graphics.PixelFormat)" id="Stride_Graphics_GraphicsResourceAllocator_CreateQueryPool_Stride_Graphics_GraphicsResourceAllocator_QueryPoolDescription_Stride_Graphics_PixelFormat_">
+  CreateQueryPool(QueryPoolDescription, PixelFormat)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceAllocator.cs/#L318" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>为特定类型的 GPU 查询创建查询池。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual QueryPool CreateQueryPool(GraphicsResourceAllocator.QueryPoolDescription description, PixelFormat viewFormat)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>description</code> <a class="xref" href="Stride.Graphics.GraphicsResourceAllocator.html">GraphicsResourceAllocator</a>.<a class="xref" href="Stride.Graphics.GraphicsResourceAllocator.QueryPoolDescription.html">QueryPoolDescription</a></dt>
+<dd><p>描述查询池所需的特征，如GPU查询的次数及其类型。</p>
+</dd>
+<dt><code>viewFormat</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>忽略了查询池， 因为它们没有格式。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.QueryPool.html">QueryPool</a></dt>
+<dd><p>带有指定类型和数的查询池。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsResourceAllocator.CreateTexture*" id="Stride_Graphics_GraphicsResourceAllocator_CreateTexture_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceAllocator.CreateTexture(Stride.Graphics.TextureDescription,Stride.Graphics.PixelFormat)" id="Stride_Graphics_GraphicsResourceAllocator_CreateTexture_Stride_Graphics_TextureDescription_Stride_Graphics_PixelFormat_">
+  CreateTexture(TextureDescription, PixelFormat)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceAllocator.cs/#L291" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建纹理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual Texture CreateTexture(TextureDescription description, PixelFormat viewFormat)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>description</code> <a class="xref" href="Stride.Graphics.TextureDescription.html">TextureDescription</a></dt>
+<dd><p>关于纹理所需特征的说明。</p>
+</dd>
+<dt><code>viewFormat</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>Shaders将看到的视图的像素格式。 指定<span class="xref">Stride.Graphics.PixelFormat.None</span>来使用纹理的默认格式。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>带有指定的纹理<code class="paramref">description</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsResourceAllocator.Destroy*" id="Stride_Graphics_GraphicsResourceAllocator_Destroy_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceAllocator.Destroy" id="Stride_Graphics_GraphicsResourceAllocator_Destroy">
+  Destroy()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceAllocator.cs/#L327" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过处置所有相关资源并清理所有缓存，处理当前图形资源分配器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void Destroy()</code></pre>
+</div>
+<a data-uid="Stride.Graphics.GraphicsResourceAllocator.GetQueryPool*" id="Stride_Graphics_GraphicsResourceAllocator_GetQueryPool_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceAllocator.GetQueryPool(Stride.Graphics.QueryType,System.Int32)" id="Stride_Graphics_GraphicsResourceAllocator_GetQueryPool_Stride_Graphics_QueryType_System_Int32_">
+  GetQueryPool(QueryType, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceAllocator.cs/#L239" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取特定类型GPU查询的查询池。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public QueryPool GetQueryPool(QueryType queryType, int queryCount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>queryType</code> <a class="xref" href="Stride.Graphics.QueryType.html">QueryType</a></dt>
+<dd><p>问之类。</p>
+</dd>
+<dt><code>queryCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>所需的查询数量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.QueryPool.html">QueryPool</a></dt>
+<dd><p>带有指定类型和计数的临时查询池。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsResourceAllocator.GetTemporaryBuffer*" id="Stride_Graphics_GraphicsResourceAllocator_GetTemporaryBuffer_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceAllocator.GetTemporaryBuffer(Stride.Graphics.BufferDescription,Stride.Graphics.PixelFormat)" id="Stride_Graphics_GraphicsResourceAllocator_GetTemporaryBuffer_Stride_Graphics_BufferDescription_Stride_Graphics_PixelFormat_">
+  GetTemporaryBuffer(BufferDescription, PixelFormat)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceAllocator.cs/#L224" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得带有指定描述的临时缓冲。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Buffer GetTemporaryBuffer(BufferDescription description, PixelFormat viewFormat = PixelFormat.None)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>description</code> <a class="xref" href="Stride.Graphics.BufferDescription.html">BufferDescription</a></dt>
+<dd><p>关于缓冲器所需特性的说明。</p>
+</dd>
+<dt><code>viewFormat</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>Shaders将看到的视图的数据格式。 指定<span class="xref">Stride.Graphics.PixelFormat.None</span>来使用缓冲器的默认格式。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>带有指定的临时缓冲<code class="paramref">description</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsResourceAllocator.GetTemporaryTexture*" id="Stride_Graphics_GraphicsResourceAllocator_GetTemporaryTexture_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceAllocator.GetTemporaryTexture(Stride.Graphics.TextureDescription)" id="Stride_Graphics_GraphicsResourceAllocator_GetTemporaryTexture_Stride_Graphics_TextureDescription_">
+  GetTemporaryTexture(TextureDescription)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceAllocator.cs/#L206" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得带有指定描述的临时纹理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Texture GetTemporaryTexture(TextureDescription description)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>description</code> <a class="xref" href="Stride.Graphics.TextureDescription.html">TextureDescription</a></dt>
+<dd><p>关于纹理所需特征的说明。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>带有指定的临时纹理<code class="paramref">description</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsResourceAllocator.Recycle*" id="Stride_Graphics_GraphicsResourceAllocator_Recycle_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceAllocator.Recycle" id="Stride_Graphics_GraphicsResourceAllocator_Recycle">
+  Recycle()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceAllocator.cs/#L138" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回收未使用资源(有<a class="xref" href="Stride.Graphics.GraphicsResourceLink.html#Stride_Graphics_GraphicsResourceLink_ReferenceCount">ReferenceCount</a>(以0为准)<a class="xref" href="Stride.Graphics.GraphicsResourceAllocator.html#Stride_Graphics_GraphicsResourceAllocator_RecyclePolicy">RecyclePolicy</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Recycle()</code></pre>
+</div>
+<h4 class="section" id="Stride_Graphics_GraphicsResourceAllocator_Recycle_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>如果没有设定回收政策(即<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>)，这种方法不回收任何东西。</p>
+</div>
+<a data-uid="Stride.Graphics.GraphicsResourceAllocator.Recycle*" id="Stride_Graphics_GraphicsResourceAllocator_Recycle_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceAllocator.Recycle(Stride.Graphics.GraphicsResourceRecyclePolicyDelegate)" id="Stride_Graphics_GraphicsResourceAllocator_Recycle_Stride_Graphics_GraphicsResourceRecyclePolicyDelegate_">
+  Recycle(GraphicsResourceRecyclePolicyDelegate)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceAllocator.cs/#L152" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回收未使用资源(有<a class="xref" href="Stride.Graphics.GraphicsResourceLink.html#Stride_Graphics_GraphicsResourceLink_ReferenceCount">ReferenceCount</a>(b) 符合规定的回收政策。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Recycle(GraphicsResourceRecyclePolicyDelegate recyclePolicy)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>recyclePolicy</code> <a class="xref" href="Stride.Graphics.GraphicsResourceRecyclePolicyDelegate.html">GraphicsResourceRecyclePolicyDelegate</a></dt>
+<dd><p>回收政策。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">recyclePolicy</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsResourceAllocator.ReleaseReference*" id="Stride_Graphics_GraphicsResourceAllocator_ReleaseReference_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsResourceAllocator.ReleaseReference(Stride.Graphics.GraphicsResourceBase)" id="Stride_Graphics_GraphicsResourceAllocator_ReleaseReference_Stride_Graphics_GraphicsResourceBase_">
+  ReleaseReference(GraphicsResourceBase)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceAllocator.cs/#L272" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除此分配符所跟踪的图形资源的引用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ReleaseReference(GraphicsResourceBase resource)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>resource</code> <a class="xref" href="Stride.Graphics.GraphicsResourceBase.html">GraphicsResourceBase</a></dt>
+<dd><p>图形资源。 内部参考数将会减少。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>丢弃，如果<code class="paramref">resource</code>该分配方没有分配。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsResourceAllocator.cs/#L32">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

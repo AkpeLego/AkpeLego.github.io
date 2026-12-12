@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>跨平台说明 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="跨平台说明 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="跨平台说明">跨平台说明</h1>
+
+<p>启动器正处于从 Windows 向 Avalonia 的跨平台移植过程中（<code>xplat-launcher</code> 分支）。它面向 <code>net10.0</code>，RID 为 <code>linux-x64</code> 和 <code>win-x64</code>；WPF 已被 Avalonia 12 完全取代。本文件列出仍因操作系统不同而行为不同的代码路径，以及剩余的缺口。</p>
+<h2 id="可执行文件形态">可执行文件形态</h2>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>Game Studio 文件</th>
+<th>启动方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>Stride.GameStudio.Avalonia.Desktop.exe</code>（回退到 <code>Stride.GameStudio.exe</code>）</td>
+<td><code>Process.Start(exe, args)</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>Stride.GameStudio.Avalonia.Desktop.dll</code></td>
+<td><code>Process.Start(&quot;dotnet&quot;, $&quot;{dll} {args}&quot;)</code></td>
+</tr>
+</tbody>
+</table>
+<p>选择在 <code>StrideVersionViewModel.UpdateAvailableEditors</code> 和 <code>DotNetHostSelector.NativeStartInfo</code> 中进行，当 dll 旁没有 apphost 时后者会调用 <code>dotnet</code>。</p>
+<h2 id="仅限-windows-的代码路径">仅限 Windows 的代码路径</h2>
+<p>在启动器中搜索 <code>OperatingSystem.IsWindows()</code> 可以看到仍然存在的差异。</p>
+<h3 id="前置条件安装程序">前置条件安装程序</h3>
+<p><code>StrideStoreVersionViewModel.RunPrerequisitesInstaller</code> 运行 <code>{InstallPath}/Bin/Prerequisites/install-prerequisites.exe</code>。该二进制是 Windows 安装程序——在非 Windows 上直接跳过，因为它附带的 DirectX / .NET 前置条件并不适用。</p>
+<h3 id="visual-studio-集成">Visual Studio 集成</h3>
+<p><code>VsixVersionViewModel</code> 依赖 <code>Stride.Core.CodeEditorSupport.VisualStudio.VisualStudioVersions</code> 来查找已安装的 VS 实例。它在内部使用 <code>vswhere</code>，在 Linux/macOS 上不返回任何内容，因此 VSIX 条目实际上被隐藏了。代码没有显式分支——它只是找不到目标，命令保持禁用。</p>
+<h3 id="安装程序">安装程序</h3>
+<p>Advanced Installer 项目（<a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Prerequisites/">Prerequisites/</a>、<a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Setup/">Setup/</a>）在设计上仅限 Windows。当 <code>AdvancedInstaller.com</code> 不在 <code>PATH</code> 上时，MSBuild 的 <code>PackageInstaller</code> 目标会静默跳过。在 Linux/macOS 上，通过 <code>dotnet publish -r {rid} --self-contained</code> 分发启动器。参见 <a href="packaging.html">packaging.md</a>。</p>
+<h2 id="遥测与隐私政策">遥测与隐私政策</h2>
+<p><code>Stride.Metrics</code> / <code>MetricsClient</code>（遥测）和 <code>PrivacyPolicyHelper</code>（首次运行同意提示、卸载时撤销）都已<strong>有意并永久地</strong>从启动器中移除。它们不会被移植。卸载时不会清理旧的隐私政策状态——遥测已被移除，因此旧 WPF 启动器残留的任何注册表项或设置文件都是无害的孤立物，无需清除。</p>
+<h2 id="启动器--gamestudio-的-ipc">启动器 ↔ GameStudio 的 IPC</h2>
+<p>当 <code>AutoCloseLauncher</code> 开启时，启动器通过命令行参数把 IPC 信息传给 Game Studio，以便 Game Studio 启动后回传信号。</p>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>参数</th>
+<th>机制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>/LauncherWindowHandle &lt;hwnd&gt;</code></td>
+<td>Game Studio 向启动器的 HWND 发送 Win32 <code>WM_CLOSE</code> 消息。<code>MainWindow.OnOpened</code> 通过 <code>TryGetPlatformHandle()</code> 捕获 HWND。</td>
+</tr>
+<tr>
+<td>Linux（及其他非 Windows）</td>
+<td><code>/LauncherPipe &lt;pipeName&gt;</code></td>
+<td>启动器启动一个 <code>NamedPipeServerStream</code> 并等待连接（最多 2 分钟）。Game Studio 在主窗口加载后通过 <code>NamedPipeClientStream</code> 连接并写入一个字节。启动器引发 <code>CloseRequested</code>，窗口正常关闭。</td>
+</tr>
+</tbody>
+</table>
+<p>两条路径都已实现：</p>
+<ul>
+<li><strong>启动器侧：</strong> <code>MainViewModel.StartStudio</code> —— 以 <code>OperatingSystem.IsWindows()</code> 分支。非 Windows 路径启动 <code>WaitForGameStudioPipeSignalAsync</code> 并注入 <code>/LauncherPipe &lt;name&gt;</code>。<code>MainWindow.axaml.cs</code> 把 <code>CloseRequested → OnClosingAsync</code> 接线。</li>
+<li><strong>Game Studio 侧：</strong> <code>Program.ParseLauncherArgs</code>（在 <code>Stride.GameStudio.Avalonia.Desktop</code> 中）解析两种参数风格并设置 <code>App.LauncherNotifier</code>。<code>MainWindow.OnLoaded</code> 触发它一次。</li>
+</ul>
+<h2 id="设置路径">设置路径</h2>
+<p>所有配置路径都经由 <code>EditorPath</code>（从 <code>Stride.Core.Assets.Editor.Wpf</code> 链接的文件）。<code>EditorPath.UserDataPath</code> 解析为：</p>
+<ul>
+<li>Windows 上为 <code>%LocalAppData%\Stride\</code></li>
+<li>Linux 上为 <code>$XDG_DATA_HOME/Stride/</code>（或 <code>~/.local/share/Stride/</code>）</li>
+<li>macOS 上为 <code>~/Library/Application Support/Stride/</code></li>
+</ul>
+<p>启动器在这些路径下写入 <code>LauncherSettings.conf</code> 和 <code>launcher.lock</code> 单实例标记。不需要针对特定操作系统的分支。</p>
+<h2 id="图标">图标</h2>
+<p>窗口图标（<code>Launcher.ico</code>）通过 Avalonia 的资源系统提供。所有平台都使用 <code>.ico</code> 格式；Avalonia 在运行时挑选最匹配的尺寸。</p>
+<h2 id="最近项目的在资源管理器中显示">最近项目的&quot;在资源管理器中显示&quot;</h2>
+<p><code>RecentProjectViewModel.Explore</code> 在平台原生文件管理器中显示所选的最近项目：</p>
+<ul>
+<li><strong>Windows：</strong> <code>explorer.exe /select,{path}</code>（与 master 相同）。</li>
+<li><strong>macOS：</strong> <code>open -R {path}</code> —— 在 Finder 中显示文件。</li>
+<li><strong>Linux：</strong> 通过 <code>dbus-send</code> 在会话总线上调用 <code>org.freedesktop.FileManager1.ShowItems</code>（由 GNOME Nautilus、KDE Dolphin、Cinnamon Nemo、XFCE Thunar、LXDE PCManFM 等实现）。当 DBus 调用失败时回退到 <code>xdg-open {parent-dir}</code> —— 例如在没有 <code>org.freedesktop.FileManager1</code> 实现者的精简窗口管理器上，或没有会话总线的无头环境中。</li>
+</ul>
+<p>所有失败都会被静默吞掉（无对话框、无崩溃），因为在启动器内部无法对这些失败采取任何行动。</p>
+<h2 id="测试范围">测试范围</h2>
+<p>验证改动时，请同时在 Windows 和 Linux 上运行启动器。已知的缺口在 Linux 上不会复现：</p>
+<ul>
+<li>通过重新安装进行自更新（<code>reinstall-below</code>：下载 <code>StrideSetup.exe</code>，仅限 Windows）。</li>
+<li>首次安装时的 VSIX 提示（没有 VS 实例）。</li>
+<li>首次运行时的前置条件安装程序。</li>
+</ul>
+<p>反之，在 Windows 上除非打开 Linux 构建的软件包，否则 <code>dotnet</code> 启动路径（<code>StartStudio</code> 中的 <code>.dll</code> 分支）到达不了。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

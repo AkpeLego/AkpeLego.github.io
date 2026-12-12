@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>升级到 Stride 4.5 | Stride 升级指南 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="升级到 Stride 4.5 | Stride 升级指南 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="升级到-stride-45">升级到 Stride 4.5</h1>
+
+<h2 id="升级步骤">升级步骤</h2>
+<p>将工程从低于 4.5 的版本升级的步骤，以及从一个 4.5 版本升级到下一个版本的步骤。</p>
+<p>你不需要自己执行这些步骤：Game Studio 会在你打开旧版工程时执行它们，<code>stride upgrade</code> 会从命令行执行它们。每一节都说明该步骤更改了什么，以及步骤失败时如何手动更改：升级报告（<code>upgrade-report.md</code>）会把每个步骤链接到对应小节。有关步骤如何运行以及某步骤失败时该怎么办，请参阅<a href="index.html">升级指南</a>。</p>
+<h3 id="stride-4.5.0-c1"><span class="step-id">Stride-4.5.0-C1</span> 将 Game.Audio 作为 Stride.Audio 的扩展成员使用</h3>
+<p>音频功能从 <code>Stride.Engine</code> 移到了可选的 <code>Stride.Audio</code> 包，<code>Game.Audio</code> 在那里变成了扩展属性。该步骤会在使用它的文件中添加 <code>using Stride.Audio;</code>，在游戏类中把裸写的 <code>Audio</code> 改写为 <code>this.Audio</code>，在脚本中改写为 <code>Game.Audio</code>。</p>
+<p>**手动处理：**添加 <code>using Stride.Audio;</code>，在派生自 <code>Game</code> 的类中写 <code>this.Audio</code>，在脚本中写 <code>Game.Audio</code>。扩展属性需要 C# 14：设置了较早 <code>LangVersion</code> 的工程请改用 <code>Services.GetService&lt;AudioSystem&gt;()</code>。</p>
+<h3 id="stride-4.5.0-c2"><span class="step-id">Stride-4.5.0-C2</span> 为保存静态 ParameterKey 字段的类型添加 [EffectKeys]</h3>
+<div class="WARNING">
+<h5>警告</h5>
+<h5 id="警告">警告</h5>
+<p>未添加该属性的类型仍可编译，但它的键没有名称，因此着色器无法获得它们的值。构建不会显示这一点。</p>
+</div>
+<p>程序集处理器不再为你声明的参数键命名：现在由源生成器为标记了 <code>[EffectKeys]</code> 的类型命名。该步骤会为每个声明了 <code>ParameterKey</code> 类型静态字段的类或结构体添加 <code>[EffectKeys]</code>（分部类型只添加一次）。</p>
+<p>**手动处理：**为每个声明了静态 <code>ParameterKey</code>、<code>ValueParameterKey&lt;T&gt;</code>、<code>ObjectParameterKey&lt;T&gt;</code> 或 <code>PermutationParameterKey&lt;T&gt;</code> 字段的类型添加 <code>[EffectKeys]</code>（命名空间 <code>Stride.Rendering</code>），并将该类型设为 <code>partial</code>。</p>
+<h3 id="stride-4.5.0-c3"><span class="step-id">Stride-4.5.0-C3</span> 将 Dispatcher 回调捕获的内容作为状态传给静态 lambda</h3>
+<p>程序集处理器不再池化你传给 <code>Dispatcher.For</code>、<code>ForEach</code> 和 <code>ForBatched</code> 的委托，因此捕获变量的 lambda 每次调用都会分配内存。该步骤将每次调用改为接受状态参数和静态 lambda 的重载：lambda 捕获的内容（<code>this</code>、局部变量）成为状态。带 <code>initializeLocal</code> 和 <code>finalizeLocal</code> 的调用会变成 <code>ForBatched</code>。如果改写会改变行为，例如 lambda 写入捕获的局部变量，则调用保持原样。</p>
+<p>**手动处理：**把 lambda 使用的值作为状态参数传入，并将 lambda 改为 <code>static</code>：</p>
+<pre><code>// 之前
+Dispatcher.For(0, count, i =&gt; Update(items[i]));
+// 之后
+Dispatcher.For(0, count, (this, items), static (state, i) =&gt; state.Item1.Update(state.items[i]));
+</code></pre>
+<p>保持原样的调用仍然可用，但会产生分配。</p>
+<h3 id="stride-4.5.0-p1"><span class="step-id">Stride-4.5.0-P1</span> 添加 Stride.Audio 引用，因为音频已移出 Stride.Engine</h3>
+<p><code>Stride.Engine</code> 不再带入 <code>Stride.Audio</code>。该步骤会在 <code>Stride.Engine</code> 引用旁边添加 <code>Stride.Audio</code> 引用，使用相同的版本、条件和元数据，除非工程已有该引用。当工程设置的 <code>LangVersion</code> 低于 14 时，该步骤会发出警告（参见 <code>Stride-4.5.0-C1</code>）。</p>
+<p>**手动处理：**添加该引用，版本与 <code>Stride.Engine</code> 引用一致。如果工程不使用音频，则不要添加。</p>
+<pre><code>&lt;PackageReference Include=&quot;Stride.Audio&quot; Version=&quot;...&quot; /&gt;
+</code></pre>
+<h3 id="stride-4.5.0-p2"><span class="step-id">Stride-4.5.0-P2</span> 添加工程资产所需的插件包</h3>
+<p>4.5 之前，<code>Stride.Assets</code> 包含插件包的资产类型。该步骤会在 <code>Stride.Engine</code> 引用旁边，为工程拥有且未引用其资产的每个包添加引用：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>包</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.sdhull</code></td>
+<td><code>Stride.BepuPhysics</code></td>
+</tr>
+<tr>
+<td><code>.sdvid</code></td>
+<td><code>Stride.Video</code></td>
+</tr>
+<tr>
+<td><code>.sdphy</code>、<code>.sdhmap</code></td>
+<td><code>Stride.Physics</code></td>
+</tr>
+<tr>
+<td><code>.sdnavmesh</code></td>
+<td><code>Stride.Navigation</code></td>
+</tr>
+<tr>
+<td><code>.sdss4s</code>、<code>.sdss4a</code></td>
+<td><code>Stride.SpriteStudio.Runtime</code></td>
+</tr>
+<tr>
+<td><code>.sdsnd</code></td>
+<td><code>Stride.Audio</code></td>
+</tr>
+<tr>
+<td><code>.sduipage</code>、<code>.sduilib</code></td>
+<td><code>Stride.UI</code></td>
+</tr>
+</tbody>
+</table>
+<p>当 <code>Stride.Engine</code> 来自另一个文件（例如 <code>Directory.Build.props</code>）时，该步骤只会发出警告。</p>
+<p>**手动处理：**在工程的 <code>Stride.Engine</code> 来源处，按表中所示添加引用，版本与 <code>Stride.Engine</code> 一致。没有这些引用时，这些资产不会在 Game Studio 中加载，也不会被构建。</p>
+<h3 id="stride-4.5.1-c1"><span class="step-id">Stride-4.5.1-C1</span> 替换只有部分图形 API 才有的 CommandList 成员</h3>
+<p>这些 <code>CommandList</code> 成员已移除。该步骤会：</p>
+<ul>
+<li>将 <code>UnsetRenderTargets</code> 重命名为 <code>ResetTargets</code>，后者会解除相同目标的绑定并忘记它们；</li>
+<li>移除 <code>ResetQueryPool</code> 的调用，它原本没有任何作用；</li>
+<li>移除 <code>SetStreamTargets</code> 的调用，自 4.4 起没有着色器能写入它所绑定的缓冲区。</li>
+</ul>
+<p>**手动处理：**做出相同更改。读取流输出缓冲区的代码需要改用计算着色器。</p>
+<h3 id="stride-4.5.2-c1"><span class="step-id">Stride-4.5.2-C1</span> 移除 BepuSimulation.MaxStepPerFrame 的赋值和订阅</h3>
+<p><code>MaxStepPerFrame</code> 已被 <code>MaximumTimeSpanToProcess</code> 取代，后者限制的是时间而不是步数。该步骤会移除 <code>MaxStepPerFrame</code> 的赋值。</p>
+<p>**手动处理：**删除这些赋值；如果游戏需要限制，请设置 <code>MaximumTimeSpanToProcess</code>：两者没有精确转换关系。</p>
+<h3 id="stride-4.5.3-c1"><span class="step-id">Stride-4.5.3-C1</span> 为实现 IInputDevice 的类添加 CaptureState</h3>
+<p>输入设备保存自己的捕获状态。该步骤会为每个直接实现 <code>IInputDevice</code>（而非通过 Stride 基类实现）的类添加以下属性，并加上 <code>using Stride.Input;</code>：</p>
+<pre><code>public DeviceCaptureState CaptureState { get; } = new DeviceCaptureState();
+</code></pre>
+<p>**手动处理：**为这些类添加该属性（CS0535 会指出它们）。</p>
+<h3 id="stride-4.5.3-c2"><span class="step-id">Stride-4.5.3-C2</span> 将 GamePadDeviceBase.State 的重写移到受保护的 RawState</h3>
+<p><code>GamePadDeviceBase.State</code> 不再是虚成员，以便隐藏捕获的游戏手柄。自定义游戏手柄通过 <code>RawState</code> 提供其状态。该步骤会重命名每个重写，并将其中的 <code>base.State</code> 用法改为 <code>base.RawState</code>：</p>
+<pre><code>// 之前
+public override GamePadState State =&gt; state;
+// 之后
+protected override GamePadState RawState =&gt; state;
+</code></pre>
+<p>**手动处理：**做出相同更改（CS0506 会指出每个重写）。</p>
+<h3 id="stride-4.5.4-c1"><span class="step-id">Stride-4.5.4-C1</span> 将 TouchController 查询的重写移到对应的受保护原始成员，例如 Trigger 改为 RawTrigger</h3>
+<p><code>TouchController</code> 的查询不再是虚成员，以便隐藏捕获的控制器。自定义虚拟现实后端通过原始成员提供其输入。该步骤会重命名每个重写并将其设为 <code>protected</code>，并将其中的 <code>base.Trigger</code> 用法改为 <code>base.RawTrigger</code>：</p>
+<pre><code>// 之前
+public override float Trigger =&gt; ...
+// 之后
+protected override float RawTrigger =&gt; ...
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>查询</th>
+<th>原始成员</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Trigger</code></td>
+<td><code>RawTrigger</code></td>
+</tr>
+<tr>
+<td><code>Grip</code></td>
+<td><code>RawGrip</code></td>
+</tr>
+<tr>
+<td><code>IndexPointing</code></td>
+<td><code>RawIndexPointing</code></td>
+</tr>
+<tr>
+<td><code>IndexResting</code></td>
+<td><code>RawIndexResting</code></td>
+</tr>
+<tr>
+<td><code>ThumbUp</code></td>
+<td><code>RawThumbUp</code></td>
+</tr>
+<tr>
+<td><code>ThumbResting</code></td>
+<td><code>RawThumbResting</code></td>
+</tr>
+<tr>
+<td><code>ThumbAxis</code></td>
+<td><code>RawThumbAxis</code></td>
+</tr>
+<tr>
+<td><code>ThumbstickAxis</code></td>
+<td><code>RawThumbstickAxis</code></td>
+</tr>
+<tr>
+<td><code>IsPressedDown()</code></td>
+<td><code>IsRawPressedDown()</code></td>
+</tr>
+<tr>
+<td><code>IsPressed()</code></td>
+<td><code>IsRawPressed()</code></td>
+</tr>
+<tr>
+<td><code>IsPressReleased()</code></td>
+<td><code>IsRawPressReleased()</code></td>
+</tr>
+<tr>
+<td><code>IsTouchedDown()</code></td>
+<td><code>IsRawTouchedDown()</code></td>
+</tr>
+<tr>
+<td><code>IsTouched()</code></td>
+<td><code>IsRawTouched()</code></td>
+</tr>
+<tr>
+<td><code>IsTouchReleased()</code></td>
+<td><code>IsRawTouchReleased()</code></td>
+</tr>
+</tbody>
+</table>
+<p>**手动处理：**按表中所示重命名每个重写并将其设为 <code>protected</code>（CS0506 会指出每一个）。</p>
+<h3 id="stride-4.5.5-p1"><span class="step-id">Stride-4.5.5-P1</span> 将 macOS 工程的 osx-x64 运行时改为 osx-arm64</h3>
+<p>Stride 仅在 Apple 芯片上支持 macOS：其包没有 <code>osx-x64</code> 本机库。4.5 之前，Game Studio 创建的 macOS 工程带有 <code>&lt;RuntimeIdentifier&gt;osx-x64&lt;/RuntimeIdentifier&gt;</code>。该步骤会在工程文件中将 <code>osx-x64</code> 改为 <code>osx-arm64</code>：包括 <code>RuntimeIdentifier</code> 和 <code>RuntimeIdentifiers</code> 中、<code>'$(RuntimeIdentifier)' == 'osx-x64'</code> 等条件中，以及 <code>runtimes\osx-x64</code> 路径中。</p>
+<p>当工程从另一个文件（例如 <code>Directory.Build.props</code>）获得 <code>osx-x64</code> 时，该步骤不会修改它，而是报告为待办项。</p>
+<p>**手动处理：**在设置该值的文件中将 <code>osx-x64</code> 改为 <code>osx-arm64</code>：</p>
+<pre><code>&lt;RuntimeIdentifier&gt;osx-arm64&lt;/RuntimeIdentifier&gt;
+</code></pre>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

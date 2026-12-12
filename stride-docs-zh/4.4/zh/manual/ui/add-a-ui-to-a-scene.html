@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>向场景添加 UI | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="向场景添加 UI | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="向场景添加-ui">向场景添加 UI</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">设计</span></p>
+<p>创建 <a href="ui-pages.html">UI 页面</a>后，把它作为组件添加到场景中的实体上。</p>
+<ol>
+<li><p>在<strong>场景编辑器</strong>中创建一个空实体。为此，请右键单击场景并选择<strong>空实体</strong>。</p>
+<p><img src="media/create-empty-entity.png" alt="创建空实体"></p>
+</li>
+<li><p>在属性面板（默认位于右侧）中，点击 <strong>添加组件</strong> 并选择 <strong>UI</strong>。</p>
+<p><img src="media/add-UI-component.png" alt="添加 UI 组件"></p>
+<p>Game Studio 会向实体添加一个 <strong>UI 组件</strong>。</p>
+<p><img src="media/UI-component.png" alt="UI 组件"></p>
+</li>
+<li><p>在<strong>页面</strong>旁边，点击 <img src="../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p><strong>选择资产</strong>窗口会打开。</p>
+<p><img src="media/select-UI-page.png" alt="选择 UI 页面"></p>
+</li>
+<li><p>选择要添加的 UI 页面，然后点击 <strong>确定</strong>。</p>
+<p>有关如何创建和编辑 UI 页面的信息，请参阅 <a href="ui-editor.html">UI 编辑器</a>页面。</p>
+</li>
+</ol>
+<div class="TIP">
+<h5>提示</h5>
+<p>为避免 UI 在编辑器中遮挡场景的其他部分，请在属性面板中禁用 <strong>UI 组件</strong>。</p>
+<p><img src="media/disable-UI-component.png" alt="禁用 UI 组件"></p>
+<p>运行游戏前记得重新启用该组件。如果不启用，Stride 不会显示 UI。</p>
+</div>
+<h3 id="在代码中为-ui-页面组件指定-ui-页面">在代码中为 UI 页面组件指定 UI 页面</h3>
+<p>你可以把 UI 页面指定给 UI 组件的 <code>Page</code> 属性。</p>
+<pre><code class="lang-cs">// 此属性可以在 Game Studio 中从 UI 页面资产指定
+public UIPage MyPage { get; set; }
+
+protected override void LoadScene()
+{
+    InitializeUI();
+}
+
+public void InitializeUI()
+{
+    var rootElement = MyPage.RootElement;
+    // 要在 UI 页面中查找特定元素，可以使用扩展方法
+    var button = rootElement.FindVisualChildOfType&lt;Button&gt;(&quot;buttonOk&quot;);
+
+    // 如果 UI 树中没有名为 &quot;buttonOk&quot; 的元素，或类型不匹配，
+    // 上一个方法会返回 null
+    if (button != null)
+    {
+        // 把委托附加到 Click 事件
+        button.Click += delegate
+        {
+            // 在这里做一些事情……
+        };
+    }
+
+    // 把页面指定给 UI 组件
+    var uiComponent = Entity.Get&lt;UIComponent&gt;();
+    uiComponent.Page = MyPage;
+}
+</code></pre>
+<h2 id="ui-组件属性">UI 组件属性</h2>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>页面</td>
+<td>组件显示的 UI 页面</td>
+</tr>
+<tr>
+<td>采样器</td>
+<td>纹理采样方法：点（最近）、线性（<strong>默认选项</strong>）或各向异性</td>
+</tr>
+<tr>
+<td>全屏</td>
+<td><strong>注意：</strong> 推荐使用此项，因为其他设置存在问题</td>
+</tr>
+<tr>
+<td>分辨率</td>
+<td>UI 分辨率（以像素为单位）</td>
+</tr>
+<tr>
+<td>大小</td>
+<td>获取或设置 UI 组件在世界单位中的实际大小</td>
+</tr>
+<tr>
+<td>分辨率拉伸</td>
+<td>虚拟分辨率值的使用方式（<code>FixedWithFixedHeight</code>、<code>FixedWithAdaptableHeight</code> 或 <code>FixedHeightAdaptableWidth</code>）</td>
+</tr>
+<tr>
+<td>广告牌</td>
+<td>如果选中，UI 始终面向摄像机。<strong>注意：</strong> 在当前版本的 Stride 中，禁用广告牌模式会导致 UI 文本错误</td>
+</tr>
+<tr>
+<td>对齐文本</td>
+<td>如果选中，UI 文本会对齐到最近的像素</td>
+</tr>
+<tr>
+<td>固定大小</td>
+<td>获取或设置一个值，指示 UI 在屏幕上是否应始终为固定大小（例如高度为 1 的组件将使用屏幕的 0.1）。<strong>注意：</strong> 此功能在当前版本的 Stride 中不起作用</td>
+</tr>
+<tr>
+<td>渲染组</td>
+<td>UI 使用的<a href="../graphics/graphics-compositor/render-groups-and-masks.html">渲染组</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="ui-脚本">UI 脚本</h2>
+<p>要让 UI 可交互，需要添加脚本。没有脚本时，UI 只是不可交互的图像。</p>
+<p>有关在 Stride 中实现 UI 的示例，请参阅 Stride 自带的 <strong>game menu UI</strong> 示例。</p>
+<p><img src="media/ui-sample-project.png" alt="示例 UI 工程"></p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="ui-pages.html">UI 页面</a></li>
+<li><a href="ui-libraries.html">UI 库</a></li>
+<li><a href="ui-editor.html">UI 编辑器</a></li>
+<li><a href="layout-system.html">布局系统</a></li>
+<li><a href="../virtual-reality/display-a-UI-in-an-overlay.html">VR — 在覆盖层中显示 UI</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

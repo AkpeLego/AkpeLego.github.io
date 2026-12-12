@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>编译着色器 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="编译着色器 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="编译着色器">编译着色器</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>Stride 会把 Stride 着色器（<code>sdsl</code> 和 <code>.sdfx</code> 文件）转换为<a href="../../platforms/set-the-graphics-platform.html">图形平台</a>所使用的着色语言。</p>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>着色语言</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct3D</td>
+<td>HLSL</td>
+</tr>
+<tr>
+<td>Vulkan</td>
+<td>SPIR-V</td>
+</tr>
+</tbody>
+</table>
+<p>Stride 可以在运行时（游戏运行时）或构建时（编辑器构建游戏资产时）转换着色器。当 Stride 在运行时生成着色器时，渲染会暂停直到着色器编译完成。这通常是你在发布版本中想要避免的情况——尤其是在 CPU 较弱的移动平台上，暂停会更明显。</p>
+<h2 id="stride-如何在运行时转换着色器">Stride 如何在运行时转换着色器</h2>
+<p>Stride 无法预知运行时将使用哪些着色器。这是因为用户可能会生成新的着色器排列，例如更改材质参数，或从脚本中修改后期效果参数。此外，最终的着色器还取决于运行平台上的图形特性。</p>
+<ol>
+<li><p>当 Stride 在运行时需要新着色器时，它会查询数据库，看该着色器是否已经转换过。如果数据库中有该着色器，Stride 就直接使用它。</p>
+</li>
+<li><p>如果该着色器尚未转换过，Stride 会编译它——具体是在本地（设备上）还是远程（在 Game Studio 中），取决于包的<strong>用户设置</strong>（见下文）。</p>
+</li>
+<li><p>如果在包的<strong>用户设置</strong>中启用了<strong>记录已用效果</strong>（见下文），Stride 会通知 Game Studio 它需要新的着色器。</p>
+</li>
+<li><p>Game Studio 会通知你有新的着色器需要导入。</p>
+<p><img src="media/new-effects-to-import.png" alt="新效果"></p>
+<p>在<strong>资产视图</strong>中，<strong>导入效果</strong>按钮变为可用。</p>
+<p><img src="media/import-effects-button.png" alt="导入效果"></p>
+</li>
+<li><p>如果你单击<strong>导入效果</strong>，Game Studio 会更新<strong>效果日志</strong>（若不存在则创建），并把它们加入游戏数据库，以便下次构建时使用（见步骤 1）。</p>
+<p><img src="media/effect-log.png" alt="效果日志"></p>
+</li>
+</ol>
+<h2 id="更改-stride-编译着色器的方式">更改 Stride 编译着色器的方式</h2>
+<ol>
+<li><p>在 Game Studio 中，在<strong>解决方案资源管理器</strong>里选择该包，然后单击<strong>包属性</strong>。</p>
+<p><img src="media/package-properties-button.png" alt="包属性"></p>
+</li>
+<li><p>在<strong>属性面板</strong>中设置这些属性。</p>
+<p><img src="media/package-properties.png" alt="包属性"></p>
+</li>
+</ol>
+<p><strong>效果编译器</strong>属性指定如何编译着色器。</p>
+<ul>
+<li><p><strong>Local</strong>：在设备上转换着色器。建议用于游戏的发布版本。</p>
+</li>
+<li><p><strong>Remote</strong>：在开发者机器上转换着色器。没有理由在游戏的发布版本中使用它，因为发布版本无法连接到开发者机器。</p>
+</li>
+<li><p><strong>LocalOrRemote</strong>：在开发者机器上转换着色器；如果失败，则尝试在设备上转换。与 <strong>Remote</strong> 设置一样，这对游戏的发布版本没有用处。</p>
+</li>
+<li><p><strong>None</strong>：不转换着色器。注意，如果应用程序需要数据库中没有的着色器，它会崩溃。目前使用该功能不会为你的应用程序节省任何空间，因此使用它没有优势。不过，它可能有助于确认数据库是否包含所有着色器；如果游戏崩溃，你就知道数据库至少缺少一个着色器。</p>
+</li>
+</ul>
+<p>如果你启用<strong>记录已用效果</strong>，Game Studio 会在需要新着色器时立即把它们添加到效果日志。建议在游戏的发布版本中禁用该选项，因为发布版本无法连接到开发者机器。</p>
+<h2 id="为-ios-开发时远程编译着色器">为 iOS 开发时远程编译着色器</h2>
+<p>由于 iOS 设备无法直接连接到 PC，在为 iOS 开发时要远程转换 Stride 着色器，你需要使用一个 Python 脚本作为设备、Mac 和开发者 PC 之间的中继。</p>
+<ol>
+<li><p>确保你的 PC 和 Mac 连接到同一网络。</p>
+</li>
+<li><p>在你的 Mac 上安装 Python。你可以从 <a href="https://www.python.org/downloads/">Python 网站</a>下载 Python。</p>
+</li>
+<li><p>下载并解压 <a href="media/ios-tcprelay.zip">ios-tcreplay.zip</a>。</p>
+</li>
+<li><p>打开<strong>终端</strong>，进入你解压文件的文件夹，执行 <strong>stride-ios-relay.py MyPcName</strong>，其中 <strong>MyPcName</strong> 是你的开发者 PC 的名称。</p>
+<div class="TIP">
+<h5>提示</h5>
+<p>要查找开发者 PC 的名称，请在 PC 上按 Windows 键，输入 <strong>About</strong>，然后按<strong>回车</strong>。PC 名称列在 <strong>PC name</strong> 下。</p>
+</div>
+</li>
+</ol>
+<p>iOS 设备现在应该可以通过你的 Mac 与 PC 通信，从而远程构建着色器。</p>
+<h2 id="错误消息">错误消息</h2>
+<p>在运行游戏时，你可能会在 Visual Studio 的输出窗格中看到以下错误：</p>
+<blockquote>
+<p>[RouterClient]: Error: Could not connect to connection router using mode Connect. System.AggregateException: One or more errors occurred. ---&gt; System.Net.Sockets.SocketException: No connection could be made because the target machine actively refused it 127.0.0.1:31254</p>
+</blockquote>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

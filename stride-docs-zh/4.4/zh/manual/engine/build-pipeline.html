@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>构建管线 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="构建管线 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="构建管线">构建管线</h1>
+
+<p>本文介绍 Stride 中的构建管线（Build pipeline）、它当前的实现（以及历史遗留部分），还有为了改进它而应当完成的工作。</p>
+<h2 id="术语">术语</h2>
+<ul>
+<li><p><strong>资产（Asset）</strong> 是一种设计时对象，其中包含用于生成可在运行时加载的 <strong>内容（Content）</strong> 的信息。例如，<strong>模型资产</strong> 包含源 FBX 文件的路径，以及额外信息，如模型枢轴点的偏移、缩放系数、该模型要使用的材质列表。<strong>精灵字体资产</strong> 包含源字体的路径、若干参数（如字号、字距调整等），以及描述它应以何种形式编译的信息（例如预栅格化，或使用距离场……）。<strong>资产</strong> 使用 YAML 格式序列化到磁盘上，是开发游戏的团队应当在源代码管理系统中共享的数据的一部分。</p>
+</li>
+<li><p><strong>内容（Content）</strong> 是对编译后数据（通常由 <strong>资产</strong> 生成）的称呼，这些数据可在运行时加载。这意味着在格式方面，<strong>内容</strong> 针对性能和体积做了优化（使用二进制序列化，并以运行时可以直接消费、无需再次转换的方式组织数据结构）。因此，<strong>内容</strong> 是你的游戏数据针对特定平台优化后的版本。</p>
+</li>
+</ul>
+<h2 id="设计">设计</h2>
+<p>Stride 使用<em>内容寻址存储</em>（Content-addressable storage）来存储编译生成的数据。其核心概念是：每个生成文件的实际文件名就是该文件的哈希值。因此，如果经过某次更改后，从资产构建出的内容有所不同，那么文件名也会不同。一个索引映射文件保存着内容 <em>URL</em> 与对应文件实际哈希值之间的映射关系。每条编译命令的参数同样会被哈希并存入该数据库，这样当同一条命令以相同参数再次运行时，构建引擎就能轻松找回对应生成文件的哈希值。</p>
+<h3 id="构建引擎">构建引擎</h3>
+<p>构建引擎是基础设施中负责把数据从 <strong>资产</strong> 转换为实际的 <strong>内容</strong> 并保存到数据库的那一部分。它最初的设计是以类似 makefile 的输入来构建内容（例如&quot;把 <code>MyModels/*.fbx</code> 中的所有文件编译为 Stride 模型&quot;）。后来在资产层实现之后，它被改为处理单个资产。由于这一历史包袱，这个库至今仍然无法以高效的方式完美地、最优地构建资产（包括构建步骤之间的依赖关系、Game Studio 中用于实时编译的队列管理等）。</p>
+<h4 id="构建器">构建器</h4>
+<p><code>Builder</code> 类是构建引擎的入口点。一个 <code>Builder</code> 会派生指定数量的线程，每个线程运行一个 <code>Microthread</code> 调度器（参见 <code>RunUntilEnd</code> 方法）。</p>
+<h4 id="构建步骤">构建步骤</h4>
+<p><code>Builder</code> 接收一个根 <code>BuildStep</code> 作为输入。目前我们有两种类型的 <code>BuildStep</code>：</p>
+<ul>
+<li><code>ListBuildStep</code> 包含一系列 <code>BuildStep</code>（此前我们还有一个额外的父类 <code>EnumerableBuildStep</code>，但它已被合并进 <code>ListBuildStep</code>）。<code>ListBuildStep</code> 会把它包含的所有构建步骤同时调度，并行运行。此前我们有一套使用特殊 <code>WaitBuildStep</code> 的同步机制，但已被移除。现在我们使用 <code>PrerequisiteSteps</code> 配合 <code>LinkBuildSteps</code> 来管理依赖关系。</li>
+<li><code>CommandBuildStep</code> 包含一条要运行的 <code>Command</code>，由它执行编译资产的实际工作。</li>
+</ul>
+<blockquote>
+<p><strong>待办：</strong> 目前，在编译一张构建步骤图时，我们需要把所有步骤都放进根 <code>ListBuildStep</code> 中。更具体地说，如果我们有一个 <code>ListBuildStep</code> 容器，想在其中放入一个依赖步骤 B 和 C 的步骤 A，那么我们就必须把 A、B、C 都放进这个 <code>ListBuildStep</code> 容器。这样做既繁琐又容易出错。我们希望做到的是：只依靠给定步骤的 <code>PrerequisiteSteps</code> 来找出需要编译的内容。若如此，我们就不必在 <code>AssetCompilerResult</code> 中返回 <code>ListBuildStep</code>，而只需返回该资产的最终构建步骤，依赖构建步骤的图则由递归的 <code>PrerequisiteSteps</code> 描述。<code>ListBuildStep</code> 容器可以被移除。在编译多个资产（例如编译整个游戏）时，我们仍然需要构建步骤的列表，但那是构建引擎无需感知的事情。</p>
+</blockquote>
+<h4 id="命令">命令</h4>
+<p>大多数命令都继承自 <code>IndexFileCommand</code>，它会自动把命令的输出注册到命令上下文中。</p>
+<p>基本上，在命令开始时（<code>PreCommand</code> 方法中），会创建一个 <code>BuildTransaction</code> 对象。该事务包含一份已编译对象数据库的子集，由 <code>ICommandContext.GetOutputObjectsGroups()</code> 提供。在实现层面，此方法会返回前置构建步骤写入的所有对象，以及任何父级 <code>ListBuildStep</code> 中已写入的所有对象（递归地）。来自父级 <code>ListBuildStep</code> 的那些对象，是我们过去使用 <code>WaitBuildStep</code> 同步构建步骤时留下的历史包袱。希望今后能以不同方式实现，只依赖前置步骤（因为 <code>ListBuildStep</code> 内部不可能发生同步，一切都是并行运行的）。</p>
+<blockquote>
+<p><strong>待办：</strong> 重写 OutputObjects 从 <code>BuildStep</code> 传递到其他 <code>BuildStep</code> 的方式。只有前置 <code>BuildStep</code> 的输出才应被传递。大量历史遗留代码使这部分逻辑非常绕、难以维护。</p>
+</blockquote>
+<p>此步骤中创建的 <code>BuildTransaction</code> 会作为一个<em>微线程本地数据库</em>挂载，只能从当前微线程（基本上就是当前命令）访问。</p>
+<p>在命令结束时（<code>PostCommand</code> 方法中），命令写入数据库的每个对象都会从 <code>BuildTransaction</code> 中取出，并注册到当前的 <code>ICommandContext</code>（<code>ICommandContext</code> 就是这样把对象从一个命令&quot;流&quot;到另一个命令的）。</p>
+<p>有一点需要牢记：在给定命令中（<code>DoCommandOverride</code> 里）通过 <code>ContentManager</code> 能访问到的对象，是 <code>PreCommand</code> 步骤中提供的那些，因此命令之间的依赖关系（一个命令需要哪些其他命令完成才能开始）必须正确设置，这一点很重要。</p>
+<h3 id="编译器">编译器</h3>
+<p>编译器（Compiler）是生成一组 <code>BuildStep</code> 以在特定上下文中编译给定 <code>资产</code> 的类。如果将来有其他需求，这个列表还可能增长，但目前不同的上下文有：</p>
+<ul>
+<li>为游戏编译资产</li>
+<li>为场景编辑器编译资产</li>
+<li>为在预览中显示而编译资产</li>
+<li>为生成缩略图而编译资产</li>
+</ul>
+<h4 id="iassetcompiler">IAssetCompiler</h4>
+<p>这是编译器的基接口。入口点是 <code>Prepare</code> 方法，它接收一个 <code>AssetItem</code> 并返回一个 <code>AssetCompilerResult</code>，后者是 <code>LoggerResult</code> 与 <code>ListBuildStep</code> 的结合体。通常每种资产类型有两个实现，一个为游戏编译资产，一个为其缩略图编译资产。某些资产类型（如动画）可能还有一个额外的、用于预览的实现。</p>
+<p><code>IAssetCompiler</code> 的每个实现都必须在类上附加 <code>AssetCompilerAttribute</code> 才能被注册（编译器通过 <code>AssetCompilerRegistry</code> 注册）。</p>
+<blockquote>
+<p><strong>待办：</strong> 可以把 <code>AssetCompilerRegistry</code> 合并进 <code>AssetRegistry</code>，让与资产相关的类型和元信息集中注册在一个地方。</p>
+</blockquote>
+<p>每个编译器都提供一组方法，用于帮助发现资产之间、编译器之间的依赖关系。本文档后面会介绍这些内容。</p>
+<h4 id="icompilationcontext">ICompilationContext</h4>
+<blockquote>
+<p>不要与 <code>CompilerContext</code> 和 <code>AssetCompilerContext</code> 混淆。</p>
+</blockquote>
+<p>编译上下文由<em>类型</em>定义，这样可以借助继承机制，在某个上下文没有专用编译器时回退到默认编译器。每个编译上下文类型都必须实现 <code>ICompilationContext</code>。目前我们有：</p>
+<ul>
+<li><code>AssetCompilationContext</code> 是为运行时（即游戏）编译资产时使用的上下文。</li>
+<li><code>EditorGameCompilationContext</code> 是为场景编辑器编译资产时使用的上下文，场景编辑器本身是一个特定的运行时。因此它继承自 <code>AssetCompilationContext</code>。</li>
+<li><code>PreviewCompilationContext</code> 是为预览编译资产时使用的上下文，预览也是一个特定的运行时。因此它继承自 <code>AssetCompilationContext</code>。</li>
+<li><code>ThumbnailCompilationContext</code> 是为生成缩略图而编译资产时使用的上下文。一般来说，对于缩略图，我们为运行时编译一个或多个资产，再用额外的步骤配合 <code>ThumbnailCompilationContext</code> 生成缩略图（见下文）。</li>
+</ul>
+<blockquote>
+<p><strong>待办：</strong> 目前缩略图编译的状况很差。在 <code>ThumbnailListCompiler.Compile</code> 中，我们先生成在 <code>PreviewCompilationContext</code> 下编译资产的步骤，再生成在 <code>ThumbnailCompilationContext</code> 下编译资产的步骤，最后把前者与后者连接起来。缩略图编译器（加载场景并截图）对运行时编译器（编译资产）的依赖<strong>完全没有</strong>表达出来。它现在能工作，只是因为当前所有情况下 <code>PreviewCompilationContext</code> 恰好做了缩略图所需的事（例如 <code>AnimationAssetPreviewCompiler</code> 把预览模型加入了动画的常规编译，而预览和缩略图都需要它）。</p>
+</blockquote>
+<h3 id="依赖管理器">依赖管理器</h3>
+<p>目前我们有两套处理依赖关系的机制。</p>
+<blockquote>
+<p><strong>待办：</strong> 把 <code>AssetDependencyManager</code> 与 <code>BuildDependencyManager</code> 合并为单一的依赖管理器对象。两者之间有大量冗余，一个依赖另一个，部分代码重复。参见 <code>XK-4862</code>。</p>
+</blockquote>
+<h4 id="assetdependencymanager">AssetDependencyManager</h4>
+<p><code>AssetDependencyManager</code> 是管理资产间依赖关系的机制的第一个实现。它独立于构建过程工作，这是它的主要问题之一，也是我们着手开发新基础设施的原因。</p>
+<p>它基本上基于用 <code>DataVisitorBase</code> 访问资产来查找对其他资产的引用。引用资产有两种方式：</p>
+<ul>
+<li>拥有一个类型为 <code>IReference</code> 实现的属性。更明确地说，目前我们唯一遇到的情况是 <code>AssetReference</code>。该类型包含一个 <code>AssetId</code> 和一个 <code>Location</code>，指向被引用的资产。</li>
+<li>拥有一个类型对应某个<em>内容</em>类型的属性，即注册为某种资产类型编译后版本的类型（例如 <code>Texture</code> 是 <code>TextureAsset</code> 的内容类型）。</li>
+</ul>
+<p>这种设计的问题在于：一旦收集完所有引用，就无法知道被引用的资产是否真的被消费，而消费可能是以下三种方式之一：</p>
+<ul>
+<li>编译此资产并不需要被引用的资产，但运行时需要使用编译后的内容时需要它（例如模型需要材质，材质需要纹理。但你可以独立地编译模型、材质和纹理）。</li>
+<li>被引用的资产需要在此资产之前编译，且此资产的编译器需要加载由被引用资产生成的对应内容（例如预制模型会把多个模型聚合在一起，它需要它所引用的每个模型都已编译，才能把它们合并）。</li>
+<li>编译此资产时会读取被引用的资产，因为它依赖该资产的某些参数，但被引用的资产本身不需要先编译（例如导航网格需要读取与其关联的场景资产，以收集其中包含的静态碰撞体，但并不需要编译场景本身）。</li>
+</ul>
+<h4 id="builddependencymanager">BuildDependencyManager</h4>
+<p><code>BuildDependencyManager</code> 是最近引入的，用于解决 <code>AssetDependencyManager</code> 的问题。它目前尚不完整，最终目标是与 <code>AssetDependencyManager</code> 完全合并。</p>
+<p>其思路略有不同。我们不再从资产本身提取依赖关系，而是从资产的编译器提取——编译器更清楚编译该资产到底需要什么、运行时加载该资产又需要什么。</p>
+<p>但一种资产类型可能关联多个编译器（用于游戏、用于缩略图、用于预览……）。因此 <code>BuildDependencyManager</code> 是在特定编译器的上下文中工作的。</p>
+<p>目前每种编译器类型各有一个 <code>BuildDependencyManager</code>。</p>
+<blockquote>
+<p><strong>待办：</strong> 建立一个全局唯一的 <code>BuildDependencyManager</code> 实例，包含所有编译器上下文中的所有依赖类型。例如，我们有需要资产的<em>游戏</em>版本的缩略图编译器，这意味着用于缩略图的 <code>BuildDependencyManager</code> 也会包含构建游戏所需的那一大块 <code>BuildDependencyManager</code>。把所有内容合并到一张图中，可以减少冗余，也能降低同一操作被同时触发多次的风险。</p>
+</blockquote>
+<h4 id="assetdependenciescompiler">AssetDependenciesCompiler</h4>
+<p><code>AssetDependenciesCompiler</code> 是这样一个对象：它用 <code>BuildDependencyManager</code> 计算依赖关系，然后为给定资产生成构建步骤（包括运行时依赖）。它是 CompilerApp、场景编辑器和预览进行编译的主要入口。缩略图也通过 <code>ThumbnailListCompiler</code> 类使用它。</p>
+<blockquote>
+<p><strong>待办：</strong> 这个类应当被移除，其内容移入 <code>BuildDependencyManager</code> 类。这样就有可能把 <code>BuildAssetNode</code> 和 <code>BuildAssetLink</code> 设为 internal——这些类只是依赖图的数据，不应公开暴露。为此，必须在 <code>BuildDependencyManager</code> 中实现一个在给定上下文中获取依赖关系的方法，以修复 <code>EditorContentLoader</code> 中对 <code>BuildAssetNode</code> 的使用。</p>
+</blockquote>
+<h3 id="在-game-studio-中">在 Game Studio 中</h3>
+<p>Game Studio 会持续以多种版本编译资产。针对不同上下文，它管理数据库和内容的方式有其特殊之处。</p>
+<p>备注：Game Studio 从不把索引文件保存到磁盘上，它始终在内存中保留 url -&gt; 哈希 的映射。</p>
+<h4 id="数据库">数据库</h4>
+<p>在访问要加载的内容之前，必须先挂载一个微线程本地数据库。视上下文不同，它可能是一个包含场景及其依赖关系的数据库（场景编辑器）、创建缩略图所需的资产、要在预览中显示的资产……</p>
+<p>对于场景编辑器，这由 <code>GameStudioDatabase</code> 类处理。缩略图和预览也在内部处理数据库挂载（例如在 <code>ThumbnailGenerator</code> 中）。</p>
+<blockquote>
+<p><strong>待办：</strong> 看看是否有可能、是否有必要把 Game Studio 中所有数据库挂载都包装进 <code>GameStudioDatabase</code> 类。</p>
+</blockquote>
+<h4 id="构建器服务">构建器服务</h4>
+<p>Game Studio 中发生的所有编译都通过 <code>GameStudioBuilderService</code> 完成。该类创建 <code>Builder</code> 的一个实例——一个 <code>DynamicBuilder</code>，它允许随时向 Builder 喂入构建步骤。整个 Game Studio 只用一个构建器，可以更容易地控制线程数量和并发任务数。</p>
+<p><code>DynamicBuilder</code> 类只是创建一个线程来运行 Builder，并把一个特殊的构建步骤 <code>DynamicBuildStep</code> 设为该构建器的根步骤。这个步骤会一直等待其他子构建步骤被提交上来，然后执行它们。</p>
+<blockquote>
+<p><strong>待办：</strong> 目前当正在编译的资产超过 8 个时，动态构建步骤会用 <code>CompleteOneBuildStep</code> 方法武断地等待。这是个糟糕的设计，因为如果这 8 个资产比如是包含大量模型、材质、纹理的预制体，它就会一直阻塞到全部完成，尽管我们本可以逐个完成这些模型/材质/纹理的缩略图。理想情况下应当移除这个 <code>await</code>，并实现一种机制，确保正在编译的资产的缩略图能尽快生成。</p>
+</blockquote>
+<p>构建器服务以 <code>AssetBuildUnit</code> 作为编译单元。一个构建单元对应单个资产，封装了该资产的编译器及生成的构建步骤。</p>
+<h4 id="editorcontentloader">EditorContentLoader</h4>
+<p>场景编辑器在资产加载方面需要特殊行为。主要问题在于，任何类型的资产都可能被用户修改（例如纹理），然后需要重新加载。Stride 使用 <code>ContentManager</code> 来处理已加载资产的引用计数。除了少数例外（材质，或许还有纹理），它不支持热替换资产。因此，当某个资产需要重新加载时，我们实际上需要卸载并重新加载该资产的<em>首个引用者</em>（first-referencer）。</p>
+<p><em>首个引用者</em>是某个实体引用的第一个资产，它包含（以引用形式）指向待重新加载资产的途径。例如，对于纹理，我们必须重新加载所有使用了引用该纹理的材质的模型。</p>
+<p>这由 <code>EditorContentLoader</code> 类完成。初始化时，该类会收集所有<em>首个引用者</em>资产并构建它们。每次资产构建完成后，它会被加载进场景编辑器游戏，并更新（从实体到该资产的）引用。这意味着该类需要自行跟踪所有首个引用者并更新它们。这具体由 <code>LoaderReferenceManager</code> 对象完成。引用是从 <code>GameEditorChangePropagator</code> 收集的，该对象负责在资产与游戏之间推送更改的同步（针对所有属性，包括非引用属性）。每个实体有一个这样的实例。当一个实体的、包含对某资产引用（即<em>首个引用者</em>）的属性被修改时，传播器会触发编译并更新该实体的工作。当用户修改的是被引用的资产时，<code>EditorContentLoader.AssetPropertiesChanged</code> 负责收集、构建、卸载并重新加载需要重新加载的内容。</p>
+<h2 id="其他待办">其他待办</h2>
+<blockquote>
+<p><strong>待办：</strong> <code>GetInputFiles</code> 同时存在于 <code>Command</code> 和 <code>IAssetCompiler</code> 中。两者签名相同，所以在编译器中它用 <code>ObjectUrl</code> 和 <code>UrlType</code> 返回信息，而我们本意是描述依赖关系。这个签名应当修改，改用 <code>BuildDependencyType</code> 和 <code>AssetCompilationContext</code> 返回信息，就像 <code>GetInputTypes</code> 方法那样。另外，该方法是通过 <code>InputFilesGetter</code> 传给命令的，这不太好，而且必须手工完成（极易出错，我们曾多次出现命令漏掉它的情况！）。应当提供一种自动化的方式。</p>
+</blockquote>
+<blockquote>
+<p><strong>待办：</strong> 当前构建步骤与列表构建步骤的设计是一棵<em>树</em>。正因如此，相同的构建步骤常常被多次生成、出现在多棵树中。如果结构是一张<em>图</em>而不是一棵<em>树</em>，就有可能缓存并共享构建步骤。要做到这一点，应当移除构建步骤的 <code>Parent</code> 属性。主要难点在于构建步骤输出对象在步骤之间流动的方式必须重写。</p>
+</blockquote>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

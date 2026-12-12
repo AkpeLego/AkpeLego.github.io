@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>渲染功能 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="渲染功能 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="渲染功能">渲染功能</h1>
+
+<p>@'Stride.Rendering.RenderFeature' 负责绘制某一给定类型的 @'Stride.Rendering.RenderObject'。</p>
+<h2 id="渲染阶段">渲染阶段</h2>
+<p>渲染功能包含多个阶段。</p>
+<h3 id="收集">收集</h3>
+<p><strong>收集</strong>阶段决定需要处理和渲染哪些内容。它通常由 <a href="../graphics-compositor/index.html">图形合成器</a> 驱动。</p>
+<p>收集阶段会：</p>
+<ul>
+<li>创建渲染视图，并用最新数据（例如视图矩阵和投影矩阵）更新它们</li>
+<li>创建并设置渲染阶段</li>
+<li>执行可见性剔除和排序</li>
+</ul>
+<h3 id="提取">提取</h3>
+<p><strong>提取</strong>阶段把先前收集到的对象的游戏状态数据复制到短生命周期的渲染专用结构中。它通常由 @'Stride.Rendering.RenderSystem' 和 @'Stride.Rendering.RenderFeature' 驱动。</p>
+<p>该阶段应尽可能快，并避免繁重的计算，因为此时游戏更新和脚本被阻塞。繁重的计算应推迟到 <a href="#%E5%87%86%E5%A4%87">准备</a>。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>目前 Stride 不会并行执行游戏更新和脚本，因此在<strong>准备</strong>和<strong>绘制</strong>阶段结束之前，它们不会恢复执行。</p>
+</div>
+<p>示例任务：</p>
+<ul>
+<li>复制对象矩阵</li>
+<li>复制材质参数</li>
+</ul>
+<h3 id="准备">准备</h3>
+<p><strong>准备</strong>阶段准备 GPU 资源并执行繁重的计算。这通常由 @'Stride.Rendering.RenderSystem' 和 @'Stride.Rendering.RenderFeature' 驱动。</p>
+<p>示例任务：</p>
+<ul>
+<li>计算光照数据和光照结构</li>
+<li>填充常量缓冲区和资源表</li>
+</ul>
+<h3 id="绘制">绘制</h3>
+<p><strong>绘制</strong>阶段填充 GPU 命令列表。</p>
+<p>示例任务：</p>
+<ul>
+<li>设置渲染纹理</li>
+<li>绘制渲染阶段与渲染视图的组合</li>
+</ul>
+<h3 id="示例">示例</h3>
+<p>一个典型示例：在<strong>收集</strong>阶段创建的视图和阶段，在<strong>绘制</strong>阶段被使用：</p>
+<p><img src="media/render-features-draw-example.png" alt="media/render-features-draw-example.png"></p>
+<h3 id="管线处理器">管线处理器</h3>
+<p><strong>管线处理器</strong>是在创建 <a href="../low-level-api/pipeline-state.html">管线状态</a> 时被调用的类。它让你可以执行诸如在某个特定渲染阶段启用 Alpha 混合或线框渲染之类的操作。</p>
+<p>Stride 内置了若干预定义的管线处理器。你也可以创建自己的处理器。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="index.html">渲染管线</a></li>
+<li><a href="render-stages.html">渲染阶段</a></li>
+<li><a href="../effects-and-shaders/index.html">效果与着色器</a></li>
+<li><a href="../graphics-compositor/index.html">图形合成器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

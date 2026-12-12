@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 GraphicsDeviceManager | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 GraphicsDeviceManager | Stride API " name="title"/>
+<meta content="Manages the  life-cycle, providing access to it and events that can be subscribed to be notified of when the device is created, reset, or disposed." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Games_GraphicsDeviceManager.md&amp;value=---%0Auid%3A%20Stride.Games.GraphicsDeviceManager%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Games.GraphicsDeviceManager">
+<h1 class="text-break" data-uid="Stride.Games.GraphicsDeviceManager" id="Stride_Games_GraphicsDeviceManager">
+类   GraphicsDeviceManager  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L41" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Games.html">Games</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Games.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>管理<a class="xref" href="Stride.Games.GraphicsDeviceManager.html#Stride_Games_GraphicsDeviceManager_GraphicsDevice">GraphicsDevice</a>寿命周期，提供对其的接触，以及可订阅的事件，以便通知设备何时创建、重置或处置。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class GraphicsDeviceManager : ComponentBase, IDisposable, IComponent, IReferencable, ICollectorHolder, IGraphicsDeviceManager, IGraphicsDeviceService</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><span class="xref">GraphicsDeviceManager</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+<div><a class="xref" href="Stride.Games.IGraphicsDeviceManager.html">IGraphicsDeviceManager</a></div>
+<div><a class="xref" href="Stride.Graphics.IGraphicsDeviceService.html">IGraphicsDeviceService</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_OnNameChanged">ComponentBase.OnNameChanged()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_ToString">ComponentBase.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.DefaultBackBufferHeight" id="Stride_Games_GraphicsDeviceManager_DefaultBackBufferHeight">
+  DefaultBackBufferHeight
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L68" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>后台缓冲区的默认高度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly int DefaultBackBufferHeight</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.DefaultBackBufferWidth" id="Stride_Games_GraphicsDeviceManager_DefaultBackBufferWidth">
+  DefaultBackBufferWidth
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L64" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>后台缓冲区的默认宽度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly int DefaultBackBufferWidth</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Games.GraphicsDeviceManager.DeviceCreationFlags*" id="Stride_Games_GraphicsDeviceManager_DeviceCreationFlags_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.DeviceCreationFlags" id="Stride_Games_GraphicsDeviceManager_DeviceCreationFlags">
+  DeviceCreationFlags
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L189" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置用于创建图形设备的设备创建旗帜。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public DeviceCreationFlags DeviceCreationFlags { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.DeviceCreationFlags.html">DeviceCreationFlags</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.GraphicsDevice*" id="Stride_Games_GraphicsDeviceManager_GraphicsDevice_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.GraphicsDevice" id="Stride_Games_GraphicsDeviceManager_GraphicsDevice">
+  GraphicsDevice
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L164" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取与此管理器相关的图形设备。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public GraphicsDevice GraphicsDevice { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.IsFullScreen*" id="Stride_Games_GraphicsDeviceManager_IsFullScreen_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.IsFullScreen" id="Stride_Games_GraphicsDeviceManager_IsFullScreen">
+  IsFullScreen
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L230" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置一个数值，表示图形设备是否应该在全屏幕模式中显示。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsFullScreen { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果设备应当渲染为全屏；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.MaximumPipelineCacheSize*" id="Stride_Games_GraphicsDeviceManager_MaximumPipelineCacheSize_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.MaximumPipelineCacheSize" id="Stride_Games_GraphicsDeviceManager_MaximumPipelineCacheSize">
+  MaximumPipelineCacheSize
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L460" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置大小， 以字节表示， 前面运行的文件不会合并( Q)<a class="xref" href="Stride.Games.GraphicsDeviceManager.html#Stride_Games_GraphicsDeviceManager_PersistPipelineCache">PersistPipelineCache</a>)，所以缓存会从这个运行构建的开始。 之前每次运行的管道都留在文件中 否则，在开发过程中，每个阴影编辑器都会添加一些内容。 默认情况下为256 MB;在设备创建前设定。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public long MaximumPipelineCacheSize { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Games_GraphicsDeviceManager_MaximumPipelineCacheSize_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>游戏本身的输油管花费超过极限，永远不会得到其文件的合并：提高极限。</p>
+</div>
+<a data-uid="Stride.Games.GraphicsDeviceManager.PersistPipelineCache*" id="Stride_Games_GraphicsDeviceManager_PersistPipelineCache_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.PersistPipelineCache" id="Stride_Games_GraphicsDeviceManager_PersistPipelineCache">
+  PersistPipelineCache
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L449" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设定驱动器的管道缓存是否在运行间保持：在创建时将一个早期运行的文件合并到Graphics设备中，设备的缓存在处置时被写入，因此驱动器不会再次构建之前运行的管道。 文件为<code>pipelines-&lt;uuid&gt;.bin</code>在应用程序缓存中( E)<a class="xref" href="Stride.Core.IO.VirtualFileSystem.html#Stride_Core_IO_VirtualFileSystem_ApplicationCache">ApplicationCache</a>)，每个装置和驱动程序一个(<a class="xref" href="Stride.Graphics.AdapterDriverInfo.html#Stride_Graphics_AdapterDriverInfo_PipelineCacheUuid">PipelineCacheUuid</a>;另一个版本驱动程序的文件不合并。<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>; 设置在设备创建之前，以跳过合并。 在没有暴露的管道缓存( Direct3D) 的 API 上， 无任何文字。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool PersistPipelineCache { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Games_GraphicsDeviceManager_PersistPipelineCache_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>文件夹在文件写入时保持小块： 另一驱动程序或设备的文件被删除， 因为每个驱动程序更新都有一个新的UUID, 临时文件也是留下的崩溃文件。 司机从不从它的缓存中掉下输油管，所以文件结束<a class="xref" href="Stride.Games.GraphicsDeviceManager.html#Stride_Games_GraphicsDeviceManager_MaximumPipelineCacheSize">MaximumPipelineCacheSize</a>未合并，缓存会从运行所构建的位置开始。</p>
+</div>
+<a data-uid="Stride.Games.GraphicsDeviceManager.PreferredBackBufferFormat*" id="Stride_Games_GraphicsDeviceManager_PreferredBackBufferFormat_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.PreferredBackBufferFormat" id="Stride_Games_GraphicsDeviceManager_PreferredBackBufferFormat">
+  PreferredBackBufferFormat
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L284" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置后冲的首选像素格式。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PixelFormat PreferredBackBufferFormat { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">PixelFormat</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Games_GraphicsDeviceManager_PreferredBackBufferFormat_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>并非所有像素格式都由所有图形设备支持。 典型格式为：<span class="xref">Stride.Graphics.PixelFormat.R8G8B8A8_UNorm</span>或<span class="xref">Stride.Graphics.PixelFormat.B8G8R8A8_UNorm</span>,尽管根据图形设备的能力和预期用途(例如：<span class="xref">Stride.Graphics.PixelFormat.R16G16B16A16_Float</span>《人类发展报告》的编写)。</p>
+</div>
+<a data-uid="Stride.Games.GraphicsDeviceManager.PreferredBackBufferHeight*" id="Stride_Games_GraphicsDeviceManager_PreferredBackBufferHeight_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.PreferredBackBufferHeight" id="Stride_Games_GraphicsDeviceManager_PreferredBackBufferHeight">
+  PreferredBackBufferHeight
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L300" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置后冲积器的首选高度，以像素为单位。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int PreferredBackBufferHeight { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.PreferredBackBufferWidth*" id="Stride_Games_GraphicsDeviceManager_PreferredBackBufferWidth_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.PreferredBackBufferWidth" id="Stride_Games_GraphicsDeviceManager_PreferredBackBufferWidth">
+  PreferredBackBufferWidth
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L317" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置后冲的首选宽度，以像素为单位。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int PreferredBackBufferWidth { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.PreferredColorSpace*" id="Stride_Games_GraphicsDeviceManager_PreferredColorSpace_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.PreferredColorSpace" id="Stride_Games_GraphicsDeviceManager_PreferredColorSpace">
+  PreferredColorSpace
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L210" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置后冲的首选颜色空间。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ColorSpace PreferredColorSpace { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">ColorSpace</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.PreferredDepthStencilFormat*" id="Stride_Games_GraphicsDeviceManager_PreferredDepthStencilFormat_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.PreferredDepthStencilFormat" id="Stride_Games_GraphicsDeviceManager_PreferredDepthStencilFormat">
+  PreferredDepthStencilFormat
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L345" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置深度同步缓存的首选格式。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PixelFormat PreferredDepthStencilFormat { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">PixelFormat</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Games_GraphicsDeviceManager_PreferredDepthStencilFormat_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>并非所有格式都由所有图形设备支持深度- 同步缓冲。 典型格式为：<span class="xref">Stride.Graphics.PixelFormat.D24_UNorm_S8_UInt</span>或<span class="xref">Stride.Graphics.PixelFormat.D32_Float_S8X24_UInt</span>。</p>
+<p>格式还决定了深度和速率缓冲所使用的位数。 譬如说。 联合国<span class="xref">Stride.Graphics.PixelFormat.D24_UNorm_S8_UInt</span>格式使用24位用于深度缓冲，8位用于 Stencil-缓冲，同时<span class="xref">Stride.Graphics.PixelFormat.D32_Float</span>对深度-缓冲器使用32位元，没有 Stencil-缓冲器。</p>
+</div>
+<a data-uid="Stride.Games.GraphicsDeviceManager.PreferredFullScreenOutputIndex*" id="Stride_Games_GraphicsDeviceManager_PreferredFullScreenOutputIndex_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.PreferredFullScreenOutputIndex" id="Stride_Games_GraphicsDeviceManager_PreferredFullScreenOutputIndex">
+  PreferredFullScreenOutputIndex
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L383" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置在切换到全屏模式时要使用的首选输出(监视器)索引。 使用窗口模式时没有任何效果。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int PreferredFullScreenOutputIndex { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.PreferredGraphicsProfile*" id="Stride_Games_GraphicsDeviceManager_PreferredGraphicsProfile_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.PreferredGraphicsProfile" id="Stride_Games_GraphicsDeviceManager_PreferredGraphicsProfile">
+  PreferredGraphicsProfile
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L175" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置在初始化图形设备时将要测试的图形配置文件， 按偏好排序。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public GraphicsProfile[] PreferredGraphicsProfile { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">GraphicsProfile</span>[]</dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Games_GraphicsDeviceManager_PreferredGraphicsProfile_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>默认情况下，首选的图形配置图按偏好顺序排列为：<span class="xref">Stride.Graphics.GraphicsProfile.Level_11_1</span>, (中文).<span class="xref">Stride.Graphics.GraphicsProfile.Level_11_0</span>, (中文).<span class="xref">Stride.Graphics.GraphicsProfile.Level_10_1</span>, (中文).<span class="xref">Stride.Graphics.GraphicsProfile.Level_10_0</span>, (中文).<span class="xref">Stride.Graphics.GraphicsProfile.Level_9_3</span>, (中文).<span class="xref">Stride.Graphics.GraphicsProfile.Level_9_2</span>,以及<span class="xref">Stride.Graphics.GraphicsProfile.Level_9_1</span>。</p>
+</div>
+<a data-uid="Stride.Games.GraphicsDeviceManager.PreferredMultisampleCount*" id="Stride_Games_GraphicsDeviceManager_PreferredMultisampleCount_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.PreferredMultisampleCount" id="Stride_Games_GraphicsDeviceManager_PreferredMultisampleCount">
+  PreferredMultisampleCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L262" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设定后冲车的多采样级别。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public MultisampleCount PreferredMultisampleCount { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.MultisampleCount.html">MultisampleCount</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.PreferredRefreshRate*" id="Stride_Games_GraphicsDeviceManager_PreferredRefreshRate_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.PreferredRefreshRate" id="Stride_Games_GraphicsDeviceManager_PreferredRefreshRate">
+  PreferredRefreshRate
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L366" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设定首选刷新率，以hertz计(帧数每秒).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Rational PreferredRefreshRate { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Rational.html">Rational</a></dt>
+<dd><p>首选刷新率为<a class="xref" href="Stride.Graphics.Rational.html">合理</a>值，当数字表示每秒帧数，分母通常为1(例如，每秒60帧表示为<code>60 / 1</code>). 然而，一些适配器可能支持分数刷新率，例如59.94赫兹，将表示为<code>5994 / 100</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.RequiredAdapterUid*" id="Stride_Games_GraphicsDeviceManager_RequiredAdapterUid_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.RequiredAdapterUid" id="Stride_Games_GraphicsDeviceManager_RequiredAdapterUid">
+  RequiredAdapterUid
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L198" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置用于创建图形设备的 Graphis 适配器的唯一标识符。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public string RequiredAdapterUid { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>如果该财产被设定为非<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a> <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/reference-types">字符串</a>引擎将尝试初始化图形设备， 将它呈现给一个具有同样独特ID的适配器</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.ShaderProfile*" id="Stride_Games_GraphicsDeviceManager_ShaderProfile_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.ShaderProfile" id="Stride_Games_GraphicsDeviceManager_ShaderProfile">
+  ShaderProfile
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L184" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置用于编译阴影的 Shader 图形配置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public GraphicsProfile? ShaderProfile { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">GraphicsProfile</span>?</dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Games_GraphicsDeviceManager_ShaderProfile_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>如果未设置此属性， 用于编译 Shaders 的配置文件将取自 Graphics 设备。 名单<a class="xref" href="Stride.Games.GraphicsDeviceManager.html#Stride_Games_GraphicsDeviceManager_PreferredGraphicsProfile">PreferredGraphicsProfile</a>。</p>
+</div>
+<a data-uid="Stride.Games.GraphicsDeviceManager.SkipBackBufferClampToWindow*" id="Stride_Games_GraphicsDeviceManager_SkipBackBufferClampToWindow_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.SkipBackBufferClampToWindow" id="Stride_Games_GraphicsDeviceManager_SkipBackBufferClampToWindow">
+  SkipBackBufferClampToWindow
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L205" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设定时， 请求的后缓冲器大小将按原样被遵守， 并跳过对主机窗口客户端区域的任何夹片( 都在<a class="xref" href="Stride.Games.GameBase.html#Stride_Games_GameBase_ConfirmRenderingSettings_System_Boolean_">ConfirmRenderingSettings(bool)</a>和在<a class="xref" href="Stride.Graphics.GraphicsPresenter.html">GraphicsPresenter</a>'互换链创建'.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool SkipBackBufferClampToWindow { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.SupportedOrientations*" id="Stride_Games_GraphicsDeviceManager_SupportedOrientations_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.SupportedOrientations" id="Stride_Games_GraphicsDeviceManager_SupportedOrientations">
+  SupportedOrientations
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L399" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置用于显示后冲的辅助方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public DisplayOrientation SupportedOrientations { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">DisplayOrientation</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.SynchronizeWithVerticalRetrace*" id="Stride_Games_GraphicsDeviceManager_SynchronizeWithVerticalRetrace_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.SynchronizeWithVerticalRetrace" id="Stride_Games_GraphicsDeviceManager_SynchronizeWithVerticalRetrace">
+  SynchronizeWithVerticalRetrace
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L421" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置一个值，表示图形设备是否应该与垂直的重追踪同步，通常称为<strong>V 同步</strong>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool SynchronizeWithVerticalRetrace { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>与垂直回溯同步，这可以帮助防止屏幕撕裂，并通过等待显示器完成当前帧的显示来保证平滑动画；<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>不同步，这可能导致帧率更快，但可能导致屏幕撕裂。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Games.GraphicsDeviceManager.ApplyChanges*" id="Stride_Games_GraphicsDeviceManager_ApplyChanges_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.ApplyChanges" id="Stride_Games_GraphicsDeviceManager_ApplyChanges">
+  ApplyChanges()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L482" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过调整图形设置的大小来应用图形设置的变化<a class="xref" href="Stride.Games.GraphicsDeviceManager.html#Stride_Games_GraphicsDeviceManager_GraphicsDevice">GraphicsDevice</a>介绍者<br/>如果<a class="xref" href="Stride.Games.GraphicsDeviceManager.html#Stride_Games_GraphicsDeviceManager_GraphicsDevice">GraphicsDevice</a>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ApplyChanges()</code></pre>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>新的设置需要另一个图形设备(例如另一个图形配置)：一个设备永远不会被重新创建。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.CanResetDevice*" id="Stride_Games_GraphicsDeviceManager_CanResetDevice_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.CanResetDevice(Stride.Games.GraphicsDeviceInformation)" id="Stride_Games_GraphicsDeviceManager_CanResetDevice_Stride_Games_GraphicsDeviceInformation_">
+  CanResetDevice(GraphicsDeviceInformation)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L662" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定图形设备是否与指定的新设备兼容<a class="xref" href="Stride.Games.GraphicsDeviceInformation.html">GraphicsDeviceInformation</a>并可以与之重设。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual bool CanResetDevice(GraphicsDeviceInformation newDeviceInfo)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>newDeviceInfo</code> <a class="xref" href="Stride.Games.GraphicsDeviceInformation.html">GraphicsDeviceInformation</a></dt>
+<dd><p>检查兼容性的新设备信息。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果图形设备兼容<code class="paramref">newDeviceInfo</code>并可通过新的设置重新初始化；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.Destroy*" id="Stride_Games_GraphicsDeviceManager_Destroy_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.Destroy" id="Stride_Games_GraphicsDeviceManager_Destroy">
+  Destroy()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L613" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>处置对象的资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void Destroy()</code></pre>
+</div>
+<h4 class="section" id="Stride_Games_GraphicsDeviceManager_Destroy_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>覆盖到一个衍生类别中，以实施它特有的处置逻辑。</p>
+<p>此方法在每次呼叫时自动调用<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">Dispose()</a>(或改为)<a class="xref" href="Stride.Core.IReferencable.html#Stride_Core_IReferencable_Release">Release()</a>)将内部引用数降低到零，这意味着没有其它对象(希望)持有这个引用，其资源可以安全释放。</p>
+</div>
+<a data-uid="Stride.Games.GraphicsDeviceManager.FindBestDevice*" id="Stride_Games_GraphicsDeviceManager_FindBestDevice_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.FindBestDevice(System.Boolean)" id="Stride_Games_GraphicsDeviceManager_FindBestDevice_System_Boolean_">
+  FindBestDevice(bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L683" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>找到与设定偏好兼容的最佳图形设备配置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual GraphicsDeviceInformation FindBestDevice(bool anySuitableDevice)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>anySuitableDevice</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>表示是否在任何可用的适配器上搜索任何合适的设备的数值(<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>)或仅来自默认适配器(<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>).</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Games.GraphicsDeviceInformation.html">GraphicsDeviceInformation</a></dt>
+<dd><p>图形设备信息。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd><p>没有任何图形配置文件在<a class="xref" href="Stride.Games.GraphicsDeviceManager.html#Stride_Games_GraphicsDeviceManager_PreferredGraphicsProfile">首选图形文件</a>被支持。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd><p>无法根据当前设置找到兼容的屏幕模式。 检查全屏模式，首选的Back-Buffer宽度和高度，以及首选的Back-Buffer格式。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.IsPreferredProfileAvailable*" id="Stride_Games_GraphicsDeviceManager_IsPreferredProfileAvailable_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.IsPreferredProfileAvailable(Stride.Graphics.GraphicsProfile[],Stride.Graphics.GraphicsProfile@)" id="Stride_Games_GraphicsDeviceManager_IsPreferredProfileAvailable_Stride_Graphics_GraphicsProfile___Stride_Graphics_GraphicsProfile__">
+  IsPreferredProfileAvailable(GraphicsProfile[], out GraphicsProfile)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L902" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定系统中是否有首选图形配置文件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual bool IsPreferredProfileAvailable(GraphicsProfile[] preferredProfiles, out GraphicsProfile availableProfile)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>preferredProfiles</code> <span class="xref">GraphicsProfile</span>[]</dt>
+<dd><p>用于检查可用性的一系列首选图形配置。 配置文件应优先排序，首先是最优先的配置文件。</p>
+</dd>
+<dt><code>availableProfile</code> <span class="xref">GraphicsProfile</span></dt>
+<dd><p>当方法返回时， 包含由系统支持的最高图形配置， 满足或超过指定的首选项<code class="paramref">preferredProfiles</code>。如果没有首选配置文件，则将包含最低支持的图形配置文件。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果有符合或超过首选配置的图形配置文件；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.OnDeviceCreated*" id="Stride_Games_GraphicsDeviceManager_OnDeviceCreated_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.OnDeviceCreated(System.Object,System.EventArgs)" id="Stride_Games_GraphicsDeviceManager_OnDeviceCreated_System_Object_System_EventArgs_">
+  OnDeviceCreated(object, EventArgs)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L932" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当图形设备创建时调用的方法。 启动<a class="xref" href="Stride.Games.GraphicsDeviceManager.html#Stride_Games_GraphicsDeviceManager_DeviceCreated">DeviceCreated</a>活动。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void OnDeviceCreated(object sender, EventArgs args)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>sender</code> <span class="xref">object</span></dt>
+<dd></dd>
+<dt><code>args</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.OnDeviceDisposing*" id="Stride_Games_GraphicsDeviceManager_OnDeviceDisposing_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.OnDeviceDisposing(System.Object,System.EventArgs)" id="Stride_Games_GraphicsDeviceManager_OnDeviceDisposing_System_Object_System_EventArgs_">
+  OnDeviceDisposing(object, EventArgs)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L941" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当图形设备即将被处理时， 方法被调用。 启动<a class="xref" href="Stride.Games.GraphicsDeviceManager.html#Stride_Games_GraphicsDeviceManager_DeviceDisposing">DeviceDisposing</a>活动。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void OnDeviceDisposing(object sender, EventArgs args)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>sender</code> <span class="xref">object</span></dt>
+<dd></dd>
+<dt><code>args</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.OnPreparingDeviceSettings*" id="Stride_Games_GraphicsDeviceManager_OnPreparingDeviceSettings_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.OnPreparingDeviceSettings(System.Object,Stride.Games.PreparingDeviceSettingsEventArgs)" id="Stride_Games_GraphicsDeviceManager_OnPreparingDeviceSettings_System_Object_Stride_Games_PreparingDeviceSettingsEventArgs_">
+  OnPreparingDeviceSettings(object, PreparingDeviceSettingsEventArgs)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L951" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当图形设备准备创建或重置时调用的方法，因此应用程序可以在设备创建或重置之前检查或修改设备设置。 启动<a class="xref" href="Stride.Games.GraphicsDeviceManager.html#Stride_Games_GraphicsDeviceManager_PreparingDeviceSettings">PreparingDeviceSettings</a>活动。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void OnPreparingDeviceSettings(object sender, PreparingDeviceSettingsEventArgs args)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>sender</code> <span class="xref">object</span></dt>
+<dd></dd>
+<dt><code>args</code> <a class="xref" href="Stride.Games.PreparingDeviceSettingsEventArgs.html">PreparingDeviceSettingsEventArgs</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.RankDevices*" id="Stride_Games_GraphicsDeviceManager_RankDevices_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.RankDevices(System.Collections.Generic.List{Stride.Games.GraphicsDeviceInformation})" id="Stride_Games_GraphicsDeviceManager_RankDevices_System_Collections_Generic_List_Stride_Games_GraphicsDeviceInformation__">
+  RankDevices(List&lt;GraphicsDeviceInformation&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L746" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>排名列表<a class="xref" href="Stride.Games.GraphicsDeviceInformation.html">GraphicsDeviceInformation</a>s 在创建新图形设备之前。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void RankDevices(List&lt;GraphicsDeviceInformation&gt; foundDevices)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>foundDevices</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Stride.Games.GraphicsDeviceInformation.html">GraphicsDeviceInformation</a>&gt;</dt>
+<dd><p>要排序和重新排序的可能设备配置列表。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GraphicsDeviceManager.SavePipelineCache*" id="Stride_Games_GraphicsDeviceManager_SavePipelineCache_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.SavePipelineCache" id="Stride_Games_GraphicsDeviceManager_SavePipelineCache">
+  SavePipelineCache()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L467" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>现在将设备的管道缓存写入其文件，就像设备的处置一样，因此迄今为止建造的管道在崩溃或硬出口中幸存下来：一个游戏在它的加载屏幕后称它为"它",大部分是在那里建造的。 时无所为<a class="xref" href="Stride.Games.GraphicsDeviceManager.html#Stride_Games_GraphicsDeviceManager_PersistPipelineCache">PersistPipelineCache</a>关闭，或者在设备创建之前。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SavePipelineCache()</code></pre>
+</div>
+<a data-uid="Stride.Games.GraphicsDeviceManager.SelectOrientation*" id="Stride_Games_GraphicsDeviceManager_SelectOrientation_"></a>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.SelectOrientation(Stride.Graphics.DisplayOrientation,System.Int32,System.Int32,System.Boolean)" id="Stride_Games_GraphicsDeviceManager_SelectOrientation_Stride_Graphics_DisplayOrientation_System_Int32_System_Int32_System_Boolean_">
+  SelectOrientation(DisplayOrientation, int, int, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L594" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>根据指定的参数确定适当的显示方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected static DisplayOrientation SelectOrientation(DisplayOrientation orientation, int width, int height, bool allowLandscapeLeftAndRight)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>orientation</code> <span class="xref">DisplayOrientation</span></dt>
+<dd><p>想要的显示方向。 如果设置为<span class="xref">Stride.Graphics.DisplayOrientation.Default</span>,该方向将根据所提供的尺寸和景观津贴确定。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>显示区域的宽度，以像素为单位。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>显示区域的高度，以像素表示。</p>
+</dd>
+<dt><code>allowLandscapeLeftAndRight</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>表明两种景观取向(<span class="xref">Stride.Graphics.DisplayOrientation.LandscapeLeft</span>和<span class="xref">Stride.Graphics.DisplayOrientation.LandscapeRight</span>)允许。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">DisplayOrientation</span></dt>
+<dd><p>选中的<span class="xref">Stride.Graphics.DisplayOrientation</span>基于输入参数。</p>
+<ul><li>回返情况<span class="xref">Stride.Graphics.DisplayOrientation.Portrait</span>如果高度大于或等于宽度。</li><li>如果允许景观， 返回组合<span class="xref">Stride.Graphics.DisplayOrientation.LandscapeLeft</span>和<span class="xref">Stride.Graphics.DisplayOrientation.LandscapeRight</span>。</li><li>否则，返回<span class="xref">Stride.Graphics.DisplayOrientation.LandscapeRight</span>。</li></ul>
+</dd>
+</dl>
+<h2 class="section" id="events">事件</h2>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.DeviceCreated" id="Stride_Games_GraphicsDeviceManager_DeviceCreated">
+  DeviceCreated
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L134" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>成功创建新图形设备时的外观。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;EventArgs&gt; DeviceCreated</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.DeviceDisposing" id="Stride_Games_GraphicsDeviceManager_DeviceDisposing">
+  DeviceDisposing
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L138" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>处理图形设备时的外观。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;EventArgs&gt; DeviceDisposing</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Games.GraphicsDeviceManager.PreparingDeviceSettings" id="Stride_Games_GraphicsDeviceManager_PreparingDeviceSettings">
+  PreparingDeviceSettings
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L144" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当图形设备初始化时， 在调整设备创建的最后设置时给应用程序一个机会。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;PreparingDeviceSettingsEventArgs&gt; PreparingDeviceSettings</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="Stride.Games.PreparingDeviceSettingsEventArgs.html">PreparingDeviceSettingsEventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GraphicsDeviceManager.cs/#L41">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

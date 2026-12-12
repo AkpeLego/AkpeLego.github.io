@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 Buffer | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 Buffer | Stride API " name="title"/>
+<meta content="All-in-one GPU Buffer that is able to represent many types of Buffers (shader Constant Buffers, Structured Buffers, Raw Buffers, Argument Buffers, etc.)." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Graphics_Buffer.md&amp;value=---%0Auid%3A%20Stride.Graphics.Buffer%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Graphics.Buffer">
+<h1 class="text-break" data-uid="Stride.Graphics.Buffer" id="Stride_Graphics_Buffer">
+类   Buffer  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/Buffer.Direct3D11.cs/#L16" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Graphics.html">Graphics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Graphics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>能够代表多种类型的缓冲(阴影常数缓冲，结构缓冲，Raw缓冲，参数缓冲等)的全进式GPU缓冲。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataSerializer(typeof(BufferSerializer))]
+[DataSerializerGlobal(typeof(ReferenceSerializer&lt;Buffer&gt;), null, DataSerializerGenericMode.None, false, false, Profile = "Content")]
+[ContentSerializer(typeof(DataContentSerializer&lt;Buffer&gt;))]
+public class Buffer : GraphicsResource, IDisposable, IComponent, IReferencable, ICollectorHolder</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><a class="xref" href="Stride.Graphics.GraphicsResourceBase.html">GraphicsResourceBase</a></div>
+<div><a class="xref" href="Stride.Graphics.GraphicsResource.html">GraphicsResource</a></div>
+<div><span class="xref">Buffer</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+</dd>
+</dl>
+<dl class="typelist derived">
+<dt>派生</dt>
+<dd>
+<div><a class="xref" href="Stride.Graphics.Buffer-1.html">Buffer</a>&lt;T&gt;</div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResource.html#Stride_Graphics_GraphicsResource_NativeShaderResourceView">GraphicsResource.NativeShaderResourceView</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResource.html#Stride_Graphics_GraphicsResource_NativeUnorderedAccessView">GraphicsResource.NativeUnorderedAccessView</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_NativeResource">GraphicsResourceBase.NativeResource</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_NativeDeviceChild">GraphicsResourceBase.NativeDeviceChild</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_UnsetNativeDeviceChild">GraphicsResourceBase.UnsetNativeDeviceChild()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_SetNativeDeviceChild_Silk_NET_Core_Native_ComPtr_Silk_NET_Direct3D11_ID3D11DeviceChild__">GraphicsResourceBase.SetNativeDeviceChild(ComPtr&lt;ID3D11DeviceChild&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_NativeDevice">GraphicsResourceBase.NativeDevice</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_GraphicsDevice">GraphicsResourceBase.GraphicsDevice</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_Destroyed">GraphicsResourceBase.Destroyed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_IsDebugMode">GraphicsResourceBase.IsDebugMode</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_Destroy">GraphicsResourceBase.Destroy()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_ToString">ComponentBase.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Data.GraphicsSerializerExtensions.html#Stride_Graphics_Data_GraphicsSerializerExtensions_GetSerializationData_Stride_Graphics_Buffer_">GraphicsSerializerExtensions.GetSerializationData(Buffer)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.Data.GraphicsSerializerExtensions.html#Stride_Graphics_Data_GraphicsSerializerExtensions_SetSerializationData_Stride_Graphics_Buffer_Stride_Graphics_Data_BufferData_">GraphicsSerializerExtensions.SetSerializationData(Buffer, BufferData)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 id="Stride_Graphics_Buffer_remarks">备注</h2>
+<div class="markdown level0 remarks"><p><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>通过指定新的缓冲器的所有特性来设置静态方法。</p>
+<p>还要寻找以下静态方法，帮助创建特定类型的缓冲器：<a class="xref" href="Stride.Graphics.Buffer.Argument.html">Buffer.Argument</a>(单位：千美元)<strong>参数缓冲</strong>)，.<a class="xref" href="Stride.Graphics.Buffer.Constant.html">Buffer.Constant</a>(单位：千美元)<strong>恒定缓冲</strong>)，.<a class="xref" href="Stride.Graphics.Buffer.Index.html">Buffer.Index</a>(单位：千美元)<strong>索引缓冲</strong>)，.<a class="xref" href="Stride.Graphics.Buffer.Raw.html">Buffer.Raw</a>(单位：千美元)<strong>原始缓冲</strong>)，.<a class="xref" href="Stride.Graphics.Buffer.Structured.html">Buffer.Structured</a>(单位：千美元)<strong>结构化缓冲</strong>)，.<a class="xref" href="Stride.Graphics.Buffer.Typed.html">Buffer.Typed</a>(单位：千美元)<strong>键入缓冲</strong>)，以及<a class="xref" href="Stride.Graphics.Buffer.Vertex.html">Buffer.Vertex</a>(单位：千美元)<strong>Vertex 缓冲</strong>).</p>
+<p>查看您的图形 API 的文档， 了解每种缓冲的更多信息。</p>
+</div>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Graphics.Buffer.#ctor*" id="Stride_Graphics_Buffer__ctor_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.#ctor" id="Stride_Graphics_Buffer__ctor">
+  Buffer()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L67" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Buffer()</code></pre>
+</div>
+<a data-uid="Stride.Graphics.Buffer.#ctor*" id="Stride_Graphics_Buffer__ctor_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.#ctor(Stride.Graphics.GraphicsDevice)" id="Stride_Graphics_Buffer__ctor_Stride_Graphics_GraphicsDevice_">
+  Buffer(GraphicsDevice)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L73" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected Buffer(GraphicsDevice device)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>缓冲器属于。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.#ctor*" id="Stride_Graphics_Buffer__ctor_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.#ctor(Stride.Graphics.GraphicsDevice,System.String)" id="Stride_Graphics_Buffer__ctor_Stride_Graphics_GraphicsDevice_System_String_">
+  Buffer(GraphicsDevice, string?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L83" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected Buffer(GraphicsDevice device, string? name)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>缓冲器属于。</p>
+</dd>
+<dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>用于识别缓冲器的名称的字符串。 调试时有用。 指定<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>以使用该类型的名称代替。</p>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Graphics.Buffer.elementCount" id="Stride_Graphics_Buffer_elementCount">
+  elementCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L63" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected int elementCount</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Graphics.Buffer.Description*" id="Stride_Graphics_Buffer_Description_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.Description" id="Stride_Graphics_Buffer_Description">
+  Description
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L89" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得缓冲器的描述。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public BufferDescription Description { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.BufferDescription.html">BufferDescription</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.ElementCount*" id="Stride_Graphics_Buffer_ElementCount_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.ElementCount" id="Stride_Graphics_Buffer_ElementCount">
+  ElementCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L117" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得缓冲器中的元素数量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int ElementCount { get; protected set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Buffer_ElementCount_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>此值对用作共享资源视图的结构缓冲、 Raw 缓冲和索引缓冲有效。</p>
+</div>
+<a data-uid="Stride.Graphics.Buffer.Flags*" id="Stride_Graphics_Buffer_Flags_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.Flags" id="Stride_Graphics_Buffer_Flags">
+  Flags
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L99" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得描述缓冲器类型的旗帜组合。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public BufferFlags Flags { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.BufferFlags.html">BufferFlags</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.InitialCounterOffset*" id="Stride_Graphics_Buffer_InitialCounterOffset_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.InitialCounterOffset" id="Stride_Graphics_Buffer_InitialCounterOffset">
+  InitialCounterOffset
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L145" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置初始的附加 / Consume 缓冲计数器偏移。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int InitialCounterOffset { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>数值为 -1 表示应保留当前冲抵。 其它任何值都设置了该附加/消耗缓冲的隐藏计数器。 默认值为 -1.</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Buffer_InitialCounterOffset_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>此值仅与具有下列特性的缓冲器相关：<a class="xref" href="Stride.Graphics.BufferFlags.html#Stride_Graphics_BufferFlags_StructuredAppendBuffer">StructuredAppendBuffer</a>或<a class="xref" href="Stride.Graphics.BufferFlags.html#Stride_Graphics_BufferFlags_StructuredCounterBuffer">StructuredCounterBuffer</a>旗帜，否则会被忽略。</p>
+</div>
+<a data-uid="Stride.Graphics.Buffer.SizeInBytes*" id="Stride_Graphics_Buffer_SizeInBytes_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.SizeInBytes" id="Stride_Graphics_Buffer_SizeInBytes">
+  SizeInBytes
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L104" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得字节中的缓冲大小。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int SizeInBytes { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.StructureByteStride*" id="Stride_Graphics_Buffer_StructureByteStride_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.StructureByteStride" id="Stride_Graphics_Buffer_StructureByteStride">
+  StructureByteStride
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L109" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当缓冲器代表一个键入/结构缓冲器时，获得结构的大小(以字节计).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int StructureByteStride { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.Usage*" id="Stride_Graphics_Buffer_Usage_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.Usage" id="Stride_Graphics_Buffer_Usage">
+  Usage
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L94" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个表示缓冲器如何读取和写入的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public GraphicsResourceUsage Usage { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.ViewFlags*" id="Stride_Graphics_Buffer_ViewFlags_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.ViewFlags" id="Stride_Graphics_Buffer_ViewFlags">
+  ViewFlags
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L126" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得描述缓冲器上的视图应如何操作的旗帜组合。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public BufferFlags ViewFlags { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.BufferFlags.html">BufferFlags</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.ViewFormat*" id="Stride_Graphics_Buffer_ViewFormat_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.ViewFormat" id="Stride_Graphics_Buffer_ViewFormat">
+  ViewFormat
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L131" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取通过视图解释的缓冲元素格式。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PixelFormat ViewFormat { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">PixelFormat</span></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Graphics.Buffer.Clone*" id="Stride_Graphics_Buffer_Clone_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.Clone" id="Stride_Graphics_Buffer_Clone">
+  Clone()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L167" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回与缓冲器完全相同的新缓冲器，但不复制其内容。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Buffer Clone()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>缓冲器的克隆体。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.GetData*" id="Stride_Graphics_Buffer_GetData_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.GetData(Stride.Graphics.CommandList,Stride.Graphics.Buffer,Stride.Graphics.DataPointer)" id="Stride_Graphics_Buffer_GetData_Stride_Graphics_CommandList_Stride_Graphics_Buffer_Stride_Graphics_DataPointer_">
+  GetData(CommandList, Buffer, DataPointer)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L375" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将缓冲器的内容从 GPU 内存复制到 CPU 内存指针， 使用特定的中转资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Obsolete("This method is obsolete. Use the Span-based methods instead")]
+public void GetData(CommandList commandList, Buffer stagingBuffer, DataPointer toData)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>。</p>
+</dd>
+<dt><code>stagingBuffer</code> <a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>用于从 GPU 内存中传输数据的中转缓冲器。</p>
+</dd>
+<dt><code>toData</code> <span class="xref">DataPointer</span></dt>
+<dd><p>到目的地数据指针。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Buffer_GetData_Stride_Graphics_CommandList_Stride_Graphics_Buffer_Stride_Graphics_DataPointer__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法只有在从访问主线程调用时才有效<a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>目的地数据缓冲器的长度( E)<code class="paramref">toData</code>)大于缓冲器的大小。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.GetData*" id="Stride_Graphics_Buffer_GetData_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.GetData``1(Stride.Graphics.CommandList)" id="Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList_">
+  GetData&lt;TData&gt;(CommandList)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L256" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取缓冲器作为数据阵列的内容。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public TData[] GetData&lt;TData&gt;(CommandList commandList) where TData : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt>TData[]</dt>
+<dd><p>包含缓冲器内容的数组数据。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TData</code></dt>
+<dd><p>从缓冲器读取的数据类型。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法只有在从访问主线程调用时才有效<a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>。</p>
+<p>这种方法在内部创建了中继资源( 如果<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>、复制到它并映射到记忆中。 使用一种方法，可以指定用于最佳性能的明确的中位资源。</p>
+</div>
+<a data-uid="Stride.Graphics.Buffer.GetData*" id="Stride_Graphics_Buffer_GetData_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.GetData``1(Stride.Graphics.CommandList,Stride.Graphics.Buffer,System.Span{``0})" id="Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList_Stride_Graphics_Buffer_System_Span___0__">
+  GetData&lt;TData&gt;(CommandList, Buffer, Span&lt;TData&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L394" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将 Buffer 从 GPU 内存复制到 CPU 内存指针， 使用特定的中转资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void GetData&lt;TData&gt;(CommandList commandList, Buffer stagingBuffer, Span&lt;TData&gt; toData) where TData : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>。</p>
+</dd>
+<dt><code>stagingBuffer</code> <a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>用于从 GPU 内存中传输数据的中转缓冲器。</p>
+</dd>
+<dt><code>toData</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;TData&gt;</dt>
+<dd><p>到将写入读取数据的目的地。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TData</code></dt>
+<dd><p>从缓冲器读取的数据类型。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList_Stride_Graphics_Buffer_System_Span___0___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法只有在从访问主线程调用时才有效<a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>目的地数据缓冲器的长度( E)<code class="paramref">toData</code>)大于缓冲器的大小。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.GetData*" id="Stride_Graphics_Buffer_GetData_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.GetData``1(Stride.Graphics.CommandList,Stride.Graphics.Buffer,``0@)" id="Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList_Stride_Graphics_Buffer___0__">
+  GetData&lt;TData&gt;(CommandList, Buffer, ref TData)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L340" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用特定的中转资源将缓冲器的单个数据元素从GPU内存复制到CPU内存上的数据。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void GetData&lt;TData&gt;(CommandList commandList, Buffer stagingBuffer, ref TData toData) where TData : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>。</p>
+</dd>
+<dt><code>stagingBuffer</code> <a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>用于从 GPU 内存中传输数据的中转缓冲器。</p>
+</dd>
+<dt><code>toData</code> <span class="xref">TData</span></dt>
+<dd><p>此方法返回时， 包含从缓冲器读取的元素。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TData</code></dt>
+<dd><p>从缓冲器读取的数据类型。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList_Stride_Graphics_Buffer___0___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法只有在从访问主线程调用时才有效<a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>目的地数据缓冲器的长度( E)<code class="paramref">toData</code>)大于缓冲器的大小。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.GetData*" id="Stride_Graphics_Buffer_GetData_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.GetData``1(Stride.Graphics.CommandList,Stride.Graphics.Buffer,``0[])" id="Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList_Stride_Graphics_Buffer___0___">
+  GetData&lt;TData&gt;(CommandList, Buffer, TData[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L358" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从 GPU 内存的缓冲器复制到 CPU 内存上的数组， 使用特定的中转资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void GetData&lt;TData&gt;(CommandList commandList, Buffer stagingBuffer, TData[] toData) where TData : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>。</p>
+</dd>
+<dt><code>stagingBuffer</code> <a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>用于从 GPU 内存中传输数据的中转缓冲器。</p>
+</dd>
+<dt><code>toData</code> TData[]</dt>
+<dd><p>应复制已读数据的矩阵。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TData</code></dt>
+<dd><p>从缓冲器读取的数据类型。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList_Stride_Graphics_Buffer___0____remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法只有在从访问主线程调用时才有效<a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>目的地数据缓冲器的长度( E)<code class="paramref">toData</code>)大于缓冲器的大小。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.GetData*" id="Stride_Graphics_Buffer_GetData_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.GetData``1(Stride.Graphics.CommandList,``0@)" id="Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList___0__">
+  GetData&lt;TData&gt;(CommandList, ref TData)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L311" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得缓冲器的单个数据元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void GetData&lt;TData&gt;(CommandList commandList, ref TData toData) where TData : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>。</p>
+</dd>
+<dt><code>toData</code> <span class="xref">TData</span></dt>
+<dd><p>此方法返回时， 包含从缓冲器读取的元素。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TData</code></dt>
+<dd><p>从缓冲器读取的数据类型。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList___0___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法只有在从访问主线程调用时才有效<a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>。</p>
+<p>这种方法在内部创建了中继资源( 如果<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>、复制到它并映射到记忆中。 使用一种方法，可以指定用于最佳性能的明确的中位资源。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>目的地数据缓冲器的长度( E)<code class="paramref">toData</code>)大于缓冲器的大小。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.GetData*" id="Stride_Graphics_Buffer_GetData_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.GetData``1(Stride.Graphics.CommandList,``0[])" id="Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList___0___">
+  GetData&lt;TData&gt;(CommandList, TData[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L279" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将缓冲器的内容复制到一系列数据中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void GetData&lt;TData&gt;(CommandList commandList, TData[] toData) where TData : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>。</p>
+</dd>
+<dt><code>toData</code> TData[]</dt>
+<dd><p>复制缓冲器内容的目的地数组。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TData</code></dt>
+<dd><p>从缓冲器读取的数据类型。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Buffer_GetData__1_Stride_Graphics_CommandList___0____remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法只有在从访问主线程调用时才有效<a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a>。</p>
+<p>这种方法在内部创建了中继资源( 如果<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>、复制到它并映射到记忆中。 使用一种方法，可以指定用于最佳性能的明确的中位资源。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>目的地数据缓冲器的长度( E)<code class="paramref">toData</code>)大于缓冲器的大小。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.InitializeFromImpl*" id="Stride_Graphics_Buffer_InitializeFromImpl_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.InitializeFromImpl(Stride.Graphics.BufferDescription@,Stride.Graphics.BufferFlags,Stride.Graphics.PixelFormat,System.IntPtr)" id="Stride_Graphics_Buffer_InitializeFromImpl_Stride_Graphics_BufferDescription__Stride_Graphics_BufferFlags_Stride_Graphics_PixelFormat_System_IntPtr_">
+  InitializeFromImpl(ref readonly BufferDescription, BufferFlags, PixelFormat, nint)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L185" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化此选项<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>以提供选项为例。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected Buffer InitializeFromImpl(ref readonly BufferDescription description, BufferFlags viewFlags, PixelFormat viewFormat, nint dataPointer)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>description</code> <a class="xref" href="Stride.Graphics.BufferDescription.html">BufferDescription</a></dt>
+<dd><p>A <a class="xref" href="Stride.Graphics.BufferDescription.html">缓冲描述</a>结构描述缓冲特性。</p>
+</dd>
+<dt><code>viewFlags</code> <a class="xref" href="Stride.Graphics.BufferFlags.html">BufferFlags</a></dt>
+<dd><p>各种旗帜决定了“关于这一缓冲器的意见”应如何行事。</p>
+</dd>
+<dt><code>viewFormat</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>查看缓冲器用作Shader资源视图时使用的格式，或<span class="xref">Stride.Graphics.PixelFormat.None</span>如果不是的话。</p>
+</dd>
+<dt><code>dataPointer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+<dd><p>数据指向数据以初始化缓冲。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>同样的情况是：<a class="xref" href="Stride.Graphics.Buffer.html">缓冲</a>已经初始化。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>元素大小( E)<code>StructureByteStride</code>)对于结构缓冲必须大于零。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.New*" id="Stride_Graphics_Buffer_New_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.New(Stride.Graphics.GraphicsDevice,Stride.Graphics.BufferDescription,Stride.Graphics.PixelFormat)" id="Stride_Graphics_Buffer_New_Stride_Graphics_GraphicsDevice_Stride_Graphics_BufferDescription_Stride_Graphics_PixelFormat_">
+  New(GraphicsDevice, BufferDescription, PixelFormat)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L539" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Buffer New(GraphicsDevice device, BufferDescription description, PixelFormat viewFormat = PixelFormat.None)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>description</code> <a class="xref" href="Stride.Graphics.BufferDescription.html">BufferDescription</a></dt>
+<dd><p>缓冲号的描述。</p>
+</dd>
+<dt><code>viewFormat</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>如果缓冲器被用作阴影资源视图， 查看所使用的格式， 或<span class="xref">Stride.Graphics.PixelFormat.None</span>如果不是的话。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>一个新实例<a class="xref" href="Stride.Graphics.Buffer.html">缓冲</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.New*" id="Stride_Graphics_Buffer_New_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.New(Stride.Graphics.GraphicsDevice,Stride.Graphics.DataPointer,System.Int32,Stride.Graphics.BufferFlags,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Buffer_New_Stride_Graphics_GraphicsDevice_Stride_Graphics_DataPointer_System_Int32_Stride_Graphics_BufferFlags_Stride_Graphics_GraphicsResourceUsage_">
+  New(GraphicsDevice, DataPointer, int, BufferFlags, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L787" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Obsolete("This method is obsolete. Use the span-based methods instead")]
+public static Buffer New(GraphicsDevice device, DataPointer dataPointer, int elementSize, BufferFlags bufferFlags, GraphicsResourceUsage usage = GraphicsResourceUsage.Default)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>dataPointer</code> <span class="xref">DataPointer</span></dt>
+<dd><p>缓冲器将包含的初始数据的数据指针。</p>
+</dd>
+<dt><code>elementSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>字节中的元素大小。</p>
+<ul><li>为：<strong>索引缓冲</strong>3⁄4 ̄ ̧漯B<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int16">简称</a>)或4字节(大小为<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">单位</a>).</li><li>为：<strong>结构化/ 键入缓冲</strong>这必须与元素大小相等<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/struct">结构</a>。</li><li>对于其他类型的缓冲器，可以设置为0.</li></ul>
+</dd>
+<dt><code>bufferFlags</code> <a class="xref" href="Stride.Graphics.BufferFlags.html">BufferFlags</a></dt>
+<dd><p>指定缓冲器类型的缓冲旗。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>缓冲器的用法，它决定谁可以读/写数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>一个新实例<a class="xref" href="Stride.Graphics.Buffer.html">缓冲</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.New*" id="Stride_Graphics_Buffer_New_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.New(Stride.Graphics.GraphicsDevice,Stride.Graphics.DataPointer,System.Int32,Stride.Graphics.BufferFlags,Stride.Graphics.PixelFormat,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Buffer_New_Stride_Graphics_GraphicsDevice_Stride_Graphics_DataPointer_System_Int32_Stride_Graphics_BufferFlags_Stride_Graphics_PixelFormat_Stride_Graphics_GraphicsResourceUsage_">
+  New(GraphicsDevice, DataPointer, int, BufferFlags, PixelFormat, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L813" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Obsolete("This method is obsolete. Use the span-based methods instead")]
+public static Buffer New(GraphicsDevice device, DataPointer dataPointer, int elementSize, BufferFlags bufferFlags, PixelFormat viewFormat = PixelFormat.None, GraphicsResourceUsage usage = GraphicsResourceUsage.Default)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>dataPointer</code> <span class="xref">DataPointer</span></dt>
+<dd><p>缓冲器将包含的初始数据的数据指针。</p>
+</dd>
+<dt><code>elementSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>字节中的元素大小。</p>
+<ul><li>为：<strong>索引缓冲</strong>3⁄4 ̄ ̧漯B<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int16">简称</a>)或4字节(大小为<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">单位</a>).</li><li>为：<strong>结构化/ 键入缓冲</strong>这必须与元素大小相等<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/struct">结构</a>。</li><li>对于其他类型的缓冲器，可以设置为0.</li></ul>
+</dd>
+<dt><code>bufferFlags</code> <a class="xref" href="Stride.Graphics.BufferFlags.html">BufferFlags</a></dt>
+<dd><p>指定缓冲器类型的缓冲旗。</p>
+</dd>
+<dt><code>viewFormat</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>如果缓冲器被用作阴影资源视图， 查看所使用的格式， 或<span class="xref">Stride.Graphics.PixelFormat.None</span>如果不是的话。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>缓冲器的用法，它决定谁可以读/写数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>一个新实例<a class="xref" href="Stride.Graphics.Buffer.html">缓冲</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.New*" id="Stride_Graphics_Buffer_New_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.New(Stride.Graphics.GraphicsDevice,System.Int32,Stride.Graphics.BufferFlags,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Buffer_New_Stride_Graphics_GraphicsDevice_System_Int32_Stride_Graphics_BufferFlags_Stride_Graphics_GraphicsResourceUsage_">
+  New(GraphicsDevice, int, BufferFlags, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L558" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Buffer New(GraphicsDevice device, int bufferSize, BufferFlags bufferFlags, GraphicsResourceUsage usage = GraphicsResourceUsage.Default)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>bufferSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>字节中的缓冲大小。</p>
+</dd>
+<dt><code>bufferFlags</code> <a class="xref" href="Stride.Graphics.BufferFlags.html">BufferFlags</a></dt>
+<dd><p>指定缓冲器类型的缓冲旗。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>缓冲器的用法，它决定谁可以读/写数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>一个新实例<a class="xref" href="Stride.Graphics.Buffer.html">缓冲</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.New*" id="Stride_Graphics_Buffer_New_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.New(Stride.Graphics.GraphicsDevice,System.Int32,Stride.Graphics.BufferFlags,Stride.Graphics.PixelFormat,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Buffer_New_Stride_Graphics_GraphicsDevice_System_Int32_Stride_Graphics_BufferFlags_Stride_Graphics_PixelFormat_Stride_Graphics_GraphicsResourceUsage_">
+  New(GraphicsDevice, int, BufferFlags, PixelFormat, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L594" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Buffer New(GraphicsDevice device, int bufferSize, BufferFlags bufferFlags, PixelFormat viewFormat = PixelFormat.None, GraphicsResourceUsage usage = GraphicsResourceUsage.Default)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>bufferSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>字节中的缓冲大小。</p>
+</dd>
+<dt><code>bufferFlags</code> <a class="xref" href="Stride.Graphics.BufferFlags.html">BufferFlags</a></dt>
+<dd><p>指定缓冲器类型的缓冲旗。</p>
+</dd>
+<dt><code>viewFormat</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>如果缓冲器被用作阴影资源视图， 查看所使用的格式， 或<span class="xref">Stride.Graphics.PixelFormat.None</span>如果不是的话。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>缓冲器的用法，它决定谁可以读/写数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>一个新实例<a class="xref" href="Stride.Graphics.Buffer.html">缓冲</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.New*" id="Stride_Graphics_Buffer_New_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.New(Stride.Graphics.GraphicsDevice,System.Int32,System.Int32,Stride.Graphics.BufferFlags,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Buffer_New_Stride_Graphics_GraphicsDevice_System_Int32_System_Int32_Stride_Graphics_BufferFlags_Stride_Graphics_GraphicsResourceUsage_">
+  New(GraphicsDevice, int, int, BufferFlags, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L608" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Buffer New(GraphicsDevice device, int bufferSize, int elementSize, BufferFlags bufferFlags, GraphicsResourceUsage usage = GraphicsResourceUsage.Default)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>bufferSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>字节中的缓冲大小。</p>
+</dd>
+<dt><code>elementSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>缓冲中元素的大小。</p>
+</dd>
+<dt><code>bufferFlags</code> <a class="xref" href="Stride.Graphics.BufferFlags.html">BufferFlags</a></dt>
+<dd><p>指定缓冲器类型的缓冲旗。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>缓冲器的用法，它决定谁可以读/写数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>一个新实例<a class="xref" href="Stride.Graphics.Buffer.html">缓冲</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.New*" id="Stride_Graphics_Buffer_New_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.New(Stride.Graphics.GraphicsDevice,System.Int32,System.Int32,Stride.Graphics.BufferFlags,Stride.Graphics.PixelFormat,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Buffer_New_Stride_Graphics_GraphicsDevice_System_Int32_System_Int32_Stride_Graphics_BufferFlags_Stride_Graphics_PixelFormat_Stride_Graphics_GraphicsResourceUsage_">
+  New(GraphicsDevice, int, int, BufferFlags, PixelFormat, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L626" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Buffer New(GraphicsDevice device, int bufferSize, int elementSize, BufferFlags bufferFlags, PixelFormat viewFormat = PixelFormat.None, GraphicsResourceUsage usage = GraphicsResourceUsage.Default)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>bufferSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>字节中的缓冲大小。</p>
+</dd>
+<dt><code>elementSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>缓冲中元素的大小。</p>
+</dd>
+<dt><code>bufferFlags</code> <a class="xref" href="Stride.Graphics.BufferFlags.html">BufferFlags</a></dt>
+<dd><p>指定缓冲器类型的缓冲旗。</p>
+</dd>
+<dt><code>viewFormat</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>如果缓冲器被用作阴影资源视图， 查看所使用的格式， 或<span class="xref">Stride.Graphics.PixelFormat.None</span>如果不是的话。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>缓冲器的用法，它决定谁可以读/写数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>一个新实例<a class="xref" href="Stride.Graphics.Buffer.html">缓冲</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.New*" id="Stride_Graphics_Buffer_New_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.New(Stride.Graphics.GraphicsDevice,System.ReadOnlySpan{System.Byte},System.Int32,Stride.Graphics.BufferFlags,Stride.Graphics.PixelFormat,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Buffer_New_Stride_Graphics_GraphicsDevice_System_ReadOnlySpan_System_Byte__System_Int32_Stride_Graphics_BufferFlags_Stride_Graphics_PixelFormat_Stride_Graphics_GraphicsResourceUsage_">
+  New(GraphicsDevice, ReadOnlySpan&lt;byte&gt;, int, BufferFlags, PixelFormat, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L762" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>从字节数组。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Buffer New(GraphicsDevice device, ReadOnlySpan&lt;byte&gt; initialValues, int elementSize, BufferFlags bufferFlags, PixelFormat viewFormat = PixelFormat.None, GraphicsResourceUsage usage = GraphicsResourceUsage.Immutable)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>initialValues</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+<dd><p>缓冲器将包含的初始数据。</p>
+</dd>
+<dt><code>elementSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>字节中的元素大小。</p>
+<ul><li>为：<strong>索引缓冲</strong>3⁄4 ̄ ̧漯B<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int16">简称</a>)或4字节(大小为<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">单位</a>).</li><li>为：<strong>结构化/ 键入缓冲</strong>这必须与元素大小相等<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/struct">结构</a>。</li><li>对于其他类型的缓冲器，可以设置为0.</li></ul>
+</dd>
+<dt><code>bufferFlags</code> <a class="xref" href="Stride.Graphics.BufferFlags.html">BufferFlags</a></dt>
+<dd><p>指定缓冲器类型的缓冲旗。</p>
+</dd>
+<dt><code>viewFormat</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>如果缓冲器被用作阴影资源视图， 查看所使用的格式， 或<span class="xref">Stride.Graphics.PixelFormat.None</span>如果不是的话。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>缓冲器的用法，它决定谁可以读/写数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>一个新实例<a class="xref" href="Stride.Graphics.Buffer.html">缓冲</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.New*" id="Stride_Graphics_Buffer_New_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.New``1(Stride.Graphics.GraphicsDevice,System.Int32,Stride.Graphics.BufferFlags,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Buffer_New__1_Stride_Graphics_GraphicsDevice_System_Int32_Stride_Graphics_BufferFlags_Stride_Graphics_GraphicsResourceUsage_">
+  New&lt;T&gt;(GraphicsDevice, int, BufferFlags, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L572" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Buffer&lt;T&gt; New&lt;T&gt;(GraphicsDevice device, int elementCount, BufferFlags bufferFlags, GraphicsResourceUsage usage = GraphicsResourceUsage.Default) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>elementCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>类型元素数量<code class="typeparamref">T</code>缓冲器将控制。</p>
+</dd>
+<dt><code>bufferFlags</code> <a class="xref" href="Stride.Graphics.BufferFlags.html">BufferFlags</a></dt>
+<dd><p>指定缓冲器类型的缓冲旗。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>缓冲器的用法，它决定谁可以读/写数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer-1.html">Buffer</a>&lt;T&gt;</dt>
+<dd><p>一个新实例<a class="xref" href="Stride.Graphics.Buffer.html">缓冲</a>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>缓冲器将包含的元素类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.New*" id="Stride_Graphics_Buffer_New_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.New``1(Stride.Graphics.GraphicsDevice,System.ReadOnlySpan{``0},Stride.Graphics.BufferFlags,Stride.Graphics.PixelFormat,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Buffer_New__1_Stride_Graphics_GraphicsDevice_System_ReadOnlySpan___0__Stride_Graphics_BufferFlags_Stride_Graphics_PixelFormat_Stride_Graphics_GraphicsResourceUsage_">
+  New&lt;T&gt;(GraphicsDevice, ReadOnlySpan&lt;T&gt;, BufferFlags, PixelFormat, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L727" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Buffer&lt;T&gt; New&lt;T&gt;(GraphicsDevice device, ReadOnlySpan&lt;T&gt; initialValues, BufferFlags bufferFlags, PixelFormat viewFormat = PixelFormat.None, GraphicsResourceUsage usage = GraphicsResourceUsage.Default) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>initialValues</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;T&gt;</dt>
+<dd><p>缓冲器将包含的初始数据。</p>
+</dd>
+<dt><code>bufferFlags</code> <a class="xref" href="Stride.Graphics.BufferFlags.html">BufferFlags</a></dt>
+<dd><p>指定缓冲器类型的缓冲旗。</p>
+</dd>
+<dt><code>viewFormat</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>如果缓冲器被用作阴影资源视图， 查看所使用的格式， 或<span class="xref">Stride.Graphics.PixelFormat.None</span>如果不是的话。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>缓冲器的用法，它决定谁可以读/写数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer-1.html">Buffer</a>&lt;T&gt;</dt>
+<dd><p>一个新实例<a class="xref" href="Stride.Graphics.Buffer.html">缓冲</a>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>缓冲器将包含的元素类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.New*" id="Stride_Graphics_Buffer_New_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.New``1(Stride.Graphics.GraphicsDevice,``0@,Stride.Graphics.BufferFlags,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Buffer_New__1_Stride_Graphics_GraphicsDevice___0__Stride_Graphics_BufferFlags_Stride_Graphics_GraphicsResourceUsage_">
+  New&lt;T&gt;(GraphicsDevice, ref readonly T, BufferFlags, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L648" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Buffer&lt;T&gt; New&lt;T&gt;(GraphicsDevice device, ref readonly T value, BufferFlags bufferFlags, GraphicsResourceUsage usage = GraphicsResourceUsage.Default) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>value</code> <span class="xref">T</span></dt>
+<dd><p>缓冲中元素的初始值。</p>
+</dd>
+<dt><code>bufferFlags</code> <a class="xref" href="Stride.Graphics.BufferFlags.html">BufferFlags</a></dt>
+<dd><p>指定缓冲器类型的缓冲旗。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>缓冲器的用法，它决定谁可以读/写数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer-1.html">Buffer</a>&lt;T&gt;</dt>
+<dd><p>一个新实例<a class="xref" href="Stride.Graphics.Buffer.html">缓冲</a>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>缓冲器将包含的元素类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.New*" id="Stride_Graphics_Buffer_New_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.New``1(Stride.Graphics.GraphicsDevice,``0@,Stride.Graphics.BufferFlags,Stride.Graphics.PixelFormat,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Buffer_New__1_Stride_Graphics_GraphicsDevice___0__Stride_Graphics_BufferFlags_Stride_Graphics_PixelFormat_Stride_Graphics_GraphicsResourceUsage_">
+  New&lt;T&gt;(GraphicsDevice, ref readonly T, BufferFlags, PixelFormat, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L666" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Buffer&lt;T&gt; New&lt;T&gt;(GraphicsDevice device, ref readonly T value, BufferFlags bufferFlags, PixelFormat viewFormat = PixelFormat.None, GraphicsResourceUsage usage = GraphicsResourceUsage.Default) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>value</code> <span class="xref">T</span></dt>
+<dd><p>缓冲中元素的初始值。</p>
+</dd>
+<dt><code>bufferFlags</code> <a class="xref" href="Stride.Graphics.BufferFlags.html">BufferFlags</a></dt>
+<dd><p>指定缓冲器类型的缓冲旗。</p>
+</dd>
+<dt><code>viewFormat</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>如果缓冲器被用作阴影资源视图， 查看所使用的格式， 或<span class="xref">Stride.Graphics.PixelFormat.None</span>如果不是的话。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>缓冲器的用法，它决定谁可以读/写数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer-1.html">Buffer</a>&lt;T&gt;</dt>
+<dd><p>一个新实例<a class="xref" href="Stride.Graphics.Buffer.html">缓冲</a>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>缓冲器将包含的元素类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.New*" id="Stride_Graphics_Buffer_New_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.New``1(Stride.Graphics.GraphicsDevice,``0[],Stride.Graphics.BufferFlags,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Buffer_New__1_Stride_Graphics_GraphicsDevice___0___Stride_Graphics_BufferFlags_Stride_Graphics_GraphicsResourceUsage_">
+  New&lt;T&gt;(GraphicsDevice, T[], BufferFlags, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L691" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Buffer&lt;T&gt; New&lt;T&gt;(GraphicsDevice device, T[] initialValue, BufferFlags bufferFlags, GraphicsResourceUsage usage = GraphicsResourceUsage.Default) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>initialValue</code> T[]</dt>
+<dd><p>缓冲器将包含的初始数据。</p>
+</dd>
+<dt><code>bufferFlags</code> <a class="xref" href="Stride.Graphics.BufferFlags.html">BufferFlags</a></dt>
+<dd><p>指定缓冲器类型的缓冲旗。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>缓冲器的用法，它决定谁可以读/写数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer-1.html">Buffer</a>&lt;T&gt;</dt>
+<dd><p>一个新实例<a class="xref" href="Stride.Graphics.Buffer.html">缓冲</a>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>缓冲器将包含的元素类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.New*" id="Stride_Graphics_Buffer_New_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.New``1(Stride.Graphics.GraphicsDevice,``0[],Stride.Graphics.BufferFlags,Stride.Graphics.PixelFormat,Stride.Graphics.GraphicsResourceUsage)" id="Stride_Graphics_Buffer_New__1_Stride_Graphics_GraphicsDevice___0___Stride_Graphics_BufferFlags_Stride_Graphics_PixelFormat_Stride_Graphics_GraphicsResourceUsage_">
+  New&lt;T&gt;(GraphicsDevice, T[], BufferFlags, PixelFormat, GraphicsResourceUsage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L709" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Buffer&lt;T&gt; New&lt;T&gt;(GraphicsDevice device, T[] initialValue, BufferFlags bufferFlags, PixelFormat viewFormat = PixelFormat.None, GraphicsResourceUsage usage = GraphicsResourceUsage.Default) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+<dt><code>initialValue</code> T[]</dt>
+<dd><p>缓冲器的初始值。</p>
+</dd>
+<dt><code>bufferFlags</code> <a class="xref" href="Stride.Graphics.BufferFlags.html">BufferFlags</a></dt>
+<dd><p>指定缓冲器类型的缓冲旗。</p>
+</dd>
+<dt><code>viewFormat</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>如果缓冲器被用作阴影资源视图， 查看所使用的格式， 或<span class="xref">Stride.Graphics.PixelFormat.None</span>如果不是的话。</p>
+</dd>
+<dt><code>usage</code> <a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html">GraphicsResourceUsage</a></dt>
+<dd><p>缓冲器的用法，它决定谁可以读/写数据。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer-1.html">Buffer</a>&lt;T&gt;</dt>
+<dd><p>一个新实例<a class="xref" href="Stride.Graphics.Buffer.html">缓冲</a>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>缓冲器将包含的元素类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.OnDestroyed*" id="Stride_Graphics_Buffer_OnDestroyed_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.OnDestroyed(System.Boolean)" id="Stride_Graphics_Buffer_OnDestroyed_System_Boolean_">
+  OnDestroyed(bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/Buffer.Direct3D11.cs/#L169" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>打电话的时候<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_GraphicsDevice">GraphicsDevice</a>已检测到内部销毁，或当<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_Destroy">Destroy()</a>Methad被叫来了。 提高<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_Destroyed">Destroyed</a>活动。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void OnDestroyed(bool immediately = false)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>immediately</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>说明是否应立即销毁资源的数值(<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>)，或者如果可以推迟，直到安全完成(.<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>).</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Buffer_OnDestroyed_System_Boolean__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法释放了基本的当地资源(第1款)。<span class="xref">Silk.NET.Direct3D11.ID3D11Resource</span>和<span class="xref">Silk.NET.Direct3D11.ID3D11DeviceChild</span>).</p>
+</div>
+<a data-uid="Stride.Graphics.Buffer.OnNameChanged*" id="Stride_Graphics_Buffer_OnNameChanged_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.OnNameChanged" id="Stride_Graphics_Buffer_OnNameChanged">
+  OnNameChanged()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/Buffer.Direct3D11.cs/#L294" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>打电话的时候<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">Name</a>属性已经改变。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void OnNameChanged()</code></pre>
+</div>
+<a data-uid="Stride.Graphics.Buffer.Recreate*" id="Stride_Graphics_Buffer_Recreate_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.Recreate(System.IntPtr)" id="Stride_Graphics_Buffer_Recreate_System_IntPtr_">
+  Recreate(nint)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/Buffer.Direct3D11.cs/#L188" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将本地缓冲器替换为以提供的数据初始化的新缓冲器，保留描述。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Recreate(nint dataPointer)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>dataPointer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+<dd><p>数据指向用于重制缓冲器的数据。 指定<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr.zero">无</a>如果不需要初步数据。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.Recreate*" id="Stride_Graphics_Buffer_Recreate_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.Recreate``1(``0[])" id="Stride_Graphics_Buffer_Recreate__1___0___">
+  Recreate&lt;T&gt;(T[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L928" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将本地缓冲器替换为以提供的数据初始化的新缓冲器，保留描述。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Recreate&lt;T&gt;(T[] data) where T : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>data</code> T[]</dt>
+<dd><p>用于重现缓冲器的数据。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>缓冲器将包含的元素类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.SetData*" id="Stride_Graphics_Buffer_SetData_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.SetData(Stride.Graphics.CommandList,Stride.Graphics.DataPointer,System.Int32)" id="Stride_Graphics_Buffer_SetData_Stride_Graphics_CommandList_Stride_Graphics_DataPointer_System_Int32_">
+  SetData(CommandList, DataPointer, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L468" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从指针将CPU内存的数据复制到GPU内存中的缓冲器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Obsolete("This method is obsolete. Use the Span-based methods instead")]
+public void SetData(CommandList commandList, DataPointer fromData, int offsetInBytes = 0)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>。</p>
+</dd>
+<dt><code>fromData</code> <span class="xref">DataPointer</span></dt>
+<dd><p>要复制的数据的指针。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从要写入数据的缓冲器开始乘以字节。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Buffer_SetData_Stride_Graphics_CommandList_Stride_Graphics_DataPointer_System_Int32__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32_">MapSubResource(GraphicsResource, int, MapMode, bool, int, int)</a>和<a class="xref" href="Stride.Graphics.GraphicsResource.html">CommandList.UpdateSubResource</a>关于使用和限制的更多信息。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">offsetInBytes</code>仅支持以<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.SetData*" id="Stride_Graphics_Buffer_SetData_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.SetData``1(Stride.Graphics.CommandList,System.ReadOnlySpan{``0},System.Int32)" id="Stride_Graphics_Buffer_SetData__1_Stride_Graphics_CommandList_System_ReadOnlySpan___0__System_Int32_">
+  SetData&lt;TData&gt;(CommandList, ReadOnlySpan&lt;TData&gt;, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L491" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从CPU内存的跨度数据复制到GPU内存中的缓冲器中的数据。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetData&lt;TData&gt;(CommandList commandList, ReadOnlySpan&lt;TData&gt; fromData, int offsetInBytes = 0) where TData : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>。</p>
+</dd>
+<dt><code>fromData</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;TData&gt;</dt>
+<dd><p>要复制的数据的跨度。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从要写入数据的缓冲器开始乘以字节。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TData</code></dt>
+<dd><p>要写入缓冲器的数据类型。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Buffer_SetData__1_Stride_Graphics_CommandList_System_ReadOnlySpan___0__System_Int32__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32_">MapSubResource(GraphicsResource, int, MapMode, bool, int, int)</a>和<a class="xref" href="Stride.Graphics.GraphicsResource.html">CommandList.UpdateSubResource</a>关于使用和限制的更多信息。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>长度<code class="paramref">fromData</code>大于缓冲器的大小。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">offsetInBytes</code>仅支持以<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.SetData*" id="Stride_Graphics_Buffer_SetData_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.SetData``1(Stride.Graphics.CommandList,``0@,System.Int32)" id="Stride_Graphics_Buffer_SetData__1_Stride_Graphics_CommandList___0__System_Int32_">
+  SetData&lt;TData&gt;(CommandList, ref readonly TData, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L431" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在 GPU 内存中将 CPU 内存上的一系列数据复制到缓冲器中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetData&lt;TData&gt;(CommandList commandList, ref readonly TData fromData, int offsetInBytes = 0) where TData : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>。</p>
+</dd>
+<dt><code>fromData</code> <span class="xref">TData</span></dt>
+<dd><p>要复制的数据。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要写入的字节中的偏移。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TData</code></dt>
+<dd><p>要写入缓冲器的数据类型。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Buffer_SetData__1_Stride_Graphics_CommandList___0__System_Int32__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32_">MapSubResource(GraphicsResource, int, MapMode, bool, int, int)</a>和<a class="xref" href="Stride.Graphics.GraphicsResource.html">CommandList.UpdateSubResource</a>关于使用和限制的更多信息。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">offsetInBytes</code>仅支持以<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.SetData*" id="Stride_Graphics_Buffer_SetData_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.SetData``1(Stride.Graphics.CommandList,``0[],System.Int32)" id="Stride_Graphics_Buffer_SetData__1_Stride_Graphics_CommandList___0___System_Int32_">
+  SetData&lt;TData&gt;(CommandList, TData[], int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L450" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将CPU内存上一系列数据的内容复制到GPU内存中的缓冲器中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetData&lt;TData&gt;(CommandList commandList, TData[] fromData, int offsetInBytes = 0) where TData : unmanaged</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>commandList</code> <a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>。</p>
+</dd>
+<dt><code>fromData</code> TData[]</dt>
+<dd><p>要复制的数据阵列。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从要写入数据的缓冲器开始乘以字节。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TData</code></dt>
+<dd><p>要写入缓冲器的数据类型。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_Buffer_SetData__1_Stride_Graphics_CommandList___0___System_Int32__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32_">MapSubResource(GraphicsResource, int, MapMode, bool, int, int)</a>和<a class="xref" href="Stride.Graphics.GraphicsResource.html">CommandList.UpdateSubResource</a>关于使用和限制的更多信息。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">offsetInBytes</code>仅支持以<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">默认</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.Buffer.ToStaging*" id="Stride_Graphics_Buffer_ToStaging_"></a>
+<h3 data-uid="Stride.Graphics.Buffer.ToStaging" id="Stride_Graphics_Buffer_ToStaging">
+  ToStaging()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Buffer.cs/#L152" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回一个中转缓冲器，该缓冲器可以读取/由相当于缓冲器的CPU写入。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Buffer ToStaging()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>新的缓冲器作为中转资源的例子。</p>
+</dd>
+</dl>
+<h2 id="seealso">另请参阅</h2>
+<div class="seealso">
+<div><a class="xref" href="Stride.Graphics.Buffer-1.html">Buffer</a>&lt;T&gt;</div>
+<div><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。<a class="xref" href="Stride.Graphics.Buffer.Argument.html">Argument</a></div>
+<div><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。<a class="xref" href="Stride.Graphics.Buffer.Constant.html">Constant</a></div>
+<div><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。<a class="xref" href="Stride.Graphics.Buffer.Index.html">Index</a></div>
+<div><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。<a class="xref" href="Stride.Graphics.Buffer.Raw.html">Raw</a></div>
+<div><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。<a class="xref" href="Stride.Graphics.Buffer.Structured.html">Structured</a></div>
+<div><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。<a class="xref" href="Stride.Graphics.Buffer.Typed.html">Typed</a></div>
+<div><a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>。<a class="xref" href="Stride.Graphics.Buffer.Vertex.html">Vertex</a></div>
+</div>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/Buffer.Direct3D11.cs/#L16">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

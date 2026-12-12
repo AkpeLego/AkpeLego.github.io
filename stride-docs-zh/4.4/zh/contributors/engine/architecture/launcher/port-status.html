@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>移植状态：Avalonia 分支对比 master（WPF） | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="移植状态：Avalonia 分支对比 master（WPF） | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="移植状态avalonia-分支对比-masterwpf">移植状态：Avalonia 分支对比 <code>master</code>（WPF）</h1>
+
+<p>Avalonia 移植在功能上已经完成，可以评审。本页记录评审者需要知道的内容：哪些是有意做的改动（以免被误回退），以及合并后仍有哪些未决事项。</p>
+<blockquote>
+<p><strong>范围。</strong> &quot;当前&quot;= 本分支。&quot;Master&quot;= cherry-pick 时 <code>master</code> 上的 WPF 启动器。</p>
+</blockquote>
+<h2 id="已移植的内容">已移植的内容</h2>
+<p>所有核心功能都已就位，并在 Windows 和 Linux 上正常工作：</p>
+<ul>
+<li>带 <code>x:DataType</code> 编译绑定的 Avalonia 12 MVVM 应用。</li>
+<li>由 <code>NugetStore</code> 支撑的版本发现、安装、卸载和更新。</li>
+<li>基于 <code>FileLock</code> 的跨平台单实例互斥体。</li>
+<li>基于 <code>EditorPath</code> 的配置位置（天然跨平台）。</li>
+<li><code>MarkView.Avalonia</code> markdown 渲染（发行说明、新闻、文档、公告），带 Mermaid + SVG + TextMate 高亮。</li>
+<li>自更新流程（NuGet 探测 → 下载 → 文件替换 → 重启）；重新安装（<code>reinstall-below</code>）仅限 Windows。</li>
+<li>最近项目 + 与 Game Studio 的 MRU 集成；<em>在资源管理器中显示</em>是跨平台的。</li>
+<li>通过 <code>VisualStudioVersions</code> 发现 VSIX（在 Linux 上按设计为空操作）。</li>
+<li>首选编辑器选择器（<code>Stride.GameStudio.Avalonia.Desktop</code> 对比 <code>Stride.GameStudio</code>），持久化为 <code>PreferredEditor</code>。</li>
+<li>跨平台的启动器 ↔ Game Studio IPC：Windows 上为 Win32 HWND，Linux 上为命名管道。参见 <a href="cross-platform.html">cross-platform.md</a>。</li>
+<li>备用补丁版本子列表、公告浮层和带滑动动画的发行说明面板。</li>
+<li><code>HasDoneTask</code> / <code>SaveTaskAsDone</code>，持久化在 <code>EditorPath.UserDataPath</code> 下。</li>
+<li>单元测试（<code>Stride.Launcher.Tests</code>，6 个通过的视图模型测试）。</li>
+</ul>
+<h2 id="有意的改动">有意的改动</h2>
+<p>记录于此，以免评审者试图&quot;回退&quot;它们：</p>
+<table>
+<thead>
+<tr>
+<th>领域</th>
+<th>Master</th>
+<th>当前</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单实例</td>
+<td><code>WindowsMutex</code> + <code>Process.GetProcessesByName</code></td>
+<td><code>EditorPath.DefaultTempPath</code> 下的 <code>FileLock</code></td>
+<td>跨平台</td>
+</tr>
+<tr>
+<td>入口点</td>
+<td><code>[STAThread] Main</code> → <code>LauncherInstance().Run()</code>（WPF，<code>ShutdownMode.OnExplicitShutdown</code>）</td>
+<td><code>Program.Main</code> → <code>RunNewApp&lt;App&gt;(AppMain)</code>（Avalonia 经典桌面）</td>
+<td>Avalonia 生命周期</td>
+</tr>
+<tr>
+<td>TFM / RID</td>
+<td><code>net10.0-windows</code>、<code>win-x64</code></td>
+<td><code>net10.0</code>、<code>linux-x64;win-x64</code></td>
+<td>跨平台</td>
+</tr>
+<tr>
+<td>呈现库</td>
+<td><code>Stride.Core.Presentation.Wpf</code></td>
+<td><code>Stride.Core.Presentation.Avalonia</code></td>
+<td>Avalonia 移植</td>
+</tr>
+<tr>
+<td>Markdown</td>
+<td>经 WPF 渲染器的 Markdig</td>
+<td><code>MarkView.Avalonia</code></td>
+<td>Avalonia 移植</td>
+</tr>
+<tr>
+<td>遥测</td>
+<td><code>Stride.Metrics</code> / <code>MetricsClient</code> 包裹运行，每个包操作外围有 <code>MetricsHelper.NotifyDownload*</code></td>
+<td>已移除</td>
+<td><strong>有意且永久</strong> —— 跨平台启动器不附带遥测</td>
+</tr>
+<tr>
+<td>隐私政策</td>
+<td>启动时 <code>PrivacyPolicyHelper.EnsurePrivacyPolicyStride40()</code>，卸载时 <code>RevokeAllPrivacyPolicy()</code></td>
+<td>已移除</td>
+<td><strong>有意且永久</strong> —— 不再需要同意流程；旧 WPF 启动器残留的注册表项/设置是无害的孤立物</td>
+</tr>
+<tr>
+<td>Xenko 向后兼容</td>
+<td><code>NugetStore.MainPackageIds</code> 包含 <code>&quot;Xenko.GameStudio&quot;</code> 和 <code>&quot;Xenko&quot;</code>；<code>PackageFilterExtensions</code> 匹配 Xenko 版本范围；<code>StrideVersionViewModel</code> 搜索 <code>Xenko.GameStudio.exe</code> 和旧的 <code>Bin\Windows\</code> 路径；<code>CheckDeprecatedSourcesCommand</code> 提示添加旧 NuGet 源</td>
+<td>已移除</td>
+<td>Xenko 已 EOL；只支持 Stride 4+ 包</td>
+</tr>
+<tr>
+<td>Beta 版本筛选</td>
+<td><code>ShowBetaVersions</code> 开关；<code>IsBeta</code> / <code>IsBetaVersion(major, minor)</code>（<code>major &lt; 3</code> 时为 <code>true</code>）</td>
+<td>已移除</td>
+<td>&quot;Beta&quot;版本就是 Xenko 包；去掉 Xenko 后每个已安装版本始终可见</td>
+</tr>
+<tr>
+<td><code>SiliconStudioStrideDir</code> / <code>StrideDir</code> 环境变量</td>
+<td>由 <code>Launcher.cs</code> 播种，使 Stride ≤ 3.0 的 Game Studio 能解析安装根目录</td>
+<td>不再播种</td>
+<td>已放弃对 Stride ≤ 3.0 / Xenko 的支持</td>
+</tr>
+<tr>
+<td><code>PrerequisitesValidator</code></td>
+<td>探测 <code>HKLM</code> 中的 .NET 4.7.2；缺失时启动 <code>launcher-prerequisites.exe</code></td>
+<td>已移除</td>
+<td>.NET 4.7.2 检查已过时；见下方未决事项</td>
+</tr>
+</tbody>
+</table>
+<h2 id="未决事项">未决事项</h2>
+<h3 id="待决策net-100-运行时探测windows">待决策：.NET 10.0 运行时探测（Windows）</h3>
+<p>旧的 <code>PrerequisitesValidator</code> 没有替代品。在没有 .NET 10.0 的 Windows 机器上，启动器会在操作系统层面失败，且没有用户友好的消息。选项：</p>
+<ul>
+<li><strong>自包含发布</strong> —— 捆绑运行时；无需探测。在 <a href="packaging.html">packaging.md</a> 中说明。</li>
+<li><strong>轻量检查</strong> —— 尽早检测缺失的运行时，并在崩溃前显示下载链接。</li>
+</ul>
+<h3 id="未来工作合并后">未来工作（合并后）</h3>
+<ul>
+<li><strong>Linux 打包。</strong> <code>dotnet publish -r linux-x64 --self-contained</code> 目前可用。决定分发格式（tarball、AppImage、Flatpak、<code>.deb</code>/<code>.rpm</code>）并在 <a href="packaging.html">packaging.md</a> 中说明。</li>
+<li><strong>macOS 支持。</strong> 尚无 RID。需要 <code>osx-arm64</code> 目标、<code>.app</code> 包、代码签名/公证，以及窗口边框审查。</li>
+<li><strong>Linux 上的自更新重新安装。</strong> 重新安装路径（<code>reinstall-below</code>）仅限 Windows：在 Linux 上，需要它的包不会被采用。Linux 上尚无完整的破坏性变更升级的等价方案——选项是 Linux 专属的下载路径或&quot;通过包管理器更新&quot;。参见 <a href="self-update.html">self-update.md</a>。</li>
+<li><strong>集成测试。</strong> 现有单元测试只覆盖视图模型逻辑。针对真实 <code>MainWindow</code> + <code>MainView</code> 的 Avalonia 无头平台测试（关闭确认对话框、选项卡持久化、HWND 捕获）仍然缺失，<code>ubuntu-latest</code> 上的 CI 接线也缺失。</li>
+<li><strong>持久化所选的备用版本。</strong> <code>ActiveVersion</code> 只存储 <code>&quot;Stride &lt;major&gt;.&lt;minor&gt;&quot;</code>；活动的补丁构建在重启之间不被记住。扩展该设置或添加 <code>ActiveAlternateVersion</code>，并更新 <code>MainViewModel.RetrieveLocalStrideVersions</code> 中的恢复逻辑。</li>
+</ul>
+<h2 id="交叉引用">交叉引用</h2>
+<ul>
+<li><a href="cross-platform.html">cross-platform.md</a> —— 各操作系统代码路径和剩余缺口。</li>
+<li><a href="lifecycle.html">lifecycle.md</a> —— 入口点、关闭流程、Game Studio 启动。</li>
+<li><a href="viewmodels.html">viewmodels.md</a> —— <code>MainViewModel</code> 结构和命令。</li>
+<li><a href="views.html">views.md</a> —— AXAML 视图和转换器。</li>
+<li><a href="self-update.html">self-update.md</a> —— 更新规则和重新安装流程。</li>
+<li><a href="packaging.html">packaging.md</a> —— NuGet 包、Advanced Installer、目标 RID。</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

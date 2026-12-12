@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 ModelComponent | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 ModelComponent | Stride API " name="title"/>
+<meta content="Add a  to an , that will be used during rendering." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Engine_ModelComponent.md&amp;value=---%0Auid%3A%20Stride.Engine.ModelComponent%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Engine.ModelComponent">
+<h1 class="text-break" data-uid="Stride.Engine.ModelComponent" id="Stride_Engine_ModelComponent">
+类   ModelComponent  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.Morphs.cs/#L12" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Engine.html">Engine</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Engine.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>添加一个<a class="xref" href="Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_Model">Model</a>改为：<a class="xref" href="Stride.Engine.Entity.html">Entity</a>,用于渲染。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataContract("ModelComponent")]
+[Display("Model", null, Expand = ExpandRule.Once)]
+[DefaultEntityComponentProcessor(typeof(ModelTransformProcessor))]
+[DefaultEntityComponentRenderer(typeof(ModelRenderProcessor))]
+[ComponentOrder(11000)]
+[ComponentCategory("Model")]
+public sealed class ModelComponent : ActivableEntityComponent, IIdentifiable, IModelInstance</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Engine.EntityComponent.html">EntityComponent</a></div>
+<div><a class="xref" href="Stride.Engine.ActivableEntityComponent.html">ActivableEntityComponent</a></div>
+<div><span class="xref">ModelComponent</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="Stride.Core.IIdentifiable.html">IIdentifiable</a></div>
+<div><a class="xref" href="Stride.Rendering.IModelInstance.html">IModelInstance</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Engine.ActivableEntityComponent.html#Stride_Engine_ActivableEntityComponent_Enabled">ActivableEntityComponent.Enabled</a>
+</div>
+<div>
+<a class="xref" href="Stride.Engine.EntityComponent.html#Stride_Engine_EntityComponent_Entity">EntityComponent.Entity</a>
+</div>
+<div>
+<a class="xref" href="Stride.Engine.EntityComponent.html#Stride_Engine_EntityComponent_Id">EntityComponent.Id</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Engine.ModelComponent.#ctor*" id="Stride_Engine_ModelComponent__ctor_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.#ctor" id="Stride_Engine_ModelComponent__ctor">
+  ModelComponent()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.cs/#L59" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Engine.ModelComponent.html">ModelComponent</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ModelComponent()</code></pre>
+</div>
+<a data-uid="Stride.Engine.ModelComponent.#ctor*" id="Stride_Engine_ModelComponent__ctor_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.#ctor(Stride.Rendering.Model)" id="Stride_Engine_ModelComponent__ctor_Stride_Rendering_Model_">
+  ModelComponent(Model)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.cs/#L67" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Engine.ModelComponent.html">ModelComponent</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ModelComponent(Model model)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>model</code> <a class="xref" href="Stride.Rendering.Model.html">Model</a></dt>
+<dd><p>那个模特儿</p>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Engine.ModelComponent.BoundingBox" id="Stride_Engine_ModelComponent_BoundingBox">
+  BoundingBox
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.cs/#L160" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得世界空间的边框。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public BoundingBox BoundingBox</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.BoundingBox.html">BoundingBox</a></dt>
+<dd><p>边框。</p>
+</dd>
+</dl>
+<h3 data-uid="Stride.Engine.ModelComponent.BoundingSphere" id="Stride_Engine_ModelComponent_BoundingSphere">
+  BoundingSphere
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.cs/#L167" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得世界空间的界域。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public BoundingSphere BoundingSphere</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.BoundingSphere.html">BoundingSphere</a></dt>
+<dd><p>界界圆。</p>
+</dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Engine.ModelComponent.HasMorphTargets*" id="Stride_Engine_ModelComponent_HasMorphTargets_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.HasMorphTargets" id="Stride_Engine_ModelComponent_HasMorphTargets">
+  HasMorphTargets
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.Morphs.cs/#L59" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>是否有网格<a class="xref" href="Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_Model">Model</a>有变形目标。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool HasMorphTargets { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Engine.ModelComponent.IsShadowCaster*" id="Stride_Engine_ModelComponent_IsShadowCaster_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.IsShadowCaster" id="Stride_Engine_ModelComponent_IsShadowCaster">
+  IsShadowCaster
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.cs/#L142" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置布尔表示此模型组件是否在投影。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(30)]
+[Display("Cast shadows", null)]
+public bool IsShadowCaster { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>布尔表示此模型组件是否在投影。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.ModelComponent.Materials*" id="Stride_Engine_ModelComponent_Materials_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.Materials" id="Stride_Engine_ModelComponent_Materials">
+  Materials
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.cs/#L103" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取材料；非核材料将覆盖来自<a class="xref" href="Stride.Rendering.Model.html#Stride_Rendering_Model_Materials">Materials</a>(应使用相同的槽).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(40)]
+public IndexingDictionary&lt;Material&gt; Materials { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.IndexingDictionary-1.html">IndexingDictionary</a>&lt;<a class="xref" href="Stride.Rendering.Material.html">Material</a>&gt;</dt>
+<dd><p>材料压倒一切<a class="xref" href="Stride.Rendering.Model.html#Stride_Rendering_Model_Materials">材料</a>这些</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.ModelComponent.MeshInfos*" id="Stride_Engine_ModelComponent_MeshInfos_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.MeshInfos" id="Stride_Engine_ModelComponent_MeshInfos">
+  MeshInfos
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.cs/#L122" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得相关模型中每个网格的当前平均实体状态。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ModelComponent.MeshInfo&gt; MeshInfos { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Stride.Engine.ModelComponent.html">ModelComponent</a>.<a class="xref" href="Stride.Engine.ModelComponent.MeshInfo.html">MeshInfo</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Engine.ModelComponent.Model*" id="Stride_Engine_ModelComponent_Model_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.Model" id="Stride_Engine_ModelComponent_Model">
+  Model
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.cs/#L80" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置模型。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(10)]
+public Model Model { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Model.html">Model</a></dt>
+<dd><p>那个模特儿</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.ModelComponent.MorphTargetNames*" id="Stride_Engine_ModelComponent_MorphTargetNames_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.MorphTargetNames" id="Stride_Engine_ModelComponent_MorphTargetNames">
+  MorphTargetNames
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.Morphs.cs/#L70" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>显式目标名称<a class="xref" href="Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_Model">Model</a>空的当它没有。 一个名字的索引是它的插槽。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlyList&lt;string&gt; MorphTargetNames { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Engine_ModelComponent_MorphTargetNames_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>一个插槽代表整个模型中一个目标名称：同名目标网分享其插槽和重量。 使用模型的每个组件的槽都是相同的，在模型改变之前一直有效。 列表被模型的每一个实例所共享，所以读它不会分配。</p>
+</div>
+<a data-uid="Stride.Engine.ModelComponent.Morphs*" id="Stride_Engine_ModelComponent_Morphs_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.Morphs" id="Stride_Engine_ModelComponent_Morphs">
+  Morphs
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.Morphs.cs/#L52" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>作者的形态设置，用组件保存：形态是否适用，以及每个目标按名称的重量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(60)]
+[Display("Morphs", null, Expand = ExpandRule.Once)]
+public ModelMorphSettings Morphs { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Engine.ModelMorphSettings.html">ModelMorphSettings</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Engine_ModelComponent_Morphs_examples">示例</h4>
+<p>只查找一次目标槽位，然后每帧设置其权重而无需分配：</p>
+<pre><code class="lang-csharp">int smile = model.FindMorphTarget("Smile");
+// Each frame:
+if (smile &gt;= 0)
+    model.SetMorphWeight(smile, 0.5f + 0.5f * MathF.Sin(time));</code></pre>
+<h4 class="section" id="Stride_Engine_ModelComponent_Morphs_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>变形目标(英語：blend fact)是网状的替代形状，随模型导入。 它的重量尺度是顶点向这个形状移动的多远：0是基部形状，1是全目标形状。 重量不扣：允许任何有限值，包括1以上的负值和值，这些值夸大或颠倒形状。</p>
+<p>部件有两组重量。<a class="xref" href="Stride.Engine.ModelMorphSettings.html#Stride_Engine_ModelMorphSettings_Weights">Weights</a>是作者的重量，保存在现场并在编辑器中编辑。 运行时间的重量就是得到的：它们从作者的重量开始，以及<a class="xref" href="Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_SetMorphWeight_System_Int32_System_Single_">SetMorphWeight(int, float)</a>， (中文).<a class="xref" href="Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_SetAllMorphWeights_System_Single_">SetAllMorphWeights(float)</a>动画片段不改变作者的片段 对作者权重的任何修改(一个添加，更改或删除的项目，或替换字典)在下一个框上用作者权重替换所有运行时间权重。</p>
+<p>动画片段驱动带曲线路径的重量<code>[ModelComponent.Key].MorphWeights[TargetName]</code>。没有这个目标的模型忽略了曲线，所以一个片段可以在不同的模型上播放。</p>
+</div>
+<a data-uid="Stride.Engine.ModelComponent.RenderGroup*" id="Stride_Engine_ModelComponent_RenderGroup_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.RenderGroup" id="Stride_Engine_ModelComponent_RenderGroup">
+  RenderGroup
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.cs/#L150" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>此组件的渲染组。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(20)]
+[Display("Render group", null)]
+public RenderGroup RenderGroup { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.RenderGroup.html">RenderGroup</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Engine.ModelComponent.Skeleton*" id="Stride_Engine_ModelComponent_Skeleton_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.Skeleton" id="Stride_Engine_ModelComponent_Skeleton">
+  Skeleton
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.cs/#L108" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember]
+public SkeletonUpdater Skeleton { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.SkeletonUpdater.html">SkeletonUpdater</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Engine.ModelComponent.FindMorphTarget*" id="Stride_Engine_ModelComponent_FindMorphTarget_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.FindMorphTarget(System.ReadOnlySpan{System.Char})" id="Stride_Engine_ModelComponent_FindMorphTarget_System_ReadOnlySpan_System_Char__">
+  FindMorphTarget(ReadOnlySpan&lt;char&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.Morphs.cs/#L172" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>按名称查找变形目标槽，而不分配。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int FindMorphTarget(ReadOnlySpan&lt;char&gt; name)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>&gt;</dt>
+<dd><p>目标名称， 比较大小写敏感。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>目标槽，或-1当模型没有该名称的目标时。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">name</code>是空的还是白的。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.ModelComponent.FindMorphTarget*" id="Stride_Engine_ModelComponent_FindMorphTarget_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.FindMorphTarget(System.String)" id="Stride_Engine_ModelComponent_FindMorphTarget_System_String_">
+  FindMorphTarget(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.Morphs.cs/#L162" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>按名称查找变形目标槽。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int FindMorphTarget(string name)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>目标名称， 比较大小写敏感。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>目标槽，或-1当模型没有该名称的目标时。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Engine_ModelComponent_FindMorphTarget_System_String__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>一次查看插槽并保留它：按插槽设置重数跳过名称查看。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">name</code>是无效的，空的或白色的。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.ModelComponent.GetMaterial*" id="Stride_Engine_ModelComponent_GetMaterial_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.GetMaterial(System.Int32)" id="Stride_Engine_ModelComponent_GetMaterial_System_Int32_">
+  GetMaterial(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.cs/#L174" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取指定索引中的材料。 如果材料没有被此组件所覆盖，它将尝试从中获取。<a class="xref" href="Stride.Rendering.Model.html#Stride_Rendering_Model_Materials">Materials</a></p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Material GetMaterial(int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>材料索引</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Material.html">Material</a></dt>
+<dd><p>指定索引中的材料， 如果找不到则无效</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.ModelComponent.GetMaterialCount*" id="Stride_Engine_ModelComponent_GetMaterialCount_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.GetMaterialCount" id="Stride_Engine_ModelComponent_GetMaterialCount">
+  GetMaterialCount()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.cs/#L195" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得材料数量(计算自<a class="xref" href="Stride.Rendering.Model.html#Stride_Rendering_Model_Materials">Materials</a></p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int GetMaterialCount()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Engine.ModelComponent.GetMorphWeight*" id="Stride_Engine_ModelComponent_GetMorphWeight_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.GetMorphWeight(System.Int32)" id="Stride_Engine_ModelComponent_GetMorphWeight_System_Int32_">
+  GetMorphWeight(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.Morphs.cs/#L184" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得变形目标运行时间的重量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public float GetMorphWeight(int slot)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>slot</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>目标位置，从<a class="xref" href="Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_FindMorphTarget_System_String_">查找Morph目标( 字符串)</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>提供的重量，可能与作者的重量不同：<a class="xref" href="Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_Morphs">笔记</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">slot</code>已超出范围。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.ModelComponent.SetAllMorphWeights*" id="Stride_Engine_ModelComponent_SetAllMorphWeights_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.SetAllMorphWeights(System.Single)" id="Stride_Engine_ModelComponent_SetAllMorphWeights_System_Single_">
+  SetAllMorphWeights(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.Morphs.cs/#L246" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设置每个形态目标的运行时间权重，例如 0 返回基态。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetAllMorphWeights(float value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>重量：0为基数形状，1为全目标，但允许任意限定值。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">value</code>是纳恩还是无限的。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.ModelComponent.SetMorphWeight*" id="Stride_Engine_ModelComponent_SetMorphWeight_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.SetMorphWeight(System.Int32,System.Single)" id="Stride_Engine_ModelComponent_SetMorphWeight_System_Int32_System_Single_">
+  SetMorphWeight(int, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.Morphs.cs/#L202" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设定变形目标的运行时间重量。 这是驱动每个帧重量最快的方法。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetMorphWeight(int slot, float value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>slot</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>目标位置，从<a class="xref" href="Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_FindMorphTarget_System_String_">查找Morph目标( 字符串)</a>。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>重量：0为基数形状，1为全目标，但允许任意限定值。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Engine_ModelComponent_SetMorphWeight_System_Int32_System_Single__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>作者的权重在<a class="xref" href="Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_Morphs">Morphs</a>不变，在变化时替换此重量。 新的重量从下一个框架产生。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">slot</code>超出范围，或<code class="paramref">value</code>是纳恩还是无限的。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.ModelComponent.SetMorphWeight*" id="Stride_Engine_ModelComponent_SetMorphWeight_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.SetMorphWeight(System.ReadOnlySpan{System.Char},System.Single)" id="Stride_Engine_ModelComponent_SetMorphWeight_System_ReadOnlySpan_System_Char__System_Single_">
+  SetMorphWeight(ReadOnlySpan&lt;char&gt;, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.Morphs.cs/#L235" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>按名称设定一个变形目标的运行时间权重，而不分配。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetMorphWeight(ReadOnlySpan&lt;char&gt; name, float value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>&gt;</dt>
+<dd><p>目标名称， 比较大小写敏感。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>重量：0为基数形状，1为全目标，但允许任意限定值。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">name</code>是空或白的空间，或者模型没有这个名字的目标。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">value</code>是纳恩还是无限的。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.ModelComponent.SetMorphWeight*" id="Stride_Engine_ModelComponent_SetMorphWeight_"></a>
+<h3 data-uid="Stride.Engine.ModelComponent.SetMorphWeight(System.String,System.Single)" id="Stride_Engine_ModelComponent_SetMorphWeight_System_String_System_Single_">
+  SetMorphWeight(string, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.Morphs.cs/#L222" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>按名称设置一个形态目标运行时间权重。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetMorphWeight(string name, float value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>目标名称， 比较大小写敏感。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>重量：0为基数形状，1为全目标，但允许任意限定值。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Engine_ModelComponent_SetMorphWeight_System_String_System_Single__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>每一次通话都标出名字： 设定每个框的重量， 使用<a class="xref" href="Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_SetMorphWeight_System_Int32_System_Single_">SetMorphWeight(int, float)</a>。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">name</code>是无效的，空的或白色的，或者模型没有这个名称的目标。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">value</code>是纳恩还是无限的。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/ModelComponent.Morphs.cs/#L12">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

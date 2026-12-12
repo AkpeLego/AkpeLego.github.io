@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Xenko 1.9 beta 发行说明 | Stride 发行说明 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Xenko 1.9 beta 发行说明 | Stride 发行说明 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="xenko-19-beta-发行说明">Xenko 1.9 beta 发行说明</h1>
+
+<h2 id="亮点">亮点</h2>
+<p>Xenko 1.9 Beta 引入了几项重大新特性，并对现有特性进行了许多相关增强。</p>
+<p>我们很高兴提供三个新的游戏模板，以加快游戏设计速度，还有一个全新的脚本编辑器，以及扩展的复制粘贴功能。</p>
+<p>最后一项重大新特性是全新的导航网格系统。</p>
+<h3 id="游戏模板">游戏模板</h3>
+<p>我们添加了几个功能丰富的模板，帮助你快速启动游戏。可选择：</p>
+<ul>
+<li>第一人称射击</li>
+<li>第三人称平台跳跃</li>
+<li>俯视角 RPG</li>
+</ul>
+<video autoplay loop class="responsive-video" poster="media/1.9/game_templates.jpg">
+   <source src="media/1.9/game_templates.mp4" type="video/mp4">
+</video>
+<p>它们都带有各自类型游戏中最常见的基本相机和玩家功能。它们还包含许多可用于生产质量的资产，因此你可以轻松自行尝试不同功能。</p>
+<p>除了游戏模板之外，<strong>新建游戏</strong>工程现在还包含可选包，其中包含我们用于构建示例的所有资产。与经过精简的游戏模板不同，可选包包含<strong>所有</strong>资产，包括一些未被任何 Xenko 示例使用的资产。</p>
+<h3 id="脚本编辑器">脚本编辑器</h3>
+<p>为了减少在 Game Studio 和 IDE 之间来回切换的摩擦，我们构建了一个新的脚本编辑器。现在不再完全依赖 Visual Studio，你可以直接在 Game Studio 中编辑代码。你将获得完整的语法高亮、自动补全、实时诊断，甚至还能自动重新加载因外部编辑器（例如 Visual Studio）改动而在硬盘上发生变化的 C# 文件和工程。</p>
+<p>期待如下功能：</p>
+<ul>
+<li>Xenko API、你自己的游戏代码以及你使用的库中都可使用高亮、自动补全和实时诊断</li>
+<li>自动重新加载在后台发生的 C# 脚本和 C# 工程变更</li>
+<li>所有代码编辑都拥有类似 Visual Studio 的体验！</li>
+</ul>
+<video autoplay loop class="responsive-video" poster="media/1.9/script_editor/code_completion.jpg">
+   <source src="media/1.9/script_editor/code_completion.mp4" type="video/mp4">
+</video>
+<p>我们得到了微软 .NET 编译器 <a href="https://github.com/dotnet/roslyn">Roslyn</a> 的帮助，因此 Xenko 用户也将享受到 .NET 所有最新特性的好处。添加基于 Roslyn 的脚本编辑器让跟进最新 C# 更新变得更容易。</p>
+<p>使用 Xenko 脚本编辑器相当简单。只需按以下步骤操作：</p>
+<ul>
+<li>在 Game Studio 中创建新工程/游戏</li>
+<li>在 Game Studio 中添加脚本</li>
+<li>在 Game Studio 中编辑脚本</li>
+</ul>
+<video autoplay loop class="responsive-video" poster="media/1.9/script_editor/create_script_gamestudio.jpg">
+   <source src="media/1.9/script_editor/create_script_gamestudio.mp4" type="video/mp4">
+</video>
+<p>在 Visual Studio 端（或任何文本编辑器）保存的 C# 脚本会自动在 Game Studio 中更新，无需重新加载。工程变更（.csproj）也是如此：保存后新脚本会自动出现。GameStudio 会自动监听硬盘上的文件变更并实时更新，或者在发生冲突时询问你如何处理。</p>
+<video autoplay loop class="responsive-video" poster="media/1.9/script_editor/external_changes.jpg">
+   <source src="media/1.9/script_editor/external_changes.mp4" type="video/mp4">
+</video>
+<p>在底层，<a href="https://github.com/dotnet/roslyn">Roslyn</a> 是处理 Xenko 源代码的技术。但我们没有止步于此！我们有幸找到了 <a href="http://avalonedit.net/">AvalonEdit</a>，它为 Xenko 脚本编辑器的 UI 外观提供了我们想要的东西。我们还集成了 <a href="https://roslynpad.net/">RoslynPad</a>，它把 Roslyn 和 AvalonEdit 连接在一起。</p>
+<h3 id="导航网格">导航网格</h3>
+<p>在 Xenko 1.9β 中，你可以直接在 <strong>Xenko GameStudio</strong> 中创建由 <a href="https://github.com/recastnavigation/recastnavigation">Recast and Detour</a> 驱动、具有<strong>实时反馈</strong>的<strong>导航网格</strong>。导航网格对 RPG 或俯视角策略游戏尤其有用，因为你可以用它来<strong>引导角色穿过复杂场景</strong>。实时反馈让调整 AI 移动和导航网格本身尺寸变得轻松便捷。Xenko 导航网格的绿色轮廓显示 AI 在哪里开始起作用以及碰撞体设置的位置。</p>
+<video autoplay loop class="responsive-video" poster="media/1.9/navmeshes/withOutlineAE.jpg">
+   <source src="media/1.9/navmeshes/withOutlineAE.mp4" type="video/mp4">
+</video>
+<p>在视频中，你可以看到 AI 如何利用导航网格中的逻辑在关卡中导航，以及碰撞体如何实时自动设置。当然，你也可以手动编写 AI 移动脚本。</p>
+<video autoplay loop class="responsive-video" poster="media/1.9/navmeshes/NoOutlineAE.jpg">
+   <source src="media/1.9/navmeshes/NoOutlineAE.mp4" type="video/mp4">
+</video>
+<h3 id="扩展的复制粘贴功能">扩展的复制粘贴功能</h3>
+<p>过去我们只支持资产复制粘贴，现在你可以在 Game Studio 中<strong>复制粘贴几乎所有东西</strong>。</p>
+<p>场景中的任何实体、精灵图中的任何 Sprite、UI 元素，甚至属性面板中的单个属性现在都可以复制！例如，你可以复制一个列表并执行以下任何操作。</p>
+<ul>
+<li>将其插入另一个列表的不同位置，例如：</li>
+</ul>
+<video autoplay loop class="responsive-video" poster="media/1.9/copy_paste/Copy_InsertIntoList.jpg">
+   <source src="media/1.9/copy_paste/Copy_InsertIntoList.mp4" type="video/mp4">
+</video>
+<ul>
+<li>复制并插入列表（在列表项级别粘贴）。*</li>
+</ul>
+<video autoplay loop class="responsive-video" poster="media/1.9/copy_paste/Copy_AppendToList.jpg">
+   <source src="media/1.9/copy_paste/Copy_AppendToList.mp4" type="video/mp4">
+</video>
+<ul>
+<li>复制并追加到列表，例如追加到列表末尾。</li>
+</ul>
+<video autoplay loop class="responsive-video" poster="media/1.9/copy_paste/Copy_ReplaceList.jpg">
+   <source src="media/1.9/copy_paste/Copy_ReplaceList.mp4" type="video/mp4">
+</video>
+<ul>
+<li>复制并替换整个列表。</li>
+</ul>
+<p>有一项稍微难以解释、可能看视频比看文字更容易理解的功能是<strong>在项级别复制并替换</strong>。这个操作（如下面的视频所示）会删除该项（在列表中的位置），并从该项在列表中的相同位置开始插入复制的内容。在下面的示例中，复制替换从列表 2 的项 2 开始：</p>
+<video autoplay loop class="responsive-video" poster="media/1.9/copy_paste/Copy_ReplaceIntoList.jpg">
+   <source src="media/1.9/copy_paste/Copy_ReplaceIntoList.mp4" type="video/mp4">
+</video>
+<p>关于复制实体和预制体的一些信息：</p>
+<p><strong>可以将整个实体层级从一个场景或预制体复制到另一个场景或预制体</strong>。预制体实例会保留对其源预制体的引用，如下例所示：</p>
+<video autoplay loop class="responsive-video" poster="media/1.9/copy_paste/CopyPaste_BetweenScenes2.jpg">
+   <source src="media/1.9/copy_paste/CopyPaste_BetweenScenes2.mp4" type="video/mp4">
+</video>
+<p><em>预制体 “MyHero” 被复制到场景中。到预制体的链接得以保留。</em></p>
+<p>还可以<strong>从一个实体复制组件并粘贴到另一个实体</strong>。</p>
+<p><strong>任何可序列化的属性都可以复制</strong>。你可以将内容从一个场景复制到另一个场景、从一个场景的子元素复制到另一个场景，甚至可以在场景和文本文件之间按需来回复制。如果你觉得方便实用，还可以在不同的 Game Studio 实例之间复制属性面板中的简单值（例如 int、vector3、string 等基本类型）。</p>
+<p>下面是在 GameStudio 属性面板中脚本与变换实体之间复制的示例：</p>
+<video autoplay loop class="responsive-video" poster="media/1.9/copy_paste/CopyPaste_PropertyGrid.jpg">
+   <source src="media/1.9/copy_paste/CopyPaste_PropertyGrid.mp4" type="video/mp4">
+</video>
+<h3 id="net-standard">.NET Standard</h3>
+<p>从 Xenko 1.9 开始，共享的游戏程序集将使用 <a href="https://docs.microsoft.com/en-us/dotnet/articles/standard/library">.NET Standard</a> 而不是 PCL 创建。</p>
+<p>它提供了<a href="https://blogs.msdn.microsoft.com/dotnet/2016/09/26/introducing-net-standard/">许多优势</a>：为开发者提供更好的 API 表面、改进的前向和后向兼容性、减少碎片化、框架更细粒度的模块化、更易编写跨平台应用、更频繁更新等等。</p>
+<p>新创建的应用将面向 .NET Standard 1.4，当然用户也可以自由选择其他版本。你现有的 PCL 工程仍可照常工作，但我们建议将工程更新到 .NET Standard！</p>
+<h3 id="程序集重载">程序集重载</h3>
+<p>迭代代码非常重要。到目前为止，Xenko 支持脚本变更：只要你保存任何 C# 文件，Game Studio 就会提供重新编译并用更新后的脚本重载程序集的选项。如果加载类型时出错，你仍然可以编辑资产的其他部分，保存时保留无法加载的部分。</p>
+<p>在这个版本中，我们将该方式泛化，使嵌入资产中的任何类型都可以重载！因此，你现在可以直接在游戏或插件程序集中为任何需要的东西实现自己的类，并在不重启 Game Studio 的情况下持续编辑它们。</p>
+<p>这包括渲染器、材质特性，并将很快在新资产中广泛使用。</p>
+<h2 id="破坏性变更">破坏性变更</h2>
+<h3 id="移除-windows-phone-和-windows-store">移除 Windows Phone 和 Windows Store</h3>
+<p>Windows Phone 和 Windows Store 平台均已移除。
+请改用更新的 <code>Universal Windows Platform (UWP)</code>。该平台之前称为 <code>Windows 10</code>。
+工程将自动升级以反映这一变化。</p>
+<p>此外，我们将预处理器定义 <code>SILICONSTUDIO_PLATFORM_WINDOWS_RUNTIME</code> 重命名为 <code>SILICONSTUDIO_PLATFORM_UWP</code>。</p>
+<h3 id="net-standard-1">.NET Standard</h3>
+<p>新创建工程切换到 .NET Standard 意味着：</p>
+<ul>
+<li>分发工程时的运行时 .NET 框架要求从 .NET 4.5 提高到 .NET 4.6.1。</li>
+<li>你需要 Visual Studio 2015 才能打开和编译新创建的工程</li>
+<li>可以使用 Visual Studio 2015 Update 3（在工程属性中）将旧工程升级到 .NET Standard</li>
+<li>从 1.9 版本起，我们不再安装编译 PCL 工程的先决条件。如果团队中有人仍在新电脑上使用旧版 Xenko 创建的工程，请让他们安装 Xenko 1.8，以便安装正确的先决条件（即使工程已更新到更新版本的 Xenko）。</li>
+</ul>
+<h3 id="资产序列化">资产序列化</h3>
+<p>我们更改了 YAML 中资产的序列化方式。我们引入了新概念，以改进对原型或预制体与其派生资产/实体之间覆盖的跟踪。虽然一切都在“幕后”发生，但这实际上是一项重大变更，可能会影响工程升级。</p>
+<p>我们移除了对 1.3 及以下版本（一年多前发布）创建的工程的资产升级支持。升级用 1.4 到 1.7 版本创建的工程时可能会遇到一些问题，但你应该能正确升级任何使用 1.8 的工程。不过有几种情况不支持：</p>
+<ul>
+<li>从 UI 库覆盖的 UI 元素依赖属性会在升级期间被重置。因此，Grid Column 和 Row 等属性必须手动恢复。</li>
+<li>ModelComponent 材质列表中某些被覆盖的材质情况可能无法正确升级。</li>
+</ul>
+<h3 id="停止支持-windows-store-81-和-windows-phone-81">停止支持 Windows Store 8.1 和 Windows Phone 8.1</h3>
+<p>为了正确支持 .NET Standard 1.4，并为开发者提供更新、更健壮的 API，我们决定停止支持 Windows Store 8.1 和 Windows Phone 8.1 平台。</p>
+<p>由于微软似乎专注于通用 Windows 平台 (UWP)，我们也认为最好将重心重新放在对 Xenko 用户更相关、更切题的平台上。UWP 随 Windows 10 引入，目前已有大量设备支持它。</p>
+<p>当然，如果你的工程面向这两个平台之一，你仍可以自由选择继续使用 Xenko 1.8——我们知道这是一项重大变更，我们将竭尽全力帮助开发者完成过渡。对于由此带来的不便我们深表歉意，我们的目标是为你提供一流的 .NET 用户体验！</p>
+<p>提醒一下，自 Xenko 1.8 起，我们已经支持 x86、x64 和 ARM 上的通用 Windows 平台 (UWP)，这意味着使用 Xenko 开发的游戏和应用可以部署到各种微软设备上，包括 <a href="https://msdn.microsoft.com/en-us/windows/uwp/xbox-apps/index">Xbox One</a>。在 1.9 之前，该平台在 Xenko 中称为 Windows10，但我们擅自将其重命名为 UWP，以更好地匹配官方命名。</p>
+<h2 id="更新日志">更新日志</h2>
+<h3 id="版本-190-beta">版本 1.9.0-beta</h3>
+<p>发布日期 2016/11/24</p>
+<h4 id="增强">增强</h4>
+<h5 id="通用">通用</h5>
+<ul>
+<li>从现在起，新工程创建为 .NET Standard 工程，而不是 PCL 工程。</li>
+<li>对带有 <code>project.json</code> 文件的工程自动运行 <code>NuGet restore</code></li>
+<li>将 FBX SDK 升级到 2017.0.1</li>
+<li>网格导入现在支持此前被忽略的 <em>ByEdge</em> 平滑。如果你发现模型顶点法线有任何差异，请检查 FBX 导出设置。</li>
+<li>先决条件安装程序将只请求一次 UAC，而不是多次，并以静默方式安装所有先决条件。</li>
+</ul>
+<h5 id="game-studio">Game Studio</h5>
+<ul>
+<li>以前，当 <code>EntityComponent</code>（即脚本）因为游戏或插件程序集未正确编译而无法加载时，我们会保留它的 Yaml 表示，以便在代码修复后保存或重新加载。现在我们允许这种情况发生在任何地方，这样你就可以在游戏/插件中为引擎的任何类型使用和/或实现自定义类。</li>
+<li>改进资产日志和错误，使所有资产（包括带图标样式缩略图的资产）都能正确显示失败/警告图标。</li>
+<li>改进场景编辑器中资产的加载/刷新。</li>
+<li>资产脏了时，资产编辑器会在标签名中显示 *。</li>
+<li>添加 C# 源代码编辑器。</li>
+<li>C# 文件和 .csproj 文件在硬盘上被修改时会自动重新加载（使用“是”、“全部是”、“否”、“全部否”对话框）。</li>
+<li>C# 文件有各自的撤销/重做栈</li>
+<li>添加一个 Save All 按钮，可同时保存资产和源代码文件。</li>
+<li>Game Studio 现在使用 <em>AvalonDock</em> 作为停靠系统</li>
+<li>改进 DPI 支持（<a href="https://github.com/SiliconStudio/xenko/issues/454">#454</a> 和 <a href="https://github.com/SiliconStudio/xenko/issues/470">#470</a>）</li>
+</ul>
+<h5 id="资产">资产</h5>
+<ul>
+<li>资产 YAML 序列化已更改，以更好地处理集合中的覆盖。现在支持更多覆盖场景。</li>
+<li><code>SharpYaml</code> 已作为 <code>SiliconStudio.Core.Yaml</code> 集成到我们的代码库中。大多数重复类型已合并回 <code>SiliconStudio.Core.Reflection</code>。</li>
+<li>资产不再使用 ~Base 节或 ~BasePart。</li>
+<li>将 <code>Asset.Id</code> 从 <code>Guid</code> 类型改为 <code>AssetId</code> 类型，以避免与其他类型的 ID 进行无效比较。</li>
+<li>移除 Package 的 <code>Properties</code> 成员。</li>
+<li>引入新程序集 Assets.Quantum</li>
+<li>属性覆盖现在使用 <em>Quantum</em> 处理，而不是 <code>ShadowObject</code>。</li>
+<li>移除了资产差异/合并类。</li>
+</ul>
+<h5 id="引擎">引擎</h5>
+<ul>
+<li>DataSerializers 现在生成在带 .pdb 信息的文件中，因此用户可以调试它们。</li>
+<li>为程序化模型添加局部偏移。</li>
+<li><code>EntityComponent</code> 现在实现 <code>IIdentifiable</code> 并具有 <code>Id</code> 属性。</li>
+</ul>
+<h5 id="音频">音频</h5>
+<ul>
+<li>为 <code>AudioEmitterSoundController</code> 添加 <code>SetRange</code> 支持</li>
+<li>提高音频文件的编译速度</li>
+</ul>
+<h5 id="材质">材质</h5>
+<ul>
+<li>法线贴图现在有 <code>Invert Y</code> 选项，支持绿色分量朝上或朝下的纹理</li>
+</ul>
+<h5 id="粒子">粒子</h5>
+<ul>
+<li>围绕顶点缓冲区构建做了小幅优化</li>
+<li>向粒子系统添加 StopEmitters() 方法，可阻止新粒子生成而不暂停整个系统</li>
+</ul>
+<h5 id="物理">物理</h5>
+<ul>
+<li>添加圆锥碰撞体形状。</li>
+<li>将角色控制器的 <code>MaxSlope</code> 从 float 替换为 <code>AngleSingle</code>。</li>
+</ul>
+<h4 id="已修复的问题">已修复的问题</h4>
+<h5 id="通用-1">通用</h5>
+<ul>
+<li>UWP 平台现在使用 UniversalWindowsPlatform 5.2.2（此前为 5.0.0）。</li>
+</ul>
+<h5 id="game-studio-1">Game Studio</h5>
+<ul>
+<li>修复了许多属性覆盖问题。</li>
+<li>修复在 ModelComponent 中设置/覆盖材质时的许多问题。</li>
+<li>资产日志未正确转发给编辑器，导致所有资产的日志为空。</li>
+<li>由于我们使用线程池和任务延续的方式，编译特效时有时会出现死锁。</li>
+<li>修复多次复制同名实体时可能出现的性能问题。</li>
+<li>修复右键单击场景编辑器文件夹时的“重命名”菜单项。</li>
+<li>修复删除或移动元素时 UI 编辑器中可能发生的崩溃。</li>
+<li>修复删除、复制或移动 Sprite 时精灵图编辑器中可能发生的崩溃。</li>
+<li>修复资产视图中资产的排序顺序。</li>
+</ul>
+<h5 id="资产-1">资产</h5>
+<ul>
+<li>修复当变换在某些轴上为负时导入网格的切线问题</li>
+</ul>
+<h5 id="引擎-1">引擎</h5>
+<ul>
+<li>修复了聚光灯的若干问题，包括阴影贴图</li>
+<li>修复没有环境光时某些材质闪烁的问题</li>
+<li>修复 OpenGL 上由于 GPU 读回阻塞导致使用后期特效时帧率低的问题</li>
+</ul>
+<h5 id="动画">动画</h5>
+<ul>
+<li>修复空动画剪辑导致崩溃的错误</li>
+</ul>
+<h3 id="版本-191-beta">版本 1.9.1-beta</h3>
+<p>发布日期 2016/11/29</p>
+<h4 id="已修复的问题-1">已修复的问题</h4>
+<h4 id="game-studio-2">Game Studio</h4>
+<ul>
+<li>移动或重命名具有被覆盖属性的资产（例如使用预制体的场景）时，保存后会丢失覆盖信息。</li>
+</ul>
+<h5 id="引擎-2">引擎</h5>
+<ul>
+<li>修复法线贴图问题，此前错误地假设 z 分量为 1（现在等于 sqrt(1 - x^2 - y^2)）</li>
+<li>解决了前景物体周围的景深光晕问题</li>
+</ul>
+<h5 id="示例">示例</h5>
+<ul>
+<li>恢复了部分示例中缺失的法线贴图</li>
+</ul>
+<h3 id="版本-192-beta">版本 1.9.2-beta</h3>
+<p>发布日期 2016/12/13</p>
+<h4 id="增强-1">增强</h4>
+<h5 id="game-studio-3">Game Studio</h5>
+<ul>
+<li>将预制体拖放到场景中时按住 ALT 键，将不会为预制体实例创建容器实体。</li>
+<li>从已是其他预制体实例且包含被覆盖属性的实体创建预制体时，将在新预制体中保留预制体链接和覆盖。</li>
+</ul>
+<h4 id="已修复的问题-2">已修复的问题</h4>
+<h5 id="game-studio-4">Game Studio</h5>
+<ul>
+<li>在某些情况下，复制链接到预制体的实体时，副本未保持预制体链接。</li>
+<li>向解决方案添加新的或现有包会导致崩溃。</li>
+<li>修复源文件哈希以检测源文件是否已更改。</li>
+<li>当某个实例已经具有该预制体的实例时，向预制体添加要求唯一性的组件会崩溃。</li>
+<li>修复在 Game Studio 仍在编译资产时，从动画组件或音频发射器组件中移除动画或声音可能发生的崩溃。</li>
+<li>当影响渲染的属性被修改时（例如投射阴影、为材质添加透明度……），渲染阶段现在会正确重新评估</li>
+<li>修复同时向场景拖放多个资产时的插入位置</li>
+<li>修复从非游戏的包工程中打开场景时崩溃的问题。</li>
+<li>修复在 GameSettings 资产中添加新 Override 时发生的崩溃</li>
+<li>修复将要求唯一性的组件复制粘贴到已有该组件的实体时的问题。现在会正确提示用户是否用副本替换该组件。</li>
+<li>修复资产视图中资产类型过滤列表不正确的问题。</li>
+</ul>
+<h5 id="引擎-3">引擎</h5>
+<ul>
+<li>修复检测向只应接受一个该类型组件的实体添加第二个同类型组件的代码问题。</li>
+<li>修复带阴影的聚光灯错误：多个聚光灯会引用错误的阴影贴图。</li>
+<li>更改了法线贴图属性名称并修复了一些着色器崩溃。</li>
+<li>修复压缩法线贴图在不同平台上符号性不同的问题；现在始终为无符号</li>
+<li>修复启用 Scale &amp; Offset 时法线贴图的 Z 分量</li>
+<li>修复法线映射中的 NaN 值，该问题导致后期特效出现瑕疵</li>
+<li>修复阴影贴图范围计算导致场景部分区域不被照亮的问题</li>
+<li>当启用自动深度范围计算时，重新启用阴影级联混合并缩小混合区域</li>
+<li>修复导致 UWP 应用无法以发布模式生成的无效 IL</li>
+</ul>
+<h3 id="版本-193-beta">版本 1.9.3-beta</h3>
+<p>发布日期 2017/1/11</p>
+<h4 id="增强-2">增强</h4>
+<h4 id="game-studio-5">Game Studio</h4>
+<ul>
+<li>将实体移动至不同父级时按住 ALT 键，现在将保持其绝对位置/方向/缩放</li>
+<li>在项目选择窗口中显示当前 Xenko 版本</li>
+<li>创建新工程时添加更多日志消息</li>
+<li>改进标签页头部呈现，可一次查看所有打开的编辑器</li>
+</ul>
+<h5 id="引擎-4">引擎</h5>
+<ul>
+<li>动画：UpdateEngine（动画系统用于更新值）在目标是大小不足的数组或列表（即骨骼列表）时将跳过更新值。此前这会导致内存损坏。</li>
+</ul>
+<h4 id="已修复的问题-3">已修复的问题</h4>
+<h5 id="game-studio-6">Game Studio</h5>
+<ul>
+<li>修复属性面板中集合属性的问题。</li>
+<li>修复在 Gamma 渲染管线中缩略图背景变暗的问题。</li>
+<li>修复清除资产原型时的一些破损情况</li>
+<li>修复将对象拖放到视口时发生的崩溃</li>
+<li>修复在场景或预制体的实体树中移动或复制实体和文件夹时发生的许多崩溃和问题</li>
+<li>修复实体选择的一些问题</li>
+<li>修复某些窗格在 View 菜单中勾选为可见时却不可见的问题</li>
+<li>防止 TreeView 在没有焦点时被滚动到其他位置后，选择项时改变滚动位置</li>
+<li>修复多选多个对象时属性全部变灰的问题。</li>
+<li>修复脚本资产无法在外部文本编辑器中打开的情况。</li>
+</ul>
+<h5 id="粒子-1">粒子</h5>
+<ul>
+<li>修复 trail shape renderer 的 Edge 和 Center 定义被交换的错误</li>
+<li>修复粒子材质为 None 时仍显示颜色的错误</li>
+</ul>
+<h5 id="物理-1">物理</h5>
+<ul>
+<li>修复 2D 盒形碰撞。</li>
+<li>修复运行时 Characters 调试形状的绘制。</li>
+<li>质量为负时抛出异常。</li>
+<li>修复缩放和单一碰撞体形状的问题</li>
+</ul>
+<h5 id="音频-1">音频</h5>
+<ul>
+<li>修复声音未循环时 XAudio 音频削波。</li>
+<li>修复 OpenSLES 多次播放非循环声音的问题。</li>
+</ul>
+<h4 id="改进">改进</h4>
+<h5 id="game-studio-7">Game Studio</h5>
+<ul>
+<li>法线贴图和灰度纹理现在将在缩略图和预览中显示为 3 通道纹理。</li>
+</ul>
+<h5 id="connection-router">Connection Router</h5>
+<ul>
+<li>由于 adb 生成守护进程的方式，连接路由器端口因套接字句柄可继承性而被锁定。现在此问题已正确禁用。</li>
+</ul>
+<h2 id="已知问题">已知问题</h2>
+<ul>
+<li>在 Linux 上切换底层图形平台时，渲染将不会发生或失败。删除 Linux 主机上的 cache、local 和 roaming 文件夹并重新启动游戏应可解决此问题。</li>
+<li>移动平台上的性能问题（正在处理中）</li>
+<li>在 iOS 上，如果启用了 <code>Enable device-specific builds</code>（从工程属性中开启），则无法调试游戏代码。请从“高级”选项卡手动选择设备架构，以加快开发速度。</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

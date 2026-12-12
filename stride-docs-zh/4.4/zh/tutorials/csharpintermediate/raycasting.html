@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>射线检测 | Stride 教程 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="射线检测 | Stride 教程 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="射线检测">射线检测</h1>
+
+<p>这篇 C# 进阶教程介绍射线检测。</p>
+<h2 id="说明">说明</h2>
+<p>射线检测是 3D 游戏中的重要主题。借助射线检测，我们可以检测视线中是否有物体，以及是哪些物体。这可用于检测敌人，或判断某个物体到底有多远。</p>
+<div class="embeddedvideo"><iframe src="https://www.youtube-nocookie.com/embed/uIM6jxM7OyE?rel=0" frameborder="0" allowfullscreen="true"></iframe></div>
+<h2 id="射线检测-1">射线检测</h2>
+<p>这个脚本从武器枪管发送一条射线到稍远处的终点。我们检查沿途是否击中物体。如果击中，就计算武器枪管与命中点之间的距离。然后按该距离缩放激光，以可视化实际的射线检测。根据碰撞组和过滤器的不同，某些对象会被忽略。</p>
+<pre><code class="lang-csharp" name="editorpages">// Copyright (c) .NET Foundation and Contributors (https://dotnetfoundation.org/ &amp; https://stride3d.net)
+// Distributed under the MIT license. See the LICENSE.md file in the project root for more information.
+using CSharpIntermediate.Code.Extensions;
+using Stride.Core.Mathematics;
+using Stride.Engine;
+using Stride.Physics;
+
+namespace CSharpIntermediate.Code
+{
+    public class RaycastDemo : SyncScript
+    {
+        public CollisionFilterGroupFlags CollideWithGroup;
+        public bool CollideWithTriggers = false;
+        public Entity HitPoint;
+
+        private const float maxDistance = 4.0f;
+        private Entity laser;
+        private Simulation simulation;
+      
+        public override void Start()
+        {
+            // 存储物理模拟对象
+            simulation = this.GetSimulation();
+            laser = Entity.FindChild(&quot;Laser&quot;);
+        }
+
+        public override void Update()
+        {
+            int drawX = 340;
+            int drawY = 80;
+            DebugText.Print(&quot;Press Q and E to raise/lower weapons&quot;, new Int2(drawX, drawY));
+
+            var raycastStart = Entity.Transform.Position;
+            var raycastEnd = Entity.Transform.Position + new Vector3(0, 0, maxDistance);
+          
+            drawY += 40;
+
+            // 从起点向终点发射一条射线
+            if (simulation.Raycast(raycastStart, raycastEnd, out HitResult hitResult, CollisionFilterGroups.DefaultFilter, CollideWithGroup, CollideWithTriggers))
+            {
+                // 如果击中物体，就计算到命中点的距离，并按该距离缩放激光
+                HitPoint.Transform.Position = hitResult.Point;
+                var distance = Vector3.Distance(hitResult.Point, raycastStart);
+                laser.Transform.Scale.Z = distance;
+
+                DebugText.Print(&quot;Hit a collider&quot;, new Int2(drawX, drawY));
+                DebugText.Print($&quot;Raycast hit distance: {distance}&quot;, new Int2(drawX, drawY + 20));
+                DebugText.Print($&quot;Raycast hit point: {hitResult.Point.Print()}&quot;, new Int2(drawX, drawY + 40));
+                DebugText.Print($&quot;Raycast hit entity: {hitResult.Collider.Entity.Name}&quot;, new Int2(drawX, drawY + 60));
+            }
+            else
+            {
+                // 如果没有击中任何东西，就缩放激光使其长度等于起点到终点的距离
+                HitPoint.Transform.Position = raycastEnd;
+                laser.Transform.Scale.Z = Vector3.Distance(raycastStart, raycastEnd);
+                DebugText.Print(&quot;No collider hit&quot;, new Int2(drawX, drawY));
+            }
+        }
+    }
+}
+</code></pre><h2 id="穿透式射线检测">穿透式射线检测</h2>
+<p>在第一个脚本中，射线一碰到路径上的第一个对象就返回。我们还可以发送一条射线到终点，并让它在到达终点后才返回。它会返回沿途击中对象的列表。这个列表可以为空，也可以包含多个对象。根据碰撞组和过滤器的不同，某些对象会被忽略。</p>
+<pre><code class="lang-csharp" name="editorpages">// Copyright (c) .NET Foundation and Contributors (https://dotnetfoundation.org/ &amp; https://stride3d.net)
+// Distributed under the MIT license. See the LICENSE.md file in the project root for more information.
+using System.Collections.Generic;
+using Stride.Core.Mathematics;
+using Stride.Engine;
+using Stride.Physics;
+
+namespace CSharpIntermediate.Code
+{
+    public class RaycastPenetratingDemo : SyncScript
+    {
+        public CollisionFilterGroupFlags CollideWithGroup;
+        public bool CollideWithTriggers = false;
+
+        private Entity laser;
+        private const float maxDistance = 3.0f;
+        private Simulation simulation;
+
+        public override void Start()
+        {
+            simulation = this.GetSimulation();
+            laser = Entity.FindChild(&quot;Laser&quot;);
+        }
+
+        public override void Update()
+        {
+            int drawX = 700;
+            int drawY = 80;
+            DebugText.Print(&quot;Raycast penetration demo&quot;, new Int2(drawX, drawY));
+
+            var raycastStart = Entity.Transform.Position;
+            var raycastEnd = Entity.Transform.Position + new Vector3(0, 0, -maxDistance);
+
+            var distance = Vector3.Distance(raycastStart, raycastEnd);
+            laser.Transform.Scale.Z = distance;
+
+            var hitResults = new List&lt;HitResult&gt;();
+            simulation.RaycastPenetrating(raycastStart, raycastEnd, hitResults, CollisionFilterGroups.DefaultFilter, CollideWithGroup, CollideWithTriggers);
+
+            drawY += 40;
+            if (hitResults.Count &gt; 0)
+            {
+                DebugText.Print($&quot;Raycast has hit {hitResults.Count} object(s)&quot;, new Int2(drawX, drawY));
+
+                foreach (var hitResult in hitResults)
+                {
+                    drawY += 20;
+                    DebugText.Print($&quot;- Raycast has hit: {hitResult.Collider.Entity.Name}&quot;, new Int2(drawX, drawY));
+                }
+            }
+            else
+            {
+                DebugText.Print(&quot;No collider hit&quot;, new Int2(drawX, drawY));
+            }
+        }
+    }
+}
+</code></pre>
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

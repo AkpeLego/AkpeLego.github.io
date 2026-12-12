@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>结构体 VertexElement | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="结构体 VertexElement | Stride API " name="title"/>
+<meta content="A description of a single element for the input-assembler stage. This structure is related to the native input element description (D3D11_INPUT_ELEMENT_DESC in Direct3D)." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Graphics_VertexElement.md&amp;value=---%0Auid%3A%20Stride.Graphics.VertexElement%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Graphics.VertexElement">
+<h1 class="text-break" data-uid="Stride.Graphics.VertexElement" id="Stride_Graphics_VertexElement">
+结构体   VertexElement  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L45" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Graphics.html">Graphics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Graphics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>对输入-组装器阶段单元素的描述。 这种结构与原生输入元素描述有关(<code>D3D11_INPUT_ELEMENT_DESC</code>(见Direct3D)。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataContract]
+[DataSerializer(typeof(VertexElement.Serializer))]
+public struct VertexElement : IEquatable&lt;VertexElement&gt;</code></pre>
+</div>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>&gt;</div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_BitCast__2___0_">UnsafeUtilities.BitCast&lt;TFrom, TTo&gt;(TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 id="Stride_Graphics_VertexElement_remarks">备注</h2>
+<div class="markdown level0 remarks"><p>因为本土输入元素描述需要具有相同的槽索引，顶点分类和实例数据阶梯速率，<a class="xref" href="Stride.Graphics.VertexDeclaration.html">VertexDeclaration</a>结构封装一组<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>用于特定时段、分类和实例数据步骤率。 与原生输入元素描述不同，这个结构接受一个带有后缀号的语义名称，将自动提取到语义索引中。</p>
+</div>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Graphics.VertexElement.#ctor*" id="Stride_Graphics_VertexElement__ctor_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.#ctor(System.String,Stride.Graphics.PixelFormat)" id="Stride_Graphics_VertexElement__ctor_System_String_Stride_Graphics_PixelFormat_">
+  VertexElement(string, PixelFormat)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L84" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>结构。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public VertexElement(string semanticName, PixelFormat format)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>semanticName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>与此元素相关的语义名称， 例如 ：<code>"POSITION"</code>, <code>"TEXCOORD"</code>,或<code>"NORMAL"</code>。
+<br/>如果语义名称包含一个后缀编号，这个编号将被用作语义索引，例如：<code>"TEXCOORD1"</code>或<code>"COLOR0"</code>。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>元素的数据格式，例如：<span class="xref">Stride.Graphics.PixelFormat.R32G32B32_Float</span>(相当于<a class="xref" href="Stride.Core.Mathematics.Vector3.html">矢量3</a>(a) 或<span class="xref">Stride.Graphics.PixelFormat.R8G8B8A8_UNorm</span>(相当于一个32位，8bpc RGBA颜色).</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">semanticName</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>或为空<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/reference-types">字符串</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.#ctor*" id="Stride_Graphics_VertexElement__ctor_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.#ctor(System.String,System.Int32,Stride.Graphics.PixelFormat,System.Int32)" id="Stride_Graphics_VertexElement__ctor_System_String_System_Int32_Stride_Graphics_PixelFormat_System_Int32_">
+  VertexElement(string, int, PixelFormat, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L138" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>结构。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public VertexElement(string semanticName, int semanticIndex, PixelFormat format, int alignedByteOffset = -1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>semanticName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>与此元素相关的语义名称， 例如 ：<code>"POSITION"</code>, <code>"TEXCOORD"</code>,或<code>"NORMAL"</code>。</p>
+</dd>
+<dt><code>semanticIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素的语义索引，当多个元素共用同一个语义名称时使用，例如：<code>1</code>输入<code>"TEXCOORD1"</code>或<code>0</code>输入<code>"COLOR0"</code>。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>元素的数据格式，例如：<span class="xref">Stride.Graphics.PixelFormat.R32G32B32_Float</span>(相当于<a class="xref" href="Stride.Core.Mathematics.Vector3.html">矢量3</a>(a) 或<span class="xref">Stride.Graphics.PixelFormat.R8G8B8A8_UNorm</span>(相当于一个32位，8bpc RGBA颜色).</p>
+</dd>
+<dt><code>alignedByteOffset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">semanticName</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>或为空<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/reference-types">字符串</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>无法在<code class="paramref">semanticName</code>当使用此构造器时。 使用带有明确语义索引的构造器代替(<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement__ctor_System_String_Stride_Graphics_PixelFormat_">VertexElement( 字符串， 像素格式)</a>).</p>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Graphics.VertexElement.AppendAligned" id="Stride_Graphics_VertexElement_AppendAligned">
+  AppendAligned
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L65" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回一个值，该值可用于Vertex Elements的抵消参数，以表示该元素应直接在上一个参数之后对齐，包括任何包装，如果无效。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public const int AppendAligned = -1</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Graphics.VertexElement.AlignedByteOffset*" id="Stride_Graphics_VertexElement_AlignedByteOffset_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.AlignedByteOffset" id="Stride_Graphics_VertexElement_AlignedByteOffset">
+  AlignedByteOffset
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L208" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从顶点开始到这个元素的字节相抵。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly int AlignedByteOffset { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_VertexElement_AlignedByteOffset_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">AppendAligned</a>以在上一个单元之后自动对齐，必要时包括任何包装。</p>
+</div>
+<a data-uid="Stride.Graphics.VertexElement.Format*" id="Stride_Graphics_VertexElement_Format_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.Format" id="Stride_Graphics_VertexElement_Format">
+  Format
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L199" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>元素的数据格式，例如：<span class="xref">Stride.Graphics.PixelFormat.R32G32B32_Float</span>或<span class="xref">Stride.Graphics.PixelFormat.R8G8B8A8_UNorm</span>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly PixelFormat Format { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">PixelFormat</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_VertexElement_Format_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这必须与Shader所期望的格式和Vertex缓冲器的布局相匹配。</p>
+</div>
+<a data-uid="Stride.Graphics.VertexElement.SemanticAsText*" id="Stride_Graphics_VertexElement_SemanticAsText_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.SemanticAsText" id="Stride_Graphics_VertexElement_SemanticAsText">
+  SemanticAsText
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L180" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取与此元素相关的 HLSL 语义名称， 例如<code>"POSITION"</code>， (中文).<code>"TEXCOORD"</code>,或<code>"NORMAL"</code>。<br/>它可以包含一个后缀号码，即<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_SemanticIndex">SemanticIndex</a>,例如，<code>"TEXCOORD1"</code>或<code>"COLOR0"</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly string SemanticAsText { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_VertexElement_SemanticAsText_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>此名称必须与Vertex Shader输入签名中使用的语义相匹配。</p>
+</div>
+<dl class="typelist seealso">
+<dt>另请参阅</dt>
+<dd>
+<div><a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_SemanticName">SemanticName</a></div>
+<div><a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_SemanticIndex">SemanticIndex</a></div>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.SemanticIndex*" id="Stride_Graphics_VertexElement_SemanticIndex_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.SemanticIndex" id="Stride_Graphics_VertexElement_SemanticIndex">
+  SemanticIndex
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L191" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得元素的语义索引，当多个元素共享同一个语义名称时使用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly int SemanticIndex { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_VertexElement_SemanticIndex_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>例如，4x4矩阵可能作为4<code>"TEXCOORD"</code>含有0至3个指数的元素。</p>
+</div>
+<a data-uid="Stride.Graphics.VertexElement.SemanticName*" id="Stride_Graphics_VertexElement_SemanticName_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.SemanticName" id="Stride_Graphics_VertexElement_SemanticName">
+  SemanticName
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L168" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取与此元素相关的 HLSL 语义名称， 例如<code>"POSITION"</code>， (中文).<code>"TEXCOORD"</code>,或<code>"NORMAL"</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly string SemanticName { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_VertexElement_SemanticName_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>此名称必须与Vertex Shader输入签名中使用的语义相匹配。</p>
+</div>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Graphics.VertexElement.BiTangent*" id="Stride_Graphics_VertexElement_BiTangent_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.BiTangent(Stride.Graphics.PixelFormat,System.Int32)" id="Stride_Graphics_VertexElement_BiTangent_Stride_Graphics_PixelFormat_System_Int32_">
+  BiTangent(PixelFormat, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L565" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"BITANGENT"</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement BiTangent(PixelFormat format, int offsetInBytes = -1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>元素的数据格式。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"BITANGENT"</code>语义。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.BiTangent*" id="Stride_Graphics_VertexElement_BiTangent_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.BiTangent(System.Int32,Stride.Graphics.PixelFormat,System.Int32)" id="Stride_Graphics_VertexElement_BiTangent_System_Int32_Stride_Graphics_PixelFormat_System_Int32_">
+  BiTangent(int, PixelFormat, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L580" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"BITANGENT"</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement BiTangent(int semanticIndex, PixelFormat format, int offsetInBytes = -1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>semanticIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素的语义索引，当多个元素共用同一个语义名称时使用。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>元素的数据格式。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"BITANGENT"</code>语义。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.BiTangent*" id="Stride_Graphics_VertexElement_BiTangent_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.BiTangent``1(System.Int32,System.Int32)" id="Stride_Graphics_VertexElement_BiTangent__1_System_Int32_System_Int32_">
+  BiTangent&lt;T&gt;(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L551" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"BITANGENT"</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement BiTangent&lt;T&gt;(int semanticIndex = 0, int offsetInBytes = -1) where T : struct</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>semanticIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素的语义索引，当多个元素共用同一个语义名称时使用。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"BITANGENT"</code>语义。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>咬定元素的类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>指定的<code class="typeparamref">T</code>不被支持。 无法转换为<span class="xref">Stride.Graphics.PixelFormat</span>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.Color*" id="Stride_Graphics_VertexElement_Color_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.Color(Stride.Graphics.PixelFormat,System.Int32)" id="Stride_Graphics_VertexElement_Color_Stride_Graphics_PixelFormat_System_Int32_">
+  Color(PixelFormat, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L283" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"COLOR"</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement Color(PixelFormat format, int offsetInBytes = -1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>元素的数据格式。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"COLOR"</code>语义。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.Color*" id="Stride_Graphics_VertexElement_Color_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.Color(System.Int32,Stride.Graphics.PixelFormat,System.Int32)" id="Stride_Graphics_VertexElement_Color_System_Int32_Stride_Graphics_PixelFormat_System_Int32_">
+  Color(int, PixelFormat, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L298" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"COLOR"</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement Color(int semanticIndex, PixelFormat format, int offsetInBytes = -1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>semanticIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素的语义索引，当多个元素共用同一个语义名称时使用。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>元素的数据格式。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"COLOR"</code>语义。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.Color*" id="Stride_Graphics_VertexElement_Color_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.Color``1(System.Int32,System.Int32)" id="Stride_Graphics_VertexElement_Color__1_System_Int32_System_Int32_">
+  Color&lt;T&gt;(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L269" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"COLOR"</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement Color&lt;T&gt;(int semanticIndex = 0, int offsetInBytes = -1) where T : struct</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>semanticIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素的语义索引，当多个元素共用同一个语义名称时使用。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"COLOR"</code>语义。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>颜色元素的类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>指定的<code class="typeparamref">T</code>不被支持。 无法转换为<span class="xref">Stride.Graphics.PixelFormat</span>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.ConvertTypeToFormat*" id="Stride_Graphics_VertexElement_ConvertTypeToFormat_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.ConvertTypeToFormat``1" id="Stride_Graphics_VertexElement_ConvertTypeToFormat__1">
+  ConvertTypeToFormat&lt;T&gt;()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L595" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>转换类型<code class="typeparamref">T</code>等于等于<span class="xref">Stride.Graphics.PixelFormat</span>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static PixelFormat ConvertTypeToFormat&lt;T&gt;() where T : struct</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">PixelFormat</span></dt>
+<dd><p>同等数额<span class="xref">Stride.Graphics.PixelFormat</span>改为<code class="typeparamref">T</code>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>要转换的 Vertex 元素类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>指定的<code class="typeparamref">T</code>不被支持。 无法转换为<span class="xref">Stride.Graphics.PixelFormat</span>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.Equals*" id="Stride_Graphics_VertexElement_Equals_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.Equals(Stride.Graphics.VertexElement)" id="Stride_Graphics_VertexElement_Equals_Stride_Graphics_VertexElement_">
+  Equals(VertexElement)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L212" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>指示当前对象是否与同类对象相等。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool Equals(VertexElement other)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>other</code> <a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>与该对象进行比较的对象。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果当前对象与<code class="paramref">other</code>参数； 否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.Equals*" id="Stride_Graphics_VertexElement_Equals_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.Equals(System.Object)" id="Stride_Graphics_VertexElement_Equals_System_Object_">
+  Equals(object)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L223" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>指示此实例和指定的对象是否相等。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly bool Equals(object obj)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>obj</code> <span class="xref">object</span></dt>
+<dd><p>与当前实例比较的对象。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>若为<code class="paramref">obj</code>而这个实例是相同的类型，代表着相同的价值；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.GetHashCode*" id="Stride_Graphics_VertexElement_GetHashCode_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.GetHashCode" id="Stride_Graphics_VertexElement_GetHashCode">
+  GetHashCode()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L239" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回此实例的散列代码。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly int GetHashCode()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>32 位有符号整数， 是此实例的散列代码。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.Normal*" id="Stride_Graphics_VertexElement_Normal_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.Normal(Stride.Graphics.PixelFormat,System.Int32)" id="Stride_Graphics_VertexElement_Normal_Stride_Graphics_PixelFormat_System_Int32_">
+  Normal(PixelFormat, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L330" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"NORMAL"</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement Normal(PixelFormat format, int offsetInBytes = -1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>元素的数据格式。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"NORMAL"</code>语义。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.Normal*" id="Stride_Graphics_VertexElement_Normal_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.Normal(System.Int32,Stride.Graphics.PixelFormat,System.Int32)" id="Stride_Graphics_VertexElement_Normal_System_Int32_Stride_Graphics_PixelFormat_System_Int32_">
+  Normal(int, PixelFormat, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L345" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"NORMAL"</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement Normal(int semanticIndex, PixelFormat format, int offsetInBytes = -1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>semanticIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素的语义索引，当多个元素共用同一个语义名称时使用。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>元素的数据格式。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"NORMAL"</code>语义。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.Normal*" id="Stride_Graphics_VertexElement_Normal_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.Normal``1(System.Int32,System.Int32)" id="Stride_Graphics_VertexElement_Normal__1_System_Int32_System_Int32_">
+  Normal&lt;T&gt;(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L316" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"NORMAL"</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement Normal&lt;T&gt;(int semanticIndex = 0, int offsetInBytes = -1) where T : struct</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>semanticIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素的语义索引，当多个元素共用同一个语义名称时使用。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"NORMAL"</code>语义。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>普通元素的类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>指定的<code class="typeparamref">T</code>不被支持。 无法转换为<span class="xref">Stride.Graphics.PixelFormat</span>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.Position*" id="Stride_Graphics_VertexElement_Position_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.Position(Stride.Graphics.PixelFormat,System.Int32)" id="Stride_Graphics_VertexElement_Position_Stride_Graphics_PixelFormat_System_Int32_">
+  Position(PixelFormat, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L377" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"POSITION"</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement Position(PixelFormat format, int offsetInBytes = -1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>元素的数据格式。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"POSITION"</code>语义。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.Position*" id="Stride_Graphics_VertexElement_Position_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.Position(System.Int32,Stride.Graphics.PixelFormat,System.Int32)" id="Stride_Graphics_VertexElement_Position_System_Int32_Stride_Graphics_PixelFormat_System_Int32_">
+  Position(int, PixelFormat, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L392" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"POSITION"</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement Position(int semanticIndex, PixelFormat format, int offsetInBytes = -1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>semanticIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素的语义索引，当多个元素共用同一个语义名称时使用。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>元素的数据格式。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"POSITION"</code>语义。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.PositionTransformed*" id="Stride_Graphics_VertexElement_PositionTransformed_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.PositionTransformed(Stride.Graphics.PixelFormat,System.Int32)" id="Stride_Graphics_VertexElement_PositionTransformed_Stride_Graphics_PixelFormat_System_Int32_">
+  PositionTransformed(PixelFormat, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L424" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"SV_POSITION"</code>(转换位置).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement PositionTransformed(PixelFormat format, int offsetInBytes = -1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>元素的数据格式。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"SV_POSITION"</code>语义。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.PositionTransformed*" id="Stride_Graphics_VertexElement_PositionTransformed_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.PositionTransformed(System.Int32,Stride.Graphics.PixelFormat,System.Int32)" id="Stride_Graphics_VertexElement_PositionTransformed_System_Int32_Stride_Graphics_PixelFormat_System_Int32_">
+  PositionTransformed(int, PixelFormat, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L439" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"SV_POSITION"</code>(转换位置).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement PositionTransformed(int semanticIndex, PixelFormat format, int offsetInBytes = -1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>semanticIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素的语义索引，当多个元素共用同一个语义名称时使用。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>元素的数据格式。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"SV_POSITION"</code>语义。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.PositionTransformed*" id="Stride_Graphics_VertexElement_PositionTransformed_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.PositionTransformed``1(System.Int32,System.Int32)" id="Stride_Graphics_VertexElement_PositionTransformed__1_System_Int32_System_Int32_">
+  PositionTransformed&lt;T&gt;(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L410" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"SV_POSITION"</code>(转换位置).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement PositionTransformed&lt;T&gt;(int semanticIndex = 0, int offsetInBytes = -1) where T : struct</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>semanticIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素的语义索引，当多个元素共用同一个语义名称时使用。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"SV_POSITION"</code>语义。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>变形位置元素的类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>指定的<code class="typeparamref">T</code>不被支持。 无法转换为<span class="xref">Stride.Graphics.PixelFormat</span>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.Position*" id="Stride_Graphics_VertexElement_Position_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.Position``1(System.Int32,System.Int32)" id="Stride_Graphics_VertexElement_Position__1_System_Int32_System_Int32_">
+  Position&lt;T&gt;(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L363" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"POSITION"</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement Position&lt;T&gt;(int semanticIndex = 0, int offsetInBytes = -1) where T : struct</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>semanticIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素的语义索引，当多个元素共用同一个语义名称时使用。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"POSITION"</code>语义。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>位置元素的类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>指定的<code class="typeparamref">T</code>不被支持。 无法转换为<span class="xref">Stride.Graphics.PixelFormat</span>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.Tangent*" id="Stride_Graphics_VertexElement_Tangent_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.Tangent(Stride.Graphics.PixelFormat,System.Int32)" id="Stride_Graphics_VertexElement_Tangent_Stride_Graphics_PixelFormat_System_Int32_">
+  Tangent(PixelFormat, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L518" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"TANGENT"</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement Tangent(PixelFormat format, int offsetInBytes = -1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>元素的数据格式。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"TANGENT"</code>语义。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.Tangent*" id="Stride_Graphics_VertexElement_Tangent_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.Tangent(System.Int32,Stride.Graphics.PixelFormat,System.Int32)" id="Stride_Graphics_VertexElement_Tangent_System_Int32_Stride_Graphics_PixelFormat_System_Int32_">
+  Tangent(int, PixelFormat, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L533" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"TANGENT"</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement Tangent(int semanticIndex, PixelFormat format, int offsetInBytes = -1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>semanticIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素的语义索引，当多个元素共用同一个语义名称时使用。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>元素的数据格式。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"TANGENT"</code>语义。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.Tangent*" id="Stride_Graphics_VertexElement_Tangent_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.Tangent``1(System.Int32,System.Int32)" id="Stride_Graphics_VertexElement_Tangent__1_System_Int32_System_Int32_">
+  Tangent&lt;T&gt;(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L504" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"TANGENT"</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement Tangent&lt;T&gt;(int semanticIndex = 0, int offsetInBytes = -1) where T : struct</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>semanticIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素的语义索引，当多个元素共用同一个语义名称时使用。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"TANGENT"</code>语义。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>正切元素的类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>指定的<code class="typeparamref">T</code>不被支持。 无法转换为<span class="xref">Stride.Graphics.PixelFormat</span>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.TextureCoordinate*" id="Stride_Graphics_VertexElement_TextureCoordinate_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.TextureCoordinate(Stride.Graphics.PixelFormat,System.Int32)" id="Stride_Graphics_VertexElement_TextureCoordinate_Stride_Graphics_PixelFormat_System_Int32_">
+  TextureCoordinate(PixelFormat, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L471" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"TEXCOORD"</code>(纹理坐标).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement TextureCoordinate(PixelFormat format, int offsetInBytes = -1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>元素的数据格式。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"TEXCOORD"</code>语义。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.TextureCoordinate*" id="Stride_Graphics_VertexElement_TextureCoordinate_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.TextureCoordinate(System.Int32,Stride.Graphics.PixelFormat,System.Int32)" id="Stride_Graphics_VertexElement_TextureCoordinate_System_Int32_Stride_Graphics_PixelFormat_System_Int32_">
+  TextureCoordinate(int, PixelFormat, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L486" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"TEXCOORD"</code>(纹理坐标).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement TextureCoordinate(int semanticIndex, PixelFormat format, int offsetInBytes = -1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>semanticIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素的语义索引，当多个元素共用同一个语义名称时使用。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>元素的数据格式。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"TEXCOORD"</code>语义。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.TextureCoordinate*" id="Stride_Graphics_VertexElement_TextureCoordinate_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.TextureCoordinate``1(System.Int32,System.Int32)" id="Stride_Graphics_VertexElement_TextureCoordinate__1_System_Int32_System_Int32_">
+  TextureCoordinate&lt;T&gt;(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L457" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>声明a<a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a>与语义<code>"TEXCOORD"</code>(纹理坐标).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static VertexElement TextureCoordinate&lt;T&gt;(int semanticIndex = 0, int offsetInBytes = -1) where T : struct</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>semanticIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>元素的语义索引，当多个元素共用同一个语义名称时使用。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从顶点开始到这个元素的字节相抵。 使用<code>-1</code>(或常数如：<a class="xref" href="Stride.Graphics.VertexElement.html#Stride_Graphics_VertexElement_AppendAligned">附加对齐</a>以自动对齐上一个之后的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd><p>代表<code>"TEXCOORD"</code>语义。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>纹理坐标元素的类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>指定的<code class="typeparamref">T</code>不被支持。 无法转换为<span class="xref">Stride.Graphics.PixelFormat</span>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.ToString*" id="Stride_Graphics_VertexElement_ToString_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.ToString" id="Stride_Graphics_VertexElement_ToString">
+  ToString()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L249" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回此实例的完全合格类型名称。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly string ToString()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>完全合格的类型名称。</p>
+</dd>
+</dl>
+<h2 class="section" id="operators">运算符</h2>
+<a data-uid="Stride.Graphics.VertexElement.op_Equality*" id="Stride_Graphics_VertexElement_op_Equality_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.op_Equality(Stride.Graphics.VertexElement,Stride.Graphics.VertexElement)" id="Stride_Graphics_VertexElement_op_Equality_Stride_Graphics_VertexElement_Stride_Graphics_VertexElement_">
+  operator ==(VertexElement, VertexElement)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L228" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator ==(VertexElement left, VertexElement right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd></dd>
+<dt><code>right</code> <a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.VertexElement.op_Inequality*" id="Stride_Graphics_VertexElement_op_Inequality_"></a>
+<h3 data-uid="Stride.Graphics.VertexElement.op_Inequality(Stride.Graphics.VertexElement,Stride.Graphics.VertexElement)" id="Stride_Graphics_VertexElement_op_Inequality_Stride_Graphics_VertexElement_Stride_Graphics_VertexElement_">
+  operator !=(VertexElement, VertexElement)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L233" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator !=(VertexElement left, VertexElement right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd></dd>
+<dt><code>right</code> <a class="xref" href="Stride.Graphics.VertexElement.html">VertexElement</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h2 id="seealso">另请参阅</h2>
+<div class="seealso">
+<div><a class="xref" href="Stride.Graphics.VertexDeclaration.html">VertexDeclaration</a></div>
+</div>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/VertexElement.cs/#L45">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

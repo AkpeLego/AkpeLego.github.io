@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>使用精灵 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="使用精灵 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="使用精灵">使用精灵</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>要把精灵添加到场景中，请向实体添加<strong>精灵组件</strong>。之后就可以用脚本控制精灵。</p>
+<h2 id="添加精灵组件">添加精灵组件</h2>
+<ol>
+<li><p>在<strong>场景编辑器</strong>中，选择要添加精灵的实体。</p>
+<div class="TIP">
+<h5>提示</h5>
+<p>要创建实体，请右键单击场景或实体树，然后选择<strong>空实体</strong>。</p>
+</div>
+</li>
+<li><p>在<strong>属性面板</strong>中，点击 <strong>添加组件</strong> 并选择 <strong>精灵</strong>。</p>
+<p><img src="media/SpriteEntity.png" alt="精灵图"></p>
+<p>Game Studio 会向实体添加一个精灵组件。</p>
+</li>
+<li><p>从<strong>资产视图</strong>中，把精灵图拖到精灵组件的<strong>源</strong>字段：</p>
+ <div class="ratio ratio-16x9 mb-3">
+     <video autoplay loop class="responsive-video" poster="media\drag-sprite-sheet-to-asset-picker.png">
+     <source src="media/drag-sprite-sheet-to-asset-picker.mp4" type="video/mp4">
+     </video>
+ </div>
+<p>或者，点击 <img src="../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）：</p>
+<p><img src="media/pick-asset-up.png" alt="选择资产"></p>
+<p>然后选择一个精灵图：</p>
+<p><img src="media/asset-picker.png" alt="选择资产"></p>
+</li>
+</ol>
+<p>Game Studio 会把精灵添加到实体上。</p>
+<h3 id="精灵组件属性">精灵组件属性</h3>
+<p>你可以在<strong>属性面板</strong>中访问精灵组件属性。</p>
+<p><img src="media/sprite-component-properties.png" alt="精灵组件属性"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>源</td>
+<td>精灵的源图像文件</td>
+</tr>
+<tr>
+<td>类型</td>
+<td><strong>精灵</strong>在场景中具有 3D 空间。<br><p><strong>广告牌</strong>始终面向摄像机，并在 3D 空间中看起来固定不动。</p></td>
+</tr>
+<tr>
+<td>颜色</td>
+<td>为精灵应用颜色</td>
+</tr>
+<tr>
+<td>强度</td>
+<td>颜色缩放的强度（主要用于在 HDR 场景中渲染 LDR 精灵）</td>
+</tr>
+<tr>
+<td>预乘 Alpha</td>
+<td>把颜色分量乘以其 Alpha 分量</td>
+</tr>
+<tr>
+<td>忽略深度</td>
+<td>渲染精灵时忽略场景中其他元素的深度。这始终会把精灵放在先前元素的上方。</td>
+</tr>
+<tr>
+<td>Alpha 裁剪</td>
+<td>渲染精灵时忽略 Alpha 值较低的像素</td>
+</tr>
+<tr>
+<td>采样器</td>
+<td>精灵使用的纹理采样方法：点（最近）、线性或各向异性</td>
+</tr>
+<tr>
+<td>Swizzle</td>
+<td>颜色通道的访问方式。<br><p><strong>默认</strong>保持图像不变（finalRGB = originalRGB）<br><p><strong>法线贴图</strong>把颜色通道用作<a href="../graphics/textures/normal-maps.html">法线贴图</a><br><p>**灰度（Alpha）**只使用 R 通道（finalRGBA = originalRRRR），因此精灵呈红色<br><p>**灰度（不透明）<strong>与</strong>灰度（Alpha）**相同，但 Alpha 通道使用值 <code>1</code>，因此精灵不透明</p></td>
+</tr>
+<tr>
+<td>渲染组</td>
+<td>精灵所属的渲染组。摄像机可以渲染不同的组。更多信息请参阅<a href="../graphics/graphics-compositor/render-groups-and-masks.html">渲染组与渲染掩码</a>。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="在脚本中使用精灵">在脚本中使用精灵</h2>
+<p>你可以使用脚本在运行时渲染精灵。为此，请把脚本附加到带有精灵组件的实体上。</p>
+<p>有关如何向实体添加脚本的信息，请参阅<a href="../scripts/use-a-script.html">使用脚本</a>。</p>
+<h3 id="代码示例">代码示例</h3>
+<p>这个脚本显示一个精灵，并且每秒切换到精灵索引中的下一个精灵。到达精灵索引末尾后，它会循环。</p>
+<pre><code class="lang-cs">using Stride.Rendering.Sprites;
+
+public class Animation : SyncScript
+{
+   // 声明的公共成员字段和属性会显示在 Game Studio 中。
+   private SpriteFromSheet sprite;
+   private DateTime lastFrame;
+
+   public override void Start()
+   {
+       // 初始化脚本。
+       sprite = Entity.Get&lt;SpriteComponent&gt;().SpriteProvider as SpriteFromSheet;
+       lastFrame = DateTime.Now;
+   }
+
+   public override void Update()
+   {
+      // 每个新帧执行一些操作。
+      if ((DateTime.Now - lastFrame) &gt; new TimeSpan(0, 0, 1))
+      {
+         sprite.CurrentFrame += 1;
+         lastFrame = DateTime.Now;
+      }
+   }
+}
+</code></pre>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="import-sprite-sheets.html">导入精灵图</a></li>
+<li><a href="edit-sprites.html">编辑精灵</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

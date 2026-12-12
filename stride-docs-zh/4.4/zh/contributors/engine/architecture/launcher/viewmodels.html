@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>启动器 ViewModel | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="启动器 ViewModel | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="启动器-viewmodel">启动器 ViewModel</h1>
+
+<p>启动器的 MVVM 层位于 <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/ViewModels/">sources/launcher/Stride.Launcher/ViewModels/</a> 下。每个视图模型都派生自 <code>Stride.Core.Presentation</code> 的 <code>DispatcherViewModel</code>，因此属性更改通知会自动封送回 UI 线程。</p>
+<h2 id="层级">层级</h2>
+<pre><code>flowchart TD
+    MVVM[&quot;MainViewModel&lt;br/&gt;（根）&quot;]
+    SVM[&quot;StrideVersionViewModel（抽象）&quot;]
+    SSV[&quot;StrideStoreVersionViewModel&quot;]
+    SDV[&quot;StrideDevVersionViewModel&quot;]
+    SSA[&quot;StrideStoreAlternateVersionViewModel&quot;]
+    PVM[&quot;PackageVersionViewModel（抽象）&quot;]
+    VVM[&quot;VsixVersionViewModel&quot;]
+    RPV[&quot;RecentProjectViewModel&quot;]
+    NPV[&quot;NewsPageViewModel&quot;]
+    DPV[&quot;DocumentationPageViewModel&quot;]
+    RNV[&quot;ReleaseNotesViewModel&quot;]
+    AVM[&quot;AnnouncementViewModel&quot;]
+
+    PVM --&gt; SVM
+    PVM --&gt; VVM
+    SVM --&gt; SSV
+    SVM --&gt; SDV
+    SSV --&gt; SSA
+
+    MVVM -- 拥有 --&gt; SVM
+    MVVM -- 拥有 --&gt; VVM
+    MVVM -- 拥有 --&gt; RPV
+    MVVM -- 拥有 --&gt; NPV
+    MVVM -- 拥有 --&gt; DPV
+    MVVM -- 拥有 --&gt; RNV
+    MVVM -- 拥有 --&gt; AVM
+</code></pre>
+<h2 id="mainviewmodel">MainViewModel</h2>
+<p><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/ViewModels/MainViewModel.cs">MainViewModel.cs</a> 是根。它在 <code>App.OnFrameworkInitializationCompleted</code> 中创建一次，并拥有其他一切。</p>
+<p>关键职责：</p>
+<ul>
+<li><strong>初始化 NuGet 存储。</strong> <code>Launcher.InitializeNugetStore()</code> 构造一个以启动器目录为根的 <code>NugetStore</code>。<code>MainViewModel</code> 通过 <code>IPackagesLogger</code> 把自己注册为 <code>store.Logger</code>，使每个 NuGet 操作都被捕获到 <code>LogMessages</code> 缓冲区中。</li>
+<li><strong>填充 <code>StrideVersions</code>。</strong> 一个 <code>SortedObservableCollection&lt;StrideVersionViewModel&gt;</code>（最新的在前），合并：
+<ol>
+<li>来自 <code>LauncherSettings.DeveloperVersions</code> 的开发版本。</li>
+<li>本地安装的包（<code>RetrieveLocalStrideVersions</code>）。</li>
+<li>NuGet 源返回的包（<code>RetrieveServerStrideVersions</code>）。</li>
+</ol>
+</li>
+<li><strong>跟踪活动版本。</strong> <code>ActiveVersion</code> 持久化到 <code>LauncherSettings.ActiveVersion</code>。当它变化时，<code>StartStudioCommand.IsEnabled</code> 根据 <code>ActiveVersion.CanStart</code> 重新计算。</li>
+<li><strong>获取在线内容。</strong> <code>FetchOnlineData</code> 运行自更新器，然后并行获取新闻页、发行说明和文档目录。</li>
+<li><strong>首次安装体验。</strong> <code>CheckForFirstInstall</code> 为已安装的版本运行前置条件安装程序，然后在真正的首次安装时，询问用户安装最新的 Stride 和与其已安装 Visual Studio 匹配的 VSIX。</li>
+<li><strong>最近项目。</strong> 订阅 <code>GameStudioSettings.RecentProjectsUpdated</code> 并在调度器上重建 <code>RecentProjects</code>。</li>
+</ul>
+<p>暴露给 UI 的命令：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InstallLatestVersionCommand</code></td>
+<td>通过最新的 <code>StrideVersionViewModel</code> 自己的 <code>DownloadCommand</code> 下载它</td>
+</tr>
+<tr>
+<td><code>StartStudioCommand</code></td>
+<td>为 <code>ActiveVersion</code> 启动 Game Studio（参见 <a href="lifecycle.html#game-studio-%E5%90%AF%E5%8A%A8">lifecycle.md</a>）</td>
+</tr>
+<tr>
+<td><code>OpenUrlCommand</code></td>
+<td><code>ShellExecute</code> 一个 URL（用于社交链接、文档、新闻）</td>
+</tr>
+<tr>
+<td><code>ReconnectCommand</code></td>
+<td>清除 <code>IsOffline</code> 并重新运行 <code>FetchOnlineData</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>RunLockTask</code> 在 <code>objectLock</code> 下序列化每个 NuGet 操作，使两个异步任务永远不会并发访问 <code>NugetStore</code>。</p>
+<h2 id="packageversionviewmodel">PackageVersionViewModel</h2>
+<p><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/ViewModels/PackageVersionViewModel.cs">PackageVersionViewModel.cs</a> 是启动器从 NuGet 下载的一切的抽象基类。</p>
+<p>它持有：</p>
+<ul>
+<li><code>LocalPackage</code> / <code>ServerPackage</code> —— 来自 <code>Stride.Core.Packages</code> 的 <code>NugetLocalPackage</code> / <code>NugetServerPackage</code>。</li>
+<li><code>CanBeDownloaded</code>、<code>CanDelete</code>、<code>IsProcessing</code>、<code>CurrentProgress</code>、<code>CurrentProgressAction</code>、<code>CurrentProcessStatus</code> —— 面向 UI 的标志。</li>
+<li><code>DownloadCommand</code> 和 <code>DeleteCommand</code> —— 主要的用户操作。</li>
+</ul>
+<p>子类必须实现 <code>Name</code> 和 <code>FullName</code>，并重写 <code>UpdateStatus</code> 根据本地/服务器对设置 <code>CanBeDownloaded</code> / <code>CanDelete</code>。下载/删除逻辑已经在基类中。</p>
+<h2 id="版本视图模型">版本视图模型</h2>
+<ul>
+<li><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/ViewModels/StrideVersionViewModel.cs"><strong>StrideVersionViewModel</strong></a> —— 抽象基类。增加 <code>Major</code>/<code>Minor</code>、通过扫描 <code>tools/</code>/<code>lib/</code> 发现的 <code>AvailableEditors</code>、<code>SelectedEditor</code> 和 <code>LocateMainExecutable()</code>。</li>
+<li><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/ViewModels/StrideStoreVersionViewModel.cs"><strong>StrideStoreVersionViewModel</strong></a> —— 正式发布版本。持有 <code>ReleaseNotes</code> 和 <code>DocumentationPages</code>，管理前置条件安装程序（<code>Bin\Prerequisites\install-prerequisites.exe</code>），并公开 VSIX 包。</li>
+<li><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/ViewModels/StrideStoreAlternateVersionViewModel.cs"><strong>StrideStoreAlternateVersionViewModel</strong></a> —— 在同一个 <code>StrideStoreVersionViewModel</code> 下解析的兄弟补丁变体。</li>
+<li><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/ViewModels/StrideDevVersionViewModel.cs"><strong>StrideDevVersionViewModel</strong></a> —— 通过 <code>LauncherSettings.DeveloperVersions</code> 或 <code>DevRedirect</code> 包注册的本地构建。从不下载。在最近项目列表中标记为&quot;与每个项目兼容&quot;。</li>
+<li><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/ViewModels/VsixVersionViewModel.cs"><strong>VsixVersionViewModel</strong></a> —— 通过 <code>Stride.Core.CodeEditorSupport.VisualStudio.VisualStudioVersions</code> 在检测到的 VS 实例中安装/卸载 Stride Visual Studio 扩展。</li>
+</ul>
+<p>完整的安装/卸载流程参见 <a href="versions.html">versions.md</a>。</p>
+<h2 id="最近项目">最近项目</h2>
+<p><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/ViewModels/RecentProjectViewModel.cs">RecentProjectViewModel.cs</a> 包装单个 MRU 条目：</p>
+<ul>
+<li><code>DiscoverStrideVersion()</code> 在后台线程上异步运行，并通过 <code>PackageSessionHelper</code> 解析 <code>.sln</code> 文件以检测项目面向哪个 Stride 版本。</li>
+<li><code>CompatibleVersions</code> 列出可以打开该项目本地安装的版本（开发版本始终视为兼容；商店版本必须 ≥ 项目声明的版本）。</li>
+<li>命令：<code>OpenCommand</code>（用活动版本打开）、<code>OpenWithCommand</code>（用选定版本打开）、<code>ExploreCommand</code>（在文件资源管理器中显示）、<code>RemoveCommand</code>（通过 <code>GameStudioSettings.RemoveMostRecentlyUsed</code> 从 MRU 中移除）。</li>
+</ul>
+<h2 id="内容视图模型">内容视图模型</h2>
+<ul>
+<li><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/ViewModels/NewsPageViewModel.cs"><strong>NewsPageViewModel</strong></a> —— 获取 <code>Urls.RssFeed</code> 处的 RSS 源，解析 <code>&lt;title&gt;</code>、<code>&lt;description&gt;</code>、<code>&lt;pubDate&gt;</code>、<code>&lt;link&gt;</code>。<code>FetchNewsPages(IViewModelServiceProvider, int)</code> 返回最多 <em>n</em> 个条目。</li>
+<li><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/ViewModels/DocumentationPageViewModel.cs"><strong>DocumentationPageViewModel</strong></a> —— 获取&quot;入门&quot;HTML 索引并提取其链接。绑定到特定的 Stride 版本，以便显示正确的文档分支。</li>
+<li><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/ViewModels/ReleaseNotesViewModel.cs"><strong>ReleaseNotesViewModel</strong></a> —— 延迟加载 markdown 发行说明；有 <code>IsLoading</code>/<code>IsLoaded</code>/<code>IsUnavailable</code> 标志和一个用于展开/折叠的 <code>ToggleCommand</code>。对于为每个主题制作、在其 URL 末尾带 GitHub 的 <code>#gh-dark-mode-only</code> / <code>#gh-light-mode-only</code> 的图片，只显示与启动器主题匹配的那个（<code>ThemeImages</code>），并在主题变化时切换。</li>
+<li><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/ViewModels/AnnouncementViewModel.cs"><strong>AnnouncementViewModel</strong></a> —— 从嵌入资源加载 markdown 公告。使用 <code>MainViewModel.HasDoneTask</code> / <code>SaveTaskAsDone</code>，使&quot;不再显示&quot;按公告持久化。目前 <code>MainViewModel.DisplayReleaseAnnouncement</code> 是一个空占位符——在这里接入公告。</li>
+</ul>
+<h2 id="转换器">转换器</h2>
+<p><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/ViewModels/EditorNameConverter.cs">EditorNameConverter.cs</a> 是一个单向值转换器，把编辑器包名（<code>Stride.GameStudio.Avalonia.Desktop</code>）渲染为人类可读的标签。它位于 ViewModels 文件夹而不是 Views，因为它与 <code>SelectedEditor</code> 一起被绑定消费。</p>
+<h2 id="线程注意事项">线程注意事项</h2>
+<ul>
+<li>触及 <code>strideVersions</code> 的变更要通过 <code>Dispatcher.Invoke</code> / <code>Dispatcher.InvokeAsync</code>，因为 UI 会观察该集合。</li>
+<li>所有 NuGet 调用都通过 <code>MainViewModel.RunLockTask</code> 来序列化访问。</li>
+<li><code>strideVersions</code> 是 <code>SortedObservableCollection</code>；永远不要 <code>Add</code> 到某个索引——它会自动排序。</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

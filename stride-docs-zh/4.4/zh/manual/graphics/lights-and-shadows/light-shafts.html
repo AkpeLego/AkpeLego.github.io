@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>光柱 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="光柱 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="光柱">光柱</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">设计</span>
+<span class="badge text-bg-success">美术</span></p>
+<p><strong>光柱</strong>（也称为<strong>神光</strong>）是可见的光线。</p>
+<video autoplay loop class="responsive-video" poster="media/lightshaft_CoS_640.jpg">
+   <source src="media/lightshaft_CoS_640.mp4" type="video/mp4">
+</video>
+<p>Stride 的光柱基于<a href="shadows.html">阴影贴图</a>，并使用光线步进而非后期效果，因此即使看不到光源，光柱也可见。任何投射阴影的光源（即<a href="point-lights.html">点光源</a>、<a href="directional-lights.html">平行光</a>和<a href="spot-lights.html">聚光灯</a>）都能产生光柱。</p>
+<p>要创建光柱，需要把三个组件配合使用：<strong>光照</strong>、<strong>光柱</strong>和<strong>光柱包围体积</strong>。</p>
+<h2 id="1-在图形合成器中启用光柱">1. 在图形合成器中启用光柱</h2>
+<p>默认情况下，Stride 在新工程中禁用光柱。要启用它们：</p>
+<ol>
+<li><p>在<strong>资产视图</strong>中（默认位于底部窗格），双击<strong>图形合成器</strong>资产。</p>
+<p><img src="../graphics-compositor/media/graphics-compositor-asset.png" alt="图形合成器资产"></p>
+<p>图形合成器编辑器随即打开。</p>
+</li>
+<li><p>选择<strong>前向渲染器</strong>节点。</p>
+<p><img src="../../virtual-reality/media/select-forward-renderer.png" alt="选择前向渲染器"></p>
+</li>
+<li><p>在<strong>属性面板</strong>中（默认位于右侧），在<strong>光柱</strong>旁边单击 <img src="../../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>）并选择 <strong>LightShafts</strong>。</p>
+<p><img src="media/select-light-shafts.png" alt="选择光柱"></p>
+</li>
+<li><p>确保<strong>光柱</strong>复选框已被选中。</p>
+<p><img src="media/enable-light-shafts.png" alt="启用光柱"></p>
+<p>关于图形合成器的更多信息，参见<a href="../graphics-compositor/index.html">图形合成器</a>页面。</p>
+</li>
+</ol>
+<h2 id="2-添加光柱组件">2. 添加光柱组件</h2>
+<ol>
+<li><p>在场景中，选择带有你想要创建光柱的<strong>光照</strong>的实体。该光照必须是投射阴影的光照（即<a href="point-lights.html">点光源</a>、<a href="directional-lights.html">平行光</a>或<a href="spot-lights.html">聚光灯</a>）。</p>
+</li>
+<li><p>在<strong>属性面板</strong>中，在<strong>光照</strong>组件属性里确保<strong>阴影</strong>复选框已被选中。</p>
+<p><img src="media/light-shafts-enable-shadows.png" alt="启用光柱"></p>
+</li>
+<li><p>单击<strong>添加组件</strong>并选择<strong>光柱</strong>。</p>
+<p><img src="media/add-light-shaft-component.png" alt="添加光柱组件"></p>
+<p>Game Studio 会为该实体添加一个光柱组件。</p>
+</li>
+</ol>
+<h2 id="3-添加包围体积">3. 添加包围体积</h2>
+<p><strong>光柱包围体积</strong>定义创建光柱的区域。你可以把包围体积添加到带平行光的同一个实体上，但通常把它添加到单独的实体会更简单。</p>
+<ol>
+<li><p>在<strong>资产视图</strong>中，单击<strong>添加资产</strong>。</p>
+</li>
+<li><p>在<strong>模型</strong>下，选择形状符合你期望体积的模型。例如，如果你使用立方体，光柱就会在立方体形状的区域内创建。</p>
+<p><img src="media/add-cube-model.png" alt="立方体模型"></p>
+<p><strong>选择资产</strong>窗口随即打开。</p>
+<p><img src="media/asset-picker.png" alt="选择资产"></p>
+</li>
+<li><p>该模型不需要材质，因此单击<strong>取消</strong>以创建一个不带材质的模型。</p>
+</li>
+<li><p>在场景中创建一个空的<strong>实体</strong>。目前把它放在哪里并不重要，之后你可以重新调整位置。</p>
+</li>
+<li><p>在选中该实体的情况下，在<strong>属性面板</strong>中单击<strong>添加组件</strong>并选择<strong>光柱包围体积</strong>。</p>
+<p><img src="media/add-light-shaft-bounding-volume.png" alt="添加光柱包围体积组件"></p>
+</li>
+<li><p>在<strong>光柱包围体积</strong>组件属性中，在<strong>光柱</strong>旁边单击 <img src="../../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+</li>
+<li><p>在<strong>实体选取器</strong>中，选择带有你想创建光柱的平行光的实体并单击<strong>确定</strong>。</p>
+</li>
+<li><p>在<strong>光柱包围体积</strong>组件属性中，在<strong>模型</strong>旁边单击 <img src="../../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+</li>
+<li><p>在<strong>选择资产</strong>窗口中，选择你创建的模型并单击<strong>确定</strong>。</p>
+<p><img src="media/select-procedural-model.png" alt="选择模型"></p>
+<p>该模型定义光柱包围体积的形状。</p>
+</li>
+<li><p>使用<strong>变换</strong>组件调整实体的位置和缩放，使其覆盖你想要创建光柱的区域。</p>
+<div class="TIP">
+<h5>提示</h5>
+<p>要在场景编辑器中显示或隐藏导航光柱包围体积，请在<strong>场景编辑器工具栏</strong>中打开<strong>辅助图选项</strong>菜单并使用<strong>光柱包围体积</strong>复选框。</p>
+</div>
+<p><img src="media/show-or-hide-light-shaft-bounding-volume.png" alt="显示光柱包围体积"></p>
+</li>
+</ol>
+<h2 id="光柱属性">光柱属性</h2>
+<p><img src="media/light-shaft-properties.png" alt="光柱属性"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>密度</td>
+<td>值越高，光柱越亮</td>
+</tr>
+<tr>
+<td>采样数</td>
+<td>值越高，光柱效果越好，但占用更多 GPU</td>
+</tr>
+<tr>
+<td>分别处理包围体积</td>
+<td>通过分离的包围盒观察时保持光柱质量，但占用更多 GPU</td>
+</tr>
+</tbody>
+</table>
+<h3 id="光柱图形合成器属性">光柱图形合成器属性</h3>
+<p>要访问这些属性，请在<strong>图形合成器编辑器</strong>中选择<strong>前向渲染器</strong>节点并展开 <strong>Light Shafts</strong>。</p>
+<p>这些属性会全局应用于场景中的所有光柱。</p>
+<p><img src="media/light-shaft-graphics-compositor-properties.png" alt="光柱图形合成器属性"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>包围体积缓冲区降采样级别</td>
+<td>值越低，体积缓冲区区域越精确，但占用更多 GPU</td>
+</tr>
+<tr>
+<td>光照缓冲区降采样级别</td>
+<td>值越低，光柱越锐利，但占用更多 GPU</td>
+</tr>
+</tbody>
+</table>
+<h2 id="优化光柱">优化光柱</h2>
+<p>光柱在昏暗的环境中效果最好。你可以调整光照和光柱组件的属性来获得不同结果——例如，更改光照颜色（在<strong>光照组件属性</strong>中）或光柱密度（在<strong>光柱组件属性</strong>中）。</p>
+<p>多个光柱相互透视时可能在视觉上显得杂乱，如下方截图所示：</p>
+<p><img src="media/noisy-light-shafts.jpg" alt="杂乱的光柱"></p>
+<p>要减少这种效果，请在<strong>光柱组件属性</strong>中降低<strong>密度</strong>并提高<strong>采样数</strong>。</p>
+<p><img src="media/density-factor.png" alt="密度因子"></p>
+<p>另一种做法是添加额外的包围体积并分别处理它们。做法如下：</p>
+<ol>
+<li><p>创建额外的包围体积，并调整它们的位置以覆盖你想要创建光柱的区域。请确保这些包围体积不重叠，因为重叠会让光柱变得过亮。</p>
+</li>
+<li><p>在<strong>光柱组件属性</strong>中，确保<strong>分别处理包围体积</strong>已被选中。</p>
+</li>
+</ol>
+<p><img src="media/separate-bounding-volumes.png" alt="分离的包围体积"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>分别处理包围体积会占用更多 GPU。</p>
+</div>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="directional-lights.html">平行光</a></li>
+<li><a href="shadows.html">阴影</a></li>
+<li><a href="../graphics-compositor/index.html">图形合成器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

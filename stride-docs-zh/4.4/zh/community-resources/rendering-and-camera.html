@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>&#127909; 渲染与摄像机 | Stride 社区资源 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="&#127909; 渲染与摄像机 | Stride 社区资源 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="-渲染与摄像机">🎥 渲染与摄像机</h1>
+
+<h2 id="渲染">渲染</h2>
+<ul>
+<li><a href="https://github.com/Doprez/Stride.DebugShapes">Stride.DebugShapes</a> - 运行时调试图形渲染（直线、盒体、球体），直接绘制在 Stride 场景中
+<ul>
+<li><a href="https://github.com/profan/XenkoDebugRendering/tree/master/DebugRendering">XenkoDebugRendering (legacy)</a> - Xenko 时代原始的调试图形渲染器</li>
+</ul>
+</li>
+<li><a href="https://github.com/herocrab/StrideFogOfWarPlus">StrideFogOfWarPlus</a> - 面向 MOBA、平台跳跃和 RTS 游戏的战争迷雾系统，不依赖视线检测</li>
+<li><a href="https://github.com/SoulRider/StrideOutlineRenderer">StrideOutlineRenderer</a> - 后期处理轮廓渲染器，高亮 Stride 中选中或标记的对象</li>
+<li><a href="https://github.com/profan/XenkoByteSized">XenkoByteSized</a> - 小型示例场景，包含各种程序化渲染技术</li>
+<li><a href="https://github.com/tebjan/Stride.ShaderExplorer/releases">Stride.ShaderExplorer</a> - 桌面工具，用于浏览和检查所有内置 Stride 着色器源码实现</li>
+<li><a href="https://github.com/TomGroner/XenkoFlowingWater">XenkoFlowingWater</a> - 流动水面着色器，带法线动画和折射</li>
+<li><a href="https://github.com/WhyPenguins/XenkoVoxelGI">XenkoVoxelGI</a> - 受 VXGI 启发的体素全局光照原型（部分已合并进 Stride v4 beta）</li>
+<li><a href="https://github.com/jason-wilmans/XenkoVoxelExample">XenkoVoxelExample</a> - 用 Stride 渲染的 Minecraft 风格体素方块世界</li>
+<li><a href="https://github.com/tebjan/Xenko.CustomRootRenderFeature">Xenko.CustomRootRenderFeature</a> - 展示如何将自定义着色器正确接入 Stride 渲染管线</li>
+<li><a href="https://github.com/herocrab/StrideTriplanarShader">StrideTriplanarShader</a> - 三平面纹理投影着色器，消除复杂几何体上可见的 UV 接缝</li>
+<li><a href="https://github.com/herocrab/StrideMeshOutlineRenderFeature">StrideMeshOutlineRenderFeature</a> - 使用两遍模板技术的网格轮廓渲染功能</li>
+<li><a href="https://github.com/Basewq/XenkoProofOfConcepts/tree/master/ObjectInfoRenderTargetExample">Object Info Render Target</a> - 将逐对象数据（ID、材质）渲染到专用渲染目标，用于选择/效果</li>
+<li><a href="https://github.com/Basewq/XenkoProofOfConcepts/tree/master/ScreenSpaceDecalExample">Screen Space Decals</a> - 通过屏幕空间深度重建将贴花纹理投影到几何体上</li>
+<li><a href="https://github.com/Basewq/XenkoProofOfConcepts/tree/master/ScreenSpaceDecalRootRendererExample">Screen Space Decals with Root Renderer</a> - 使用自定义 <code>RootRenderFeature</code> 的屏幕空间贴花，更好地集成管线</li>
+<li><a href="https://github.com/johang88/TR.Stride">TR.Stride</a> - 面向 Stride 的高级渲染与游戏功能工具套件：
+<ul>
+<li><code>TR.Stride.Atmosphere</code> - 虚幻引擎 4 风格的大气散射</li>
+<li><code>TR.Stride.Ocean</code> - 带波浪的海洋水面渲染</li>
+<li><code>TR.Stride.Terrain</code> - 高度图地形渲染</li>
+<li><code>TR.Stride.Gameplay</code> - 存档管理实用工具</li>
+</ul>
+</li>
+<li><a href="https://github.com/ykafia/UnrealMotion">UnrealMotion</a> - 面向 Stride 的虚幻引擎风格逐对象运动模糊后期效果</li>
+</ul>
+<h2 id="摄像机">摄像机</h2>
+<ul>
+<li><a href="https://github.com/herocrab/StrideCameraController">StrideCameraController</a> - 灵活的摄像机控制器，支持《生化危机》风格的固定摄像机切换</li>
+<li><a href="https://gist.github.com/ykafia/371b310de1ba7bb8ab3d2feffce2a190">CameraFollow.cs</a> - Stride 中平滑的第三人称摄像机跟随脚本 Gist</li>
+<li><a href="https://github.com/spasarto/Stride3dSplitScreen">Stride3dSplitScreen</a> - 将视口拆分为多个区域，每个区域由独立摄像机渲染</li>
+<li><a href="https://github.com/profan/XenkoByteSized#xenkobytesizedsplitscreen">XenkoByteSized - Split Screen</a> - XenkoByteSized 集合中的小型分屏示例</li>
+<li><a href="https://www.youtube.com/watch?v=_qUhcn9i_yw">Multiple Cameras Tutorial</a> - 视频演示如何在 Stride 场景中设置并切换多个摄像机</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

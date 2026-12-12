@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>导航 | Stride 教程 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="导航 | Stride 教程 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="导航">导航</h1>
+
+<p>这篇 C# 进阶教程介绍 Stride 导航系统的基础知识。</p>
+<h2 id="说明">说明</h2>
+<p>在我们的世界中可以有所谓的“导航网格”。这些网格会围绕关卡几何体生成。导航网格用于计算到目的地的最短路径。</p>
+<p>我们将学习编辑器的导航网格设置、导航包围盒，并在代码中学习如何使用 Stride 引擎自带的 Navigation 组件把对象移动到目的地。</p>
+<div class="embeddedvideo"><iframe src="https://www.youtube-nocookie.com/embed/_r7RAM-3neY?rel=0" frameborder="0" allowfullscreen="true"></iframe></div>
+<h2 id="代码">代码</h2>
+<pre><code class="lang-csharp" name="NavigateCharacter">// Copyright (c) .NET Foundation and Contributors (https://dotnetfoundation.org/ &amp; https://stride3d.net)
+// Distributed under the MIT license. See the LICENSE.md file in the project root for more information.
+using System;
+using System.Collections.Generic;
+using CSharpIntermediate.Code.Extensions;
+using Stride.Core.Mathematics;
+using Stride.Engine;
+using Stride.Graphics;
+using Stride.Input;
+using Stride.Navigation;
+using Stride.Physics;
+
+namespace CSharpIntermediate.Code
+{
+    public class NavigateCharacter : SyncScript
+    {
+        public Entity RegularCharacter;
+        public Entity PathSphere;
+        public float MovementSpeed;
+
+        private NavigationComponent navigationComponent;
+        private List&lt;Vector3&gt; waypoints = new();
+        private List&lt;Entity&gt; wayPointSpheres = new();
+        private int waypointIndex = 0;
+
+        public override void Start()
+        {
+            navigationComponent = RegularCharacter.Get&lt;NavigationComponent&gt;();
+        }
+
+        public override void Update()
+        {
+            DebugText.Print($&quot;Left click to set Regular character target&quot;, new Int2(200, 20));
+            if (Input.IsMouseButtonPressed(MouseButton.Left))
+            {
+                CleanupExistingPath();
+                SetTarget();
+            }
+
+            UpdateMovement();
+        }
+
+        private void UpdateMovement()
+        {
+            if (waypoints.Count == 0)
+            {
+                DebugText.Print($&quot;No target&quot;, new Int2(200, 60));
+                return;
+            }
+
+            var deltaTime = (float)Game.UpdateTime.WarpElapsed.TotalSeconds;
+            var curPosition = RegularCharacter.Transform.WorldMatrix.TranslationVector;
+            var nextWaypointPosition = waypoints[waypointIndex];
+            var distanceToWaypoint = Vector3.Distance(curPosition, nextWaypointPosition);
+
+            DebugText.Print($&quot;Distance to waypoint {distanceToWaypoint.ToString(&quot;0.0&quot;)} &quot;, new Int2(200, 60));
+            
+            // 当角色与下一个路径点的距离足够大时，向路径点靠近
+            if (distanceToWaypoint &gt; 0.1)
+            {
+                var direction = nextWaypointPosition - curPosition;
+                direction.Normalize();
+                direction *= MovementSpeed * deltaTime;
+
+                RegularCharacter.Transform.Position += direction;
+            }
+            else
+            {
+                // 如果已经足够接近路径点，就设置下一个路径点；否则视为完成并进行最终清理
+                if(waypointIndex+1 &lt; waypoints.Count)
+                {
+                    waypointIndex++;
+                }
+                else
+                {
+                    CleanupExistingPath();
+                }
+            }
+        }
+
+        private void SetTarget()
+        {
+            // 根据鼠标所在位置确定场景中的 3D 位置
+            var backBuffer = GraphicsDevice.Presenter.BackBuffer;
+            var viewport = new Viewport(0, 0, backBuffer.Width, backBuffer.Height);
+            var camera = Entity.Get&lt;CameraComponent&gt;();
+            var nearPosition = viewport.Unproject(new Vector3(Input.AbsoluteMousePosition, 0.0f), camera.ProjectionMatrix, camera.ViewMatrix, Matrix.Identity);
+            var farPosition = viewport.Unproject(new Vector3(Input.AbsoluteMousePosition, 1.0f), camera.ProjectionMatrix, camera.ViewMatrix, Matrix.Identity);
+
+            var hitResult = this.GetSimulation().Raycast(nearPosition, farPosition);
+
+            if (hitResult.Succeeded)
+            {
+                // 尝试找到通往命中点的路径，并把路径存入 Waypoints 变量
+                if (navigationComponent.TryFindPath(hitResult.Point, waypoints))
+                {
+                    waypointIndex = 0;
+
+                    // 为每个路径点创建一个路径点球体并添加到场景中
+                    foreach (var waypoint in waypoints)
+                    {
+                        var waypointSphere = PathSphere.Clone();
+                        waypointSphere.Transform.Position = waypoint;
+
+                        wayPointSpheres.Add(waypointSphere);
+                        Entity.Scene.Entities.Add(waypointSphere);
+                    }
+                }
+            }
+        }
+
+        // 清理场景中的路径点以及内存中的路径点信息
+        private void CleanupExistingPath()
+        {
+            foreach (var waypointSphere in wayPointSpheres)
+            {
+                Entity.Scene.Entities.Remove(waypointSphere);
+            }
+            wayPointSpheres.Clear();
+            waypoints.Clear();
+        }
+    }
+}
+</code></pre>
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

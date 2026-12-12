@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 LogListener | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 LogListener | Stride API " name="title"/>
+<meta content="A base class to implement a log listener" name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Diagnostics_LogListener.md&amp;value=---%0Auid%3A%20Stride.Core.Diagnostics.LogListener%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Diagnostics.LogListener">
+<h1 class="text-break" data-uid="Stride.Core.Diagnostics.LogListener" id="Stride_Core_Diagnostics_LogListener">
+类   LogListener  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/LogListener.cs/#L11" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Diagnostics.html">Diagnostics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>执行日志倾听器的基础类</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract class LogListener : IDisposable</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">LogListener</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+</dd>
+</dl>
+<dl class="typelist derived">
+<dt>派生</dt>
+<dd>
+<div><a class="xref" href="Stride.Core.Diagnostics.ConsoleLogListener.html">ConsoleLogListener</a></div>
+<div><a class="xref" href="Stride.Core.Diagnostics.DebugLogListener.html">DebugLogListener</a></div>
+<div><a class="xref" href="Stride.Core.Diagnostics.TextWriterLogListener.html">TextWriterLogListener</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Diagnostics.LogListener.#ctor*" id="Stride_Core_Diagnostics_LogListener__ctor_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.LogListener.#ctor" id="Stride_Core_Diagnostics_LogListener__ctor">
+  LogListener()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/LogListener.cs/#L18" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Diagnostics.LogListener.html">LogListener</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected LogListener()</code></pre>
+</div>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Diagnostics.LogListener.LogCountFlushLimit*" id="Stride_Core_Diagnostics_LogListener_LogCountFlushLimit_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.LogListener.LogCountFlushLimit" id="Stride_Core_Diagnostics_LogListener_LogCountFlushLimit">
+  LogCountFlushLimit
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/LogListener.cs/#L58" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置日志数冲数限制。 每条消息都有默认值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int LogCountFlushLimit { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>日志数冲程限制。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Diagnostics.LogListener.LogMessageCount*" id="Stride_Core_Diagnostics_LogListener_LogMessageCount_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.LogListener.LogMessageCount" id="Stride_Core_Diagnostics_LogListener_LogMessageCount">
+  LogMessageCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/LogListener.cs/#L28" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>得到日志信息数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int LogMessageCount { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>日志信息数。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Diagnostics.LogListener.MinimumLevel*" id="Stride_Core_Diagnostics_LogListener_MinimumLevel_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.LogListener.MinimumLevel" id="Stride_Core_Diagnostics_LogListener_MinimumLevel">
+  MinimumLevel
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/LogListener.cs/#L45" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设定此收听器控件的最低重度； 其下方的消息会被删除。 默认为<a class="xref" href="Stride.Core.Diagnostics.LogMessageType.html#Stride_Core_Diagnostics_LogMessageType_Debug">Debug</a>它让一切通过。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public LogMessageType MinimumLevel { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Diagnostics.LogMessageType.html">LogMessageType</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Diagnostics.LogListener.ModuleLevels*" id="Stride_Core_Diagnostics_LogListener_ModuleLevels_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.LogListener.ModuleLevels" id="Stride_Core_Diagnostics_LogListener_ModuleLevels">
+  ModuleLevels
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/LogListener.cs/#L52" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得每个模块的覆盖<a class="xref" href="Stride.Core.Diagnostics.LogListener.html#Stride_Core_Diagnostics_LogListener_MinimumLevel">MinimumLevel</a>键<a class="xref" href="Stride.Core.Diagnostics.ILogMessage.html#Stride_Core_Diagnostics_ILogMessage_Module">Module</a>。一个听众可以保持总体安静，同时仍然详细遵循几个模块。 在收听者附着时安全更新。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ConcurrentDictionary&lt;string, LogMessageType&gt; ModuleLevels { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.concurrent.concurrentdictionary-2">ConcurrentDictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="Stride.Core.Diagnostics.LogMessageType.html">LogMessageType</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Diagnostics.LogListener.TextFormatter*" id="Stride_Core_Diagnostics_LogListener_TextFormatter_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.LogListener.TextFormatter" id="Stride_Core_Diagnostics_LogListener_TextFormatter">
+  TextFormatter
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/LogListener.cs/#L39" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置转换函数<a class="xref" href="Stride.Core.Diagnostics.ILogMessage.html">ILogMessage</a>实例为字符串。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Func&lt;ILogMessage, string?&gt; TextFormatter { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="Stride.Core.Diagnostics.ILogMessage.html">ILogMessage</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Diagnostics.LogListener.UseFlushAsync*" id="Stride_Core_Diagnostics_LogListener_UseFlushAsync_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.LogListener.UseFlushAsync" id="Stride_Core_Diagnostics_LogListener_UseFlushAsync">
+  UseFlushAsync
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/LogListener.cs/#L34" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置一个值，以表示是否[使用冲洗ASync].</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool UseFlushAsync { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果[使用冲洗ASync];否则，<code>false</code>。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Diagnostics.LogListener.Dispose*" id="Stride_Core_Diagnostics_LogListener_Dispose_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.LogListener.Dispose" id="Stride_Core_Diagnostics_LogListener_Dispose">
+  Dispose()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/LogListener.cs/#L115" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行与释放、释放或重置未管理资源有关的应用程序定义的任务。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual void Dispose()</code></pre>
+</div>
+<a data-uid="Stride.Core.Diagnostics.LogListener.Flush*" id="Stride_Core_Diagnostics_LogListener_Flush_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.LogListener.Flush" id="Stride_Core_Diagnostics_LogListener_Flush">
+  Flush()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/LogListener.cs/#L108" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>冲洗日志，方法在子类中执行。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void Flush()</code></pre>
+</div>
+<a data-uid="Stride.Core.Diagnostics.LogListener.GetDefaultText*" id="Stride_Core_Diagnostics_LogListener_GetDefaultText_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.LogListener.GetDefaultText(Stride.Core.Diagnostics.ILogMessage)" id="Stride_Core_Diagnostics_LogListener_GetDefaultText_Stride_Core_Diagnostics_ILogMessage_">
+  GetDefaultText(ILogMessage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/LogListener.cs/#L124" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取特定日志消息的默认文本。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual string? GetDefaultText(ILogMessage logMessage)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>logMessage</code> <a class="xref" href="Stride.Core.Diagnostics.ILogMessage.html">ILogMessage</a></dt>
+<dd><p>日志信息。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>电文表达。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Diagnostics.LogListener.GetExceptionText*" id="Stride_Core_Diagnostics_LogListener_GetExceptionText_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.LogListener.GetExceptionText(Stride.Core.Diagnostics.ILogMessage)" id="Stride_Core_Diagnostics_LogListener_GetExceptionText_Stride_Core_Diagnostics_ILogMessage_">
+  GetExceptionText(ILogMessage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/LogListener.cs/#L134" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取描述特定日志消息相关例外的文本。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual string GetExceptionText(ILogMessage message)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>message</code> <a class="xref" href="Stride.Core.Diagnostics.ILogMessage.html">ILogMessage</a></dt>
+<dd><p>日志信息。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>例外情况的文字表述，或<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string.empty">空</a>如果此日志消息没有例外。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Diagnostics.LogListener.IsEnabled*" id="Stride_Core_Diagnostics_LogListener_IsEnabled_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.LogListener.IsEnabled(Stride.Core.Diagnostics.ILogMessage)" id="Stride_Core_Diagnostics_LogListener_IsEnabled_Stride_Core_Diagnostics_ILogMessage_">
+  IsEnabled(ILogMessage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/LogListener.cs/#L84" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回消息是否通过此收听器的过滤器， 因此应该到达<a class="xref" href="Stride.Core.Diagnostics.LogListener.html#Stride_Core_Diagnostics_LogListener_OnLog_Stride_Core_Diagnostics_ILogMessage_">OnLog(ILogMessage)</a>。默认值将其严重程度与<a class="xref" href="Stride.Core.Diagnostics.LogListener.html#Stride_Core_Diagnostics_LogListener_ModuleLevels">ModuleLevels</a>后退到<a class="xref" href="Stride.Core.Diagnostics.LogListener.html#Stride_Core_Diagnostics_LogListener_MinimumLevel">MinimumLevel</a>。覆盖以添加你自己的条件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual bool IsEnabled(ILogMessage logMessage)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>logMessage</code> <a class="xref" href="Stride.Core.Diagnostics.ILogMessage.html">ILogMessage</a></dt>
+<dd><p>日志信息。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Diagnostics.LogListener.OnLog*" id="Stride_Core_Diagnostics_LogListener_OnLog_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.LogListener.OnLog(Stride.Core.Diagnostics.ILogMessage)" id="Stride_Core_Diagnostics_LogListener_OnLog_Stride_Core_Diagnostics_ILogMessage_">
+  OnLog(ILogMessage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/LogListener.cs/#L76" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当日志发生时调用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected abstract void OnLog(ILogMessage logMessage)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>logMessage</code> <a class="xref" href="Stride.Core.Diagnostics.ILogMessage.html">ILogMessage</a></dt>
+<dd><p>日志信息。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Diagnostics.LogListener.ShouldFlush*" id="Stride_Core_Diagnostics_LogListener_ShouldFlush_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.LogListener.ShouldFlush(Stride.Core.Diagnostics.ILogMessage)" id="Stride_Core_Diagnostics_LogListener_ShouldFlush_Stride_Core_Diagnostics_ILogMessage_">
+  ShouldFlush(ILogMessage)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/LogListener.cs/#L99" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回显示是否要冲洗日志的布尔。 默认情况下，如果信件的级别高于<a class="xref" href="Stride.Core.Diagnostics.LogMessageType.html#Stride_Core_Diagnostics_LogMessageType_Info">Info</a></p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual bool ShouldFlush(ILogMessage logMessage)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>logMessage</code> <a class="xref" href="Stride.Core.Diagnostics.ILogMessage.html">ILogMessage</a></dt>
+<dd><p>日志信息。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果木头被冲掉，<code>false</code>否则</p>
+</dd>
+</dl>
+<h2 class="section" id="operators">运算符</h2>
+<a data-uid="Stride.Core.Diagnostics.LogListener.op_Implicit*" id="Stride_Core_Diagnostics_LogListener_op_Implicit_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.LogListener.op_Implicit(Stride.Core.Diagnostics.LogListener)~System.Action{Stride.Core.Diagnostics.ILogMessage}" id="Stride_Core_Diagnostics_LogListener_op_Implicit_Stride_Core_Diagnostics_LogListener__System_Action_Stride_Core_Diagnostics_ILogMessage_">
+  implicit operator Action&lt;ILogMessage&gt;(LogListener)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/LogListener.cs/#L152" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Diagnostics.LogListener.html">LogListener</a>改为<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static implicit operator Action&lt;ILogMessage&gt;(LogListener logListener)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>logListener</code> <a class="xref" href="Stride.Core.Diagnostics.LogListener.html">LogListener</a></dt>
+<dd><p>日志听者。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Stride.Core.Diagnostics.ILogMessage.html">ILogMessage</a>&gt;</dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/LogListener.cs/#L11">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

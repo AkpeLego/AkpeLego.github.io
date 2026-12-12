@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Xenko 2.0 发行说明 | Stride 发行说明 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Xenko 2.0 发行说明 | Stride 发行说明 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="xenko-20-发行说明">Xenko 2.0 发行说明</h1>
+
+<h2 id="亮点">亮点</h2>
+<h3 id="场景层级与场景流式加载">场景层级与场景流式加载</h3>
+<p>处理场景变得更加灵活。你的游戏现在可以使用场景层级来把实体组织成关卡、区域或图层，而不再局限于单个场景，从而让团队更高效地协作。</p>
+<p>Game Studio 会把子场景与其父场景一起显示。单个场景可以加载、卸载、锁定和移动。</p>
+<video autoplay loop class="responsive-video" poster="media/2.0/scene_editor_640.jpg">
+   <source src="media/2.0/scene_editor_640.mp4" type="video/mp4">
+</video>
+<p>运行游戏时，<strong>游戏设置</strong>中设置的<strong>默认场景</strong>会作为<strong>根场景</strong>加载，可用于存储持久实体。可以通过脚本动态加载和卸载更多场景，并作为<strong>子场景</strong>添加。</p>
+<pre><code class="lang-cs">var childScene = Content.Load&lt;Scene&gt;(&quot;myChildScene&quot;);
+SceneSystem.SceneInstance.RootScene.Children.Add(childScene);
+</code></pre>
+<video autoplay loop class="responsive-video" poster="media/2.0/scene_streaming_640.jpg">
+   <source src="media/2.0/scene_streaming_640.mp4" type="video/mp4">
+</video>
+<p>要开始使用，请查看新的内置 <code>SceneStreamingScript</code>。它演示了穿过触发体积时在后台加载场景。</p>
+<p>现在可以使用场景的 <code>Offset</code> 在设计时和运行时移动其实体。</p>
+<p><code>ChildSceneComponent</code> 已移除。我们鼓励所有实体由单一的<strong>实体管理器</strong>管理，并由单一的<strong>图形合成器</strong>渲染。</p>
+<h3 id="虚拟现实">虚拟现实</h3>
+<p>现在启用 VR 只需单击一下！</p>
+<p>Xenko 的集群前向渲染配合多重采样抗锯齿，非常适合 VR。Xenko 对所有设备使用单一 API，原生支持 Oculus 和 HTC Vive（更多设备很快就会到来）。</p>
+<p>Xenko 附带一个 VR 游戏示例，向你展示如何实现 VR 玩法，包括环境交互和传送：</p>
+<video autoplay loop class="responsive-video" poster="media/2.0/vr_template_640.jpg">
+   <source src="media/2.0/vr_template_640.mp4" type="video/mp4">
+</video>
+<p>直接在场景编辑器中可视化和测试 VR，节省宝贵时间：</p>
+<video autoplay loop class="responsive-video" poster="media/2.0/vr_editor_640.jpg">
+   <source src="media/2.0/vr_editor_640.mp4" type="video/mp4">
+</video>
+<h3 id="使用光照探针的全局光照">使用光照探针的全局光照</h3>
+<p>光照探针会捕捉放置位置的光照。它们模拟间接光，即光线从表面反弹并照亮其他表面的效果。</p>
+<p>它们可以显著改变场景的氛围和外观。</p>
+<video autoplay loop class="responsive-video" poster="media/2.0/light_probes_640.jpg">
+   <source src="media/2.0/light_probes_640.mp4" type="video/mp4">
+</video>
+<p>光照探针可以<strong>自由放置</strong>，并且<strong>逐像素</strong>处理。这意味着你不仅可以将它们用于小型动态物体，也可以用于大型或静态物体（在我们为这些物体提供光照贴图之前！）。</p>
+<p>最后但同样重要的是，你现在可以非常轻松地在编辑器中从当前相机位置捕捉 DDS Cubemap，用作漫反射或高光天空盒光照。</p>
+<h3 id="光柱">光柱</h3>
+<p>Xenko 现在支持基于方向光阴影贴图的光柱。</p>
+<video autoplay loop class="responsive-video" poster="media/2.0/lightshaft_CoS_640.jpg">
+   <source src="media/2.0/lightshaft_CoS_640.mp4" type="video/mp4">
+</video>
+<p>我们的实现使用光线步进而不是后期特效，即使光源不可见，光柱也能清晰可见且观感出色。</p>
+<video autoplay loop class="responsive-video" poster="media/2.0/lightshaft_640.jpg">
+   <source src="media/2.0/lightshaft_640.mp4" type="video/mp4">
+</video>
+<h3 id="图形合成器">图形合成器</h3>
+<p>图形合成器现在是一个独立的资产。</p>
+<p>渲染参数（例如 VR）和后期特效参数只需几次点击即可调整。</p>
+<p><img src="media/2.0/graphics_compositor.jpg" alt="图形合成器"></p>
+<p>这只是让图形合成器易于自定义和扩展的第一步。请继续关注未来版本中的更多变化！</p>
+<h3 id="改进的-visual-studio-体验">改进的 Visual Studio 体验</h3>
+<p>现在我们完全支持 <strong>Visual Studio 2017</strong>！</p>
+<ul>
+<li>Xenko Visual Studio 扩展现在支持 Visual Studio 2017</li>
+<li>Game Studio 可以识别 Visual Studio 2017</li>
+<li>游戏可以使用 C# 7.0，借助 Roslyn，我们的脚本编辑器也能识别 C# 7.0 并提供重构（你需要将解决方案升级为 VS2017+ 才能生效）</li>
+<li>我们内部的 <code>AssemblyProcessor</code> 会对生成的程序集执行各种操作，现在它可以处理可移植 PDB（.NET Standard 项目生成的 PDB）</li>
+</ul>
+<p>使用 Xenko 的程序员经常在 Game Studio 和 Visual Studio 之间来回切换。为了让他们的生活更轻松，我们对 Xenko Visual Studio 扩展做了几个关键改进：</p>
+<ul>
+<li>现在可以直接从 Visual Studio 在 Game Studio 中打开当前解决方案。</li>
+<li>切换主题时语法高亮表现异常。</li>
+<li>以前，资产编译时 MSBuild 在完成前不会报告任何进度。现在它会在编译过程中显示信息、警告和错误。</li>
+</ul>
+<p>此外，我们整个构建基础设施和脚本编辑器现在都基于最新版 MSBuild 2017 和 Roslyn。支持带 .NET Standard 的新 VS2017 项目系统已经指日可待！</p>
+<h3 id="更快更轻">更快、更轻</h3>
+<p>为了给用户提供更好的体验，我们一直在多个方面努力，让编辑器更流畅、响应更快。这仍是一项进行中的工作，敬请期待持续改进。</p>
+<p>此外，安装包体积缩小了近三分之二，下载和安装速度大幅提升。</p>
+<h2 id="破坏性变更">破坏性变更</h2>
+<h3 id="向后兼容">向后兼容</h3>
+<p>Xenko 2.0 仅支持从 Xenko 1.10 Beta 创建的工程升级。如果你想升级用更早版本创建的工程，请先将其更新到 Xenko 1.10。</p>
+<h3 id="visual-studio-支持">Visual Studio 支持</h3>
+<p>Xenko 2.0 支持 Visual Studio 2015 和 Visual Studio 2017 作为 IDE。不再支持 Visual Studio 2013 及更早版本。</p>
+<p>从更早版本升级工程时，请在其 <code>.csproj</code> 文件中将 <code>ToolsVersion=&quot;14.0&quot;</code> 设为最低要求版本。</p>
+<h3 id="导航">导航</h3>
+<p>所有与导航相关的组件都已移到它们自己的 <code>SiliconStudio.Xenko.Navigation</code> 程序集和命名空间中。</p>
+<h3 id="图形合成器-1">图形合成器</h3>
+<p>以前，渲染管线通过运行时的魔法 <code>IPipelinePlugin</code> 进行自定义。这非常难以控制。现在，大部分管线配置在新的图形合成器资产中于设计阶段完成。</p>
+<p><code>RenderFrame</code> 已移除。渲染器现在通常自行声明和分配渲染目标。</p>
+<h2 id="已知问题">已知问题</h2>
+<ul>
+<li>在 Linux 上切换底层图形平台时，渲染不会发生或失败。要解决此问题，请删除 Linux 主机上的 cache、local 和 roaming 文件夹，然后重新启动游戏。</li>
+<li>移动平台上的性能问题（正在处理中）</li>
+<li>在 iOS 上，如果启用了 <code>Enable device-specific builds</code>（从工程属性中开启），则无法调试游戏代码。为加快开发速度，请从“高级”选项卡手动选择设备架构。</li>
+<li>实时脚本编写已暂时禁用</li>
+</ul>
+<h2 id="更新日志">更新日志</h2>
+<h3 id="版本-2002--2017-年-4-月-25-日">版本 2.0.0.2 — 2017 年 4 月 25 日</h3>
+<h4 id="改进">改进</h4>
+<h5 id="通用">通用</h5>
+<ul>
+<li>新增 VR 游戏模板</li>
+<li>Game Studio 与实际运行的游戏现在共享同一个构建缓存。这应该能加快构建速度。</li>
+<li>构建依赖由一个全新系统管理，极大地简化了复制和部署。未来向用户开放后，这也将惠及插件和用户工程</li>
+</ul>
+<h5 id="game-studio">Game Studio</h5>
+<ul>
+<li>改进了引用资产内部对象的方式</li>
+<li>改进了树视图中的键盘导航（例如场景和预制体编辑器中的实体层级）</li>
+<li>改进了树视图中的滚动</li>
+<li>改进了拖放性能</li>
+<li>现在可以将实体从一个场景拖放到另一个场景</li>
+<li>场景编辑器中嵌入游戏的异常不再导致 Game Studio 崩溃，并且可以恢复</li>
+<li>多选时现在可以独立编辑向量的各个分量</li>
+<li>相机导航现在使用不同的按键组合：
+<ul>
+<li>Alt + 鼠标左键 - 环绕</li>
+<li>鼠标滚轮 - 缩放</li>
+<li>鼠标右键 - 旋转相机</li>
+<li>鼠标中键 - 平移</li>
+<li>鼠标右键 + 中键 - 相机悬停</li>
+</ul>
+</li>
+<li>添加了相机速度滑块</li>
+<li>对“新建游戏”模板进行了润色</li>
+<li>“保存”和“全部保存”合并为“保存”</li>
+<li>导航网格覆盖的可见性现在可以按组切换</li>
+<li>脚本现在可以在不保存的情况下关闭，之后再打开</li>
+<li>脚本撤销历史现在在关闭脚本后仍会保留</li>
+<li>增加了从当前编辑器相机位置捕捉 DDS Cubemap 的功能。</li>
+<li>查看顶点流时，法线现在位于 0..1 范围，而不是 -1..1。此外，现在可以在世界空间和切线空间中查看法线</li>
+</ul>
+<h5 id="资产">资产</h5>
+<ul>
+<li>纹理资产现在拆分为颜色、法线和灰度子类型</li>
+<li>将 <code>SkyboxAsset</code> 上的 <code>SkyboxUsage</code> 枚举替换为布尔值 <code>IsSpecularOnly</code></li>
+<li>打开资产时，改进了对无效 Yaml 的健壮性和错误报告</li>
+</ul>
+<h5 id="引擎">引擎</h5>
+<ul>
+<li>增加了对启动画面的支持（仅在发布版本中显示）</li>
+</ul>
+<h5 id="音频">音频</h5>
+<ul>
+<li>为 Windows（10+）添加了 HRTF 双声道音频支持</li>
+</ul>
+<h5 id="图形">图形</h5>
+<ul>
+<li>增加了 MSAA 支持</li>
+<li>添加了自定义 MSAA 解析过滤器</li>
+<li>阴影级联计算现在更稳定</li>
+<li>对多个渲染目标提供了更好的支持</li>
+<li>点光源现在可以投射阴影</li>
+<li><code>SkyboxComponent</code> 已移除，功能移至 <code>LightComponent</code> 和 <code>BackgroundComponent</code></li>
+<li><code>BackgroundComponent</code> 现在接受 Cubemap 纹理作为输入</li>
+<li>D3D11：兼容的着色器共享同一份字节码，避免额外的状态切换。</li>
+<li>OpenGL：实现了 3D 纹理的 UpdateSubresource</li>
+</ul>
+<h5 id="粒子">粒子</h5>
+<ul>
+<li>加法旋转不再默认值为 1 弧度，现在为 0</li>
+<li>初始化器和更新器在禁用时不再添加粒子字段</li>
+</ul>
+<h4 id="物理">物理</h4>
+<ul>
+<li>重新设计了碰撞过滤以提高性能</li>
+</ul>
+<h5 id="导航-1">导航</h5>
+<ul>
+<li>现在可以在场景中放置包围盒</li>
+<li>现在可以在运行时生成/更新导航网格</li>
+<li>如果没有加载导航网格，<code>TryFindPath</code> 现在返回 false，而不是崩溃</li>
+<li>导航网格层级索引已被组替换</li>
+</ul>
+<h5 id="vr">VR</h5>
+<ul>
+<li>统一的设备无关 API</li>
+<li>支持 Oculus Rift（HMD 和控制器）</li>
+<li>支持 Vive（HMD 和控制器）</li>
+</ul>
+<h4 id="错误修复">错误修复</h4>
+<h5 id="game-studio-1">Game Studio</h5>
+<ul>
+<li>命名工程库时现在会避免冲突</li>
+<li>工程名称中的非法字符现在会被正确过滤，不再阻止工程编译</li>
+<li>更改 Gizmo 大小不再导致滑块跳动</li>
+<li>在 Gizmo 之间切换不再使场景编辑器崩溃</li>
+<li>资产复制/粘贴现在效果更好</li>
+<li>缩略图行为现在更稳定</li>
+<li>修复了在选择历史中导航时已删除资产或实体泄漏的问题</li>
+<li>修复了资产重命名的撤销/重做</li>
+<li>重命名资产不再关闭其编辑器</li>
+<li>修复了使用 Alt 键重新挂载资产的问题（保持世界位置）</li>
+<li>修复了许多与从预制体操作实体相关的问题</li>
+<li>修复了许多与在场景层级中移动实体相关的问题</li>
+<li>属性面板现在能正确处理多选</li>
+<li>修复了许多与从预制体或原型覆盖属性相关的问题</li>
+<li>修复了许多与属性面板中复制/粘贴相关的问题</li>
+<li>修复了某些情况下“从选择内容创建预制体”未正确将选中实体链接到新预制体的问题</li>
+<li>修复了在 <code>ModelComponent</code> 中操作模型或材质时的若干问题，尤其是实体继承自预制体时</li>
+<li>材质高亮按钮现在正常工作</li>
+<li>保存失败的资产现在会阻止 Game Studio 关闭，避免丢失更改</li>
+<li>现在可以再次在场景编辑器中选择 Sprite</li>
+<li>撤销/重做创建或移除脚本资产现在正常工作</li>
+<li>将平移吸附设置为 0 现在按预期工作</li>
+<li>更改灯光类型时光源 Gizmo 会正确更新</li>
+<li>在资产选择器中输入引用 URL 现在按预期工作</li>
+<li>按键经常卡住（移动时尤其烦人）的问题已修复</li>
+</ul>
+<h5 id="资产-1">资产</h5>
+<ul>
+<li>修复了由于从属资产生成器之间的 WCF 消息过大导致资产编译失败的问题</li>
+</ul>
+<h5 id="引擎-1">引擎</h5>
+<ul>
+<li>修复了 WinForms 中右 Shift 键检测</li>
+<li>脚本的 <code>Start</code> 方法现在始终在同一帧中任何 <code>SyncScript</code> 的 <code>Update</code> 方法之前调用</li>
+<li>从其他线程调度 <code>SyncScripts</code> 不再导致崩溃</li>
+<li>如果另一个脚本在同一帧中将脚本从场景中移除，这些脚本不再启动或更新</li>
+<li>使用 <code>SpriteFromTexture</code> 时，<code>ImageElements</code> 现在能正确显示</li>
+</ul>
+<h5 id="图形-1">图形</h5>
+<ul>
+<li>正交视图不再显示破损的阴影</li>
+<li>垂直向下查看时阴影不再消失</li>
+<li>级联混合不再导致阴影出现空洞</li>
+<li>曲面细分对象现在会投射阴影</li>
+<li>应用非均匀缩放时，法线贴图对象的光照现在正确</li>
+<li>在着色器中使用未绑定的顶点流不再导致崩溃</li>
+<li>明亮的后期特效现在更稳定</li>
+<li>VR 现在在两只眼睛之间共享阴影和剔除</li>
+<li>集群光照现在支持多个渲染视图</li>
+<li>修复了 RGB/HSV 颜色转换</li>
+<li>修复了使用 RenderDoc 分析时引擎退出的问题</li>
+<li>修复了 MSAA 纹理的多重采样质量级别</li>
+<li>曲面细分和位移贴图不再导致编辑器中的渲染错误</li>
+<li>将 MSAALevel 重命名为 MultisampleCount</li>
+</ul>
+<h5 id="物理-1">物理</h5>
+<ul>
+<li>移除并重新添加实体不再在某些情况下导致崩溃</li>
+</ul>
+<h3 id="版本-2011--2017-年-4-月-28-日">版本 2.0.1.1 — 2017 年 4 月 28 日</h3>
+<h4 id="错误修复-1">错误修复</h4>
+<h5 id="game-studio-2">Game Studio</h5>
+<ul>
+<li>修复了在编辑器中启用 VR 并打开多个场景/预制体时可能发生的崩溃</li>
+<li>防止将依赖某个预制体的实体拖放到该预制体（或祖先预制体）中，这原本会造成循环引用并使编辑器崩溃</li>
+<li>修复了自动程序集重载的问题</li>
+</ul>
+<h5 id="引擎-2">引擎</h5>
+<ul>
+<li>修复了计算光照探针时的崩溃</li>
+</ul>
+<h5 id="构建">构建</h5>
+<ul>
+<li>修复了编译面向 iOS 的游戏时找不到正确 Xamarin 版本的可能问题</li>
+</ul>
+<h3 id="版本-2021--2017-年-6-月-8-日">版本 2.0.2.1 — 2017 年 6 月 8 日</h3>
+<h4 id="改进-1">改进</h4>
+<h5 id="game-studio-3">Game Studio</h5>
+<ul>
+<li>Visual Studio 版本选择器现在显示安装昵称，便于在并行安装多个实例时区分</li>
+<li>在场景编辑器中加入_活动场景_的概念。将资产拖放到场景视图中会把实体添加到当前活动场景，而不是根场景</li>
+</ul>
+<h5 id="图形-2">图形</h5>
+<ul>
+<li>VR：添加了 CopyMirror 选项，用于控制 VR 渲染是否拷贝回当前渲染目标</li>
+<li>着色器：StructuredBuffer 曾在其结构类型之前声明；现在顺序已正确</li>
+</ul>
+<h4 id="错误修复-2">错误修复</h4>
+<h5 id="game-studio-4">Game Studio</h5>
+<ul>
+<li>取色器因一些 RGB 转 HSV 转换问题而表现异常</li>
+<li>全局 store.config 阻止 Game Studio 找到 Xenko 安装 <a href="https://github.com/SiliconStudio/xenko/issues/576">#576</a></li>
+<li>修复在精灵图属性面板中替换 Sprite 时发生的崩溃</li>
+<li>修复了一些使用系统当前区域设置的字符串比较，这在某些语言（如土耳其语）中会导致问题</li>
+<li>防止模态窗口被最小化</li>
+<li>恢复属性面板中一些缺失的滑块（此前被普通文本框替代），并检查了其中大部分的范围和步长值</li>
+<li>修复了脚本中对另一个 <code>Entity</code> 或 <code>EntityComponent</code> 存在空引用时（以及其他类似场景）序列化可能崩溃的问题</li>
+<li>部分修复了实体组件引用的属性面板模板</li>
+<li>修复了用于编辑 <code>char</code> 属性的属性面板模板</li>
+</ul>
+<h5 id="vr-1">VR</h5>
+<ul>
+<li>修复在所需 API 列表中两次添加同一 VR 设备 API 时的运行时崩溃</li>
+<li>OpenVR：对实体施加旋转时，相机围绕世界中心而不是相机中心旋转</li>
+</ul>
+<h5 id="图形-3">图形</h5>
+<ul>
+<li>修复点光源不为启用曲面细分的物体投射阴影的问题</li>
+<li>修复某些灯光不渲染的问题 <a href="https://github.com/SiliconStudio/xenko/issues/586">#586</a></li>
+</ul>
+<h5 id="android">Android</h5>
+<ul>
+<li>修复可能导致游戏在某些设备上启动时崩溃的内存分配问题。</li>
+</ul>
+<h5 id="其他">其他</h5>
+<ul>
+<li>如果该版本的 Game Studio 没有先运行过，Connection Router 无法正常运行</li>
+<li>在生成的 <code>.gitignore</code> 文件中加入 <code>*.lock.json</code> 模式（创建工程时）</li>
+</ul>
+<h3 id="版本-2031--2017-年-7-月-24-日">版本 2.0.3.1 — 2017 年 7 月 24 日</h3>
+<ul>
+<li>将促销活动的截止时间延长至 2018 年 1 月 1 日上午 11:30（UTC+09:00）。</li>
+</ul>
+<h3 id="版本-2041--2017-年-8-月-23-日">版本 2.0.4.1 — 2017 年 8 月 23 日</h3>
+<ul>
+<li>修复最新版 Visual Studio 和 MSBuild (15.3) 的一个问题 <a href="https://github.com/SiliconStudio/xenko/issues/617">#617</a>，该问题与 <a href="https://github.com/Microsoft/msbuild/issues/2369">msbuild #2369</a> 相关。</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

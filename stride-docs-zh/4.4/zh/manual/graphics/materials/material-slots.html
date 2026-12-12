@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>材质槽位 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="材质槽位 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="材质槽位">材质槽位</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>模型可以使用多个材质。你可以在模型的<strong>材质槽位</strong>中设置材质。</p>
+<p><img src="media/material-slots.png" alt="材质槽位"></p>
+<p>例如，该模型的第二个材质槽位指定了面罩以及肩部和胸部装甲条纹所用的材质。通过更改该槽位中的材质，我们改变了模型这些部位使用的材质。</p>
+<p><img src="media/model-materials-both.png" alt="材质"></p>
+<p>材质槽位本身——它们的数量和位置——定义在模型源文件中（例如 <code>.fbx</code>、<code>.obj</code> 等）。你无法在 Game Studio 中编辑材质槽位，只能更改每个槽位中使用哪个材质。</p>
+<h2 id="为模型设置材质">为模型设置材质</h2>
+<p>你可以在两处更改模型使用的材质：</p>
+<ul>
+<li><p>在模型自身的<strong>材质</strong>属性下：</p>
+<p><img src="media/model-materials.png" alt="模型材质"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>这会影响该模型的每一个实例。</p>
+</div>
+</li>
+<li><p>在实体或<a href="../../game-studio/prefabs/index.html">预制体</a>的<strong>模型组件</strong>中：</p>
+<p><img src="media/model-materials-in-entity.png" alt="实体上的模型材质"></p>
+<p>这只会影响<strong>这一个</strong>实例或预制体。</p>
+</li>
+</ul>
+<h2 id="网格与材质槽位">网格与材质槽位</h2>
+<p>从建模软件导入的模型可以包含多个网格。网格可以通过材质槽位共用材质。</p>
+<p><img src="media/material-slot-diagram-1.png" alt="网格"></p>
+<p>网格与材质槽位之间的关联定义在模型源文件中。你无法在 Game Studio 中更改这些关联，但可以在运行时通过代码更改它们。</p>
+<p>要更改网格与材质之间的关联，请使用：</p>
+<pre><code class="lang-cs">MyModelComponent.Model.Meshes[submeshIndex].MaterialIndex = materialIndex;
+</code></pre>
+<p>要更改或向材质列表中添加材质：</p>
+<pre><code class="lang-cs">MyModelComponent.Materials[ExistingOrNewMaterialIndex] = myMaterial;
+</code></pre>
+<h3 id="合并网格">合并网格</h3>
+<p>当 Stride 绘制带多个网格的模型时，会为每个网格执行一次 GPU 绘制调用。默认情况下，为了提升性能，Stride 会在构建时合并共用材质的网格。</p>
+<p><img src="media/material-slot-diagram-2.png" alt="网格"></p>
+<p>在上面的示例中，有五个网格和五次绘制调用。合并之后，变成三个网格和三次绘制调用。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>Stride 合并网格时会合并顶点缓冲区和索引缓冲区。这意味着你无法在运行时单独绘制这些网格，也无法更改原始网格的位置（变换矩阵）。这些网格会变成一个网格，使用单一材质和单一的变换矩阵（相对于模型）。</p>
+</div>
+<div class="NOTE">
+<h5>注意</h5>
+<p>Stride 合并网格时会改变元素的绘制顺序。对于透明材质，这可能会产生不同的结果。</p>
+</div>
+<div class="NOTE">
+<h5>注意</h5>
+<p>当你<a href="../../physics/collider-shapes.html">从模型创建物理碰撞体</a>时，Stride 会为模型中的每个网格分别构建凸包。如果网格被合并，每种材质就只剩下一个网格，因此凸包也会基于合并后的网格构建。</p>
+</div>
+<h3 id="禁用网格合并">禁用网格合并</h3>
+<p>如果你想要执行以下操作，可能需要禁用网格合并：</p>
+<ul>
+<li><p>为网格制作动画</p>
+</li>
+<li><p>在运行时更改网格的材质</p>
+</li>
+</ul>
+<p>要在模型上禁用网格合并：</p>
+<ol>
+<li><p>选择你要禁用网格合并的模型。</p>
+</li>
+<li><p>在<strong>属性面板</strong>中，禁用<strong>合并网格</strong>。</p>
+<p><img src="media/disable-merge-meshes.png" alt="禁用合并网格"></p>
+</li>
+</ol>
+<h4 id="为特定网格禁用合并">为特定网格禁用合并</h4>
+<p>要只对特定网格禁用合并，请启用它们对应的<strong>节点</strong>。</p>
+<ol>
+<li><p>选择包含这些网格的模型。</p>
+</li>
+<li><p>在<strong>属性面板</strong>中，在<strong>骨架</strong>下确保该模型已关联骨架。</p>
+<p><img src="media/model-skeleton.png" alt="模型骨架"></p>
+<p>关于骨架的更多信息，参见<a href="../../animation/index.html">动画</a>。</p>
+</li>
+<li><p>在<strong>资产视图</strong>中，选择该骨架。</p>
+<p><img src="media/select-model-skeleton.png" alt="选择模型骨架"></p>
+</li>
+<li><p>在<strong>属性面板</strong>中，在<strong>节点</strong>下选择你不想合并的网格所对应的节点。</p>
+<p><img src="media/select-model-skeleton-nodes.png" alt="节点"></p>
+<div class="TIP">
+<h5>提示</h5>
+<p>要查看哪些节点对应哪个网格，请在 Maya 之类的建模应用程序中打开模型源文件。</p>
+</div>
+<div class="NOTE">
+<h5>注意</h5>
+<p>请确保不要禁用会在运行时播放动画的节点。</p>
+</div>
+</li>
+</ol>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="material-maps.html">材质贴图</a></li>
+<li><a href="material-attributes.html">材质属性</a></li>
+<li><a href="material-slots.html">材质槽位</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

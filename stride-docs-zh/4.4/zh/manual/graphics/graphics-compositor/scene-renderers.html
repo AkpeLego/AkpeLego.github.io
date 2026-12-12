@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>场景渲染器 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="场景渲染器 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="场景渲染器">场景渲染器</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">设计</span></p>
+<p><strong>场景渲染器</strong>让你自定义渲染的<strong>收集</strong>阶段和<strong>绘制</strong>阶段。关于这些阶段的更多信息，参见 <a href="../rendering-pipeline/render-features.html">渲染功能</a>。</p>
+<p>你在<strong>入口点</strong>节点属性中选择场景渲染器。</p>
+<p><img src="media/connect-entry-point.png" alt="选择渲染器"></p>
+<p>关于选择渲染器的更多信息，参见 <a href="index.html">图形合成器</a> 页面。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>目前，<strong>所有</strong>渲染器都必须有一个相机，或者是一个拥有相机的渲染器的子节点。即使对于不一定要使用相机的渲染器也是如此，例如单阶段渲染器（例如用于渲染 UI）。</p>
+</div>
+<h2 id="清除">清除</h2>
+<p>用纯色清除一帧。</p>
+<p><img src="media/clear-renderframe-1.png" alt="清除属性"></p>
+<h3 id="属性">属性</h3>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>清除标志</td>
+<td><br><p>在渲染帧中要清除的内容（<strong>仅颜色</strong>、<strong>仅深度</strong> 或 <strong>颜色和深度</strong>）</p></td>
+</tr>
+<tr>
+<td>颜色</td>
+<td>用于清除渲染帧颜色纹理的颜色。仅在<strong>清除标志</strong>设为<strong>颜色</strong>或<strong>颜色和深度</strong>时有效</td>
+</tr>
+<tr>
+<td>深度值</td>
+<td>用于清除渲染帧深度纹理的深度值</td>
+</tr>
+<tr>
+<td>模板值</td>
+<td>用于清除渲染帧模板纹理的模板值</td>
+</tr>
+</tbody>
+</table>
+<h2 id="相机渲染器">相机渲染器</h2>
+<p>使用 @'Stride.Rendering.Compositing.SceneCameraRenderer.Child' 从某个 <a href="../cameras/camera-slots.html">相机槽位</a> 渲染视图。<strong>渲染相机</strong>渲染器从场景中的 <a href="../cameras/index.html">相机</a> 获取输入，以便在某个地方显示。</p>
+<p><img src="media/render-camera-1.png" alt="相机渲染器属性"></p>
+<h3 id="属性-1">属性</h3>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相机</td>
+<td>指定要从中渲染的 <a href="../cameras/camera-slots.html">相机槽位</a></td>
+</tr>
+<tr>
+<td>子级</td>
+<td>为该相机指定一个渲染器（例如前向渲染器或自定义渲染器）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="场景渲染器集合">场景渲染器集合</h2>
+<p><strong>场景渲染器集合</strong>按顺序执行多个渲染器（例如相机渲染器、渲染纹理等）。这让你可以为某个入口点设置多个渲染器。你可以按需要向集合中添加任意多个渲染器。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>Stride 按列表顺序执行渲染器。</p>
+</div>
+<p>要向集合中添加渲染器，请在<strong>子级</strong>旁边单击 <img src="../../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>），然后选择要添加的渲染器。</p>
+<p><img src="media/add-renderer-to-scene-renderer-collection.png" alt="添加到场景集合"></p>
+<h2 id="前向渲染器">前向渲染器</h2>
+<p>在典型设置中，<strong>前向渲染器</strong>渲染场景中的几乎一切内容。它按以下顺序渲染：</p>
+<ol>
+<li>不透明对象</li>
+<li>透明对象</li>
+<li><a href="../post-effects/index.html">后期效果</a></li>
+</ol>
+<p>前向渲染器也是你设置 VR 选项的地方。更多信息，参见 <a href="../../virtual-reality/index.html">虚拟现实</a>。</p>
+<p>你在<strong>前向入口节点</strong>中配置前向渲染器的属性。</p>
+<h2 id="单阶段渲染器">单阶段渲染器</h2>
+<p><img src="media/single-stage-renderer.png" alt="单阶段渲染器"></p>
+<h2 id="强制宽高比场景渲染器">强制宽高比场景渲染器</h2>
+<p>使用 @'Stride.Rendering.Compositing.ForceAspectRatioSceneRenderer' 强制一个宽高比，并在该比例与屏幕不一致时添加黑边。请在<strong>渲染相机</strong>之前使用它。</p>
+<p><img src="media/force-aspect-ratio-properties.png" alt="强制宽高比"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>子级</td>
+<td>为该相机指定一个渲染器（例如前向渲染器或自定义渲染器）</td>
+</tr>
+<tr>
+<td>固定宽高比</td>
+<td>要强制视图采用的宽高比</td>
+</tr>
+<tr>
+<td>强制宽高比</td>
+<td>启用强制宽高比</td>
+</tr>
+</tbody>
+</table>
+<h2 id="渲染纹理">渲染纹理</h2>
+<p>渲染到渲染纹理，你可以把它显示在场景中（例如在屏幕上显示监控摄像头的画面）。更多信息，参见 <a href="render-textures.html">渲染纹理</a>。</p>
+<p><img src="media/render-texture-scene-renderer-properties.png" alt="渲染纹理属性"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>子级</td>
+<td>为该相机指定一个渲染器（例如前向渲染器或自定义渲染器）</td>
+</tr>
+<tr>
+<td>渲染纹理</td>
+<td>指定要渲染到的纹理</td>
+</tr>
+</tbody>
+</table>
+<h2 id="渲染遮罩">渲染遮罩</h2>
+<p><img src="media/change-render-mask.png" alt="渲染遮罩"></p>
+<p><strong>渲染遮罩</strong>筛选要渲染哪些组。你可以用它只渲染特定的模型。更多信息，参见 <a href="render-groups-and-masks.html">渲染组与渲染遮罩</a></p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="index.html">图形合成器</a></li>
+<li><a href="../cameras/camera-slots.html">相机槽位</a></li>
+<li><a href="custom-scene-renderers.html">自定义场景渲染器</a></li>
+<li><a href="debug-renderers.html">调试渲染器</a></li>
+<li><a href="render-groups-and-masks.html">渲染组与渲染遮罩</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

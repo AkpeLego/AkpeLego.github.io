@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 CommandList | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 CommandList | Stride API " name="title"/>
+<meta content="Represents a list of graphics commands for playback, which can include resource binding, primitive-based rendering, etc." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Graphics_CommandList.md&amp;value=---%0Auid%3A%20Stride.Graphics.CommandList%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Graphics.CommandList">
+<h1 class="text-break" data-uid="Stride.Graphics.CommandList" id="Stride_Graphics_CommandList">
+类   CommandList  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L26" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Graphics.html">Graphics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Graphics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>代表了用于播放的图形命令列表，其中可以包括资源绑定，基于原始的渲染等。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class CommandList : GraphicsResourceBase, IDisposable, IComponent, IReferencable, ICollectorHolder</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><a class="xref" href="Stride.Graphics.GraphicsResourceBase.html">GraphicsResourceBase</a></div>
+<div><span class="xref">CommandList</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_NativeResource">GraphicsResourceBase.NativeResource</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_NativeDeviceChild">GraphicsResourceBase.NativeDeviceChild</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_UnsetNativeDeviceChild">GraphicsResourceBase.UnsetNativeDeviceChild()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_SetNativeDeviceChild_Silk_NET_Core_Native_ComPtr_Silk_NET_Direct3D11_ID3D11DeviceChild__">GraphicsResourceBase.SetNativeDeviceChild(ComPtr&lt;ID3D11DeviceChild&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_NativeDevice">GraphicsResourceBase.NativeDevice</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_GraphicsDevice">GraphicsResourceBase.GraphicsDevice</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_Destroyed">GraphicsResourceBase.Destroyed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_IsDebugMode">GraphicsResourceBase.IsDebugMode</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_Destroy">GraphicsResourceBase.Destroy()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_OnNameChanged">ComponentBase.OnNameChanged()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_ToString">ComponentBase.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.GraphicsDeviceExtensions.html#Stride_Graphics_GraphicsDeviceExtensions_DrawQuad_Stride_Graphics_CommandList_">GraphicsDeviceExtensions.DrawQuad(CommandList)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Graphics.CommandList.MaxRenderTargetCount" id="Stride_Graphics_CommandList_MaxRenderTargetCount">
+  MaxRenderTargetCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L18" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>可同时被Stride绑定的Render目标的最大数量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public const int MaxRenderTargetCount = 8</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Graphics.CommandList.MaxViewportAndScissorRectangleCount" id="Stride_Graphics_CommandList_MaxViewportAndScissorRectangleCount">
+  MaxViewportAndScissorRectangleCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L22" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>由Stride同时设定的 Viewports 或 Scissor 矩形的最大数量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public const int MaxViewportAndScissorRectangleCount = 16</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Graphics.CommandList.DepthStencilBuffer*" id="Stride_Graphics_CommandList_DepthStencilBuffer_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.DepthStencilBuffer" id="Stride_Graphics_CommandList_DepthStencilBuffer">
+  DepthStencilBuffer
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L215" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得目前与管道相连的深度-恒温缓冲器(Z-Buffer).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Texture DepthStencilBuffer { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_DepthStencilBuffer_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>要设置深层缓冲器，请使用其中之一<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetRenderTargetAndViewport_Stride_Graphics_Texture_Stride_Graphics_Texture_">SetRenderTargetAndViewport(Texture, Texture)</a>，或<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetRenderTargetsAndViewport_Stride_Graphics_Texture_System_ReadOnlySpan_Stride_Graphics_Texture__">SetRenderTargetsAndViewport</a>,或<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetRenderTargets_Stride_Graphics_Texture_System_ReadOnlySpan_Stride_Graphics_Texture__">SetRenderTargets</a>方法。</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.RenderTarget*" id="Stride_Graphics_CommandList_RenderTarget_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.RenderTarget" id="Stride_Graphics_CommandList_RenderTarget">
+  RenderTarget
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L224" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得第一个Render目标 目前捆绑在管道。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Texture RenderTarget { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_RenderTarget_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>要设定 Render 目标，请使用其中之一<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetRenderTargetAndViewport_Stride_Graphics_Texture_Stride_Graphics_Texture_">SetRenderTargetAndViewport(Texture, Texture)</a>，或<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetRenderTargetsAndViewport_Stride_Graphics_Texture_System_ReadOnlySpan_Stride_Graphics_Texture__">SetRenderTargetsAndViewport</a>,或<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetRenderTargets_Stride_Graphics_Texture_System_ReadOnlySpan_Stride_Graphics_Texture__">SetRenderTargets</a>方法。</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.RenderTargetCount*" id="Stride_Graphics_CommandList_RenderTargetCount_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.RenderTargetCount" id="Stride_Graphics_CommandList_RenderTargetCount">
+  RenderTargetCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L238" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得目前捆绑在管道上的 Render 目标数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int RenderTargetCount { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.RenderTargets*" id="Stride_Graphics_CommandList_RenderTargets_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.RenderTargets" id="Stride_Graphics_CommandList_RenderTargets">
+  RenderTargets
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L233" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得目前捆绑在管道上的Render目标集。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ReadOnlySpan&lt;Texture&gt; RenderTargets { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_RenderTargets_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>要设定 Render 目标，请使用其中之一<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetRenderTargetAndViewport_Stride_Graphics_Texture_Stride_Graphics_Texture_">SetRenderTargetAndViewport(Texture, Texture)</a>，或<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetRenderTargetsAndViewport_Stride_Graphics_Texture_System_ReadOnlySpan_Stride_Graphics_Texture__">SetRenderTargetsAndViewport</a>,或<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetRenderTargets_Stride_Graphics_Texture_System_ReadOnlySpan_Stride_Graphics_Texture__">SetRenderTargets</a>方法。</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.Scissor*" id="Stride_Graphics_CommandList_Scissor_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.Scissor" id="Stride_Graphics_CommandList_Scissor">
+  Scissor
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L124" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>得到第一个剪刀矩形绑在管道的光栅级。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Rectangle Scissor { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_Scissor_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>要设置剪刀矩形，请使用其中之一<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetScissorRectangle_Stride_Core_Mathematics_Rectangle__">SetScissorRectangle(in Rectangle)</a>或<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetScissorRectangles_System_ReadOnlySpan_Stride_Core_Mathematics_Rectangle__">SetScissorRectangles(params ReadOnlySpan&lt;Rectangle&gt;)</a>方法。</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.ScissorCount*" id="Stride_Graphics_CommandList_ScissorCount_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.ScissorCount" id="Stride_Graphics_CommandList_ScissorCount">
+  ScissorCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L138" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得目前捆绑在管道的光栅级的剪刀矩的数量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int ScissorCount { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.Scissors*" id="Stride_Graphics_CommandList_Scissors_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.Scissors" id="Stride_Graphics_CommandList_Scissors">
+  Scissors
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L133" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得剪刀矩形目前与管道的光栅级相连。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ReadOnlySpan&lt;Rectangle&gt; Scissors { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_Scissors_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>要设置剪刀矩形，请使用其中之一<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetScissorRectangle_Stride_Core_Mathematics_Rectangle__">SetScissorRectangle(in Rectangle)</a>或<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetScissorRectangles_System_ReadOnlySpan_Stride_Core_Mathematics_Rectangle__">SetScissorRectangles(params ReadOnlySpan&lt;Rectangle&gt;)</a>方法。</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.Viewport*" id="Stride_Graphics_CommandList_Viewport_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.Viewport" id="Stride_Graphics_CommandList_Viewport">
+  Viewport
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L39" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得第一条连接到输油管的光栅级的景点。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Viewport Viewport { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Viewport.html">Viewport</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_Viewport_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>要设置视图，请使用其中之一<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetViewport_Stride_Graphics_Viewport__">SetViewport(in Viewport)</a>或<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetViewports_System_ReadOnlySpan_Stride_Graphics_Viewport__">SetViewports(params ReadOnlySpan&lt;Viewport&gt;)</a>方法，或<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetRenderTargetAndViewport_Stride_Graphics_Texture_Stride_Graphics_Texture_">SetRenderTargetAndViewport(Texture, Texture)</a>，或<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetRenderTargetsAndViewport_Stride_Graphics_Texture_System_ReadOnlySpan_Stride_Graphics_Texture__">SetRenderTargetsAndViewport</a>方法。</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.ViewportCount*" id="Stride_Graphics_CommandList_ViewportCount_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.ViewportCount" id="Stride_Graphics_CommandList_ViewportCount">
+  ViewportCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L53" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得目前连接到输油管光栅级的视门数量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int ViewportCount { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.Viewports*" id="Stride_Graphics_CommandList_Viewports_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.Viewports" id="Stride_Graphics_CommandList_Viewports">
+  Viewports
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L48" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得目前连接到输油管的光栅级的景点。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ReadOnlySpan&lt;Viewport&gt; Viewports { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Stride.Graphics.Viewport.html">Viewport</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_Viewports_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>要设置视图，请使用其中之一<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetViewport_Stride_Graphics_Viewport__">SetViewport(in Viewport)</a>或<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetViewports_System_ReadOnlySpan_Stride_Graphics_Viewport__">SetViewports(params ReadOnlySpan&lt;Viewport&gt;)</a>方法，或<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetRenderTargetAndViewport_Stride_Graphics_Texture_Stride_Graphics_Texture_">SetRenderTargetAndViewport(Texture, Texture)</a>，或<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetRenderTargetsAndViewport_Stride_Graphics_Texture_System_ReadOnlySpan_Stride_Graphics_Texture__">SetRenderTargetsAndViewport</a>方法。</p>
+</div>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Graphics.CommandList.BeginProfile*" id="Stride_Graphics_CommandList_BeginProfile_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.BeginProfile(Stride.Core.Mathematics.Color4,System.String)" id="Stride_Graphics_CommandList_BeginProfile_Stride_Core_Mathematics_Color4_System_String_">
+  BeginProfile(Color4, string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L979" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>标记配置文件的开头。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void BeginProfile(Color4 profileColor, string name)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>profileColor</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>用于显示事件的配置工具的颜色。</p>
+</dd>
+<dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>描述性名称</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_BeginProfile_Stride_Core_Mathematics_Color4_System_String__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>每次打给<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_BeginProfile_Stride_Core_Mathematics_Color4_System_String_">BeginProfile(Color4, string)</a>必须有相应的呼叫<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_EndProfile">EndProfile()</a>，它定义了一个代码区域，可以在兼容的剖析工具中用名称和可能的一种颜色来识别。</p>
+<p>一对电话<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_BeginProfile_Stride_Core_Mathematics_Color4_System_String_">BeginProfile(Color4, string)</a>和<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_EndProfile">EndProfile()</a>可以在呼叫中筑巢<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_BeginProfile_Stride_Core_Mathematics_Color4_System_String_">BeginProfile(Color4, string)</a>和<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_EndProfile">EndProfile()</a>在调用堆栈的上层。 这样就可以形成一个剖面图的分级。</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.Clear*" id="Stride_Graphics_CommandList_Clear_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.Clear(Stride.Graphics.Texture,Stride.Core.Mathematics.Color4)" id="Stride_Graphics_CommandList_Clear_Stride_Graphics_Texture_Stride_Core_Mathematics_Color4_">
+  Clear(Texture, Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L1045" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>清除指定的 Render 目标。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Clear(Texture renderTarget, Color4 color)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>renderTarget</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>目标要清除</p>
+</dd>
+<dt><code>color</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>清除Render目标所用的颜色。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">renderTarget</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.Clear*" id="Stride_Graphics_CommandList_Clear_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.Clear(Stride.Graphics.Texture,Stride.Graphics.DepthStencilClearOptions,System.Single,System.Byte)" id="Stride_Graphics_CommandList_Clear_Stride_Graphics_Texture_Stride_Graphics_DepthStencilClearOptions_System_Single_System_Byte_">
+  Clear(Texture, DepthStencilClearOptions, float, byte)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L1020" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>清除指定的深度-恒温缓冲。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Clear(Texture depthStencilBuffer, DepthStencilClearOptions options, float depth = 1, byte stencil = 0)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>depthStencilBuffer</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>深层缓冲器清理完毕</p>
+</dd>
+<dt><code>options</code> <a class="xref" href="Stride.Graphics.DepthStencilClearOptions.html">DepthStencilClearOptions</a></dt>
+<dd><p>组合<a class="xref" href="Stride.Graphics.DepthStencilClearOptions.html">深度星空选择</a>标记以识别深层缓冲器的哪些部分。</p>
+</dd>
+<dt><code>depth</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>用于清除深度缓冲的深度值。</p>
+</dd>
+<dt><code>stencil</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></dt>
+<dd><p>用于清除 Stencil 缓冲器的刻度值。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">depthStencilBuffer</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd><p>没有 Stencil 缓冲格式无法清除 Stencil 缓冲。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.ClearReadWrite*" id="Stride_Graphics_CommandList_ClearReadWrite_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.ClearReadWrite(Stride.Graphics.Buffer,Stride.Core.Mathematics.Int4)" id="Stride_Graphics_CommandList_ClearReadWrite_Stride_Graphics_Buffer_Stride_Core_Mathematics_Int4_">
+  ClearReadWrite(Buffer, Int4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L1079" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>清除一个读写缓冲器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ClearReadWrite(Buffer buffer, Int4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>buffer</code> <a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>缓者以清。 它一定是用read-write / unordered access glads创建的。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int4.html">Int4</a></dt>
+<dd><p>用来清除缓冲器的值。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">buffer</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">buffer</code>必须支持无序访问。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.ClearReadWrite*" id="Stride_Graphics_CommandList_ClearReadWrite_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.ClearReadWrite(Stride.Graphics.Buffer,Stride.Core.Mathematics.UInt4)" id="Stride_Graphics_CommandList_ClearReadWrite_Stride_Graphics_Buffer_Stride_Core_Mathematics_UInt4_">
+  ClearReadWrite(Buffer, UInt4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L1097" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>清除一个读写缓冲器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ClearReadWrite(Buffer buffer, UInt4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>buffer</code> <a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>缓者以清。 它一定是用read-write / unordered access glads创建的。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.UInt4.html">UInt4</a></dt>
+<dd><p>用来清除缓冲器的值。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">buffer</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">buffer</code>必须支持无序访问。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.ClearReadWrite*" id="Stride_Graphics_CommandList_ClearReadWrite_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.ClearReadWrite(Stride.Graphics.Buffer,Stride.Core.Mathematics.Vector4)" id="Stride_Graphics_CommandList_ClearReadWrite_Stride_Graphics_Buffer_Stride_Core_Mathematics_Vector4_">
+  ClearReadWrite(Buffer, Vector4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L1061" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>清除一个读写缓冲器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ClearReadWrite(Buffer buffer, Vector4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>buffer</code> <a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>缓者以清。 它一定是用read-write / unordered access glads创建的。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a></dt>
+<dd><p>用来清除缓冲器的值。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">buffer</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">buffer</code>必须支持无序访问。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.ClearReadWrite*" id="Stride_Graphics_CommandList_ClearReadWrite_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.ClearReadWrite(Stride.Graphics.Texture,Stride.Core.Mathematics.Int4)" id="Stride_Graphics_CommandList_ClearReadWrite_Stride_Graphics_Texture_Stride_Core_Mathematics_Int4_">
+  ClearReadWrite(Texture, Int4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L1133" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>清除读写纹理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ClearReadWrite(Texture texture, Int4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>texture</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>纹理要清除。 它一定是用read-write / unordered access glads创建的。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Int4.html">Int4</a></dt>
+<dd><p>用来清除纹理的值。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">texture</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">texture</code>必须支持无序访问。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.ClearReadWrite*" id="Stride_Graphics_CommandList_ClearReadWrite_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.ClearReadWrite(Stride.Graphics.Texture,Stride.Core.Mathematics.UInt4)" id="Stride_Graphics_CommandList_ClearReadWrite_Stride_Graphics_Texture_Stride_Core_Mathematics_UInt4_">
+  ClearReadWrite(Texture, UInt4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L1151" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>清除读写纹理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ClearReadWrite(Texture texture, UInt4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>texture</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>纹理要清除。 它一定是用read-write / unordered access glads创建的。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.UInt4.html">UInt4</a></dt>
+<dd><p>用来清除纹理的值。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">texture</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">texture</code>必须支持无序访问。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.ClearReadWrite*" id="Stride_Graphics_CommandList_ClearReadWrite_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.ClearReadWrite(Stride.Graphics.Texture,Stride.Core.Mathematics.Vector4)" id="Stride_Graphics_CommandList_ClearReadWrite_Stride_Graphics_Texture_Stride_Core_Mathematics_Vector4_">
+  ClearReadWrite(Texture, Vector4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L1115" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>清除读写纹理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ClearReadWrite(Texture texture, Vector4 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>texture</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>纹理要清除。 它一定是用read-write / unordered access glads创建的。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a></dt>
+<dd><p>用来清除纹理的值。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">texture</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">texture</code>必须支持无序访问。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.ClearState*" id="Stride_Graphics_CommandList_ClearState_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.ClearState" id="Stride_Graphics_CommandList_ClearState">
+  ClearState()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L498" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>清除并恢复图形设备的状态。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ClearState()</code></pre>
+</div>
+<a data-uid="Stride.Graphics.CommandList.Close*" id="Stride_Graphics_CommandList_Close_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.Close" id="Stride_Graphics_CommandList_Close">
+  Close()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L493" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>说明到指挥清单的录音工作已经完成。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public CompiledCommandList Close()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.CompiledCommandList.html">CompiledCommandList</a></dt>
+<dd><p>A <a class="xref" href="Stride.Graphics.CompiledCommandList.html">编译命令列表</a>代表可稍后执行的已冻结命令列表。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_Close_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>编译的命令列表不支持Direct3D 11. 此方法返回 a<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/default">default</a>空一个。</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.Copy*" id="Stride_Graphics_CommandList_Copy_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.Copy(Stride.Graphics.GraphicsResource,Stride.Graphics.GraphicsResource)" id="Stride_Graphics_CommandList_Copy_Stride_Graphics_GraphicsResource_Stride_Graphics_GraphicsResource_">
+  Copy(GraphicsResource, GraphicsResource)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L1170" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将数据从图形资源复制到另一个资源。 视图被忽略， 完整的基础数据被复制。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Copy(GraphicsResource source, GraphicsResource destination)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <a class="xref" href="Stride.Graphics.GraphicsResource.html">GraphicsResource</a></dt>
+<dd><p>源头图形资源。</p>
+</dd>
+<dt><code>destination</code> <a class="xref" href="Stride.Graphics.GraphicsResource.html">GraphicsResource</a></dt>
+<dd><p>目的地图形资源。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">source</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">destination</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.CopyCount*" id="Stride_Graphics_CommandList_CopyCount_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.CopyCount(Stride.Graphics.Buffer,Stride.Graphics.Buffer,System.Int32)" id="Stride_Graphics_CommandList_CopyCount_Stride_Graphics_Buffer_Stride_Graphics_Buffer_System_Int32_">
+  CopyCount(Buffer, Buffer, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L1341" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从持有变量长度数据的缓冲器复制数据到另一个缓冲器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void CopyCount(Buffer sourceBuffer, Buffer destinationBuffer, int destinationOffsetInBytes)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>sourceBuffer</code> <a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>结构化缓冲器创建于其中之一<a class="xref" href="Stride.Graphics.BufferFlags.html#Stride_Graphics_BufferFlags_StructuredAppendBuffer">结构化辅助</a>或<a class="xref" href="Stride.Graphics.BufferFlags.html#Stride_Graphics_BufferFlags_StructuredCounterBuffer">结构化</a>，这些类型的资源有隐藏的计数器跟踪"多少"记录被写入。</p>
+</dd>
+<dt><code>destinationBuffer</code> <a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>将数据复制到的缓冲资源。 其他副本命令的任何缓冲，例如<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_Copy_Stride_Graphics_GraphicsResource_Stride_Graphics_GraphicsResource_">复制( 图形资源， 图形资源)</a>或<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_CopyRegion_Stride_Graphics_GraphicsResource_System_Int32_System_Nullable_Stride_Graphics_ResourceRegion__Stride_Graphics_GraphicsResource_System_Int32_System_Int32_System_Int32_System_Int32_">CopyRegion( 图形资源， 内置， 资源资源 ?, 图形资源， 内置， 内置)</a>，可以写信给。</p>
+</dd>
+<dt><code>destinationOffsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从开始的字节中抵消<code class="paramref">destinationBuffer</code>写入32位<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/integral-numeric-types">宾特</a>结构(顶点)从<code class="paramref">sourceBuffer</code>。抵消必须与4字节一致。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">sourceBuffer</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">destinationBuffer</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.CopyMultisample*" id="Stride_Graphics_CommandList_CopyMultisample_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.CopyMultisample(Stride.Graphics.Texture,System.Int32,Stride.Graphics.Texture,System.Int32,Stride.Graphics.PixelFormat)" id="Stride_Graphics_CommandList_CopyMultisample_Stride_Graphics_Texture_System_Int32_Stride_Graphics_Texture_System_Int32_Stride_Graphics_PixelFormat_">
+  CopyMultisample(Texture, int, Texture, int, PixelFormat)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L1234" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将数据从一个多样本的纹理复制到另一个纹理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void CopyMultisample(Texture sourceMultiSampledTexture, int sourceSubResourceIndex, Texture destinationTexture, int destinationSubResourceIndex, PixelFormat format = PixelFormat.None)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>sourceMultiSampledTexture</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>来源多样纹理。</p>
+</dd>
+<dt><code>sourceSubResourceIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>源质素的子资源索引。</p>
+</dd>
+<dt><code>destinationTexture</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>目的地纹理。</p>
+</dd>
+<dt><code>destinationSubResourceIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>目的地纹理的子资源索引。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>A <span class="xref">Stride.Graphics.PixelFormat</span>表示多样本的纹理将如何解决为单一样本的资源。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_CopyMultisample_Stride_Graphics_Texture_System_Int32_Stride_Graphics_Texture_System_Int32_Stride_Graphics_PixelFormat__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>那个<code class="paramref">sourceMultiSampledTexture</code>和<code class="paramref">destinationTexture</code>必须具有相同的维度。 此外，它们必须有兼容的格式。 这方面有三种设想：</p>
+<table><thead><tr><th class="term">假设</th><th class="description">所需资源</th></tr></thead><tbody><tr><td class="term">来源和目的地是预先安排和输入的</td><td class="description">来源和目的地必须具有相同的格式，格式必须在<code class="paramref">format</code>参数。</td></tr><tr><td class="term">一个资源是预结构的和排版的，另一个是预结构的和无排版的</td><td class="description">输入资源必须具有与无类型资源兼容的格式(即输入资源是)<span class="xref">Stride.Graphics.PixelFormat.R32_Float</span>无类型资源是<span class="xref">Stride.Graphics.PixelFormat.R32_Typeless</span>). 输入资源的格式必须在<code class="paramref">format</code>参数。</td></tr><tr><td class="term">来源和目的地为预结构及无打字</td><td class="description">
+<p>来源和目的地必须具有相同的无字格式(即两者必须具有<span class="xref">Stride.Graphics.PixelFormat.R32_Typeless</span>)，以及<code class="paramref">format</code>参数必须指定一个与源和目的兼容的格式(即如果两者都是)<span class="xref">Stride.Graphics.PixelFormat.R32_Typeless</span>接下来<span class="xref">Stride.Graphics.PixelFormat.R32_Float</span>可在<code class="paramref">format</code>参数)。</p>
+<p>例如，考虑到<span class="xref">Stride.Graphics.PixelFormat.R16G16B16A16_Typeless</span>格式 ：<pre><code> &lt;ul&gt;&lt;li&gt;The source (or destination) format could be &lt;xref href="Stride.Graphics.PixelFormat.R16G16B16A16_UNorm" data-throw-if-not-resolved="false"&gt;&lt;/xref&gt;.&lt;/li&gt;&lt;li&gt;The destination (or source) format could be &lt;xref href="Stride.Graphics.PixelFormat.R16G16B16A16_Float" data-throw-if-not-resolved="false"&gt;&lt;/xref&gt;.&lt;/li&gt;&lt;/ul&gt;
+ &lt;/p&gt;
+</code></pre>
+</p></td></tr></tbody></table>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p><code class="paramref">sourceMultiSampledTexture</code>不是一个多样本的纹理。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">sourceMultiSampledTexture</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">destinationTexture</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.CopyRegion*" id="Stride_Graphics_CommandList_CopyRegion_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.CopyRegion(Stride.Graphics.GraphicsResource,System.Int32,System.Nullable{Stride.Graphics.ResourceRegion},Stride.Graphics.GraphicsResource,System.Int32,System.Int32,System.Int32,System.Int32)" id="Stride_Graphics_CommandList_CopyRegion_Stride_Graphics_GraphicsResource_System_Int32_System_Nullable_Stride_Graphics_ResourceRegion__Stride_Graphics_GraphicsResource_System_Int32_System_Int32_System_Int32_System_Int32_">
+  CopyRegion(GraphicsResource, int, ResourceRegion?, GraphicsResource, int, int, int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L1301" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将一个区域从源图形资源复制到目的地图形资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void CopyRegion(GraphicsResource source, int sourceSubResourceIndex, ResourceRegion? sourceRegion, GraphicsResource destination, int destinationSubResourceIndex, int dstX = 0, int dstY = 0, int dstZ = 0)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <a class="xref" href="Stride.Graphics.GraphicsResource.html">GraphicsResource</a></dt>
+<dd><p>要复制的源图形资源。</p>
+</dd>
+<dt><code>sourceSubResourceIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>区域<code class="paramref">source</code>从。</p>
+</dd>
+<dt><code>sourceRegion</code> <a class="xref" href="Stride.Graphics.ResourceRegion.html">ResourceRegion</a>?</dt>
+<dd><p>选项<a class="xref" href="Stride.Graphics.ResourceRegion.html">资源区域</a>定义要复制的源子资源。 指定<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>整个源子资源被复制。</p>
+<p>一个空区域使这种方法不能执行复制操作。 如果上值大于或等于下值，或左值大于或等于右值，或前值大于或等于后值，则视为空值。</p>
+</dd>
+<dt><code>destination</code> <a class="xref" href="Stride.Graphics.GraphicsResource.html">GraphicsResource</a></dt>
+<dd><p>要复制的目的地图形资源。</p>
+</dd>
+<dt><code>destinationSubResourceIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>区域<code class="paramref">destination</code>复制到。</p>
+</dd>
+<dt><code>dstX</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>目的地区域左上角的X坐标。</p>
+</dd>
+<dt><code>dstY</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>目的地区域左上角的Y坐标。 对于一个1D子资源，这必须是0.</p>
+</dd>
+<dt><code>dstZ</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>目的地区域左上角的Z坐标。 对于1D或2D子资源，这必须是0.</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_CopyRegion_Stride_Graphics_GraphicsResource_System_Int32_System_Nullable_Stride_Graphics_ResourceRegion__Stride_Graphics_GraphicsResource_System_Int32_System_Int32_System_Int32_System_Int32__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>那个<code class="paramref">sourceRegion</code>必须在源资源的范围内。 目的地抵消，(<code class="paramref">dstX</code>, (中文).<code class="paramref">dstY</code>,以及<code class="paramref">dstZ</code>)，允许在写入目的地资源时对源区域进行抵消；然而，源区域的维度和抵消必须在资源范围内。</p>
+<p>如果资源是缓冲的，所有的坐标都是字节；如果资源是纹理的，所有的坐标都是texels.</p>
+<p>
+<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_CopyRegion_Stride_Graphics_GraphicsResource_System_Int32_System_Nullable_Stride_Graphics_ResourceRegion__Stride_Graphics_GraphicsResource_System_Int32_System_Int32_System_Int32_System_Int32_">CopyRegion(GraphicsResource, int, ResourceRegion?, GraphicsResource, int, int, int, int)</a>在 GPU 上实现复制(类似于<code>memcpy</code>由CPU编辑). 因此，来源和目的地资源：<ul><li>必须是不同的子资源(虽然它们可以来自相同的图形资源).</li><li>一定是同一种类型</li><li>必须具有兼容格式(相同或来自同一类型组). 例如，a<span class="xref">Stride.Graphics.PixelFormat.R32G32B32_Float</span>纹理可以复制到一个<span class="xref">Stride.Graphics.PixelFormat.R32G32B32_UInt</span>纹理，因为这两种格式都存在于<span class="xref">Stride.Graphics.PixelFormat.R32G32B32_Typeless</span>组合。</li><li>可能目前无法绘制<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32_">MapSubResource(GraphicsResource, int, MapMode, bool, int, int)</a>。</li></ul>
+<p>
+<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_CopyRegion_Stride_Graphics_GraphicsResource_System_Int32_System_Nullable_Stride_Graphics_ResourceRegion__Stride_Graphics_GraphicsResource_System_Int32_System_Int32_System_Int32_System_Int32_">CopyRegion(GraphicsResource, int, ResourceRegion?, GraphicsResource, int, int, int, int)</a>只支持副本；它不支持任何拉伸，色彩密钥，或混合。</p>
+</p></div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">source</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">destination</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.Dispatch*" id="Stride_Graphics_CommandList_Dispatch_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.Dispatch(Stride.Graphics.Buffer,System.Int32)" id="Stride_Graphics_CommandList_Dispatch_Stride_Graphics_Buffer_System_Int32_">
+  Dispatch(Buffer, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L796" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用一个间接缓冲器发送一个计算阴影器的工作量，以便在运行时确定线程组数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Dispatch(Buffer indirectBuffer, int offsetInBytes)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>indirectBuffer</code> <a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>包含发送参数的缓冲器，结构为<code>(threadCountX, threadCountY, threadCountZ)</code>。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>员额<code class="paramref">indirectBuffer</code>用于发送参数所在的位置。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">indirectBuffer</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.Dispatch*" id="Stride_Graphics_CommandList_Dispatch_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.Dispatch(System.Int32,System.Int32,System.Int32)" id="Stride_Graphics_CommandList_Dispatch_System_Int32_System_Int32_System_Int32_">
+  Dispatch(int, int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L779" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以每个维的指定线组数量来分配一个计算显示器的工作量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Dispatch(int threadCountX, int threadCountY, int threadCountZ)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>threadCountX</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>X 维度中的线程组数。</p>
+</dd>
+<dt><code>threadCountY</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Y 维度中的线程组数。</p>
+</dd>
+<dt><code>threadCountZ</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Z维度的线程组数。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.Draw*" id="Stride_Graphics_CommandList_Draw_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.Draw(System.Int32,System.Int32)" id="Stride_Graphics_CommandList_Draw_System_Int32_System_Int32_">
+  Draw(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L838" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>发出一个非索引绘图调用，直接从绑定的Vertex缓冲器产生一个顶点序列。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Draw(int vertexCount, int startVertexLocation = 0)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vertexCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要画的顶点数。</p>
+</dd>
+<dt><code>startVertexLocation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Vertex缓冲中第一个开始渲染的顶点的索引；它也可以作为第一个顶点id用于为带有以下标记的阴影参数生成的顶点：<code>SV_TargetId</code>系统值语义学。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.DrawAuto*" id="Stride_Graphics_CommandList_DrawAuto_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.DrawAuto" id="Stride_Graphics_CommandList_DrawAuto">
+  DrawAuto()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L852" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>对大小未知的几何图案发出一个绘图调用，通常与通过流输出的Vertex或Index Buffers一起使用。 顶点计数是从GPU所写的数据推断出来的。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void DrawAuto()</code></pre>
+</div>
+<a data-uid="Stride.Graphics.CommandList.DrawIndexed*" id="Stride_Graphics_CommandList_DrawIndexed_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.DrawIndexed(System.Int32,System.Int32,System.Int32)" id="Stride_Graphics_CommandList_DrawIndexed_System_Int32_System_Int32_System_Int32_">
+  DrawIndexed(int, int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L867" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用当前绑定的 Index 缓冲器， 发布一个索引化的非内置绘图调用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void DrawIndexed(int indexCount, int startIndexLocation = 0, int baseVertexLocation = 0)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>indexCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要绘制的指数数。</p>
+</dd>
+<dt><code>startIndexLocation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>GPU从索引缓冲器读取的第一个索引的位置。</p>
+</dd>
+<dt><code>baseVertexLocation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>在读取Vertex缓冲器的顶点之前，每个指数都有一个增值值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.DrawIndexedInstanced*" id="Stride_Graphics_CommandList_DrawIndexedInstanced_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.DrawIndexedInstanced(Stride.Graphics.Buffer,System.Int32)" id="Stride_Graphics_CommandList_DrawIndexedInstanced_Stride_Graphics_Buffer_System_Int32_">
+  DrawIndexedInstanced(Buffer, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L903" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用间接参数缓冲器发布一个索引化的引号，允许在运行时确定参数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void DrawIndexedInstanced(Buffer argumentsBuffer, int alignedByteOffsetForArgs = 0)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>argumentsBuffer</code> <a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>包含绘图参数(索引计数、实例计数等)的缓冲器。</p>
+</dd>
+<dt><code>alignedByteOffsetForArgs</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p><code class="paramref">argumentsBuffer</code>绘制参数的位置。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">argumentsBuffer</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.DrawIndexedInstanced*" id="Stride_Graphics_CommandList_DrawIndexedInstanced_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.DrawIndexedInstanced(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)" id="Stride_Graphics_CommandList_DrawIndexedInstanced_System_Int32_System_Int32_System_Int32_System_Int32_System_Int32_">
+  DrawIndexedInstanced(int, int, int, int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L885" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>发布一个索引实例的绘图调用，使索引几何的多个实例发生。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void DrawIndexedInstanced(int indexCountPerInstance, int instanceCount, int startIndexLocation = 0, int baseVertexLocation = 0, int startInstanceLocation = 0)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>indexCountPerInstance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从“缓冲指数”读取的指数数。</p>
+</dd>
+<dt><code>instanceCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要绘制的例数。</p>
+</dd>
+<dt><code>startIndexLocation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>GPU从索引缓冲器读取的第一个索引的位置。</p>
+</dd>
+<dt><code>baseVertexLocation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>在读取Vertex缓冲器的顶点之前，每个指数都有一个增值值。</p>
+</dd>
+<dt><code>startInstanceLocation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>在读取一个Vertex缓冲器的每个内存数据之前，每个指数的增值值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.DrawInstanced*" id="Stride_Graphics_CommandList_DrawInstanced_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.DrawInstanced(Stride.Graphics.Buffer,System.Int32)" id="Stride_Graphics_CommandList_DrawInstanced_Stride_Graphics_Buffer_System_Int32_">
+  DrawInstanced(Buffer, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L939" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用间接参数缓冲器发出非索引实例的绘图调用，允许在运行时确定参数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void DrawInstanced(Buffer argumentsBuffer, int alignedByteOffsetForArgs = 0)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>argumentsBuffer</code> <a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>包含绘图参数(顶点计数、实例计数等)的缓冲器。</p>
+</dd>
+<dt><code>alignedByteOffsetForArgs</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p><code class="paramref">argumentsBuffer</code>绘制参数的位置。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">argumentsBuffer</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.DrawInstanced*" id="Stride_Graphics_CommandList_DrawInstanced_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.DrawInstanced(System.Int32,System.Int32,System.Int32,System.Int32)" id="Stride_Graphics_CommandList_DrawInstanced_System_Int32_System_Int32_System_Int32_System_Int32_">
+  DrawInstanced(int, int, int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L921" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>发布非索引实例的绘图调用，使用Vertex缓冲器使多个几何实例发生。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void DrawInstanced(int vertexCountPerInstance, int instanceCount, int startVertexLocation = 0, int startInstanceLocation = 0)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vertexCountPerInstance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>每例要绘制的顶点数。</p>
+</dd>
+<dt><code>instanceCount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要绘制的例数。</p>
+</dd>
+<dt><code>startVertexLocation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Vertex缓冲中第一个顶点的索引。</p>
+</dd>
+<dt><code>startInstanceLocation</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>在读取一个Vertex缓冲器的每个内存数据之前，每个指数的增值值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.EndProfile*" id="Stride_Graphics_CommandList_EndProfile_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.EndProfile" id="Stride_Graphics_CommandList_EndProfile">
+  EndProfile()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L998" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>标记先前由调用开始的配置文件部分的结束<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_BeginProfile_Stride_Core_Mathematics_Color4_System_String_">BeginProfile(Color4, string)</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void EndProfile()</code></pre>
+</div>
+<h4 class="section" id="Stride_Graphics_CommandList_EndProfile_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>每次打给<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_BeginProfile_Stride_Core_Mathematics_Color4_System_String_">BeginProfile(Color4, string)</a>必须有相应的呼叫<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_EndProfile">EndProfile()</a>，它定义了一个代码区域，可以在兼容的剖析工具中用名称和可能的一种颜色来识别。</p>
+<p>一对电话<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_BeginProfile_Stride_Core_Mathematics_Color4_System_String_">BeginProfile(Color4, string)</a>和<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_EndProfile">EndProfile()</a>可以在呼叫中筑巢<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_BeginProfile_Stride_Core_Mathematics_Color4_System_String_">BeginProfile(Color4, string)</a>和<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_EndProfile">EndProfile()</a>在调用堆栈的上层。 这样就可以形成一个剖面图的分级。</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.Flush*" id="Stride_Graphics_CommandList_Flush_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.Flush" id="Stride_Graphics_CommandList_Flush">
+  Flush()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L484" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>关闭并执行命令列表。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Flush()</code></pre>
+</div>
+<h4 class="section" id="Stride_Graphics_CommandList_Flush_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这冲出直接的上下文，这样一个没有互换链的框<code>Present</code>(无头)也到达GPU.</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.MapSubResource*" id="Stride_Graphics_CommandList_MapSubResource_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.MapSubResource(Stride.Graphics.GraphicsResource,System.Int32,Stride.Graphics.MapMode,System.Boolean,System.Int32,System.Int32)" id="Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32_">
+  MapSubResource(GraphicsResource, int, MapMode, bool, int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L691" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>映射从CPU内存中访问的图形资源子资源，在此过程中拒绝GPU访问该子资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public MappedResource MapSubResource(GraphicsResource resource, int subResourceIndex, MapMode mapMode, bool doNotWait = false, int offsetInBytes = 0, int lengthInBytes = 0)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>resource</code> <a class="xref" href="Stride.Graphics.GraphicsResource.html">GraphicsResource</a></dt>
+<dd><p>要映射到CPU内存的图形资源。</p>
+</dd>
+<dt><code>subResourceIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>获取访问权限的子资源的索引。</p>
+</dd>
+<dt><code>mapMode</code> <a class="xref" href="Stride.Graphics.MapMode.html">MapMode</a></dt>
+<dd><p>价值<a class="xref" href="Stride.Graphics.MapMode.html">地图模式</a>表示图形资源如何映射到 CPU 内存。</p>
+</dd>
+<dt><code>doNotWait</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果 GPU 仍然使用 GPU 写入， 表示此方法是否会立即返回的值。<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>。默认值是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>,这意味着方法会等到GPU完成。</p>
+</dd>
+<dt><code>offsetInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从绘制子资源内存开始的字节中抵消。 默认为 0, 表示它从开始就被映射。</p>
+</dd>
+<dt><code>lengthInBytes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从子资源映射的内存字节中的长度。 默认为 0,这意味着整个子资源被映射。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.MappedResource.html">MappedResource</a></dt>
+<dd><p>A <a class="xref" href="Stride.Graphics.MappedResource.html">资源</a>结构指向为 CPU 访问绘制的 GPU 资源。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>为：<a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a>编号：</p>
+<p>用法说明：<ul><li>确保<code class="paramref">resource</code>创建时使用了正确的用法。 例如，您应当指定<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Dynamic">Dynamic</a>如果您计划经常更新其内容。</li><li>这种方法可以被多次调用，巢呼得到支持。</li><li>适当使用<a class="xref" href="Stride.Graphics.MapMode.html">MapMode</a>调用时的值<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32_">MapSubResource(GraphicsResource, int, MapMode, bool, int, int)</a>例如，<a class="xref" href="Stride.Graphics.MapMode.html#Stride_Graphics_MapMode_WriteDiscard">WriteDiscard</a>表示缓冲器中的旧数据可以丢弃。</li></ul>
+<p>限制 ：<ul><li>那个<a class="xref" href="Stride.Graphics.MappedResource.html">MappedResource</a>返回时间<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32_">MapSubResource(GraphicsResource, int, MapMode, bool, int, int)</a>无法保证在不同的呼吁之间保持一致。 申请不应依赖同一地址，除非<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32_">MapSubResource(GraphicsResource, int, MapMode, bool, int, int)</a>被持续地筑巢。</li><li><a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32_">MapSubResource(GraphicsResource, int, MapMode, bool, int, int)</a>可能使CPU缓存无效，以确保CPU读取反映GPU所做的任何修改。</li><li>如果您的图形 API 支持它们，请使用栅栏进行同步，以确保CPU和GPU之间的适当协调。</li><li>确保缓冲数据正确对齐，以满足您的图形 API 的要求。</li><li>坚持简单的使用模式(例如，<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Dynamic">Dynamic</a>(单位：千美元)<strong>上传</strong>， (中文).<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Default">Default</a>, (中文).<a class="xref" href="Stride.Graphics.GraphicsResourceUsage.html#Stride_Graphics_GraphicsResourceUsage_Staging">Staging</a>(单位：千美元)<strong>回读</strong>除非您的应用需要先进的模型。</li></ul>
+<p>为：<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>编号：</p>
+<p>用法说明：<ul><li>确保将数据写入纹理时使用正确的数据格式。</li><li>纹理可以具有多个mipmap级。 您必须指定您要映射的级别<code class="paramref">subResourceIndex</code>。</li><li>适当使用<a class="xref" href="Stride.Graphics.MapMode.html">MapMode</a>调用时的值<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32_">MapSubResource(GraphicsResource, int, MapMode, bool, int, int)</a>例如，<a class="xref" href="Stride.Graphics.MapMode.html#Stride_Graphics_MapMode_WriteDiscard">WriteDiscard</a>通常用于更新动态纹理。</li></ul>
+<p>限制 ：<ul><li>没有<span class="xref">Stride.Graphics.PixelFormat</span>s与绘图操作兼容。</li><li>同时进入CPU和GPU的纹理可能不允许，可能需要小心同步。</li><li>确保纹理数据适当对齐，以满足图形 API 和<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_Format">Format</a>。</li></ul>
+<p>为：<strong>国家对象</strong>(喜欢<a class="xref" href="Stride.Graphics.PipelineState.html">PipelineState</a>, (中文).<a class="xref" href="Stride.Graphics.SamplerState.html">SamplerState</a>等 ：</p>
+<p>限制 ：<ul><li>国家物体通常不绘制地图，也不直接更新。 它们由特定的配置而产生，从今以后被视为不可改变。 相反，如果需要修改，可以使用更新的设置创建新的状态对象。</li></ul>
+<p>更新后<code class="paramref">resource</code>电话<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_UnmapSubResource_Stride_Graphics_MappedResource_">UnmapSubResource(MappedResource)</a>释放CPU指针，并允许GPU访问更新数据。</p>
+</p></p></p></p></p></div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">resource</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.New*" id="Stride_Graphics_CommandList_New_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.New(Stride.Graphics.GraphicsDevice)" id="Stride_Graphics_CommandList_New_Stride_Graphics_GraphicsDevice_">
+  New(GraphicsDevice)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L109" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static CommandList New(GraphicsDevice device)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>图形设备。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a></dt>
+<dd><p>新实例<a class="xref" href="Stride.Graphics.CommandList.html">命令列表</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd><p>Direct3D 11不支持创建额外的命令列表。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.OnDestroyed*" id="Stride_Graphics_CommandList_OnDestroyed_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.OnDestroyed(System.Boolean)" id="Stride_Graphics_CommandList_OnDestroyed_System_Boolean_">
+  OnDestroyed(bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L137" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>打电话的时候<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_GraphicsDevice">GraphicsDevice</a>已检测到内部销毁，或当<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_Destroy">Destroy()</a>Methad被叫来了。 提高<a class="xref" href="Stride.Graphics.GraphicsResourceBase.html#Stride_Graphics_GraphicsResourceBase_Destroyed">Destroyed</a>活动。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void OnDestroyed(bool immediately = false)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>immediately</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>说明是否应立即销毁资源的数值(<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>)，或者如果可以推迟，直到安全完成(.<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>).</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_OnDestroyed_System_Boolean__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法释放了基本的当地资源(第1款)。<span class="xref">Silk.NET.Direct3D11.ID3D11Resource</span>和<span class="xref">Silk.NET.Direct3D11.ID3D11DeviceChild</span>).</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.Reset*" id="Stride_Graphics_CommandList_Reset_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.Reset" id="Stride_Graphics_CommandList_Reset">
+  Reset()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L479" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将命令列表恢复到初始状态， 好像刚刚创建了新的命令列表。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Reset()</code></pre>
+</div>
+<h4 class="section" id="Stride_Graphics_CommandList_Reset_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>Direct3D 11不支持推迟执行命令名单。 此法无为。</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.ResetTargets*" id="Stride_Graphics_CommandList_ResetTargets_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.ResetTargets" id="Stride_Graphics_CommandList_ResetTargets">
+  ResetTargets()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L244" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>取消所有来自输出-合并阶段的Render目标及深度-天线缓冲器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ResetTargets()</code></pre>
+</div>
+<a data-uid="Stride.Graphics.CommandList.ResourceBarrierTransition*" id="Stride_Graphics_CommandList_ResourceBarrierTransition_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.ResourceBarrierTransition(Stride.Graphics.GraphicsResource,Stride.Graphics.BarrierLayout,System.UInt32)" id="Stride_Graphics_CommandList_ResourceBarrierTransition_Stride_Graphics_GraphicsResource_Stride_Graphics_BarrierLayout_System_UInt32_">
+  ResourceBarrierTransition(GraphicsResource, BarrierLayout, uint)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L658" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>插入一个屏障，将图形资源转换到新的布局，确保GPU操作在访问它之前和之后的适当同步。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ResourceBarrierTransition(GraphicsResource resource, BarrierLayout newLayout, uint subresource = 4294967295)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>resource</code> <a class="xref" href="Stride.Graphics.GraphicsResource.html">GraphicsResource</a></dt>
+<dd><p>向过渡的图形资源。 对于纹理视图，只有覆盖移动的mip级和阵列切片，所以一个mip链可以在写下一个时读取一个mip级。 深层纹理的视图会移动整个纹理。</p>
+</dd>
+<dt><code>newLayout</code> <a class="xref" href="Stride.Graphics.BarrierLayout.html">BarrierLayout</a></dt>
+<dd><p>新的布局<code class="paramref">resource</code>。</p>
+</dd>
+<dt><code>subresource</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+<dd><p>向过渡的子资源，在纹理中编号为<a class="xref" href="Stride.Graphics.Texture.html#Stride_Graphics_Texture_GetSubResourceIndex_System_Int32_System_Int32_">获取子资源Index( int, int)</a>有( 也是当<code class="paramref">resource</code>是其视图)，或<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32.maxvalue">最大数值</a>全文<code class="paramref">resource</code>。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_ResourceBarrierTransition_Stride_Graphics_GraphicsResource_Stride_Graphics_BarrierLayout_System_UInt32__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>它解冻了运行时间原本会解冻自己的东西：向无序访问的过渡解冻了它所覆盖的从它们有义务的阴影资源插槽(在它们被绑定阅读的同时将其绑定为写)的子资源，使得运行时间解冻了它们，并附有调试层警告)，任何其他过渡解冻它们来自计算和像素阶段的无序访问插槽(否则运行时间取消读绑定，如 作为阴影资源视图或顶点缓冲，读取者看不到任何东西). Direct3D 11的实现对于图形资源转换没有同步障碍。</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.ResourceBarrierTransition*" id="Stride_Graphics_CommandList_ResourceBarrierTransition_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.ResourceBarrierTransition(Stride.Graphics.GraphicsResource,Stride.Graphics.GraphicsResourceState)" id="Stride_Graphics_CommandList_ResourceBarrierTransition_Stride_Graphics_GraphicsResource_Stride_Graphics_GraphicsResourceState_">
+  ResourceBarrierTransition(GraphicsResource, GraphicsResourceState)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L711" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>插入将图形资源转换到匹配的布局的屏障<a class="xref" href="Stride.Graphics.GraphicsResourceState.html">GraphicsResourceState</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Obsolete("Use the BarrierLayout overload instead.")]
+public void ResourceBarrierTransition(GraphicsResource resource, GraphicsResourceState newState)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>resource</code> <a class="xref" href="Stride.Graphics.GraphicsResource.html">GraphicsResource</a></dt>
+<dd><p>向过渡的图形资源。</p>
+</dd>
+<dt><code>newState</code> <a class="xref" href="Stride.Graphics.GraphicsResourceState.html">GraphicsResourceState</a></dt>
+<dd><p>新状态<code class="paramref">resource</code>。没有匹配布局的状态，例如组合读状态，向<a class="xref" href="Stride.Graphics.BarrierLayout.html#Stride_Graphics_BarrierLayout_Common">常见</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.SetBlendFactor*" id="Stride_Graphics_CommandList_SetBlendFactor_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.SetBlendFactor(Stride.Core.Mathematics.Color4)" id="Stride_Graphics_CommandList_SetBlendFactor_Stride_Core_Mathematics_Color4_">
+  SetBlendFactor(Color4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L565" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设置 RGBA 组件的混合因子。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetBlendFactor(Color4 blendFactor)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>blendFactor</code> <a class="xref" href="Stride.Core.Mathematics.Color4.html">Color4</a></dt>
+<dd><p>
+  A <a class="xref" href="Stride.Core.Mathematics.Color4.html">颜色 4</a>表示每个 RGBA 组件的混合因子。 混合因子对像素shader,Render Target或两者都进行调值。</p>
+<p>如果您已经配置了组合态对象<a class="xref" href="Stride.Graphics.Blend.html#Stride_Graphics_Blend_BlendFactor">组合文件</a>或<a class="xref" href="Stride.Graphics.Blend.html#Stride_Graphics_Blend_InverseBlendFactor">反Blend 事实</a>，混合阶段使用<code class="paramref">blendFactor</code>否则，混合阶段将不考虑混合因素。</p>
+</dd>
+</dl>
+<dl class="typelist seealso">
+<dt>另请参阅</dt>
+<dd>
+<div><a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetPipelineState_Stride_Graphics_PipelineState_">SetPipelineState(PipelineState)</a></div>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.SetDescriptorSets*" id="Stride_Graphics_CommandList_SetDescriptorSets_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.SetDescriptorSets(System.Int32,Stride.Graphics.DescriptorSet[])" id="Stride_Graphics_CommandList_SetDescriptorSets_System_Int32_Stride_Graphics_DescriptorSet___">
+  SetDescriptorSets(int, DescriptorSet[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L768" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>按当前管道的根签名中指定的索引将一组描述器集捆绑在一起，为渲染操作提供阴影资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetDescriptorSets(int index, DescriptorSet[] descriptorSets)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>描述器设定绑定的起始位置。 这在Direct3D 11的执行中没有使用。</p>
+</dd>
+<dt><code>descriptorSets</code> <a class="xref" href="Stride.Graphics.DescriptorSet.html">DescriptorSet</a>[]</dt>
+<dd><p>包含资源绑定的描述器集(例如纹理，标本器，和恒定缓冲器)的阵列，供当前活动的管道状态使用。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.SetIndexBuffer*" id="Stride_Graphics_CommandList_SetIndexBuffer_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.SetIndexBuffer(Stride.Graphics.Buffer,System.Int32,System.Boolean)" id="Stride_Graphics_CommandList_SetIndexBuffer_Stride_Graphics_Buffer_System_Int32_System_Boolean_">
+  SetIndexBuffer(Buffer, int, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L626" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设置管道输入装配阶段的索引缓冲。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetIndexBuffer(Buffer buffer, int offset, bool is32bits)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>buffer</code> <a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>索引缓冲设置。 它一定是通过<a class="xref" href="Stride.Graphics.BufferFlags.html#Stride_Graphics_BufferFlags_IndexBuffer">索引缓冲</a>。</p>
+</dd>
+<dt><code>offset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从索引缓冲开始到第一个使用的索引的偏移(以字节计).</p>
+</dd>
+<dt><code>is32bits</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>表示索引缓冲元素是否为32位指数的值(<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>)，或 16-位 (<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>).</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.SetPipelineState*" id="Stride_Graphics_CommandList_SetPipelineState_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.SetPipelineState(Stride.Graphics.PipelineState)" id="Stride_Graphics_CommandList_SetPipelineState_Stride_Graphics_PipelineState_">
+  SetPipelineState(PipelineState)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L582" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设置图形管道的配置，该管道除其他外控制阴影、输入布局、状态和输出设置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetPipelineState(PipelineState pipelineState)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>pipelineState</code> <a class="xref" href="Stride.Graphics.PipelineState.html">PipelineState</a></dt>
+<dd><p>管道状态反对设置。 指定<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>用于使用默认的。</p>
+</dd>
+</dl>
+<dl class="typelist seealso">
+<dt>另请参阅</dt>
+<dd>
+<div><a class="xref" href="Stride.Graphics.PipelineState.html">PipelineState</a></div>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.SetRenderTarget*" id="Stride_Graphics_CommandList_SetRenderTarget_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.SetRenderTarget(Stride.Graphics.Texture,Stride.Graphics.Texture)" id="Stride_Graphics_CommandList_SetRenderTarget_Stride_Graphics_Texture_Stride_Graphics_Texture_">
+  SetRenderTarget(Texture, Texture)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L354" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将一个深度-天线缓冲器和一个单一的Render目标带入输出-合并阶段。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetRenderTarget(Texture depthStencilView, Texture renderTargetView)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>depthStencilView</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>深层缓冲器的视图 绑定。 指定<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>打开当前绑定的深度-同步缓冲。</p>
+</dd>
+<dt><code>renderTargetView</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>林德目标要装订的景色 指定<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>打开当前绑定的 Render 目标。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_SetRenderTarget_Stride_Graphics_Texture_Stride_Graphics_Texture__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a href="https://doc.stride3d.net/latest/en/manual/graphics/low-level-api/textures-and-render-textures.html#code-use-a-render-target">Use a Render Target</a>在手册中提供更多信息。</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.SetRenderTargetAndViewport*" id="Stride_Graphics_CommandList_SetRenderTargetAndViewport_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.SetRenderTargetAndViewport(Stride.Graphics.Texture,Stride.Graphics.Texture)" id="Stride_Graphics_CommandList_SetRenderTargetAndViewport_Stride_Graphics_Texture_Stride_Graphics_Texture_">
+  SetRenderTargetAndViewport(Texture, Texture)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L271" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将一个深度-天线缓冲器和一个单一的Render目标套装到输出-合并阶段，也根据它们的尺寸设置了视野。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetRenderTargetAndViewport(Texture depthStencilView, Texture renderTargetView)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>depthStencilView</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>深层缓冲器的视图 绑定。 指定<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>打开当前绑定的深度-同步缓冲。</p>
+</dd>
+<dt><code>renderTargetView</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>林德目标要装订的景色 指定<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>打开当前绑定的 Render 目标。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_SetRenderTargetAndViewport_Stride_Graphics_Texture_Stride_Graphics_Texture__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a href="https://doc.stride3d.net/latest/en/manual/graphics/low-level-api/textures-and-render-textures.html#code-use-a-render-target">Use a Render Target</a>在手册中提供更多信息。</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.SetRenderTargets*" id="Stride_Graphics_CommandList_SetRenderTargets_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.SetRenderTargets(Stride.Graphics.Texture,System.ReadOnlySpan{Stride.Graphics.Texture})" id="Stride_Graphics_CommandList_SetRenderTargets_Stride_Graphics_Texture_System_ReadOnlySpan_Stride_Graphics_Texture__">
+  SetRenderTargets(Texture, params ReadOnlySpan&lt;Texture&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L411" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将深度- 恒温缓冲和一个或多个 Render 目标在原子上连接到输出- 合并阶段。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetRenderTargets(Texture depthStencilView, params ReadOnlySpan&lt;Texture&gt; renderTargetViews)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>depthStencilView</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>深层缓冲器的视图 绑定。 指定<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>打开当前绑定的深度-同步缓冲。</p>
+</dd>
+<dt><code>renderTargetViews</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>&gt;</dt>
+<dd><p>一组Render目标 绑定。 指定一个空收藏来解开当前绑定的 Render 目标。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_SetRenderTargets_Stride_Graphics_Texture_System_ReadOnlySpan_Stride_Graphics_Texture___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a href="https://doc.stride3d.net/latest/en/manual/graphics/low-level-api/textures-and-render-textures.html#code-use-a-render-target">Use a Render Target</a>在手册中提供更多信息。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">renderTargetViews</code>包含过多的 Render 目标来设定。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.SetRenderTargets*" id="Stride_Graphics_CommandList_SetRenderTargets_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.SetRenderTargets(System.ReadOnlySpan{Stride.Graphics.Texture})" id="Stride_Graphics_CommandList_SetRenderTargets_System_ReadOnlySpan_Stride_Graphics_Texture__">
+  SetRenderTargets(ReadOnlySpan&lt;Texture&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L380" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将一个或多个 Render 目标在原子上绑定到输出-合并阶段，并取消任何深度-恒星缓冲器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetRenderTargets(ReadOnlySpan&lt;Texture&gt; renderTargetViews)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>renderTargetViews</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>&gt;</dt>
+<dd><p>一组Render目标 绑定。 指定一个空收藏来解开当前绑定的 Render 目标。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_SetRenderTargets_System_ReadOnlySpan_Stride_Graphics_Texture___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a href="https://doc.stride3d.net/latest/en/manual/graphics/low-level-api/textures-and-render-textures.html#code-use-a-render-target">Use a Render Target</a>在手册中提供更多信息。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">renderTargetViews</code>包含过多的 Render 目标来设定。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.SetRenderTargetsAndViewport*" id="Stride_Graphics_CommandList_SetRenderTargetsAndViewport_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.SetRenderTargetsAndViewport(Stride.Graphics.Texture,System.ReadOnlySpan{Stride.Graphics.Texture})" id="Stride_Graphics_CommandList_SetRenderTargetsAndViewport_Stride_Graphics_Texture_System_ReadOnlySpan_Stride_Graphics_Texture__">
+  SetRenderTargetsAndViewport(Texture, params ReadOnlySpan&lt;Texture&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L328" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将深度-天线缓冲和一个或多个 Render 目标在原子上连接到输出-合并阶段，也根据它们的尺寸设置视图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetRenderTargetsAndViewport(Texture depthStencilView, params ReadOnlySpan&lt;Texture&gt; renderTargetViews)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>depthStencilView</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>深层缓冲器的视图 绑定。 指定<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>打开当前绑定的深度-同步缓冲。</p>
+</dd>
+<dt><code>renderTargetViews</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>&gt;</dt>
+<dd><p>一组Render目标 绑定。 指定一个空收藏来解开当前绑定的 Render 目标。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_SetRenderTargetsAndViewport_Stride_Graphics_Texture_System_ReadOnlySpan_Stride_Graphics_Texture___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a href="https://doc.stride3d.net/latest/en/manual/graphics/low-level-api/textures-and-render-textures.html#code-use-a-render-target">Use a Render Target</a>在手册中提供更多信息。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">renderTargetViews</code>包含过多的 Render 目标来设定。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.SetRenderTargetsAndViewport*" id="Stride_Graphics_CommandList_SetRenderTargetsAndViewport_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.SetRenderTargetsAndViewport(System.ReadOnlySpan{Stride.Graphics.Texture})" id="Stride_Graphics_CommandList_SetRenderTargetsAndViewport_System_ReadOnlySpan_Stride_Graphics_Texture__">
+  SetRenderTargetsAndViewport(ReadOnlySpan&lt;Texture&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L298" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将一个或多个Render目标在原子上固定到输出-合并阶段，也根据它们的维度设定了视图。 还解开当前深度- 恒温缓冲器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetRenderTargetsAndViewport(ReadOnlySpan&lt;Texture&gt; renderTargetViews)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>renderTargetViews</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>&gt;</dt>
+<dd><p>一组Render目标 绑定。 指定一个空收藏来解开当前绑定的 Render 目标。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_SetRenderTargetsAndViewport_System_ReadOnlySpan_Stride_Graphics_Texture___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a href="https://doc.stride3d.net/latest/en/manual/graphics/low-level-api/textures-and-render-textures.html#code-use-a-render-target">Use a Render Target</a>在手册中提供更多信息。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">renderTargetViews</code>包含过多的 Render 目标来设定。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.SetScissorRectangle*" id="Stride_Graphics_CommandList_SetScissorRectangle_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.SetScissorRectangle(Stride.Core.Mathematics.Rectangle@)" id="Stride_Graphics_CommandList_SetScissorRectangle_Stride_Core_Mathematics_Rectangle__">
+  SetScissorRectangle(in Rectangle)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L149" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将单剪刀矩形带入光栅级。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetScissorRectangle(in Rectangle rectangle)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>rectangle</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>剪刀的矩形要设置。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_SetScissorRectangle_Stride_Core_Mathematics_Rectangle___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a href="https://doc.stride3d.net/latest/en/manual/graphics/low-level-api/textures-and-render-textures.html#code-set-the-scissor">Set the scissor</a>在手册中提供更多信息。</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.SetScissorRectangles*" id="Stride_Graphics_CommandList_SetScissorRectangles_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.SetScissorRectangles(System.ReadOnlySpan{Stride.Core.Mathematics.Rectangle})" id="Stride_Graphics_CommandList_SetScissorRectangles_System_ReadOnlySpan_Stride_Core_Mathematics_Rectangle__">
+  SetScissorRectangles(params ReadOnlySpan&lt;Rectangle&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L168" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将一组剪刀矩形带入光栅级。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetScissorRectangles(params ReadOnlySpan&lt;Rectangle&gt; scissorRectangles)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>scissorRectangles</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a>&gt;</dt>
+<dd><p>剪刀矩形的套装来捆绑。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_SetScissorRectangles_System_ReadOnlySpan_Stride_Core_Mathematics_Rectangle___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a href="https://doc.stride3d.net/latest/en/manual/graphics/low-level-api/textures-and-render-textures.html#code-set-the-scissor">Set the scissor</a>在手册中提供更多信息。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">scissorRectangles</code>包含过多的剪刀矩形来设置。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.SetStencilReference*" id="Stride_Graphics_CommandList_SetStencilReference_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.SetStencilReference(System.Int32)" id="Stride_Graphics_CommandList_SetStencilReference_System_Int32_">
+  SetStencilReference(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L540" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设置深度测试的参考值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetStencilReference(int stencilReference)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>stencilReference</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>进行深度- 恒温测试时要执行的引用值。</p>
+</dd>
+</dl>
+<dl class="typelist seealso">
+<dt>另请参阅</dt>
+<dd>
+<div><a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_SetPipelineState_Stride_Graphics_PipelineState_">SetPipelineState(PipelineState)</a></div>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.SetVertexBuffer*" id="Stride_Graphics_CommandList_SetVertexBuffer_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.SetVertexBuffer(System.Int32,Stride.Graphics.Buffer,System.Int32,System.Int32)" id="Stride_Graphics_CommandList_SetVertexBuffer_System_Int32_Stride_Graphics_Buffer_System_Int32_System_Int32_">
+  SetVertexBuffer(int, Buffer, int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L609" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>为管道的输入装配阶段设置一个Vertex缓冲器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetVertexBuffer(int index, Buffer buffer, int offset, int stride)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>绑定Vertex缓冲器的输入槽； 可用输入槽的最大数量取决于平台和图形剖面，通常是16或32.</p>
+</dd>
+<dt><code>buffer</code> <a class="xref" href="Stride.Graphics.Buffer.html">Buffer</a></dt>
+<dd><p>伏特加缓冲器要设置。 它一定是通过<a class="xref" href="Stride.Graphics.BufferFlags.html#Stride_Graphics_BufferFlags_VertexBuffer">垂直缓冲</a>。</p>
+</dd>
+<dt><code>offset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Vertex缓冲器的第一个元素和将使用的第一个元素之间的字节数。</p>
+</dd>
+<dt><code>stride</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从Vertex缓冲器使用元素的大小(以字节计).</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.SetViewport*" id="Stride_Graphics_CommandList_SetViewport_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.SetViewport(Stride.Graphics.Viewport@)" id="Stride_Graphics_CommandList_SetViewport_Stride_Graphics_Viewport__">
+  SetViewport(in Viewport)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L68" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将一个单一的视门连接到管道的光栅级。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetViewport(in Viewport viewport)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>viewport</code> <a class="xref" href="Stride.Graphics.Viewport.html">Viewport</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.SetViewports*" id="Stride_Graphics_CommandList_SetViewports_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.SetViewports(System.ReadOnlySpan{Stride.Graphics.Viewport})" id="Stride_Graphics_CommandList_SetViewports_System_ReadOnlySpan_Stride_Graphics_Viewport__">
+  SetViewports(params ReadOnlySpan&lt;Viewport&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L87" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>把一连串的观光灯套到管道的光栅级上。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetViewports(params ReadOnlySpan&lt;Viewport&gt; viewports)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>viewports</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Stride.Graphics.Viewport.html">Viewport</a>&gt;</dt>
+<dd><p>要设置的景点。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">viewports</code>包含过多的视图端口可设置。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.UnmapSubResource*" id="Stride_Graphics_CommandList_UnmapSubResource_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.UnmapSubResource(Stride.Graphics.MappedResource)" id="Stride_Graphics_CommandList_UnmapSubResource_Stride_Graphics_MappedResource_">
+  UnmapSubResource(MappedResource)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/CommandList.cs/#L701" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>解析图形资源的一个子资源，它先前被映射到CPU内存中<a class="xref" href="Stride.Graphics.CommandList.html#Stride_Graphics_CommandList_MapSubResource_Stride_Graphics_GraphicsResource_System_Int32_Stride_Graphics_MapMode_System_Boolean_System_Int32_System_Int32_">MapSubResource(GraphicsResource, int, MapMode, bool, int, int)</a>，在此过程中，GPU可以重新访问该子资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void UnmapSubResource(MappedResource mappedResource)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>mappedResource</code> <a class="xref" href="Stride.Graphics.MappedResource.html">MappedResource</a></dt>
+<dd><p>A <a class="xref" href="Stride.Graphics.MappedResource.html">资源</a>结构表示子资源为未映射。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.CommandList.UnorderedAccessBarrier*" id="Stride_Graphics_CommandList_UnorderedAccessBarrier_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.UnorderedAccessBarrier" id="Stride_Graphics_CommandList_UnorderedAccessBarrier">
+  UnorderedAccessBarrier()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L826" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使所有无序访问的书写可见于下一个无序访问，例如写数个缓冲器的通行证，然后读取它们的通行证。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void UnorderedAccessBarrier()</code></pre>
+</div>
+<h4 class="section" id="Stride_Graphics_CommandList_UnorderedAccessBarrier_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>Direct3D 11上无事可做：运行时命令在通话之间无序访问。</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.UnorderedAccessBarrier*" id="Stride_Graphics_CommandList_UnorderedAccessBarrier_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.UnorderedAccessBarrier(Stride.Graphics.GraphicsResource)" id="Stride_Graphics_CommandList_UnorderedAccessBarrier_Stride_Graphics_GraphicsResource_">
+  UnorderedAccessBarrier(GraphicsResource)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L814" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>让无序访问写入一个图形资源可见于下一个无序访问，例如一个发送会写一个缓冲器，然后一个发送会读或写它。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void UnorderedAccessBarrier(GraphicsResource resource)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>resource</code> <a class="xref" href="Stride.Graphics.GraphicsResource.html">GraphicsResource</a></dt>
+<dd><p>图形资源被写成无序访问。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_CommandList_UnorderedAccessBarrier_Stride_Graphics_GraphicsResource__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>资源必须已经存在<a class="xref" href="Stride.Graphics.BarrierLayout.html#Stride_Graphics_BarrierLayout_UnorderedAccess">UnorderedAccess</a>:这不能转换它。 Direct3D 11上无事可做：运行时命令在通话之间无序访问。</p>
+</div>
+<a data-uid="Stride.Graphics.CommandList.WriteTimestamp*" id="Stride_Graphics_CommandList_WriteTimestamp_"></a>
+<h3 data-uid="Stride.Graphics.CommandList.WriteTimestamp(Stride.Graphics.QueryPool,System.Int32)" id="Stride_Graphics_CommandList_WriteTimestamp_Stride_Graphics_QueryPool_System_Int32_">
+  WriteTimestamp(QueryPool, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L955" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>提交 GPU 时间戳查询。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void WriteTimestamp(QueryPool queryPool, int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>queryPool</code> <a class="xref" href="Stride.Graphics.QueryPool.html">QueryPool</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.QueryPool.html">查询Pool</a>拥有查询。</p>
+</dd>
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要写查询的索引。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D11/CommandList.Direct3D11.cs/#L26">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

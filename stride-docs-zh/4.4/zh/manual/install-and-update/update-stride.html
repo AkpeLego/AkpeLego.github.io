@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>更新 Stride | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="更新 Stride | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="更新-stride">更新 Stride</h1>
+
+<p><span class="badge text-bg-primary">入门</span></p>
+<p>更新 Stride 是一个简单的过程，但务必仔细遵循步骤，以确保平稳过渡。以下是更新 Stride 引擎和现有工程的指南。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>这里的说明可作为更新到任何新版 Stride 的通用指南。</p>
+</div>
+<h2 id="更新-stride-1">更新 Stride</h2>
+<p>在 <strong>Stride 启动器</strong>中，找到 <strong>切换/更新版本</strong>，然后点击正在使用的版本旁边的更新按钮。</p>
+<p><img src="media/stride-launcher-update.webp" alt=""></p>
+<p>主要版本和次要版本会在列表中显示为单独的版本，需要手动安装。</p>
+<p>或者，你可以使用 <a href="../get-started/stride-cli.html">Stride CLI</a>从终端更新引擎：</p>
+<pre><code class="lang-bash"># 更新所有已安装的引擎版本
+stride update
+
+# 更新特定引擎版本
+stride update 4.3
+</code></pre>
+<h2 id="更新-ide">更新 IDE</h2>
+<p>确保你使用的是所选 IDE 的最新版本，以保证与最新版 Stride 兼容。某些 IDE 可能还需要你重启计算机才能完全应用更改。</p>
+<h2 id="更新工程">更新工程</h2>
+<ol>
+<li><p><strong>确保工程可以构建。</strong> 升级过程可能会修改部分代码，这要求所有 <code>.csproj</code> 文件都能编译。</p>
+</li>
+<li><p>（推荐）<strong>把所有更改提交到版本控制。</strong> 这会提供一层安全保障，在出现问题时可以回滚更新。</p>
+</li>
+<li><p><strong>用较新版本的引擎打开工程。</strong> 系统会询问你是否要升级包。确保为解决方案中的每个包都选择升级，然后点击 <strong>升级</strong>。</p>
+<p><img src="media/update-stride-packages.webp" alt=""></p>
+<div class="TIP">
+<h5>提示</h5>
+<p>如果你没有使用版本控制，建议<strong>启用备份已修改文件的选项</strong>。这样，如果出现问题，你可以轻松回滚更改。</p>
+</div>
+</li>
+<li><p>Stride 完成工程更新后，<strong>立即保存工程</strong>至关重要。这一步可以防止工程处于未定义状态，并固化更新期间所做的更改。</p>
+<p><img src="media/update-stride-save-project.webp" alt=""></p>
+</li>
+</ol>
+<h2 id="使用-stride-cli-更新工程">使用 Stride CLI 更新工程</h2>
+<p>也可以使用 <a href="../get-started/stride-cli.html">Stride CLI</a>从终端执行工程更新。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>我们建议使用 CLI 工具而不是 <code>dotnet package update</code> 命令，因为它还会更新部分资产和代码，以确保与新版本正确配合。</p>
+</div>
+<ol>
+<li><p>关闭 <strong>Game Studio</strong>，确保它不会覆盖任何内容。</p>
+</li>
+<li><p><strong>确保工程可以构建。</strong> 升级过程可能会修改部分代码，这要求所有 <code>.csproj</code> 文件都能编译。</p>
+</li>
+<li><p>（推荐）<strong>把所有更改提交到版本控制。</strong> 这会提供一层安全保障，在出现问题时可以回滚更新。</p>
+</li>
+<li><p><strong>运行以下命令</strong>，把工程更新到最新版 Stride：</p>
+<pre><code class="lang-bash">stride upgrade path/to/your/project
+</code></pre>
+<p>如果要更新到特定引擎版本，可以使用 <code>--version</code> 参数指定。</p>
+<pre><code class="lang-bash">stride upgrade --version 4.4 path/to/your/project
+</code></pre>
+<p>要查看所有可用参数和选项，请运行以下命令：</p>
+<pre><code class="lang-bash">stride upgrade --help
+</code></pre>
+</li>
+</ol>
+<h2 id="回滚工程更新">回滚工程更新</h2>
+<p>如果更新期间出现问题，或者较新版本的 Stride 存在导致游戏无法正常工作的 bug，你可以把工程回滚到之前的引擎版本。</p>
+<div class="TIP">
+<h5>提示</h5>
+<p>回滚之前，请尝试找出问题原因，并在 <a href="https://github.com/stride3d/stride/issues">Stride 的 Github 页面</a>上<a href="https://github.com/stride3d/stride/issues">提交 issue</a>描述问题，以便在未来的更新中解决。</p>
+</div>
+<h3 id="使用版本控制回滚">使用版本控制回滚</h3>
+<p>如果你的工程使用了版本控制，可以轻松恢复到之前的状态。</p>
+<ol>
+<li><p>关闭 <strong>Game Studio</strong>，确保它不会覆盖任何内容。</p>
+</li>
+<li><p>使用版本控制软件恢复所有已更改的文件。</p>
+</li>
+<li><p>在 <strong>Stride 启动器</strong>中把引擎版本改为工程之前使用的版本。更多信息请访问<a href="manage-versions.html">管理版本</a>。</p>
+</li>
+<li><p>打开工程并确认没有出现问题。</p>
+</li>
+</ol>
+<h3 id="没有版本控制时回滚">没有版本控制时回滚</h3>
+<p>如果你的工程没有使用版本控制，但在工程升级期间选择了<strong>备份已修改文件</strong>，可以从该备份恢复到之前的状态。</p>
+<ol>
+<li><p>关闭 <strong>Game Studio</strong>，确保它不会覆盖任何内容。</p>
+</li>
+<li><p>打开工程文件夹。</p>
+</li>
+<li><p>找到以 <code>.stride-backup</code> 开头的文件夹（根据操作系统，你可能需要启用查看隐藏文件）。</p>
+</li>
+<li><p>把其中所有内容复制到工程根目录，并选择<strong>覆盖现有文件</strong>。</p>
+</li>
+<li><p>在 <strong>Stride 启动器</strong>中把引擎版本改为之前的版本。更多信息请访问<a href="manage-versions.html">管理版本</a>。</p>
+</li>
+<li><p>打开工程并确认没有出现问题。</p>
+</li>
+</ol>
+<h3 id="没有版本控制也没有备份时回滚">没有版本控制也没有备份时回滚</h3>
+<p>如果你的工程没有使用版本控制，也没有在工程升级期间选择备份已修改文件，你仍然可能<strong>手动回滚所有更改</strong>。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>这就是建议使用版本控制的原因。</p>
+</div>
+<ol>
+<li><p>关闭 <strong>Game Studio</strong>，确保它不会覆盖任何内容。</p>
+</li>
+<li><p>打开工程文件夹。</p>
+</li>
+<li><p>手动检查每个 <code>.csproj</code> 文件，把所有 Stride 包的版本改为之前使用的版本。你可以在 <a href="https://www.nuget.org/packages/Stride.Engine#versions-body-tab">nuget.org</a> 上查看引擎的所有可用版本。</p>
+</li>
+<li><p>解决代码中的所有问题。</p>
+</li>
+<li><p>（推荐）开始使用 <a href="https://git-scm.com/">git</a> 等版本控制软件跟踪工程，以防将来再次出现问题。</p>
+</li>
+<li><p>在 <strong>Stride 启动器</strong>中把引擎版本改为之前使用的版本。更多信息请访问<a href="manage-versions.html">管理版本</a>。</p>
+</li>
+<li><p>打开工程并确认没有出现问题。</p>
+</li>
+</ol>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>着色属性 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="着色属性 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="着色属性">着色属性</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>材质的<strong>着色属性</strong>定义材质的颜色特征以及它如何对光线作出反应。</p>
+<p><img src="media/shading-properties.png" alt="着色属性"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>要显示材质，你需要在模型属性中至少选择一种着色模型（漫反射、高光或自发光模型）。</p>
+</div>
+<h2 id="漫反射">漫反射</h2>
+<p><strong>漫反射</strong>是材质的基本颜色。纯漫反射材质完全不反射，外观&quot;平淡&quot;。</p>
+<p><img src="media/material-attributes-25.png" alt="media/material-attributes-25.png"></p>
+<p>最终的漫反射贡献是这样计算的：</p>
+<ul>
+<li><strong>漫反射</strong>定义漫反射模型使用的颜色</li>
+<li><strong>漫反射模型</strong>定义渲染漫反射分量时使用哪种着色模型（见下文）</li>
+</ul>
+<p>目前，漫反射属性只支持<strong>漫反射贴图</strong>。</p>
+<p><img src="media/material-attributes-23.png" alt="media/material-attributes-23.png"></p>
+<h3 id="漫反射模型">漫反射模型</h3>
+<p><strong>漫反射模型</strong>决定漫反射材质如何对光线作出反应。你可以使用 <strong>Lambert</strong> 或 <strong>赛璐璐着色（cel-shading）</strong>。</p>
+<h4 id="lambert-模型">Lambert 模型</h4>
+<p>在 Lambert 模型下，光线以遵循余弦角分布（法线与光线之间的夹角）的强度向各个方向均匀反射：</p>
+<p><img src="media/material-attributes-24.png" alt="media/material-attributes-24.png"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>现实中并不存在纯 Lambert 材质。材质总会有少量的高光反射。该效果在掠射角下更明显（以漫反射为主的表面在掠射角下会变得有光泽）。</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>漫反射贴图</td>
+<td>漫反射贴图的颜色提供器</td>
+</tr>
+<tr>
+<td>漫反射模型</td>
+<td>用于漫反射光照的着色模型</td>
+</tr>
+</tbody>
+</table>
+<h2 id="高光">高光</h2>
+<p><strong>高光</strong>是材质中反射出的一个光点。</p>
+<p><img src="media/specular-highlight.png" alt="高光"></p>
+<p>高光颜色可以用金属度贴图（以漫反射颜色作为基础色）或高光贴图（高光颜色与漫反射颜色分开定义）来定义。</p>
+<h3 id="金属度贴图">金属度贴图</h3>
+<p><strong>金属度贴图</strong>简化了漫反射颜色与高光颜色之间的参数化。</p>
+<p>考虑到几乎所有材质总带有一些&quot;金属度&quot;/反射率，使用金属度贴图可以用最少的参数得到真实的材质。</p>
+<p>最终的高光颜色通过混合一个固定的低反射颜色与漫反射颜色来计算。</p>
+<ul>
+<li>当金属度颜色为 <code>0.0</code> 时，有效高光颜色等于 <code>0.02</code>，而漫反射颜色保持不变。该材质不是金属，但表现出一定的反射率，并且对菲涅耳效应敏感。</li>
+<li>当金属度颜色为 <code>1.0</code> 时，有效高光颜色等于漫反射颜色，而漫反射颜色被设为 <code>0</code>。该材质被视为纯金属。
+<img src="media/material-attributes-26.png" alt="media/material-attributes-26.png"></li>
+</ul>
+<p>下面的截图展示了金属度因子对具有以下属性的材质的影响：</p>
+<ul>
+<li>光泽 = <code>0.8</code></li>
+<li>漫反射 = <code>#848484</code>，Lambert</li>
+<li>高光 GGX</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>纯漫反射（无金属度）</th>
+<th>金属度 = <code>0.0</code></th>
+<th>金属度 = <code>1.0</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/material-attributes-27.png" alt="media/material-attributes-27.png"></td>
+<td><img src="media/material-attributes-28.png" alt="media/material-attributes-28.png"></td>
+<td><img src="media/material-attributes-29.png" alt="media/material-attributes-29.png"></td>
+</tr>
+<tr>
+<td>- 漫反射颜色占主导</td>
+<td>- 漫反射颜色占主导</td>
+<td>- 漫反射颜色不可见</td>
+</tr>
+<tr>
+<td>- 高光颜色不可见</td>
+<td>- 高光颜色可见（<code>0.02</code>）</td>
+<td>- 高光颜色可见</td>
+</tr>
+</tbody>
+</table>
+<h3 id="高光贴图">高光贴图</h3>
+<p>高光贴图让你能更精确地控制实际的高光颜色，但需要你相应地修改漫反射颜色。</p>
+<p>与金属度工作流不同，即使在低反射的场景下，这也让你可以使用与漫反射颜色不同的高光颜色，从而实现具有特殊表现的材质。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>你可以通过添加独立的<a href="material-layers.html">层</a>，在同一个材质中组合金属度和高光工作流。</p>
+</div>
+<h2 id="高光模型">高光模型</h2>
+<p>纯高光表面会在镜面方向上产生光的亮点。在实践中，范围很广的高光材质并不完全光滑，可以向多个方向反射光线。Stride 使用<strong>微表面</strong>模型来模拟这一点，该模型也称为 <a href="http://www.cs.columbia.edu/%7Ebelhumeur/courses/appearance/cook-torrance.pdf">Cook-Torrance（学术论文）</a>。</p>
+<p><img src="media/material-attributes-33.png" alt="media/material-attributes-33.png"></p>
+<p>微表面由以下公式定义，其中 Rs 是最终的高光反射率：</p>
+<p><img src="media/material-attributes-34.png" alt="media/material-attributes-34.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>菲涅耳</td>
+<td>定义被反射和透射的光量。支持的模型有：<br><strong>Schlick</strong>：菲涅耳效应的近似（默认）<br><strong>Thin glass</strong>：模拟光线穿过玻璃<br><strong>None</strong>：材质原样，不应用菲涅耳效应</td>
+</tr>
+<tr>
+<td>可见性</td>
+<td>定义微表面之间的可见性，范围 (0, 1)。在原始 Cook-Torrance 中也被称为几何衰减——阴影与遮蔽。Stride 简化了公式，改用可见性项：<br><img src="media/material-attributes-35.png" alt="media/material-attributes-35.png"><br>以及<br><img src="media/material-attributes-36.png" alt="media/material-attributes-36.png"><br><strong>Schlick GGX</strong>（默认）<br><strong>Implicit</strong>：微表面始终可见，不产生阴影或遮蔽<br><strong>Cook-Torrance</strong><br><strong>Kelemen</strong><br><strong>Neumann</strong><br><strong>Smith-Beckmann</strong><br><strong>Smith-GGX correlated</strong><br><strong>Schlick-Beckmann</strong></td>
+</tr>
+<tr>
+<td>法线分布</td>
+<td>定义法线的分布方式。光泽属性由该部分函数使用，以修改法线的分布。<br><strong>GGX</strong>（默认）<br><strong>Beckmann</strong><br><strong>Blinn-Phong</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="自发光">自发光</h2>
+<p><strong>自发光</strong>材质是能发光的表面。</p>
+<p><img src="media/material-attributes-37.png" alt="media/material-attributes-37.png"></p>
+<p>在 HDR 下配合 <a href="../post-effects/bloom.html">泛光</a> 和 <a href="../post-effects/bright-filter.html">亮部过滤</a> 后处理效果，我们可以看到自发光材质的影响：</p>
+<p><img src="media/material-attributes-38.png" alt="media/material-attributes-38.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自发光贴图</td>
+<td>自发光贴图的颜色提供器</td>
+</tr>
+<tr>
+<td>强度</td>
+<td>与颜色提供器的颜色相乘的因子</td>
+</tr>
+<tr>
+<td>使用 Alpha</td>
+<td>把自发光贴图的 Alpha 用作材质的主 Alpha 颜色（而非默认使用漫反射贴图的 Alpha）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="geometry-attributes.html">几何属性</a></li>
+<li><a href="misc-attributes.html">其他属性</a></li>
+<li><a href="material-maps.html">材质贴图</a></li>
+<li><a href="material-layers.html">材质层</a></li>
+<li><a href="materials-for-developers.html">面向开发者的材质</a></li>
+<li><a href="../effects-and-shaders/custom-shaders.html">自定义着色器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

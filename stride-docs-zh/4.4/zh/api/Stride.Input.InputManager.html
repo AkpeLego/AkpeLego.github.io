@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 InputManager | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 InputManager | Stride API " name="title"/>
+<meta content="Manages collecting input from connected input device in the form of  objects. Also provides some convenience functions for most commonly used devices" name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Input_InputManager.md&amp;value=---%0Auid%3A%20Stride.Input.InputManager%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Input.InputManager">
+<h1 class="text-break" data-uid="Stride.Input.InputManager" id="Stride_Input_InputManager">
+类   InputManager  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L15" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Input.html">Input</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Input.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>管理从连接的输入设备中以下列形式收集输入<a class="xref" href="Stride.Input.IInputDevice.html">IInputDevice</a>对象。 还为大多数常用设备提供一些便利功能</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class InputManager : ComponentBase, IDisposable, IComponent, IReferencable, ICollectorHolder, IInputEventListener&lt;KeyEvent&gt;, IInputEventListener&lt;PointerEvent&gt;, IInputEventListener&lt;MouseWheelEvent&gt;, IInputEventListener</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><span class="xref">InputManager</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+<div><a class="xref" href="Stride.Input.IInputEventListener-1.html">IInputEventListener</a>&lt;<a class="xref" href="Stride.Input.KeyEvent.html">KeyEvent</a>&gt;</div>
+<div><a class="xref" href="Stride.Input.IInputEventListener-1.html">IInputEventListener</a>&lt;<a class="xref" href="Stride.Input.PointerEvent.html">PointerEvent</a>&gt;</div>
+<div><a class="xref" href="Stride.Input.IInputEventListener-1.html">IInputEventListener</a>&lt;<a class="xref" href="Stride.Input.MouseWheelEvent.html">MouseWheelEvent</a>&gt;</div>
+<div><a class="xref" href="Stride.Input.IInputEventListener.html">IInputEventListener</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_OnNameChanged">ComponentBase.OnNameChanged()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_ToString">ComponentBase.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Input.InputManager.#ctor*" id="Stride_Input_InputManager__ctor_"></a>
+<h3 data-uid="Stride.Input.InputManager.#ctor" id="Stride_Input_InputManager__ctor">
+  InputManager()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L91" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Input.InputManager.html">InputManager</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public InputManager()</code></pre>
+</div>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Input.InputManager.GameControllerAxisDeadZone" id="Stride_Input_InputManager_GameControllerAxisDeadZone">
+  GameControllerAxisDeadZone
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L47" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>适用于所有游戏控制器轴的死区金额</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float GameControllerAxisDeadZone</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Input.InputManager.AbsoluteMouseDelta*" id="Stride_Input_InputManager_AbsoluteMouseDelta_"></a>
+<h3 data-uid="Stride.Input.InputManager.AbsoluteMouseDelta" id="Stride_Input_InputManager_AbsoluteMouseDelta">
+  AbsoluteMouseDelta
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L64" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设备坐标中的鼠标移动</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Vector2 AbsoluteMouseDelta { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.AbsoluteMousePosition*" id="Stride_Input_InputManager_AbsoluteMousePosition_"></a>
+<h3 data-uid="Stride.Input.InputManager.AbsoluteMousePosition" id="Stride_Input_InputManager_AbsoluteMousePosition">
+  AbsoluteMousePosition
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L51" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设备坐标中的鼠标坐标</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Vector2 AbsoluteMousePosition { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.Accelerometer*" id="Stride_Input_InputManager_Accelerometer_"></a>
+<h3 data-uid="Stride.Input.InputManager.Accelerometer" id="Stride_Input_InputManager_Accelerometer">
+  Accelerometer
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L123" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得加速计传感器的引用。 加速计测量装置上的所有加速度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IAccelerometerSensor Accelerometer { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.IAccelerometerSensor.html">IAccelerometerSensor</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.Compass*" id="Stride_Input_InputManager_Compass_"></a>
+<h3 data-uid="Stride.Input.InputManager.Compass" id="Stride_Input_InputManager_Compass">
+  Compass
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L128" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得罗盘传感器的参考。 指南针测量设备顶端和北端之间的角度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ICompassSensor Compass { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.ICompassSensor.html">ICompassSensor</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.DefaultGamePad*" id="Stride_Input_InputManager_DefaultGamePad_"></a>
+<h3 data-uid="Stride.Input.InputManager.DefaultGamePad" id="Stride_Input_InputManager_DefaultGamePad">
+  DefaultGamePad
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L232" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取设备中的第一个游戏板</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IGamePadDevice DefaultGamePad { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.IGamePadDevice.html">IGamePadDevice</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.DownButtons*" id="Stride_Input_InputManager_DownButtons_"></a>
+<h3 data-uid="Stride.Input.InputManager.DownButtons" id="Stride_Input_InputManager_DownButtons">
+  DownButtons
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L178" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>鼠标下键</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlySet&lt;MouseButton&gt; DownButtons { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.IReadOnlySet-1.html">IReadOnlySet</a>&lt;<a class="xref" href="Stride.Input.MouseButton.html">MouseButton</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.DownKeys*" id="Stride_Input_InputManager_DownKeys_"></a>
+<h3 data-uid="Stride.Input.InputManager.DownKeys" id="Stride_Input_InputManager_DownKeys">
+  DownKeys
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L142" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>掉下来的钥匙</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlySet&lt;Keys&gt; DownKeys { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.IReadOnlySet-1.html">IReadOnlySet</a>&lt;<a class="xref" href="Stride.Input.Keys.html">Keys</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.Events*" id="Stride_Input_InputManager_Events_"></a>
+<h3 data-uid="Stride.Input.InputManager.Events" id="Stride_Input_InputManager_Events">
+  Events
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L159" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>自上个框架以来发生的所有输入事件</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlyList&lt;InputEvent&gt; Events { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Stride.Input.InputEvent.html">InputEvent</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Input_InputManager_Events_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>捕获的装置和指针的事件被忽略，而<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_MaskCapturedInput">MaskCapturedInput</a>已启用。</p>
+</div>
+<a data-uid="Stride.Input.InputManager.GameControllerCount*" id="Stride_Input_InputManager_GameControllerCount_"></a>
+<h3 data-uid="Stride.Input.InputManager.GameControllerCount" id="Stride_Input_InputManager_GameControllerCount">
+  GameControllerCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L201" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取游戏控制器的连接数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int GameControllerCount { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>连接的游戏控制器数量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.GameControllers*" id="Stride_Input_InputManager_GameControllers_"></a>
+<h3 data-uid="Stride.Input.InputManager.GameControllers" id="Stride_Input_InputManager_GameControllers">
+  GameControllers
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L237" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取连接游戏控制器的收藏</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlyList&lt;IGameControllerDevice&gt; GameControllers { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Stride.Input.IGameControllerDevice.html">IGameControllerDevice</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.GamePadCount*" id="Stride_Input_InputManager_GamePadCount_"></a>
+<h3 data-uid="Stride.Input.InputManager.GamePadCount" id="Stride_Input_InputManager_GamePadCount">
+  GamePadCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L207" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得游戏板的连接数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int GamePadCount { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>连接的游戏板数。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.GamePads*" id="Stride_Input_InputManager_GamePads_"></a>
+<h3 data-uid="Stride.Input.InputManager.GamePads" id="Stride_Input_InputManager_GamePads">
+  GamePads
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L242" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取连接的游戏盘的收藏</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlyList&lt;IGamePadDevice&gt; GamePads { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Stride.Input.IGamePadDevice.html">IGamePadDevice</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.GestureEvents*" id="Stride_Input_InputManager_GestureEvents_"></a>
+<h3 data-uid="Stride.Input.InputManager.GestureEvents" id="Stride_Input_InputManager_GestureEvents">
+  GestureEvents
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L165" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取自上次更新以来的手势事件集合。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlyList&lt;GestureEvent&gt; GestureEvents { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Stride.Input.GestureEvent.html">GestureEvent</a>&gt;</dt>
+<dd><p>手势事件。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.Gestures*" id="Stride_Input_InputManager_Gestures_"></a>
+<h3 data-uid="Stride.Input.InputManager.Gestures" id="Stride_Input_InputManager_Gestures">
+  Gestures
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L113" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>需要识别的手势列表。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public TrackingCollection&lt;GestureConfig&gt; Gestures { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.TrackingCollection-1.html">TrackingCollection</a>&lt;<a class="xref" href="Stride.Input.GestureConfig.html">GestureConfig</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.Gravity*" id="Stride_Input_InputManager_Gravity_"></a>
+<h3 data-uid="Stride.Input.InputManager.Gravity" id="Stride_Input_InputManager_Gravity">
+  Gravity
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L143" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得引力传感器的参考。 重力传感器测量适用于该装置的重力矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IGravitySensor Gravity { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.IGravitySensor.html">IGravitySensor</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.Gyroscope*" id="Stride_Input_InputManager_Gyroscope_"></a>
+<h3 data-uid="Stride.Input.InputManager.Gyroscope" id="Stride_Input_InputManager_Gyroscope">
+  Gyroscope
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L133" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得陀螺仪传感器的参考。 陀螺仪测量设备的旋转速度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IGyroscopeSensor Gyroscope { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.IGyroscopeSensor.html">IGyroscopeSensor</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.HasDownKeys*" id="Stride_Input_InputManager_HasDownKeys_"></a>
+<h3 data-uid="Stride.Input.InputManager.HasDownKeys" id="Stride_Input_InputManager_HasDownKeys">
+  HasDownKeys
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L106" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定一个或多个密钥是否下架</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool HasDownKeys { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果一个或多个密钥已下； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.HasDownMouseButtons*" id="Stride_Input_InputManager_HasDownMouseButtons_"></a>
+<h3 data-uid="Stride.Input.InputManager.HasDownMouseButtons" id="Stride_Input_InputManager_HasDownMouseButtons">
+  HasDownMouseButtons
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L217" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定鼠标的一个或多个按钮是否下调</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool HasDownMouseButtons { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果鼠标的一个或数个按钮下线； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.HasGameController*" id="Stride_Input_InputManager_HasGameController_"></a>
+<h3 data-uid="Stride.Input.InputManager.HasGameController" id="Stride_Input_InputManager_HasGameController">
+  HasGameController
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L189" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个表示游戏控制器是否可用的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool HasGameController { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果游戏控制器可用； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.HasGamePad*" id="Stride_Input_InputManager_HasGamePad_"></a>
+<h3 data-uid="Stride.Input.InputManager.HasGamePad" id="Stride_Input_InputManager_HasGamePad">
+  HasGamePad
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L195" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个表示是否可用的游戏板的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool HasGamePad { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果有游戏纸； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.HasKeyboard*" id="Stride_Input_InputManager_HasKeyboard_"></a>
+<h3 data-uid="Stride.Input.InputManager.HasKeyboard" id="Stride_Input_InputManager_HasKeyboard">
+  HasKeyboard
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L183" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得显示键盘是否可用的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool HasKeyboard { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果键盘可用；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.HasMouse*" id="Stride_Input_InputManager_HasMouse_"></a>
+<h3 data-uid="Stride.Input.InputManager.HasMouse" id="Stride_Input_InputManager_HasMouse">
+  HasMouse
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L177" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得显示鼠标是否可用的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool HasMouse { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果鼠标可用； 否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.HasPointer*" id="Stride_Input_InputManager_HasPointer_"></a>
+<h3 data-uid="Stride.Input.InputManager.HasPointer" id="Stride_Input_InputManager_HasPointer">
+  HasPointer
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L171" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个表示指针设备是否可用的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool HasPointer { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果有指针设备； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.HasPressedKeys*" id="Stride_Input_InputManager_HasPressedKeys_"></a>
+<h3 data-uid="Stride.Input.InputManager.HasPressedKeys" id="Stride_Input_InputManager_HasPressedKeys">
+  HasPressedKeys
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L80" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否按下一个或多个按键</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool HasPressedKeys { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果按下一个或多个键； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.HasPressedMouseButtons*" id="Stride_Input_InputManager_HasPressedMouseButtons_"></a>
+<h3 data-uid="Stride.Input.InputManager.HasPressedMouseButtons" id="Stride_Input_InputManager_HasPressedMouseButtons">
+  HasPressedMouseButtons
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L191" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否按下一个或多个鼠标按钮</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool HasPressedMouseButtons { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果按下一个或多个鼠标按钮；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.HasReleasedKeys*" id="Stride_Input_InputManager_HasReleasedKeys_"></a>
+<h3 data-uid="Stride.Input.InputManager.HasReleasedKeys" id="Stride_Input_InputManager_HasReleasedKeys">
+  HasReleasedKeys
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L93" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否释放一个或多个密钥</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool HasReleasedKeys { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果释放了一个或多个密钥；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.HasReleasedMouseButtons*" id="Stride_Input_InputManager_HasReleasedMouseButtons_"></a>
+<h3 data-uid="Stride.Input.InputManager.HasReleasedMouseButtons" id="Stride_Input_InputManager_HasReleasedMouseButtons">
+  HasReleasedMouseButtons
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L204" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否释放一个或多个鼠标按钮</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool HasReleasedMouseButtons { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果释放一个或多个鼠标按钮； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.IsMousePositionLocked*" id="Stride_Input_InputManager_IsMousePositionLocked_"></a>
+<h3 data-uid="Stride.Input.InputManager.IsMousePositionLocked" id="Stride_Input_InputManager_IsMousePositionLocked">
+  IsMousePositionLocked
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L153" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得显示鼠标位置的值，以显示当前锁定与否。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsMousePositionLocked { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.KeyEvents*" id="Stride_Input_InputManager_KeyEvents_"></a>
+<h3 data-uid="Stride.Input.InputManager.KeyEvents" id="Stride_Input_InputManager_KeyEvents">
+  KeyEvents
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L234" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>自上个框架以来发生的重大事件</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlyList&lt;KeyEvent&gt; KeyEvents { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Stride.Input.KeyEvent.html">KeyEvent</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.Keyboard*" id="Stride_Input_InputManager_Keyboard_"></a>
+<h3 data-uid="Stride.Input.InputManager.Keyboard" id="Stride_Input_InputManager_Keyboard">
+  Keyboard
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L222" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取第一个键盘设备， 如果没有则无效</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IKeyboardDevice Keyboard { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.IKeyboardDevice.html">IKeyboardDevice</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.Keyboards*" id="Stride_Input_InputManager_Keyboards_"></a>
+<h3 data-uid="Stride.Input.InputManager.Keyboards" id="Stride_Input_InputManager_Keyboards">
+  Keyboards
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L252" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取连接键盘输入的收藏</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlyList&lt;IKeyboardDevice&gt; Keyboards { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Stride.Input.IKeyboardDevice.html">IKeyboardDevice</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.LastPointerDevice*" id="Stride_Input_InputManager_LastPointerDevice_"></a>
+<h3 data-uid="Stride.Input.InputManager.LastPointerDevice" id="Stride_Input_InputManager_LastPointerDevice">
+  LastPointerDevice
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L74" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>用于设置当前设备<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_MouseDelta">MouseDelta</a>和<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_MousePosition">MousePosition</a></p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IPointerDevice LastPointerDevice { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.IPointerDevice.html">IPointerDevice</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.MaskCapturedInput*" id="Stride_Input_InputManager_MaskCapturedInput_"></a>
+<h3 data-uid="Stride.Input.InputManager.MaskCapturedInput" id="Stride_Input_InputManager_MaskCapturedInput">
+  MaskCapturedInput
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.Capture.cs/#L36" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置一个值，表示是否通过脚本和系统读取隐藏捕获的设备和指针。 默认是<code>true</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool MaskCapturedInput { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Input_InputManager_MaskCapturedInput_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>何时<code>false</code>仍然追踪到俘虏<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_CaptureChanged">CaptureChanged</a>仍然被提起，但是没有读数被掩盖。</p>
+</div>
+<a data-uid="Stride.Input.InputManager.Mouse*" id="Stride_Input_InputManager_Mouse_"></a>
+<h3 data-uid="Stride.Input.InputManager.Mouse" id="Stride_Input_InputManager_Mouse">
+  Mouse
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L217" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取第一个鼠标指针设备， 如果没有则无效</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IMouseDevice Mouse { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.IMouseDevice.html">IMouseDevice</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.MouseDelta*" id="Stride_Input_InputManager_MouseDelta_"></a>
+<h3 data-uid="Stride.Input.InputManager.MouseDelta" id="Stride_Input_InputManager_MouseDelta">
+  MouseDelta
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L59" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>正常坐标空间中的鼠标三角洲</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Vector2 MouseDelta { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.MousePosition*" id="Stride_Input_InputManager_MousePosition_"></a>
+<h3 data-uid="Stride.Input.InputManager.MousePosition" id="Stride_Input_InputManager_MousePosition">
+  MousePosition
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L42" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>坐标正常的鼠标位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Vector2 MousePosition { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.MouseWheelDelta*" id="Stride_Input_InputManager_MouseWheelDelta_"></a>
+<h3 data-uid="Stride.Input.InputManager.MouseWheelDelta" id="Stride_Input_InputManager_MouseWheelDelta">
+  MouseWheelDelta
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L69" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>自上一帧起鼠标轮关的三角形值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public float MouseWheelDelta { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.Orientation*" id="Stride_Input_InputManager_Orientation_"></a>
+<h3 data-uid="Stride.Input.InputManager.Orientation" id="Stride_Input_InputManager_Orientation">
+  Orientation
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L148" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得定向传感器的引用。 定向感应测量器件在世界的定向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IOrientationSensor Orientation { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.IOrientationSensor.html">IOrientationSensor</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.Pointer*" id="Stride_Input_InputManager_Pointer_"></a>
+<h3 data-uid="Stride.Input.InputManager.Pointer" id="Stride_Input_InputManager_Pointer">
+  Pointer
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L212" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得第一个指针设备， 如果没有则无效</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IPointerDevice Pointer { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.IPointerDevice.html">IPointerDevice</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.PointerEvents*" id="Stride_Input_InputManager_PointerEvents_"></a>
+<h3 data-uid="Stride.Input.InputManager.PointerEvents" id="Stride_Input_InputManager_PointerEvents">
+  PointerEvents
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L229" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>指向自上个框架以来发生的事件</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlyList&lt;PointerEvent&gt; PointerEvents { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Stride.Input.PointerEvent.html">PointerEvent</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.Pointers*" id="Stride_Input_InputManager_Pointers_"></a>
+<h3 data-uid="Stride.Input.InputManager.Pointers" id="Stride_Input_InputManager_Pointers">
+  Pointers
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L247" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取连接的指针设备( 鼠标、 触摸板等) 的集合</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlyList&lt;IPointerDevice&gt; Pointers { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Stride.Input.IPointerDevice.html">IPointerDevice</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.PressedButtons*" id="Stride_Input_InputManager_PressedButtons_"></a>
+<h3 data-uid="Stride.Input.InputManager.PressedButtons" id="Stride_Input_InputManager_PressedButtons">
+  PressedButtons
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L154" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>自上次帧后按下的鼠标按钮</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlySet&lt;MouseButton&gt; PressedButtons { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.IReadOnlySet-1.html">IReadOnlySet</a>&lt;<a class="xref" href="Stride.Input.MouseButton.html">MouseButton</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.PressedKeys*" id="Stride_Input_InputManager_PressedKeys_"></a>
+<h3 data-uid="Stride.Input.InputManager.PressedKeys" id="Stride_Input_InputManager_PressedKeys">
+  PressedKeys
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L118" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>自上次帧后按下的密钥</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlySet&lt;Keys&gt; PressedKeys { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.IReadOnlySet-1.html">IReadOnlySet</a>&lt;<a class="xref" href="Stride.Input.Keys.html">Keys</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.ReleasedButtons*" id="Stride_Input_InputManager_ReleasedButtons_"></a>
+<h3 data-uid="Stride.Input.InputManager.ReleasedButtons" id="Stride_Input_InputManager_ReleasedButtons">
+  ReleasedButtons
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L166" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>自上一个框架以来已发布的鼠标按钮</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlySet&lt;MouseButton&gt; ReleasedButtons { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.IReadOnlySet-1.html">IReadOnlySet</a>&lt;<a class="xref" href="Stride.Input.MouseButton.html">MouseButton</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.ReleasedKeys*" id="Stride_Input_InputManager_ReleasedKeys_"></a>
+<h3 data-uid="Stride.Input.InputManager.ReleasedKeys" id="Stride_Input_InputManager_ReleasedKeys">
+  ReleasedKeys
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L130" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>自上一个框架以来发布的密钥</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlySet&lt;Keys&gt; ReleasedKeys { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.IReadOnlySet-1.html">IReadOnlySet</a>&lt;<a class="xref" href="Stride.Input.Keys.html">Keys</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.Sensors*" id="Stride_Input_InputManager_Sensors_"></a>
+<h3 data-uid="Stride.Input.InputManager.Sensors" id="Stride_Input_InputManager_Sensors">
+  Sensors
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L257" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取连接的传感器设备的收集</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IReadOnlyList&lt;ISensorDevice&gt; Sensors { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="Stride.Input.ISensorDevice.html">ISensorDevice</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.Sources*" id="Stride_Input_InputManager_Sources_"></a>
+<h3 data-uid="Stride.Input.InputManager.Sources" id="Stride_Input_InputManager_Sources">
+  Sources
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L118" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>输入来源</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public TrackingCollection&lt;IInputSource&gt; Sources { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.TrackingCollection-1.html">TrackingCollection</a>&lt;<a class="xref" href="Stride.Input.IInputSource.html">IInputSource</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.TextInput*" id="Stride_Input_InputManager_TextInput_"></a>
+<h3 data-uid="Stride.Input.InputManager.TextInput" id="Stride_Input_InputManager_TextInput">
+  TextInput
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L227" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>第一个支持文本输入的设备， 如果无则无效</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ITextInputDevice TextInput { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.ITextInputDevice.html">ITextInputDevice</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.UseRawInput*" id="Stride_Input_InputManager_UseRawInput_"></a>
+<h3 data-uid="Stride.Input.InputManager.UseRawInput" id="Stride_Input_InputManager_UseRawInput">
+  UseRawInput
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L262" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>窗口是否使用原始输入</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool UseRawInput { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.UserAcceleration*" id="Stride_Input_InputManager_UserAcceleration_"></a>
+<h3 data-uid="Stride.Input.InputManager.UserAcceleration" id="Stride_Input_InputManager_UserAcceleration">
+  UserAcceleration
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L138" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取用户加速传感器的引用。 用户加速传感器测量用户在设备上的加速产物(无重力).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IUserAccelerationSensor UserAcceleration { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.IUserAccelerationSensor.html">IUserAccelerationSensor</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.VirtualButtonConfigSet*" id="Stride_Input_InputManager_VirtualButtonConfigSet_"></a>
+<h3 data-uid="Stride.Input.InputManager.VirtualButtonConfigSet" id="Stride_Input_InputManager_VirtualButtonConfigSet">
+  VirtualButtonConfigSet
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L108" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置虚拟按钮的配置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public VirtualButtonConfigSet VirtualButtonConfigSet { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.VirtualButtonConfigSet.html">VirtualButtonConfigSet</a></dt>
+<dd><p>目前装订。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Input.InputManager.AddListener*" id="Stride_Input_InputManager_AddListener_"></a>
+<h3 data-uid="Stride.Input.InputManager.AddListener(Stride.Input.IInputEventListener)" id="Stride_Input_InputManager_AddListener_Stride_Input_IInputEventListener_">
+  AddListener(IInputEventListener)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L508" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>注册使用专门版本的<a class="xref" href="Stride.Input.IInputEventListener-1.html">IInputEventListener&lt;TEventType&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void AddListener(IInputEventListener listener)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>listener</code> <a class="xref" href="Stride.Input.IInputEventListener.html">IInputEventListener</a></dt>
+<dd><p>要注册的听众</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Input_InputManager_AddListener_Stride_Input_IInputEventListener__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>听众按登记顺序接受每场活动。 添加已注册的听众没有效果。 一个正在路由的事件时添加的听众接收从下一个事件开始的事件。</p>
+</div>
+<a data-uid="Stride.Input.InputManager.ApplySettings*" id="Stride_Input_InputManager_ApplySettings_"></a>
+<h3 data-uid="Stride.Input.InputManager.ApplySettings(Stride.Input.InputSettings)" id="Stride_Input_InputManager_ApplySettings_Stride_Input_InputSettings_">
+  ApplySettings(InputSettings)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.Capture.cs/#L55" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>应用游戏设置的输入部分。 缺少的设置保留默认值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ApplySettings(InputSettings settings)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>settings</code> <a class="xref" href="Stride.Input.InputSettings.html">InputSettings</a></dt>
+<dd><p>设置，或<code>null</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.Destroy*" id="Stride_Input_InputManager_Destroy_"></a>
+<h3 data-uid="Stride.Input.InputManager.Destroy" id="Stride_Input_InputManager_Destroy">
+  Destroy()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L768" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>处置对象的资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void Destroy()</code></pre>
+</div>
+<h4 class="section" id="Stride_Input_InputManager_Destroy_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>覆盖到一个衍生类别中，以实施它特有的处置逻辑。</p>
+<p>此方法在每次呼叫时自动调用<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">Dispose()</a>(或改为)<a class="xref" href="Stride.Core.IReferencable.html#Stride_Core_IReferencable_Release">Release()</a>)将内部引用数降低到零，这意味着没有其它对象(希望)持有这个引用，其资源可以安全释放。</p>
+</div>
+<a data-uid="Stride.Input.InputManager.GetFreeGamePadIndex*" id="Stride_Input_InputManager_GetFreeGamePadIndex_"></a>
+<h3 data-uid="Stride.Input.InputManager.GetFreeGamePadIndex(Stride.Input.IGamePadDevice)" id="Stride_Input_InputManager_GetFreeGamePadIndex_Stride_Input_IGamePadDevice_">
+  GetFreeGamePadIndex(IGamePadDevice)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L690" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>建议一个未使用的索引<a class="xref" href="Stride.Input.IGamePadDevice.html">IGamePadDevice</a></p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int GetFreeGamePadIndex(IGamePadDevice gamePad)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>gamePad</code> <a class="xref" href="Stride.Input.IGamePadDevice.html">IGamePadDevice</a></dt>
+<dd><p>查找索引的游戏板</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>未使用的游戏板索引</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.GetGamePadByIndex*" id="Stride_Input_InputManager_GetGamePadByIndex_"></a>
+<h3 data-uid="Stride.Input.InputManager.GetGamePadByIndex(System.Int32)" id="Stride_Input_InputManager_GetGamePadByIndex_System_Int32_">
+  GetGamePadByIndex(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L395" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得第一个带有特定索引的游戏板</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IGamePadDevice GetGamePadByIndex(int gamePadIndex)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>gamePadIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>游戏盘的索引</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Input.IGamePadDevice.html">IGamePadDevice</a></dt>
+<dd><p>游戏盘，如果没有游戏盘，则无效</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.indexoutofrangeexception">IndexOutOfRangeException</a></dt>
+<dd><p>何时<code class="paramref">gamePadIndex</code>低于 0</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.GetGamePadsByIndex*" id="Stride_Input_InputManager_GetGamePadsByIndex_"></a>
+<h3 data-uid="Stride.Input.InputManager.GetGamePadsByIndex(System.Int32)" id="Stride_Input_InputManager_GetGamePadsByIndex_System_Int32_">
+  GetGamePadsByIndex(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L409" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取所有带有特定索引的游戏板</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IEnumerable&lt;IGamePadDevice&gt; GetGamePadsByIndex(int gamePadIndex)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>gamePadIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>游戏盘的索引</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Stride.Input.IGamePadDevice.html">IGamePadDevice</a>&gt;</dt>
+<dd><p>游戏板，如果没有游戏板，则无效</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.indexoutofrangeexception">IndexOutOfRangeException</a></dt>
+<dd><p>何时<code class="paramref">gamePadIndex</code>低于 0</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.GetVirtualButton*" id="Stride_Input_InputManager_GetVirtualButton_"></a>
+<h3 data-uid="Stride.Input.InputManager.GetVirtualButton(System.Int32,System.Object)" id="Stride_Input_InputManager_GetVirtualButton_System_Int32_System_Object_">
+  GetVirtualButton(int, object)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L537" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从当前获取指定名称和指定配置摘要的约束值<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_VirtualButtonConfigSet">VirtualButtonConfigSet</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Obsolete("This method is obsolete. Call GetVirtualButtonValue instead.")]
+public virtual float GetVirtualButton(int configIndex, object bindingName)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>configIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>索引为 a<a class="xref" href="Stride.Input.VirtualButtonConfig.html">虚拟按钮配置</a>存储于<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_VirtualButtonConfigSet">虚拟按钮配置Set</a>。</p>
+</dd>
+<dt><code>bindingName</code> <span class="xref">object</span></dt>
+<dd><p>装订品名称。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>装订值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.GetVirtualButtonValue*" id="Stride_Input_InputManager_GetVirtualButtonValue_"></a>
+<h3 data-uid="Stride.Input.InputManager.GetVirtualButtonValue(System.Int32,System.Object)" id="Stride_Input_InputManager_GetVirtualButtonValue_System_Int32_System_Object_">
+  GetVirtualButtonValue(int, object)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L549" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从当前获取指定名称和指定配置摘要的约束值<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_VirtualButtonConfigSet">VirtualButtonConfigSet</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual float GetVirtualButtonValue(int configIndex, object bindingName)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>configIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>索引为 a<a class="xref" href="Stride.Input.VirtualButtonConfig.html">虚拟按钮配置</a>存储于<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_VirtualButtonConfigSet">虚拟按钮配置Set</a>。</p>
+</dd>
+<dt><code>bindingName</code> <span class="xref">object</span></dt>
+<dd><p>装订品名称。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>装订值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.Initialize*" id="Stride_Input_InputManager_Initialize_"></a>
+<h3 data-uid="Stride.Input.InputManager.Initialize(Stride.Games.GameContext)" id="Stride_Input_InputManager_Initialize_Stride_Games_GameContext_">
+  Initialize(GameContext)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L331" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Initialize(GameContext gameContext)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>gameContext</code> <a class="xref" href="Stride.Games.GameContext.html">GameContext</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.IsKeyDown*" id="Stride_Input_InputManager_IsKeyDown_"></a>
+<h3 data-uid="Stride.Input.InputManager.IsKeyDown(Stride.Input.Keys)" id="Stride_Input_InputManager_IsKeyDown_Stride_Input_Keys_">
+  IsKeyDown(Keys)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L294" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否正在按下指定的密钥。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsKeyDown(Keys key)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <a class="xref" href="Stride.Input.Keys.html">Keys</a></dt>
+<dd><p>钥匙</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果正在按下指定的密钥； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.IsKeyPressed*" id="Stride_Input_InputManager_IsKeyPressed_"></a>
+<h3 data-uid="Stride.Input.InputManager.IsKeyPressed(Stride.Input.Keys)" id="Stride_Input_InputManager_IsKeyPressed_Stride_Input_Keys_">
+  IsKeyPressed(Keys)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L274" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否自上次更新后按下指定的密钥。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsKeyPressed(Keys key)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <a class="xref" href="Stride.Input.Keys.html">Keys</a></dt>
+<dd><p>钥匙</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果按下指定的密钥； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.IsKeyReleased*" id="Stride_Input_InputManager_IsKeyReleased_"></a>
+<h3 data-uid="Stride.Input.InputManager.IsKeyReleased(Stride.Input.Keys)" id="Stride_Input_InputManager_IsKeyReleased_Stride_Input_Keys_">
+  IsKeyReleased(Keys)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L284" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定指定的密钥是否自上次更新后释放。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsKeyReleased(Keys key)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <a class="xref" href="Stride.Input.Keys.html">Keys</a></dt>
+<dd><p>钥匙</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定的密钥已释放； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.IsMouseButtonDown*" id="Stride_Input_InputManager_IsMouseButtonDown_"></a>
+<h3 data-uid="Stride.Input.InputManager.IsMouseButtonDown(Stride.Input.MouseButton)" id="Stride_Input_InputManager_IsMouseButtonDown_Stride_Input_MouseButton_">
+  IsMouseButtonDown(MouseButton)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L324" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否正在按下指定的鼠标按钮。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsMouseButtonDown(MouseButton mouseButton)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>mouseButton</code> <a class="xref" href="Stride.Input.MouseButton.html">MouseButton</a></dt>
+<dd><p>鼠标按钮。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果正在按下指定的鼠标按钮； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.IsMouseButtonPressed*" id="Stride_Input_InputManager_IsMouseButtonPressed_"></a>
+<h3 data-uid="Stride.Input.InputManager.IsMouseButtonPressed(Stride.Input.MouseButton)" id="Stride_Input_InputManager_IsMouseButtonPressed_Stride_Input_MouseButton_">
+  IsMouseButtonPressed(MouseButton)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L304" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定自上次更新以来是否按下指定的鼠标按钮。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsMouseButtonPressed(MouseButton mouseButton)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>mouseButton</code> <a class="xref" href="Stride.Input.MouseButton.html">MouseButton</a></dt>
+<dd><p>鼠标按钮。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果自上次更新后按下指定的鼠标按钮； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.IsMouseButtonReleased*" id="Stride_Input_InputManager_IsMouseButtonReleased_"></a>
+<h3 data-uid="Stride.Input.InputManager.IsMouseButtonReleased(Stride.Input.MouseButton)" id="Stride_Input_InputManager_IsMouseButtonReleased_Stride_Input_MouseButton_">
+  IsMouseButtonReleased(MouseButton)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L314" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否释放指定的鼠标按钮。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsMouseButtonReleased(MouseButton mouseButton)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>mouseButton</code> <a class="xref" href="Stride.Input.MouseButton.html">MouseButton</a></dt>
+<dd><p>鼠标按钮。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果释放指定的鼠标按钮； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.IsVirtualButtonDown*" id="Stride_Input_InputManager_IsVirtualButtonDown_"></a>
+<h3 data-uid="Stride.Input.InputManager.IsVirtualButtonDown(System.Int32,System.Object)" id="Stride_Input_InputManager_IsVirtualButtonDown_System_Int32_System_Object_">
+  IsVirtualButtonDown(int, object)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L583" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前指定配置中指定的绑定<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_VirtualButtonConfigSet">VirtualButtonConfigSet</a>当前按下。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual bool IsVirtualButtonDown(int configIndex, object bindingName)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>configIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>索引为 a<a class="xref" href="Stride.Input.VirtualButtonConfig.html">虚拟按钮配置</a>存储于<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_VirtualButtonConfigSet">虚拟按钮配置Set</a>。</p>
+</dd>
+<dt><code>bindingName</code> <span class="xref">object</span></dt>
+<dd><p>装订品名称。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果绑定物目前被压下；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.IsVirtualButtonPressed*" id="Stride_Input_InputManager_IsVirtualButtonPressed_"></a>
+<h3 data-uid="Stride.Input.InputManager.IsVirtualButtonPressed(System.Int32,System.Object)" id="Stride_Input_InputManager_IsVirtualButtonPressed_System_Int32_System_Object_">
+  IsVirtualButtonPressed(int, object)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L566" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前指定配置中指定的绑定<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_VirtualButtonConfigSet">VirtualButtonConfigSet</a>自上次更新后按下。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual bool IsVirtualButtonPressed(int configIndex, object bindingName)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>configIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>索引为 a<a class="xref" href="Stride.Input.VirtualButtonConfig.html">虚拟按钮配置</a>存储于<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_VirtualButtonConfigSet">虚拟按钮配置Set</a>。</p>
+</dd>
+<dt><code>bindingName</code> <span class="xref">object</span></dt>
+<dd><p>装订品名称。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果捆绑被按住；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.IsVirtualButtonReleased*" id="Stride_Input_InputManager_IsVirtualButtonReleased_"></a>
+<h3 data-uid="Stride.Input.InputManager.IsVirtualButtonReleased(System.Int32,System.Object)" id="Stride_Input_InputManager_IsVirtualButtonReleased_System_Int32_System_Object_">
+  IsVirtualButtonReleased(int, object)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L600" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前指定配置中指定的绑定<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_VirtualButtonConfigSet">VirtualButtonConfigSet</a>自上次更新以来已发布。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual bool IsVirtualButtonReleased(int configIndex, object bindingName)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>configIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>索引为 a<a class="xref" href="Stride.Input.VirtualButtonConfig.html">虚拟按钮配置</a>存储于<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_VirtualButtonConfigSet">虚拟按钮配置Set</a>。</p>
+</dd>
+<dt><code>bindingName</code> <span class="xref">object</span></dt>
+<dd><p>装订品名称。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>(a) 解除约束；<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.LockMousePosition*" id="Stride_Input_InputManager_LockMousePosition_"></a>
+<h3 data-uid="Stride.Input.InputManager.LockMousePosition(System.Boolean)" id="Stride_Input_InputManager_LockMousePosition_System_Boolean_">
+  LockMousePosition(bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L368" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>锁定鼠标的位置并将其隐藏到下一个呼叫<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_UnlockMousePosition">UnlockMousePosition()</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void LockMousePosition(bool forceCenter = false)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>forceCenter</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果真能确保鼠标光标位置移动到客户端窗口的中心</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Input_InputManager_LockMousePosition_System_Boolean__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>此函数对没有鼠标的设备没有影响</p>
+</div>
+<a data-uid="Stride.Input.InputManager.Pause*" id="Stride_Input_InputManager_Pause_"></a>
+<h3 data-uid="Stride.Input.InputManager.Pause" id="Stride_Input_InputManager_Pause">
+  Pause()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L614" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>暂停所有输入源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Pause()</code></pre>
+</div>
+<a data-uid="Stride.Input.InputManager.PoolInputEvent*" id="Stride_Input_InputManager_PoolInputEvent_"></a>
+<h3 data-uid="Stride.Input.InputManager.PoolInputEvent(Stride.Input.InputEvent)" id="Stride_Input_InputManager_PoolInputEvent_Stride_Input_InputEvent_">
+  PoolInputEvent(InputEvent)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L671" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将任何已注册的事件插入回其<a class="xref" href="Stride.Input.InputEventPool-1.html">InputEventPool&lt;TEventType&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void PoolInputEvent(InputEvent inputEvent)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>inputEvent</code> <a class="xref" href="Stride.Input.InputEvent.html">InputEvent</a></dt>
+<dd><p>插入到它的活动池中的事件</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.ProcessEvent*" id="Stride_Input_InputManager_ProcessEvent_"></a>
+<h3 data-uid="Stride.Input.InputManager.ProcessEvent(Stride.Input.KeyEvent)" id="Stride_Input_InputManager_ProcessEvent_Stride_Input_KeyEvent_">
+  ProcessEvent(KeyEvent)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L236" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>处理新输入事件</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ProcessEvent(KeyEvent inputEvent)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>inputEvent</code> <a class="xref" href="Stride.Input.KeyEvent.html">KeyEvent</a></dt>
+<dd><p>输入事件</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.ProcessEvent*" id="Stride_Input_InputManager_ProcessEvent_"></a>
+<h3 data-uid="Stride.Input.InputManager.ProcessEvent(Stride.Input.MouseWheelEvent)" id="Stride_Input_InputManager_ProcessEvent_Stride_Input_MouseWheelEvent_">
+  ProcessEvent(MouseWheelEvent)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L260" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>处理新输入事件</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ProcessEvent(MouseWheelEvent inputEvent)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>inputEvent</code> <a class="xref" href="Stride.Input.MouseWheelEvent.html">MouseWheelEvent</a></dt>
+<dd><p>输入事件</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.ProcessEvent*" id="Stride_Input_InputManager_ProcessEvent_"></a>
+<h3 data-uid="Stride.Input.InputManager.ProcessEvent(Stride.Input.PointerEvent)" id="Stride_Input_InputManager_ProcessEvent_Stride_Input_PointerEvent_">
+  ProcessEvent(PointerEvent)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L241" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>处理新输入事件</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ProcessEvent(PointerEvent inputEvent)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>inputEvent</code> <a class="xref" href="Stride.Input.PointerEvent.html">PointerEvent</a></dt>
+<dd><p>输入事件</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.RegisterEventType*" id="Stride_Input_InputManager_RegisterEventType_"></a>
+<h3 data-uid="Stride.Input.InputManager.RegisterEventType``1" id="Stride_Input_InputManager_RegisterEventType__1">
+  RegisterEventType&lt;TEventType&gt;()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L661" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>注册要处理的输入事件类型</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void RegisterEventType&lt;TEventType&gt;() where TEventType : InputEvent, new()</code></pre>
+</div>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TEventType</code></dt>
+<dd><p>要处理的事件类型</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.Release*" id="Stride_Input_InputManager_Release_"></a>
+<h3 data-uid="Stride.Input.InputManager.Release(Stride.Input.IInputDevice,System.Object)" id="Stride_Input_InputManager_Release_Stride_Input_IInputDevice_System_Object_">
+  Release(IInputDevice, object)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.Capture.cs/#L92" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>释放一个拥有者持有的设备。 如果所有者不持有设备， 则不做任何事。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Release(IInputDevice device, object owner)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Input.IInputDevice.html">IInputDevice</a></dt>
+<dd><p>解脱之器。</p>
+</dd>
+<dt><code>owner</code> <span class="xref">object</span></dt>
+<dd><p>持有装置的主人。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.ReleaseAll*" id="Stride_Input_InputManager_ReleaseAll_"></a>
+<h3 data-uid="Stride.Input.InputManager.ReleaseAll(System.Object)" id="Stride_Input_InputManager_ReleaseAll_System_Object_">
+  ReleaseAll(object)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.Capture.cs/#L154" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>释放所有者持有的每个设备和指针。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ReleaseAll(object owner)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>owner</code> <span class="xref">object</span></dt>
+<dd><p>师主曰。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.ReleasePointer*" id="Stride_Input_InputManager_ReleasePointer_"></a>
+<h3 data-uid="Stride.Input.InputManager.ReleasePointer(Stride.Input.IPointerDevice,System.Int32,System.Object)" id="Stride_Input_InputManager_ReleasePointer_Stride_Input_IPointerDevice_System_Int32_System_Object_">
+  ReleasePointer(IPointerDevice, int, object)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.Capture.cs/#L138" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>释放由主人持有的指针。 如果所有者不持有指针， 则什么都不做。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ReleasePointer(IPointerDevice device, int pointerId, object owner)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Input.IPointerDevice.html">IPointerDevice</a></dt>
+<dd><p>指针装置。</p>
+</dd>
+<dt><code>pointerId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>指释者。</p>
+</dd>
+<dt><code>owner</code> <span class="xref">object</span></dt>
+<dd><p>持指针者。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.RemoveListener*" id="Stride_Input_InputManager_RemoveListener_"></a>
+<h3 data-uid="Stride.Input.InputManager.RemoveListener(Stride.Input.IInputEventListener)" id="Stride_Input_InputManager_RemoveListener_Stride_Input_IInputEventListener_">
+  RemoveListener(IInputEventListener)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L523" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除先前注册的事件听众</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void RemoveListener(IInputEventListener listener)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>listener</code> <a class="xref" href="Stride.Input.IInputEventListener.html">IInputEventListener</a></dt>
+<dd><p>要删除的听众</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Input_InputManager_RemoveListener_Stride_Input_IInputEventListener__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>一个正在被删除的听众仍然收到该事件，但随后没有。</p>
+</div>
+<a data-uid="Stride.Input.InputManager.ResetSources*" id="Stride_Input_InputManager_ResetSources_"></a>
+<h3 data-uid="Stride.Input.InputManager.ResetSources" id="Stride_Input_InputManager_ResetSources">
+  ResetSources()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L679" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>重新设置<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_Sources">Sources</a>收藏返回到默认值</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ResetSources()</code></pre>
+</div>
+<a data-uid="Stride.Input.InputManager.Resume*" id="Stride_Input_InputManager_Resume_"></a>
+<h3 data-uid="Stride.Input.InputManager.Resume" id="Stride_Input_InputManager_Resume">
+  Resume()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L625" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>恢复所有输入源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Resume()</code></pre>
+</div>
+<a data-uid="Stride.Input.InputManager.Scan*" id="Stride_Input_InputManager_Scan_"></a>
+<h3 data-uid="Stride.Input.InputManager.Scan" id="Stride_Input_InputManager_Scan">
+  Scan()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L424" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>重新扫描所有输入设备，以便查询连接的新设备。 见评论。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Scan()</code></pre>
+</div>
+<h4 class="section" id="Stride_Input_InputManager_Scan_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法可能要花几毫秒时间，并且应该在特定时间用于性能不关键的游戏(暂停，配置屏幕.etc. 一些来源，例如DirectInput,扫描工人的线程：他们发现的设备是稍后添加的<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_Update_Stride_Games_GameTime_">Update(GameTime)</a>。</p>
+</div>
+<a data-uid="Stride.Input.InputManager.TransformPosition*" id="Stride_Input_InputManager_TransformPosition_"></a>
+<h3 data-uid="Stride.Input.InputManager.TransformPosition(Stride.Core.Mathematics.Size2F,Stride.Core.Mathematics.RectangleF,Stride.Core.Mathematics.Vector2)" id="Stride_Input_InputManager_TransformPosition_Stride_Core_Mathematics_Size2F_Stride_Core_Mathematics_RectangleF_Stride_Core_Mathematics_Vector2_">
+  TransformPosition(Size2F, RectangleF, Vector2)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L325" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将鼠标和指针事件位置转换为子矩形的帮助方法</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Vector2 TransformPosition(Size2F fromSize, RectangleF destinationRectangle, Vector2 screenCoordinates)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>fromSize</code> <a class="xref" href="Stride.Core.Mathematics.Size2F.html">Size2F</a></dt>
+<dd><p>源矩形的大小</p>
+</dd>
+<dt><code>destinationRectangle</code> <a class="xref" href="Stride.Core.Mathematics.RectangleF.html">RectangleF</a></dt>
+<dd><p>目的地景点矩形</p>
+</dd>
+<dt><code>screenCoordinates</code> <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a></dt>
+<dd><p>正常的屏幕坐标</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.TryCapture*" id="Stride_Input_InputManager_TryCapture_"></a>
+<h3 data-uid="Stride.Input.InputManager.TryCapture(Stride.Input.IInputDevice,System.Object,System.Int32)" id="Stride_Input_InputManager_TryCapture_Stride_Input_IInputDevice_System_Object_System_Int32_">
+  TryCapture(IInputDevice, object, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.Capture.cs/#L69" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>为所有者抓取一个完整的设备，因此通过脚本和系统读取设备时不报告输入。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool TryCapture(IInputDevice device, object owner, int priority = 0)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Input.IInputDevice.html">IInputDevice</a></dt>
+<dd><p>捕捉装置。</p>
+</dd>
+<dt><code>owner</code> <span class="xref">object</span></dt>
+<dd><p>取器之所有者。</p>
+</dd>
+<dt><code>priority</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>捕捉优先。 见<a class="xref" href="Stride.Input.InputCapturePriority.html">输入能力优先</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<code class="paramref">owner</code>之后拿着这个装置 由另一所有人持有的装置只能优先使用。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Input_InputManager_TryCapture_Stride_Input_IInputDevice_System_Object_System_Int32__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>捕捉持续到主人打电话<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_Release_Stride_Input_IInputDevice_System_Object_">Release(IInputDevice, object)</a>或<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_ReleaseAll_System_Object_">ReleaseAll(object)</a>。再次抓住当前所有者更新优先级。</p>
+</div>
+<a data-uid="Stride.Input.InputManager.TryCapturePointer*" id="Stride_Input_InputManager_TryCapturePointer_"></a>
+<h3 data-uid="Stride.Input.InputManager.TryCapturePointer(Stride.Input.IPointerDevice,System.Int32,System.Object,System.Int32)" id="Stride_Input_InputManager_TryCapturePointer_Stride_Input_IPointerDevice_System_Int32_System_Object_System_Int32_">
+  TryCapturePointer(IPointerDevice, int, object, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.Capture.cs/#L115" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>为所有者抓取指针设备的一个指针，这样，通过脚本和系统读取指针就会发现没有输入。 设备的其他指针不受影响。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool TryCapturePointer(IPointerDevice device, int pointerId, object owner, int priority = 0)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Input.IPointerDevice.html">IPointerDevice</a></dt>
+<dd><p>指针装置。</p>
+</dd>
+<dt><code>pointerId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>指针捕捉。</p>
+</dd>
+<dt><code>owner</code> <span class="xref">object</span></dt>
+<dd><p>取指针的主人。</p>
+</dd>
+<dt><code>priority</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>捕捉优先。 见<a class="xref" href="Stride.Input.InputCapturePriority.html">输入能力优先</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<code class="paramref">owner</code>后持指针。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Input.InputManager.UnlockMousePosition*" id="Stride_Input_InputManager_UnlockMousePosition_"></a>
+<h3 data-uid="Stride.Input.InputManager.UnlockMousePosition" id="Stride_Input_InputManager_UnlockMousePosition">
+  UnlockMousePosition()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L381" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>解锁鼠标先前通过调用锁定的位置<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_LockMousePosition_System_Boolean_">LockMousePosition(bool)</a>并恢复鼠标的可见度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void UnlockMousePosition()</code></pre>
+</div>
+<h4 class="section" id="Stride_Input_InputManager_UnlockMousePosition_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>此函数对没有鼠标的设备没有影响</p>
+</div>
+<a data-uid="Stride.Input.InputManager.Update*" id="Stride_Input_InputManager_Update_"></a>
+<h3 data-uid="Stride.Input.InputManager.Update(Stride.Games.GameTime)" id="Stride_Input_InputManager_Update_Stride_Games_GameTime_">
+  Update(GameTime)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L432" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Update(GameTime gameTime)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>gameTime</code> <a class="xref" href="Stride.Games.GameTime.html">GameTime</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="events">事件</h2>
+<h3 data-uid="Stride.Input.InputManager.CaptureChanged" id="Stride_Input_InputManager_CaptureChanged">
+  CaptureChanged
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.Capture.cs/#L18" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当持有设备的拥有者，或者一个设备的指针改变时，会上升。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;DeviceCaptureChangedEventArgs&gt; CaptureChanged</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="Stride.Input.DeviceCaptureChangedEventArgs.html">DeviceCaptureChangedEventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Input.InputManager.DeviceAdded" id="Stride_Input_InputManager_DeviceAdded">
+  DeviceAdded
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L316" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当设备被添加到系统中时升起</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;DeviceChangedEventArgs&gt; DeviceAdded</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="Stride.Input.DeviceChangedEventArgs.html">DeviceChangedEventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Input.InputManager.DeviceRemoved" id="Stride_Input_InputManager_DeviceRemoved">
+  DeviceRemoved
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L311" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设备从系统移除时升起</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;DeviceChangedEventArgs&gt; DeviceRemoved</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="Stride.Input.DeviceChangedEventArgs.html">DeviceChangedEventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Input.InputManager.PreUpdateInput" id="Stride_Input_InputManager_PreUpdateInput">
+  PreUpdateInput
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.cs/#L306" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在向各自的活动听众发送新输入之前提出</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;InputPreUpdateEventArgs&gt; PreUpdateInput</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="Stride.Input.InputPreUpdateEventArgs.html">InputPreUpdateEventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Input.InputManager.ResolvingCapture" id="Stride_Input_InputManager_ResolvingCapture">
+  ResolvingCapture
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.Capture.cs/#L28" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>期间抚养<a class="xref" href="Stride.Input.InputManager.html#Stride_Input_InputManager_Update_Stride_Games_GameTime_">Update(GameTime)</a>在输入事件被路由给听众之后，在状态脚本和系统读取之前。 车主会决定这帧的捕获量</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler ResolvingCapture</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler">EventHandler</a></dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Input/InputManager.State.cs/#L15">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

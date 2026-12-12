@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>资产包 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="资产包 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="资产包">资产包</h1>
+
+<p><span class="badge text-bg-primary">高级</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>编译后，资产会变成<strong>资产包</strong>。默认只创建一个资产包，但可以更改，例如：把 DLC 内容分离到自己的包中，以便单独销售。</p>
+<p>游戏启动时，Stride 只加载 <code>default</code> 包。其他包需要通过代码手动加载。</p>
+<h2 id="创建资产包">创建资产包</h2>
+<div class="NOTE">
+<h5>注意</h5>
+<p>目前必须手动完成。</p>
+</div>
+<p>要创建新的资产包，需要修改工程包的 <code>.sdpkg</code> 文件。更多信息请访问<a href="../files-and-folders/project-packages/package-properties.html">工程包属性</a>。</p>
+<p>资产包在 <code>Bundle</code> 属性下定义。每个包都有一个 <code>Name</code>、对其他包的 <code>Dependencies</code> 列表，以及指定哪些资产属于该包的 <code>Selectors</code> 列表。</p>
+<p>选择器有两种类型：</p>
+<ul>
+<li>🏷️ <strong>标签选择器</strong> - 选择至少具有一个指定 <code>Tags</code> 的资产。</li>
+<li>📁 <strong>路径选择器</strong> - 根据提供的 <code>Paths</code> 列表选择资产。过滤方式类似于 <a href="https://git-scm.com/docs/gitignore#_pattern_format"><code>.gitignore</code> 过滤约定</a>，但有几个例外：<code>!</code>（否定）、<code>[]</code>（分组）和 <code>#</code>（注释）。这意味着你可以选择<strong>单个文件</strong>、<strong>整个文件夹</strong>或<strong>特定扩展名的文件</strong>。</li>
+</ul>
+<p>示例配置：</p>
+<pre><code class="lang-yaml">Bundles:
+ - Name: CustomBundleA
+   Selectors:
+    - !TagSelector
+      Tags: 
+        - MyTag1
+        - MyTag2
+ - Name: CustomBundleB
+   Dependencies:
+    - CustomBundleA
+   Selectors:
+    - !TagSelector
+      Tags: 
+        - MyTag3
+        - MyTag4
+    - !PathSelector
+      Paths:
+        - folder1/
+        - /folder2/
+        - *.sdtex
+        - folder3/*.sdscene
+</code></pre>
+<div class="CAUTION">
+<h5>小心</h5>
+<p>如果任何自定义包为<strong>空</strong>，Stride 将<strong>无法构建</strong>游戏。</p>
+</div>
+<h3 id="根资产">根资产</h3>
+<p>需要注意的是，可选包（例如 DLC 内容）中的资产<strong>不应被默认包中的资产引用</strong>。如果另一个包缺失，Stride 在尝试加载其资产时会失败。</p>
+<p>但是，如果包中的资产未被引用，Stride 不会编译它们。为防止这种情况，请确保<strong>把适当的资产（例如场景）标记为根资产</strong>。之后就可以在代码中访问这些资产。</p>
+<p>有关根资产的更多信息，请访问<a href="asset-compilation.html">资产编译</a>。</p>
+<h3 id="编译行为">编译行为</h3>
+<p>Stride 会尝试把资产放入最合适的包中。</p>
+<ol>
+<li>未在 <code>Bundles</code> 中定义的资产会放入 <strong>default</strong> 包，游戏启动时会自动加载。</li>
+<li>如果资产同时被 <strong>BundleA</strong> 和 <strong>BundleB</strong> 选中，但 <strong>BundleB</strong> 依赖 <strong>BundleA</strong>，该资产只会放入 <strong>BundleA</strong>。</li>
+<li>如果资产同时被 <strong>BundleA</strong> 和 <strong>BundleB</strong> 选中，且两者互不依赖，该资产会同时放入两个包。</li>
+</ol>
+<div class="NOTE">
+<h5>注意</h5>
+<p>加载两个包含相同资产的包不会导致重复。</p>
+</div>
+<h2 id="加载资产包">加载资产包</h2>
+<p>Stride 会<strong>自动加载 default 包</strong>。但是，其他包需要通过代码使用 <a href="xref:Stride.Core.Storage.ObjectDatabase.LoadBundle*"><code>LoadBundle</code></a> 手动加载。</p>
+<pre><code class="lang-csharp">await Content.FileProvider.ObjectDatabase.LoadBundle(&quot;NameOfBundle&quot;);
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>加载包时，其依赖项会自动加载。</p>
+</div>
+<p>之后可以通过<strong>内容系统</strong>加载资产。更多信息请访问<a href="use-an-asset-in-code.html">在代码中使用资产</a>。</p>
+<h2 id="资产包位置">资产包位置</h2>
+<p>资产包位于构建后可执行文件旁边的 <code>data/db/bundles</code> 中。你可以通过名称识别它们。</p>
+<p>有关构建位置的更多信息，请访问<a href="../files-and-folders/building-the-game/build-file-structure.html">构建文件结构</a>。</p>
+<p><img src="media/asset-bundle-location.webp" alt=""></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>资产包通常会拆分为多个以相同名称开头的文件。</p>
+</div>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="asset-compilation.html">资产编译</a></li>
+<li><a href="use-an-asset-in-code.html">在代码中使用资产</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

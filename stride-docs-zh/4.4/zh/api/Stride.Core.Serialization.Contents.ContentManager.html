@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 ContentManager | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 ContentManager | Stride API " name="title"/>
+<meta content="Loads and saves assets." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Serialization_Contents_ContentManager.md&amp;value=---%0Auid%3A%20Stride.Core.Serialization.Contents.ContentManager%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Serialization.Contents.ContentManager">
+<h1 class="text-break" data-uid="Stride.Core.Serialization.Contents.ContentManager" id="Stride_Core_Serialization_Contents_ContentManager">
+类   ContentManager  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.ReferenceCounting.cs/#L9" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Serialization.html">Serialization</a>.<a class="xref" href="Stride.Core.Serialization.Contents.html">Contents</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.Serialization.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>装入并保存资产。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public sealed class ContentManager : IContentManager</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">ContentManager</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="Stride.Core.Serialization.Contents.IContentManager.html">IContentManager</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.Serialization.UrlReferenceContentManagerExtenstions.html#Stride_Core_Serialization_UrlReferenceContentManagerExtenstions_Exists_Stride_Core_Serialization_Contents_IContentManager_Stride_Core_Serialization_IUrlReference_">UrlReferenceContentManagerExtenstions.Exists(IContentManager, IUrlReference)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Serialization.UrlReferenceContentManagerExtenstions.html#Stride_Core_Serialization_UrlReferenceContentManagerExtenstions_Get__1_Stride_Core_Serialization_Contents_IContentManager_Stride_Core_Serialization_UrlReference___0__">UrlReferenceContentManagerExtenstions.Get&lt;T&gt;(IContentManager, UrlReference&lt;T&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Serialization.UrlReferenceContentManagerExtenstions.html#Stride_Core_Serialization_UrlReferenceContentManagerExtenstions_IsLoaded_Stride_Core_Serialization_Contents_IContentManager_Stride_Core_Serialization_IUrlReference_System_Boolean_">UrlReferenceContentManagerExtenstions.IsLoaded(IContentManager, IUrlReference, bool)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Serialization.UrlReferenceContentManagerExtenstions.html#Stride_Core_Serialization_UrlReferenceContentManagerExtenstions_Load__1_Stride_Core_Serialization_Contents_IContentManager_Stride_Core_Serialization_UrlReference___0__Stride_Core_Serialization_Contents_ContentManagerLoaderSettings_">UrlReferenceContentManagerExtenstions.Load&lt;T&gt;(IContentManager, UrlReference&lt;T&gt;, ContentManagerLoaderSettings?)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Serialization.UrlReferenceContentManagerExtenstions.html#Stride_Core_Serialization_UrlReferenceContentManagerExtenstions_OpenAsStream_Stride_Core_Serialization_Contents_IContentManager_Stride_Core_Serialization_UrlReference_Stride_Core_IO_StreamFlags_">UrlReferenceContentManagerExtenstions.OpenAsStream(IContentManager, UrlReference, StreamFlags)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Serialization.UrlReferenceContentManagerExtenstions.html#Stride_Core_Serialization_UrlReferenceContentManagerExtenstions_Unload_Stride_Core_Serialization_Contents_IContentManager_Stride_Core_Serialization_IUrlReference_">UrlReferenceContentManagerExtenstions.Unload(IContentManager, IUrlReference)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.#ctor*" id="Stride_Core_Serialization_Contents_ContentManager__ctor_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.#ctor(Stride.Core.IO.IDatabaseFileProviderService)" id="Stride_Core_Serialization_Contents_ContentManager__ctor_Stride_Core_IO_IDatabaseFileProviderService_">
+  ContentManager(IDatabaseFileProviderService)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L41" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ContentManager(IDatabaseFileProviderService fileProvider)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>fileProvider</code> <a class="xref" href="Stride.Core.IO.IDatabaseFileProviderService.html">IDatabaseFileProviderService</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.#ctor*" id="Stride_Core_Serialization_Contents_ContentManager__ctor_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.#ctor(Stride.Core.IServiceRegistry)" id="Stride_Core_Serialization_Contents_ContentManager__ctor_Stride_Core_IServiceRegistry_">
+  ContentManager(IServiceRegistry)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L47" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ContentManager(IServiceRegistry services)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>services</code> <a class="xref" href="Stride.Core.IServiceRegistry.html">IServiceRegistry</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.FileProvider*" id="Stride_Core_Serialization_Contents_ContentManager_FileProvider_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.FileProvider" id="Stride_Core_Serialization_Contents_ContentManager_FileProvider">
+  FileProvider
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L23" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public DatabaseFileProvider FileProvider { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.IO.DatabaseFileProvider.html">DatabaseFileProvider</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.Serializer*" id="Stride_Core_Serialization_Contents_ContentManager_Serializer_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.Serializer" id="Stride_Core_Serialization_Contents_ContentManager_Serializer">
+  Serializer
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L29" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>得到的序列器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ContentSerializer Serializer { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Serialization.Contents.ContentSerializer.html">ContentSerializer</a></dt>
+<dd><p>连载者。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.Exists*" id="Stride_Core_Serialization_Contents_ContentManager_Exists_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.Exists(System.String)" id="Stride_Core_Serialization_Contents_ContentManager_Exists_System_String_">
+  Exists(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L86" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>检查指定资产是否存在。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Exists(string url)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>url</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>URL.</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定的资产url存在，<code>false</code>否则。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.Get*" id="Stride_Core_Serialization_Contents_ContentManager_Get_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.Get(System.Type,System.String)" id="Stride_Core_Serialization_Contents_ContentManager_Get_System_Type_System_String_">
+  Get(Type, string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L200" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从它的 URL 中获取一个先前装入的资产。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public object? Get(Type type, string url)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>type</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>要检索的资产类型。</p>
+</dd>
+<dt><code>url</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>要检索的资产 URL。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">object</span></dt>
+<dd><p>装载的资产，或<code>null</code>如果资产尚未装入。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Serialization_Contents_ContentManager_Get_System_Type_System_String__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>此函数不会增加该资产的参考值。</p>
+</div>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.GetStats*" id="Stride_Core_Serialization_Contents_ContentManager_GetStats_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.GetStats" id="Stride_Core_Serialization_Contents_ContentManager_GetStats">
+  GetStats()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L271" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算当前装入的资产的统计数据。 这种方法仅用于调试目的。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ContentManagerStats GetStats()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Serialization.Contents.ContentManagerStats.html">ContentManagerStats</a></dt>
+<dd><p>统计。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.Get*" id="Stride_Core_Serialization_Contents_ContentManager_Get_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.Get``1(System.String)" id="Stride_Core_Serialization_Contents_ContentManager_Get__1_System_String_">
+  Get&lt;T&gt;(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L188" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从它的 URL 中获取一个先前装入的资产。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public T? Get&lt;T&gt;(string url) where T : class</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>url</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>要检索的资产 URL。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>装载的资产，或<code>null</code>如果资产尚未装入。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>要检索的资产类型。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Serialization_Contents_ContentManager_Get__1_System_String__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>此函数不会增加该资产的参考值。</p>
+</div>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.IsLoaded*" id="Stride_Core_Serialization_Contents_ContentManager_IsLoaded_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.IsLoaded(System.String,System.Boolean)" id="Stride_Core_Serialization_Contents_ContentManager_IsLoaded_System_String_System_Boolean_">
+  IsLoaded(string, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L211" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取当前是否装入了指定 URL 的资产。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsLoaded(string url, bool loadedManuallyOnly = false)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>url</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>要检查的 URL。</p>
+</dd>
+<dt><code>loadedManuallyOnly</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>若为<code>true</code>，此方法只有在拥有给定的 URL 资产通过手动加载后才会返回true性<a class="xref" href="Stride.Core.Serialization.Contents.ContentManager.html#Stride_Core_Serialization_Contents_ContentManager_Load_System_Type_System_String_Stride_Core_Serialization_Contents_ContentManagerLoaderSettings_">装入( Type, 字符串， 内容管理器 LoaderSettings ?)</a>，而不是如果资产只是从其他资产中间接装入。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>True</code>如果有指定 URL 的资产正在装入，<code>false</code>否则。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.Load*" id="Stride_Core_Serialization_Contents_ContentManager_Load_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.Load(System.Type,System.String,Stride.Core.Serialization.Contents.ContentManagerLoaderSettings)" id="Stride_Core_Serialization_Contents_ContentManager_Load_System_Type_System_String_Stride_Core_Serialization_Contents_ContentManagerLoaderSettings_">
+  Load(Type, string, ContentManagerLoaderSettings?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L135" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从指定的 URL 装入内容。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public object Load(Type type, string url, ContentManagerLoaderSettings? settings = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>type</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>类型</p>
+</dd>
+<dt><code>url</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>URL.</p>
+</dd>
+<dt><code>settings</code> <a class="xref" href="Stride.Core.Serialization.Contents.ContentManagerLoaderSettings.html">ContentManagerLoaderSettings</a></dt>
+<dd><p>设置</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">object</span></dt>
+<dd><p>装填的内容。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Serialization_Contents_ContentManager_Load_System_Type_System_String_Stride_Core_Serialization_Contents_ContentManagerLoaderSettings__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>如果资产已经装入，它只是增加资产的参考数并返回同一实例。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>URL 服务器</p>
+</dd>
+<dt><a class="xref" href="Stride.Core.Serialization.Contents.ContentManagerException.html">ContentManagerException</a></dt>
+<dd><p>无法找到该资产或其中一项相关资产。 使用<a class="xref" href="Stride.Core.Serialization.Contents.ContentManager.html#Stride_Core_Serialization_Contents_ContentManager_Exists_System_String_">已存在( 字符串)</a>以检查可选内容。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.Load*" id="Stride_Core_Serialization_Contents_ContentManager_Load_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.Load``1(System.String,Stride.Core.Serialization.Contents.ContentManagerLoaderSettings)" id="Stride_Core_Serialization_Contents_ContentManager_Load__1_System_String_Stride_Core_Serialization_Contents_ContentManagerLoaderSettings_">
+  Load&lt;T&gt;(string, ContentManagerLoaderSettings?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L120" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从指定的 URL 装入内容。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public T Load&lt;T&gt;(string url, ContentManagerLoaderSettings? settings = null) where T : class</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>url</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>要加载的 URL。</p>
+</dd>
+<dt><code>settings</code> <a class="xref" href="Stride.Core.Serialization.Contents.ContentManagerLoaderSettings.html">ContentManagerLoaderSettings</a></dt>
+<dd><p>设置 如果无效，则回落到<a class="xref" href="Stride.Core.Serialization.Contents.ContentManagerLoaderSettings.html#Stride_Core_Serialization_Contents_ContentManagerLoaderSettings_Default">默认</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>装填的内容。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>内容类型。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Serialization_Contents_ContentManager_Load__1_System_String_Stride_Core_Serialization_Contents_ContentManagerLoaderSettings__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>如果资产已经装入，它只是增加资产的参考数并返回同一实例。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Serialization.Contents.ContentManagerException.html">ContentManagerException</a></dt>
+<dd><p>无法找到该资产或其中一项相关资产。 使用<a class="xref" href="Stride.Core.Serialization.Contents.ContentManager.html#Stride_Core_Serialization_Contents_ContentManager_Exists_System_String_">已存在( 字符串)</a>以检查可选内容。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.OpenAsStream*" id="Stride_Core_Serialization_Contents_ContentManager_OpenAsStream_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.OpenAsStream(System.String,Stride.Core.IO.StreamFlags)" id="Stride_Core_Serialization_Contents_ContentManager_OpenAsStream_System_String_Stride_Core_IO_StreamFlags_">
+  OpenAsStream(string, StreamFlags)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L91" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>打开指定的 URL 作为用于自定义原始资产加载的流。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Stream OpenAsStream(string url, StreamFlags streamFlags = StreamFlags.None)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>url</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>原始资产的 URL。</p>
+</dd>
+<dt><code>streamFlags</code> <a class="xref" href="Stride.Core.IO.StreamFlags.html">StreamFlags</a></dt>
+<dd><p>需要的溪流类型</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+<dd><p>流到原始资产。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.Reload*" id="Stride_Core_Serialization_Contents_ContentManager_Reload_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.Reload(System.Object,System.String,Stride.Core.Serialization.Contents.ContentManagerLoaderSettings)" id="Stride_Core_Serialization_Contents_ContentManager_Reload_System_Object_System_String_Stride_Core_Serialization_Contents_ContentManagerLoaderSettings_">
+  Reload(object, string?, ContentManagerLoaderSettings?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L157" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>重新装入内容。 如果可能，同样的递归引用对象会被重用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Reload(object obj, string? newUrl = null, ContentManagerLoaderSettings? settings = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>obj</code> <span class="xref">object</span></dt>
+<dd><p>重装对象。</p>
+</dd>
+<dt><code>newUrl</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>新对象的 URL 要装入。 这允许用另一个资产替换资产，或者处理重新命名的内容。</p>
+</dd>
+<dt><code>settings</code> <a class="xref" href="Stride.Core.Serialization.Contents.ContentManagerLoaderSettings.html">ContentManagerLoaderSettings</a></dt>
+<dd><p>装填器设置。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果可以重新装药，那就是真的，否则是假的。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd><p>未通过此内容管理器加载的内容。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.Save*" id="Stride_Core_Serialization_Contents_ContentManager_Save_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.Save(System.String,System.Object,System.Type)" id="Stride_Core_Serialization_Contents_ContentManager_Save_System_String_System_Object_System_Type_">
+  Save(string, object, Type?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L67" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在特定 URL 中保存资产。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Save(string url, object asset, Type? storageType = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>url</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>URL.</p>
+</dd>
+<dt><code>asset</code> <span class="xref">object</span></dt>
+<dd><p>资产</p>
+</dd>
+<dt><code>storageType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>要使用的自定义存储类型。 无效作为默认值。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>url 或资产</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.TryGetAssetUrl*" id="Stride_Core_Serialization_Contents_ContentManager_TryGetAssetUrl_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.TryGetAssetUrl(System.Object,System.String@)" id="Stride_Core_Serialization_Contents_ContentManager_TryGetAssetUrl_System_Object_System_String__">
+  TryGetAssetUrl(object, out string?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L216" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool TryGetAssetUrl(object obj, out string? url)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>obj</code> <span class="xref">object</span></dt>
+<dd></dd>
+<dt><code>url</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.TryGetLoadedAsset*" id="Stride_Core_Serialization_Contents_ContentManager_TryGetLoadedAsset_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.TryGetLoadedAsset(System.String,System.Object@)" id="Stride_Core_Serialization_Contents_ContentManager_TryGetLoadedAsset_System_String_System_Object__">
+  TryGetLoadedAsset(string, out object?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L355" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool TryGetLoadedAsset(string url, out object? asset)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>url</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+<dt><code>asset</code> <span class="xref">object</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.Unload*" id="Stride_Core_Serialization_Contents_ContentManager_Unload_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.Unload(System.Object)" id="Stride_Core_Serialization_Contents_ContentManager_Unload_System_Object_">
+  Unload(object)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L237" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>卸载指定的资产。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Unload(object obj)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>obj</code> <span class="xref">object</span></dt>
+<dd><p>卸载对象。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd><p>未通过此内容管理器加载的内容。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.Contents.ContentManager.Unload*" id="Stride_Core_Serialization_Contents_ContentManager_Unload_"></a>
+<h3 data-uid="Stride.Core.Serialization.Contents.ContentManager.Unload(System.String)" id="Stride_Core_Serialization_Contents_ContentManager_Unload_System_String_">
+  Unload(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.cs/#L254" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在指定的 URL 卸载该资产。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Unload(string url)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>url</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>URL.</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd><p>未通过此内容管理器加载的内容。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/Serialization/Contents/ContentManager.ReferenceCounting.cs/#L9">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

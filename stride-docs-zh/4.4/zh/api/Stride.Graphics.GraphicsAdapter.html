@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 GraphicsAdapter | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 GraphicsAdapter | Stride API " name="title"/>
+<meta content="Represents a display subsystem (including one or more GPUs, DACs and video memory). A display subsystem is often referred to as a video card, however, on some machines the display subsystem is part of the motherboard." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Graphics_GraphicsAdapter.md&amp;value=---%0Auid%3A%20Stride.Graphics.GraphicsAdapter%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Graphics.GraphicsAdapter">
+<h1 class="text-break" data-uid="Stride.Graphics.GraphicsAdapter" id="Stride_Graphics_GraphicsAdapter">
+类   GraphicsAdapter  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsAdapter.cs/#L16" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Graphics.html">Graphics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Graphics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>代表显示子系统(包括一个或多个GPU,DAC和视频内存). 显示子系统通常被称为视频卡，然而在一些机器上显示子系统是母板的一部分。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public sealed class GraphicsAdapter : ComponentBase, IDisposable, IComponent, IReferencable, ICollectorHolder</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><span class="xref">GraphicsAdapter</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 id="Stride_Graphics_GraphicsAdapter_remarks">备注</h2>
+<div class="markdown level0 remarks"><p>以列举<a class="xref" href="Stride.Graphics.GraphicsAdapter.html">GraphicsAdapter</a>s 系统中已有的，参见<a class="xref" href="Stride.Graphics.GraphicsAdapterFactory.html">GraphicsAdapterFactory</a>。</p>
+</div>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Graphics.GraphicsAdapter.AdapterUid*" id="Stride_Graphics_GraphicsAdapter_AdapterUid_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsAdapter.AdapterUid" id="Stride_Graphics_GraphicsAdapter_AdapterUid">
+  AdapterUid
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsAdapter.cs/#L62" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得此特性的唯一标识符<a class="xref" href="Stride.Graphics.GraphicsAdapter.html">GraphicsAdapter</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public long AdapterUid { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsAdapter.DedicatedSystemMemory*" id="Stride_Graphics_GraphicsAdapter_DedicatedSystemMemory_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsAdapter.DedicatedSystemMemory" id="Stride_Graphics_GraphicsAdapter_DedicatedSystemMemory">
+  DedicatedSystemMemory
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D/GraphicsAdapter.Direct3D.cs/#L119" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得系统RAM的量，以字节表示，是专供适配器使用的。 此内存不可供其他应用程序使用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ulong DedicatedSystemMemory { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_GraphicsAdapter_DedicatedSystemMemory_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>常见于有集成或混合图形解决方案的系统中。 它为GPU提供了对部分系统内存进行图形任务的保证访问。</p>
+</div>
+<a data-uid="Stride.Graphics.GraphicsAdapter.DedicatedVideoMemory*" id="Stride_Graphics_GraphicsAdapter_DedicatedVideoMemory_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsAdapter.DedicatedVideoMemory" id="Stride_Graphics_GraphicsAdapter_DedicatedVideoMemory">
+  DedicatedVideoMemory
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D/GraphicsAdapter.Direct3D.cs/#L108" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得专门为图形操作保留的图形卡(GPU)上的内存量，以字节表示。 这是专门给适配器的物理视频内存。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ulong DedicatedVideoMemory { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_GraphicsAdapter_DedicatedVideoMemory_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>通常用于存储纹理、框架缓冲和其他GPU特定资源。 高性能离散的GPU通常具有大量的专用视频内存。</p>
+</div>
+<a data-uid="Stride.Graphics.GraphicsAdapter.Description*" id="Stride_Graphics_GraphicsAdapter_Description_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsAdapter.Description" id="Stride_Graphics_GraphicsAdapter_Description">
+  Description
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D/GraphicsAdapter.Direct3D.cs/#L83" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得此适配器的描述。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public string Description { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsAdapter.DriverInfo*" id="Stride_Graphics_GraphicsAdapter_DriverInfo_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsAdapter.DriverInfo" id="Stride_Graphics_GraphicsAdapter_DriverInfo">
+  DriverInfo
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsAdapter.cs/#L65" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在适配器计数时间捕获的GPU和驱动程序识别。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AdapterDriverInfo DriverInfo { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.AdapterDriverInfo.html">AdapterDriverInfo</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsAdapter.IsDefaultAdapter*" id="Stride_Graphics_GraphicsAdapter_IsDefaultAdapter_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsAdapter.IsDefaultAdapter" id="Stride_Graphics_GraphicsAdapter_IsDefaultAdapter">
+  IsDefaultAdapter
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D/GraphicsAdapter.Direct3D.cs/#L136" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否为<a class="xref" href="Stride.Graphics.GraphicsAdapter.html">GraphicsAdapter</a>是默认适配器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsDefaultAdapter { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsAdapter.IsSoftwareAdapter*" id="Stride_Graphics_GraphicsAdapter_IsSoftwareAdapter_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsAdapter.IsSoftwareAdapter" id="Stride_Graphics_GraphicsAdapter_IsSoftwareAdapter">
+  IsSoftwareAdapter
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D/GraphicsAdapter.Direct3D.cs/#L94" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个数值来表示这个适配器是否是软件光栅(WARP,微软Basic Render Driver)而不是物理GPU.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsSoftwareAdapter { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsAdapter.Outputs*" id="Stride_Graphics_GraphicsAdapter_Outputs_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsAdapter.Outputs" id="Stride_Graphics_GraphicsAdapter_Outputs">
+  Outputs
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsAdapter.cs/#L48" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得<a class="xref" href="Stride.Graphics.GraphicsOutput.html">GraphicsOutput</a>s附在这个适配器上。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ReadOnlySpan&lt;GraphicsOutput&gt; Outputs { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Stride.Graphics.GraphicsOutput.html">GraphicsOutput</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_GraphicsAdapter_Outputs_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>在使用SDL2发现的Vulkan平台上，输出是这个适配器可用的桌面演示目标；SDL2没有识别物理GPU所有权。</p>
+</div>
+<a data-uid="Stride.Graphics.GraphicsAdapter.SharedSystemMemory*" id="Stride_Graphics_GraphicsAdapter_SharedSystemMemory_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsAdapter.SharedSystemMemory" id="Stride_Graphics_GraphicsAdapter_SharedSystemMemory">
+  SharedSystemMemory
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D/GraphicsAdapter.Direct3D.cs/#L130" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得适配器和CPU之间可以共享的系统RAM的量，以字节表示。 这种内存是动态分配的，可用于图形和一般系统任务。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ulong SharedSystemMemory { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint64">ulong</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Graphics_GraphicsAdapter_SharedSystemMemory_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>当GPU需要超出其专用资源的额外内存时使用。 集成GPU严重依赖共享系统内存，而离散的GPU则将其作为倒置。</p>
+</div>
+<a data-uid="Stride.Graphics.GraphicsAdapter.VendorId*" id="Stride_Graphics_GraphicsAdapter_VendorId_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsAdapter.VendorId" id="Stride_Graphics_GraphicsAdapter_VendorId">
+  VendorId
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D/GraphicsAdapter.Direct3D.cs/#L88" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取此适配器的供应商标识。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int VendorId { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Graphics.GraphicsAdapter.Destroy*" id="Stride_Graphics_GraphicsAdapter_Destroy_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsAdapter.Destroy" id="Stride_Graphics_GraphicsAdapter_Destroy">
+  Destroy()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D/GraphicsAdapter.Direct3D.cs/#L245" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>处置对象的资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void Destroy()</code></pre>
+</div>
+<h4 class="section" id="Stride_Graphics_GraphicsAdapter_Destroy_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>覆盖到一个衍生类别中，以实施它特有的处置逻辑。</p>
+<p>此方法在每次呼叫时自动调用<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">Dispose()</a>(或改为)<a class="xref" href="Stride.Core.IReferencable.html#Stride_Core_IReferencable_Release">Release()</a>)将内部引用数降低到零，这意味着没有其它对象(希望)持有这个引用，其资源可以安全释放。</p>
+</div>
+<a data-uid="Stride.Graphics.GraphicsAdapter.IsProfileSupported*" id="Stride_Graphics_GraphicsAdapter_IsProfileSupported_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsAdapter.IsProfileSupported(Stride.Graphics.GraphicsProfile)" id="Stride_Graphics_GraphicsAdapter_IsProfileSupported_Stride_Graphics_GraphicsProfile_">
+  IsProfileSupported(GraphicsProfile)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/Direct3D/GraphicsAdapter.Direct3D.cs/#L259" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>检查图形适配器是否支持所请求的配置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsProfileSupported(GraphicsProfile graphicsProfile)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>graphicsProfile</code> <span class="xref">GraphicsProfile</span></dt>
+<dd><p>要检查的图形配置。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果支持图形配置文件；<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>否则。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsAdapter.ToString*" id="Stride_Graphics_GraphicsAdapter_ToString_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsAdapter.ToString" id="Stride_Graphics_GraphicsAdapter_ToString">
+  ToString()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsAdapter.cs/#L70" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回此描述<a class="xref" href="Stride.Graphics.GraphicsAdapter.html">GraphicsAdapter</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override string ToString()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsAdapter.cs/#L16">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

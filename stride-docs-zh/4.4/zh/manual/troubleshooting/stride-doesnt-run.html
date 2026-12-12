@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Stride 无法运行 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Stride 无法运行 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="stride-无法运行">Stride 无法运行</h1>
+
+<h2 id="先决条件">先决条件</h2>
+<p>如果你在运行 Stride 时遇到问题，请确认已安装所有先决条件：</p>
+<ul>
+<li>.NET SDK 10.0</li>
+<li>Visual C++ 可再发行组件 2022（或更高版本）</li>
+<li>.NET Framework 4.7.2（Visual Studio 插件所需）</li>
+<li>Visual Studio 或生成工具（可选但推荐）</li>
+</ul>
+<p>或者，卸载 Stride，重新启动 Stride 安装程序，并在出现提示时安装这些先决条件。</p>
+<h3 id="net-sdk-100">.NET SDK 10.0</h3>
+<p>如果 Visual Studio 2026 之前没有安装它，那么 .NET SDK 10.0 本应由 Stride 的先决条件安装程序安装好。</p>
+<p>如果由于某种原因你需要手动安装它，可以使用<a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">此链接</a>，选择适用于 Windows 的最新 .NET SDK 10.0。</p>
+<h3 id="visual-c-可再发行组件-2019或更高版本">Visual C++ 可再发行组件 2019（或更高版本）</h3>
+<p>要检查是否已安装，请查看 <strong>控制面板 &gt; 程序和功能</strong>，寻找 <strong>2015-2019 Redistributable</strong>。</p>
+<p><img src="media/programs-and-features-redistributable.webp" alt="程序和功能"></p>
+<p>如果未安装，你可以从 <a href="https://visualstudio.microsoft.com/downloads/">Visual Studio 下载页</a>（<strong>其他工具、框架和可再发行组件</strong> 下）下载该可再发行组件。请确保同时安装 <strong>x86</strong> 和 <strong>x64</strong> 版本。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果你看到的是 <strong>2015-2022 Redistributable</strong>，那也没问题。自 2015 年起它们就是累积的。只要确认最后的年份至少是 2019 即可。</p>
+</div>
+<h3 id="net-framework-472或更高版本">.NET Framework 4.7.2（或更高版本）</h3>
+<p>要检查是否已安装，请按照<a href="https://learn.microsoft.com/en-us/dotnet/framework/migration-guide/how-to-determine-which-versions-are-installed">此页面</a>上的说明操作。</p>
+<p>如果未安装，你可以从 <a href="https://dotnet.microsoft.com/en-us/download/dotnet-framework">Microsoft 下载中心</a>下载它。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果你已安装 .NET 4.8，就不需要安装 .NET 4.7.2。每个 4.x 版本都是累积的。</p>
+</div>
+<h3 id="visual-studio-2026可选">Visual Studio 2026（可选）</h3>
+<p>如果你安装了 Visual Studio 2026（或更高版本），需要安装以下工作负载和/或组件：</p>
+<ul>
+<li><strong>.NET 桌面开发</strong>，并启用可选组件 <strong>.NET 开发工具</strong>。</li>
+</ul>
+<div class="NOTE">
+<h5>注意</h5>
+<p>较早的版本或许能与较旧版本的 Stride 配合工作。不过，对于 Stride 4.3 及更高版本，你只需要安装 .NET SDK 10.0。</p>
+</div>
+<h3 id="用于-visual-studio-2026-的生成工具可选">用于 Visual Studio 2026 的生成工具（可选）</h3>
+<p>如果你 <strong>没有</strong> 安装 Visual Studio，也不打算安装它，可以改为安装 <strong>Visual Studio 的生成工具</strong>。你可以从 <a href="https://visualstudio.microsoft.com/downloads/">Visual Studio 下载页</a>（<strong>Visual Studio 的工具</strong> 下）下载它。</p>
+<p>你需要安装以下工作负载和/或组件：</p>
+<ul>
+<li><strong>.NET 桌面生成工具</strong>，并启用可选组件 <strong>.NET SDK</strong>。</li>
+</ul>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果你不需要 Visual Studio，不必担心——它不会安装 Visual Studio。
+<img src="media/installing-vs-build-tools.webp" alt="安装 VS 生成工具"></p>
+</div>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="../install-and-update/install-stride.html">安装 Stride</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

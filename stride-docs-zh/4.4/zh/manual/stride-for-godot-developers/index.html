@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>面向 Godot 开发者的 Stride | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="面向 Godot 开发者的 Stride | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="面向-godot-开发者的-stride">面向 Godot 开发者的 Stride</h1>
+
+<h2 id="编辑器">编辑器</h2>
+<p>Stride 的编辑器是 <strong>Game Studio</strong>。它相当于 Godot 编辑器。</p>
+<p><img src="media/stride-vs-godot-godotlayout.webp" alt="Godot 布局"></p>
+<p><img src="media/stride-vs-godot-stridelayout.webp" alt="Stride Game Studio 布局"></p>
+<p>你可以像 Visual Studio 那样拖动选项卡来自定义 Game Studio 的布局。</p>
+<p>有关 Game Studio 的更多信息，请参阅 <a href="../game-studio/index.html">Game Studio</a> 页面。</p>
+<h2 id="代码编辑器">代码编辑器</h2>
+<h3 id="godot">Godot</h3>
+<p>Godot 提供了一个内置的代码编辑器，支持它自己的脚本语言 GDScript，以及 C# 和 VisualScript。Godot 编辑器与引擎的集成更紧密，通常也会及时跟上新功能。</p>
+<h3 id="stride">Stride</h3>
+<p>Stride 在 Game Studio 中内置了 C# 代码编辑器。虽然可以使用，但这个编辑器并不是重点功能，可能不会频繁更新。因此，通常建议使用专门的 IDE 进行代码编辑。一些常见选择包括：</p>
+<ul>
+<li>Visual Studio Code：免费、开源且高度可扩展。</li>
+<li>Rider：付费，但提供了一套强大的、专为 .NET 开发定制的功能。</li>
+<li>Visual Studio Community：对小型团队和个人开发者免费。</li>
+<li>Visual Studio Professional 和 Enterprise：付费版本，提供额外功能和服务。</li>
+</ul>
+<p>总的来说，虽然 Stride 和 Godot 都提供内置代码编辑器，但 Stride 的编辑器最好只当作辅助工具，而不是完整的 IDE。在 Stride 中进行较复杂的开发时，建议使用专门的 IDE。另一方面，如果你使用 GDScript 或 C#，Godot 的编辑器足以支撑完整规模的开发。</p>
+<h2 id="术语">术语</h2>
+<table>
+<thead>
+<tr>
+<th>Godot</th>
+<th>Stride</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>场景（<code>PackedScene</code>）</td>
+<td>预制体 / 场景资产</td>
+</tr>
+<tr>
+<td>检查器</td>
+<td>属性面板</td>
+</tr>
+<tr>
+<td>FileSystem</td>
+<td>解决方案/资产视图</td>
+</tr>
+<tr>
+<td>2D/3D 视口</td>
+<td>场景编辑器</td>
+</tr>
+<tr>
+<td>节点</td>
+<td><a href="xref:Stride.Engine.Entity"><code>Entity</code></a></td>
+</tr>
+<tr>
+<td>附加到节点的脚本</td>
+<td>脚本组件（<a href="xref:Stride.Engine.SyncScript"><code>SyncScript</code></a>、<a href="xref:Stride.Engine.AsyncScript"><code>AsyncScript</code></a>、<a href="xref:Stride.Engine.StartupScript"><code>StartupScript</code></a>）</td>
+</tr>
+<tr>
+<td><code>[Export]</code></td>
+<td><code>[DataMember]</code></td>
+</tr>
+<tr>
+<td><code>[GlobalClass]</code></td>
+<td>可序列化类上的 <code>[DataContract]</code>（用于在编辑器中暴露自定义类型）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="文件夹与文件">文件夹与文件</h2>
+<ul>
+<li><strong>Assets</strong>
+<ul>
+<li>在 Godot 中，资产可以放在任何位置。</li>
+<li>在 Stride 中，资产存储在 <code>Assets</code> 文件夹中。</li>
+</ul>
+</li>
+<li>Stride 和 Godot 都使用标准的 C# 解决方案结构。一个关键区别是<strong>Stride 使用多工程架构，包含以下工程</strong>：
+<ul>
+<li><code>MyPackage.Game</code> 包含你的源代码。</li>
+<li><code>MyPackage.Platform</code> 包含工程所支持平台的附加代码。Game Studio 会为每个平台创建文件夹（例如 <code>MyPackage.Windows</code>、<code>MyPackage.Linux</code> 等）。这些文件夹通常很小，只包含程序入口点。</li>
+<li>任何附加子工程。Stride 扫描子工程的方式与扫描主工程相同，以便为编辑器和游戏查找 <code>DataContract</code> 类和功能。</li>
+</ul>
+</li>
+<li><strong>Bin</strong> 包含编译后的二进制文件和数据。构建工程时 Stride 会创建此文件夹，并为每个平台创建子目录。</li>
+<li><strong>obj</strong> 包含缓存文件。构建工程时 Game Studio 会创建此文件夹。要强制完整重建资产和代码，请删除此文件夹并重新构建工程。</li>
+<li><strong>Resources</strong> 是建议存放资产所用图像和音频等文件的位置。Godot 和 Stride 使用不同的资源系统，因此请把它当作工程组织文件夹，而不是 Godot 风格的 <code>Resource</code> 类型。</li>
+</ul>
+<h3 id="从-game-studio-打开工程目录">从 Game Studio 打开工程目录</h3>
+<p>你可以在 Game Studio 中通过<strong>工程 &gt; 在资源管理器中显示</strong>打开工程目录。</p>
+<p><img src="../stride-for-unity-developers/media/stride-vs-unity-open-project-in-windows-explorer.png" alt="从 Game Studio 打开工程目录"></p>
+<h2 id="游戏设置">游戏设置</h2>
+<p>Godot 把全局设置保存在<a href="https://docs.godotengine.org/cs/stable/classes/class_projectsettings.html">工程设置</a>中。</p>
+<p>Stride 把全局设置保存在单个资产中，即 <strong>Game Settings</strong> 资产。你可以配置：</p>
+<ul>
+<li><strong>默认场景</strong></li>
+<li><strong>渲染设置</strong></li>
+<li><strong>编辑器设置</strong></li>
+<li><strong>纹理设置</strong></li>
+<li><strong>物理设置</strong></li>
+<li><strong>覆盖项</strong></li>
+</ul>
+<p>要使用 Game Settings 资产，请在<strong>资产视图</strong>中选择 <strong>GameSettings</strong>，然后在<strong>属性面板</strong>中查看其属性。</p>
+<p><img src="../stride-for-unity-developers/media/game-settings.png" alt="游戏设置"></p>
+<h2 id="场景">场景</h2>
+<p>与 Godot 一样，在 Stride 中你把所有对象放在一个场景里。Game Studio 会把场景作为独立的 <code>.sdscene</code> 资产存储在工程目录中。</p>
+<h3 id="设置默认场景">设置默认场景</h3>
+<p>工程中可以有多个场景。游戏启动时立即加载的场景称为<em>默认场景</em>。</p>
+<p>要设置默认场景：</p>
+<ol>
+<li><p>在 <strong>GameSettings</strong> 属性中，在<strong>默认场景</strong>旁边，点击 <img src="../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p><img src="../stride-for-unity-developers/media/stride-vs-unity-game-settings-default-scene.png" alt="设置默认场景"></p>
+<p>此时会打开<strong>选择资产</strong>窗口。</p>
+</li>
+<li><p>选择默认场景并点击<strong>确定</strong>。</p>
+</li>
+</ol>
+<p>有关场景的更多信息，请参阅<a href="../game-studio/scenes.html">场景</a>。</p>
+<h2 id="实体与节点">实体与节点</h2>
+<p>在 Godot 中，场景里的对象称为<strong>节点</strong>（组织在<strong>场景树</strong>中）。在 Stride 中，它们称为<strong>实体</strong>。</p>
+<p><img src="../stride-for-unity-developers/media/stride-vs-unity-entities.jpg" alt="Stride 中的实体"></p>
+<p>与节点一样，实体是“行为”和数据的载体。在 Godot 中，这通常通过使用不同的节点类型（例如 <code>Node3D</code>、<code>Sprite2D</code>、<code>AudioStreamPlayer</code>）并附加脚本来实现。在 Stride 中，这是通过添加<strong>组件</strong>（变换组件、模型组件、音频组件等）来实现的。如果你习惯了在 Godot 中使用节点，那么在 Game Studio 中使用实体应该不会有问题。</p>
+<h2 id="实体组件">实体组件</h2>
+<p>在 Stride 中，你可以在编辑器里向实体添加组件，这很像在 Godot 编辑器中附加子节点或配置节点属性。</p>
+<p>要在 Game Studio 中向实体添加组件：</p>
+<ol>
+<li><p>选择要添加组件的实体。</p>
+</li>
+<li><p>在<strong>属性面板</strong>（默认位于右侧）中，点击<strong>添加组件</strong>，然后从下拉列表中选择组件。</p>
+<p><img src="../stride-for-unity-developers/media/stride-vs-unity-add-component-to-entity.png" alt="添加组件"></p>
+</li>
+</ol>
+<h3 id="变换组件">变换组件</h3>
+<p>与 Godot 中的 <code>Node3D</code> / <code>Node2D</code> 一样，Stride 中的每个实体都有一个<a href="xref:Stride.Engine.TransformComponent">变换组件</a>，用于设置它在世界中的位置、旋转和缩放。</p>
+<p><img src="../stride-for-unity-developers/media/stride-vs-unity-entity-transform-component.png" alt="变换组件"></p>
+<p>默认情况下，所有实体创建时都会带有变换组件。</p>
+<p>在 Stride 中，变换组件包含 LocalMatrix 和 WorldMatrix，它们会在每个 Update 帧更新。如果需要更早地强制更新，可以视需求使用 <code>TransformComponent.UpdateLocalMatrix()</code>、<code>Transform.UpdateWorldMatrix()</code> 或 <code>Transform.UpdateLocalFromWorld()</code>。</p>
+<h4 id="局部位置旋转缩放">局部位置/旋转/缩放</h4>
+<p>Stride 使用 position、rotation 和 scale 来指代局部位置、旋转和缩放。</p>
+<table>
+<thead>
+<tr>
+<th>Godot（典型 3D）</th>
+<th>Stride</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>position</code></td>
+<td><code>Transform.Position</code></td>
+</tr>
+<tr>
+<td><code>quaternion</code> / <code>basis</code></td>
+<td><code>Transform.Rotation</code></td>
+</tr>
+<tr>
+<td><code>rotation_degrees</code></td>
+<td><code>Transform.RotationEulerXYZ</code></td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td><code>Transform.Scale</code></td>
+</tr>
+</tbody>
+</table>
+<div class="TIP">
+<h5>提示</h5>
+<p>在 Godot 中，<code>Node3D.rotation</code> 是以<strong>弧度</strong>表示的欧拉角，Godot 还提供了 <code>rotation_degrees</code> 这样的便捷属性。</p>
+<p>要使用度来获取和设置旋转，请配合 <code>Transform.RotationEulerXYZ</code> 使用工具方法 <a href="xref:Stride.Core.Mathematics.MathUtil.DegreesToRadians*"><code>MathUtil.DegreesToRadians</code></a> 和 <a href="xref:Stride.Core.Mathematics.MathUtil.RadiansToDegrees*"><code>MathUtil.RadiansToDegrees</code></a>。</p>
+</div>
+<h4 id="世界位置旋转缩放">世界位置/旋转/缩放</h4>
+<p>在 Godot 中，世界空间变换值通常通过 <code>global_*</code> 属性或 <code>global_transform</code> 访问。与 Godot 相比，Stride 变换组件中许多与世界位置相关的属性都通过 <a href="xref:Stride.Engine.TransformComponent.WorldMatrix">WorldMatrix</a> 访问。</p>
+<table>
+<thead>
+<tr>
+<th>Godot（4.x，Node3D）</th>
+<th>Stride</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>global_position</code> / <code>global_transform.origin</code></td>
+<td><code>Transform.WorldMatrix.TranslationVector</code></td>
+</tr>
+<tr>
+<td><code>global_rotation</code>（欧拉角，弧度）</td>
+<td>从 <code>Transform.WorldMatrix</code> 分解</td>
+</tr>
+<tr>
+<td><code>global_scale</code></td>
+<td>从 <code>Transform.WorldMatrix</code> 分解</td>
+</tr>
+<tr>
+<td><code>global_transform</code></td>
+<td><code>Transform.WorldMatrix</code></td>
+</tr>
+<tr>
+<td><code>global_transform.basis</code>（全局空间中的旋转/缩放/剪切）</td>
+<td>使用方向向量并对 <code>Transform.WorldMatrix</code> 分解</td>
+</tr>
+<tr>
+<td>从 <code>global_transform</code> / <code>global_transform.basis</code> 分解（旋转/缩放等）</td>
+<td><code>Transform.WorldMatrix.DecomposeXYZ(out Vector3 rotation)</code></td>
+</tr>
+<tr>
+<td>分解平移/缩放</td>
+<td><code>Transform.WorldMatrix.Decompose(out Vector3 scale, out Vector3 translation)</code></td>
+</tr>
+<tr>
+<td>分解平移/旋转/缩放</td>
+<td><code>Transform.WorldMatrix.Decompose(out Vector3 scale, out Quaternion rotation, out Vector3 translation)</code></td>
+</tr>
+</tbody>
+</table>
+<div class="NOTE">
+<h5>注意</h5>
+<p><code>WorldMatrix</code> 只在整个 Update 循环运行完毕后才会更新，这意味着如果该对象或其父级的位置在上一帧到现在之间发生了变化，你可能读到的是过时的数据。
+要确保读取的是最新位置和旋转，应在读取之前调用 <code>Transform.UpdateWorldMatrix()</code> 强制更新矩阵。</p>
+</div>
+<h4 id="变换方向">变换方向</h4>
+<p>在 Godot 中，方向向量通常从变换基推导（例如使用 <code>global_transform.basis</code>）。在 Stride 中，<code>WorldMatrix</code> 直接暴露方向向量。注意这些是矩阵属性，因此只设置其中一个不足以正确旋转矩阵。</p>
+<table>
+<thead>
+<tr>
+<th>Godot（典型 3D）</th>
+<th>Stride</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-global_transform.basis.z</code>（3D 中的前方）</td>
+<td><code>Transform.WorldMatrix.Forward</code></td>
+</tr>
+<tr>
+<td><code>global_transform.basis.z</code>（3D 中的后方）</td>
+<td><code>Transform.WorldMatrix.Backward</code></td>
+</tr>
+<tr>
+<td><code>global_transform.basis.x</code>（右方）</td>
+<td><code>Transform.WorldMatrix.Right</code></td>
+</tr>
+<tr>
+<td><code>-global_transform.basis.x</code>（左方）</td>
+<td><code>Transform.WorldMatrix.Left</code></td>
+</tr>
+<tr>
+<td><code>global_transform.basis.y</code>（上方）</td>
+<td><code>Transform.WorldMatrix.Up</code></td>
+</tr>
+<tr>
+<td><code>-global_transform.basis.y</code>（下方）</td>
+<td><code>Transform.WorldMatrix.Down</code></td>
+</tr>
+</tbody>
+</table>
+<div class="NOTE">
+<h5>注意</h5>
+<p>请参阅<a href="#%E4%B8%96%E7%95%8C%E4%BD%8D%E7%BD%AE%E6%97%8B%E8%BD%AC%E7%BC%A9%E6%94%BE">世界位置/旋转/缩放</a>中的说明。</p>
+</div>
+<h2 id="资产">资产</h2>
+<p>资产在<strong>资产视图</strong>中导入和管理。</p>
+<h2 id="资源">资源</h2>
+<p>Godot 使用专门的 <code>Resource</code> 对象。Stride 不使用相同的资源对象模型。在 Stride 中，等效数据通常用资产、预制体和可序列化类（<code>[DataContract]</code> / <code>[DataMember]</code>）表示，你可以从实体和脚本中引用它们。</p>
+<p>更深入的细节请参阅 <a href="https://docs.godotengine.org/en/stable/classes/class_resource.html">Godot Resource</a> 和 <a href="https://docs.godotengine.org/en/stable/classes/class_packedscene.html">Godot PackedScene</a>。</p>
+<h2 id="支持的文件格式">支持的文件格式</h2>
+<p>与 Godot 一样，Stride 支持以下文件格式：</p>
+<table>
+<thead>
+<tr>
+<th>资产类型</th>
+<th>支持的格式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型、动画、骨骼</td>
+<td>.dae、.3ds、.obj、.blend、.x、.md2、.md3、.dxf、.fbx</td>
+</tr>
+<tr>
+<td>精灵、纹理、天空盒</td>
+<td>.dds、.jpg、.jpeg、.png、.gif、.bmp、.tga、.psd、.tif、.tiff</td>
+</tr>
+<tr>
+<td>音频</td>
+<td>.wav、.mp3、.ogg、.aac、.aiff、.flac、.m4a、.wma、.mpc</td>
+</tr>
+<tr>
+<td>字体</td>
+<td>.ttf、.otf</td>
+</tr>
+<tr>
+<td>视频</td>
+<td>.mp4</td>
+</tr>
+</tbody>
+</table>
+<p>有关资产的更多信息，请参阅<a href="../assets/index.html">资产</a>。</p>
+<h2 id="预制体继承">预制体继承</h2>
+<p>Godot 的继承场景对应的概念是原型。原型是主资产，控制从它们派生出来的资产的属性。派生资产在需要创建资产的“混音”版本时很有用，这与预制体类似。</p>
+<p>例如，假设我们有三个球体实体，它们共享一个名为 Metal 的材质资产。现在假设我们只想改变其中一个球体的颜色，同时保持其他属性不变。我们可以复制材质资产、更改其颜色，然后只把新资产应用到一个球体上。但如果以后想在所有球体上更改另一个属性，就必须同时修改两个资产。这既耗时又容易出错。</p>
+<p>更好的做法是从原型派生一个新资产。派生资产继承原型的属性，并允许你在需要的地方覆盖单个属性。例如，我们可以派生球体的材质资产并覆盖其颜色。之后如果更改原型的光泽度，三个球体的光泽度都会改变。</p>
+<h2 id="对象生命周期">对象生命周期</h2>
+<p>在 Godot 中，节点通常用 <code>queue_free()</code> / <code>free()</code> 移除。在 Stride 中，实体和组件先从场景/实体中移除，然后在不再被引用时由 .NET 垃圾回收器释放。</p>
+<p>这使得一些模式成为可能，例如把实体从一个场景移除、稍后再添加到另一个场景，只要保留引用即可。</p>
+<h2 id="输入">输入</h2>
+<p>在 Stride 中，你可以像 Godot 那样通过按键处理输入，也可以通过虚拟按钮处理输入，后者类似于 Godot 的输入映射。</p>
+<pre><code class="lang-cs">public override void Update()
+{
+    // 空格键被按下的那一帧为 true
+    if (Input.IsKeyDown(Keys.Space))
+    {
+        // 执行某些操作。
+    }
+
+    // 该手柄按钮被按住期间为 true
+    if (Input.GameControllers[0].IsButtonDown(0))
+    {
+        // 执行某些操作。
+    }
+
+    float Horiz = (Input.IsKeyDown(Keys.Left) ? -1f : 0) + (Input.IsKeyDown(Keys.Right) ? 1f : 0);
+    float Vert = (Input.IsKeyDown(Keys.Down) ? -1f : 0) + (Input.IsKeyDown(Keys.Up) ? 1f : 0);
+    // 执行其他操作。
+}
+</code></pre>
+<h2 id="时间">时间</h2>
+<table>
+<thead>
+<tr>
+<th>Godot</th>
+<th>Stride</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_Process(double delta)</code> 中的 <code>delta</code></td>
+<td><code>Game.UpdateTime.WarpElapsed.TotalSeconds</code></td>
+</tr>
+<tr>
+<td><code>_PhysicsProcess(double delta)</code> 中的 <code>delta</code></td>
+<td><code>SimulationUpdate(BepuSimulation simulation, float simTimeStep)</code> 中的 <code>simTimeStep</code></td>
+</tr>
+<tr>
+<td><code>Engine.time_scale</code></td>
+<td><code>Game.UpdateTime.Factor</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="物理">物理</h2>
+<p>Stride 和 Godot 都提供完善的物理引擎，但它们处理碰撞和基于物理的交互的方式不同。下面是两者功能特性的对比。</p>
+<h3 id="stride-1">Stride</h3>
+<p>在 Stride 中，主要有三种碰撞体：</p>
+<ul>
+<li><strong>静态碰撞体：</strong> 固定不动，通常用于墙壁或地板等环境元素。</li>
+<li><strong>刚体：</strong> 受物理模拟（例如重力或力）影响的动态碰撞体。</li>
+<li><strong>角色：</strong> 专为角色控制器设计的特殊碰撞体。</li>
+</ul>
+<p>在 Stride 中，碰撞处理通过物理组件以及处理碰撞事件和触发器的脚本逻辑完成。详情请参阅<a href="../physics/index.html">物理（Bepu）</a>、<a href="../physics/triggers.html">触发器</a>和<a href="../physics/raycasting.html">物理查询</a>。</p>
+<h3 id="godot-1">Godot</h3>
+<p>在 Godot 中，可以使用基于信号的系统对碰撞作出反应。特定事件（例如两个对象碰撞）发生时会发出信号，你可以把这些信号连接到自定义方法以执行自己的逻辑。</p>
+<h2 id="脚本">脚本</h2>
+<h3 id="不同的脚本编写方式">不同的脚本编写方式</h3>
+<p>Stride 有三种脚本类型，与 Godot 提供了不同的范式。Godot 要求你继承特定类才能创建该类型的节点，而 Stride 允许你通过添加脚本来扩展实体，然后查找特定实体进行交互。</p>
+<h3 id="在-stride-中扩展实体">在 Stride 中扩展实体</h3>
+<p>例如，在 Godot 中你需要继承 <code>CharacterBody3D</code>，而在 Stride 中你会给实体附加一个 <code>CharacterComponent</code>。别忘了同时附加碰撞形状使其可交互。然后在脚本中，你可以查找这些组件来操作它们。</p>
+<h4 id="stride-示例">Stride 示例</h4>
+<pre><code class="lang-csharp">// 在 Stride 中查找 CharacterComponent 的示例
+public class MyScript : StartupScript
+{
+    public override void Start()
+    {
+        var characterComponent = Entity.Get&lt;CharacterComponent&gt;();
+
+        if (characterComponent != null)
+        {
+            // 对 characterComponent 执行操作
+        }
+    }
+}
+</code></pre>
+<h3 id="委托优于继承">委托优于继承</h3>
+<p>Stride 中的这种方式体现了“委托优于继承”的原则，在设计游戏架构时为你提供更大的灵活性。</p>
+<h3 id="startupscript">StartupScript</h3>
+<p>就初始化流程而言，<code>StartupScript.Start()</code> 最接近 Godot 的 <code>_Ready()</code>，但在每个引擎细节上它们的生命周期并不完全相同。在 Godot 中，节点进入场景树时会运行 <code>_Ready()</code>，父节点通常比子节点先就绪。在 Stride 中，<code>StartupScript.Start()</code> 在场景或实体初始化后启动脚本时运行，具体的父子启动顺序可能与 Godot 不同。在实践中，请使用 <code>StartupScript</code> 进行初始化和设置任务。</p>
+<h4 id="stride-示例-1">Stride 示例</h4>
+<pre><code class="lang-csharp">public class BasicMethods : StartupScript
+{
+    // 将在 Game Studio 中可见的公共成员字段和属性
+    public override void Start()
+    {
+        // 脚本的初始化代码
+    }
+
+    public override void Cancel()
+    {
+        // 脚本的清理代码
+    }     
+}
+</code></pre>
+<h4 id="godot-示例">Godot 示例</h4>
+<div class="tabGroup" id="tabgroup_1">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_1_csharp" role="tab" aria-controls="tabpanel_1_csharp" data-tab="csharp" tabindex="0" aria-selected="true">C#</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_gdscript" role="tab" aria-controls="tabpanel_1_gdscript" data-tab="gdscript" tabindex="-1">GDScript</a>
+</li>
+</ul>
+<section id="tabpanel_1_csharp" role="tabpanel" data-tab="csharp">
+
+<pre><code class="lang-csharp">public class BasicMethods : Node
+{
+    // 此方法相当于 Stride 中 StartupScript 的 Start
+    public override void _Ready()
+    {
+        // 脚本的初始化代码
+    }
+
+    // Godot 没有与 Stride 的 Cancel 直接对应的东西，
+    // 但你可以用 _ExitTree 来做清理
+    public override void _ExitTree()
+    {
+        // 脚本的清理代码
+    }
+}
+</code></pre>
+</section>
+<section id="tabpanel_1_gdscript" role="tabpanel" data-tab="gdscript" aria-hidden="true" hidden="hidden">
+
+<pre><code class="lang-gdscript">extends Node
+
+func _ready() -&gt; void:
+    # 脚本的初始化代码
+    pass
+
+# Godot 没有与 Stride 的 Cancel 直接对应的东西，
+# 但你可以用 _ExitTree 来做清理
+func _exit_tree() -&gt; void:
+    # 脚本的清理代码
+    pass
+</code></pre>
+</section>
+</div>
+<h3 id="syncscript">SyncScript</h3>
+<p>Stride 和 Godot 都提供为游戏更新而反复调用的方法。在 Stride 中，这个方法叫 <code>Update()</code>，属于 <code>SyncScript</code> 类。在 Godot 中，对应的是 <code>_Process(double delta)</code>。</p>
+<p><strong>主要区别</strong></p>
+<ol>
+<li><strong>增量时间：</strong> Stride 的 <code>Update()</code> 不包含增量时间参数。相比之下，Godot 在 <code>_Process(double delta)</code> 中把自上一帧以来的时间作为参数（delta）提供。</li>
+<li><strong>访问增量时间：</strong> 在 Stride 中，你仍然可以通过 Game 属性访问增量时间，即 <code>using Game.UpdateTime.Elapsed.TotalSeconds</code>。</li>
+</ol>
+<h4 id="stride-示例-2">Stride 示例</h4>
+<pre><code class="lang-csharp">public class BasicMethods : SyncScript
+{
+    public override void Start() { }
+    public override void Cancel() { }        
+    public override void Update()
+    {
+        // 在 Stride 中访问增量时间
+        double deltaTime = Game.UpdateTime.Elapsed.TotalSeconds;
+
+        // 根据 deltaTime 执行操作
+    }
+}
+</code></pre>
+<h4 id="godot-示例-1">Godot 示例</h4>
+<div class="tabGroup" id="tabgroup_2">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_2_csharp" role="tab" aria-controls="tabpanel_2_csharp" data-tab="csharp" tabindex="0" aria-selected="true">C#</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_2_gdscript" role="tab" aria-controls="tabpanel_2_gdscript" data-tab="gdscript" tabindex="-1">GDScript</a>
+</li>
+</ul>
+<section id="tabpanel_2_csharp" role="tabpanel" data-tab="csharp">
+
+<pre><code class="lang-csharp">public class BasicMethods : Node
+{
+    public override void _Ready() { }
+    public override void _ExitTree() { }        
+    public override void _Process(double delta)
+    {
+        // 根据 delta 执行操作
+    }
+}
+
+</code></pre>
+</section>
+<section id="tabpanel_2_gdscript" role="tabpanel" data-tab="gdscript" aria-hidden="true" hidden="hidden">
+
+<pre><code class="lang-gdscript">extends Node
+
+func _ready() -&gt; void:
+    pass
+
+func _exit_tree() -&gt; void:
+    pass
+
+func _process(delta: float) -&gt; void:
+    # 根据 delta 执行操作
+    pass
+</code></pre>
+</section>
+</div>
+<h3 id="asyncscript">AsyncScript</h3>
+<p>Stride 和 Godot 都提供异步运行代码的方式，但它们使用不同的方法。</p>
+<h4 id="stride-示例-3">Stride 示例</h4>
+<p>Stride 提供了一个专门的 <code>AsyncScript</code> 类，允许你使用 C# 的 <code>async</code>/<code>await</code> 语法异步执行代码。<code>Execute()</code> 方法可以被等待，让你的代码在不阻塞主游戏循环的情况下运行。</p>
+<pre><code class="lang-csharp">public class BasicMethods : AsyncScript
+{
+    // 公共成员字段和属性将在 Game Studio 中可见
+    public override async Task Execute()
+    {
+        // 如有必要，初始化代码应放在这里
+
+        // 循环直到游戏结束（取决于脚本，这是可选的）
+        while (Game.IsRunning)
+        {
+            await MyEvent;
+
+            // 执行一些操作
+
+            // 等待下一帧（取决于脚本，这是可选的）
+            await Script.NextFrame();
+        }
+    }
+
+    public override void Cancel()
+    {
+        // 脚本的清理代码
+    }     
+}
+
+</code></pre>
+<h4 id="godot-示例-2">Godot 示例</h4>
+<p>Godot 没有像 Stride 那样专门的 <code>AsyncScript</code> 类。不过，你仍然可以在 C# 中使用标准的 <code>async</code>/<code>await</code> 语法编写异步代码。</p>
+<div class="tabGroup" id="tabgroup_3">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_3_csharp" role="tab" aria-controls="tabpanel_3_csharp" data-tab="csharp" tabindex="0" aria-selected="true">C#</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_3_gdscript" role="tab" aria-controls="tabpanel_3_gdscript" data-tab="gdscript" tabindex="-1">GDScript</a>
+</li>
+</ul>
+<section id="tabpanel_3_csharp" role="tabpanel" data-tab="csharp">
+
+<pre><code class="lang-csharp">public class BasicMethods : Node
+{
+    public async override void _Ready()
+    {
+        await ToSignal(GetTree().CreateTimer(1.0f), &quot;timeout&quot;);
+        // 在 1 秒计时器结束后执行代码
+    }
+
+    // Godot 没有与 Stride 的 Cancel 方法直接对应的东西
+    public override void _ExitTree()
+    {
+        // 脚本的清理代码
+    }
+}
+</code></pre>
+</section>
+<section id="tabpanel_3_gdscript" role="tabpanel" data-tab="gdscript" aria-hidden="true" hidden="hidden">
+
+<pre><code class="lang-gdscript">extends Node
+
+func _ready() -&gt; void:
+    await get_tree().create_timer(1.0).timeout
+    # 在 1 秒计时器结束后执行代码
+    pass
+
+# Godot 没有与 Stride 的 Cancel 方法直接对应的东西
+func _exit_tree() -&gt; void:
+    # 脚本的清理代码
+    pass
+</code></pre>
+</section>
+</div>
+
+<p>总的来说，Stride 和 Godot 都提供异步运行代码的机制，但实现方式不同。Stride 提供内置的 <code>AsyncScript</code> 类，而 Godot 通过标准 C# 机制支持异步代码。</p>
+<h2 id="脚本组件">脚本组件</h2>
+<p>在 Stride 和 Godot 中，脚本都用于定义游戏实体的行为和逻辑。不过，附加和管理这些脚本的方式在两个引擎中不同。</p>
+<h3 id="创建脚本">创建脚本</h3>
+<h4 id="stride-2">Stride</h4>
+<p>要创建脚本，请点击<strong>添加资产</strong>按钮并选择<strong>脚本</strong>。</p>
+<p><img src="../stride-for-unity-developers/media/stride-vs-unity-create-script.png" alt="在 Stride 中创建脚本"></p>
+<p>Stride 有 <a href="xref:Stride.Engine.SyncScript">SyncScript</a> 类，它带有如下方法：</p>
+<ul>
+<li><a href="xref:Stride.Engine.StartupScript.Start"><code>SyncScript.Start()</code></a> 在脚本加载时调用。</li>
+<li><a href="xref:Stride.Engine.SyncScript.Update"><code>SyncScript.Update()</code></a> 每次更新时调用。</li>
+</ul>
+<p>如果希望脚本是启动脚本或异步脚本，请使用相应的脚本类型：</p>
+<ul>
+<li><a href="xref:Stride.Engine.StartupScript"><code>StartupScript</code></a>：此脚本只有一个 <a href="xref:Stride.Engine.StartupScript.Start"><code>StartupScript.Start()</code></a> 方法。它在启动时初始化场景及其内容。</li>
+<li><a href="xref:Stride.Engine.AsyncScript"><code>AsyncScript</code></a>：异步脚本只有一个方法 <a href="xref:Stride.Engine.AsyncScript.Execute"><code>AsyncScript.Execute()</code></a>，你可以在该方法内使用 async/await。异步脚本不会像同步脚本那样逐个加载，而是全部并行加载。</li>
+</ul>
+<h4 id="godot-2">Godot</h4>
+<p>在 Godot 中，你可以从编辑器创建脚本，也可以通过检查器把现有脚本附加到节点。</p>
+<p>在 Godot 中，你用 <code>_Ready()</code> 这样的方法进行初始化，用 <code>_Process(delta)</code> 进行逐帧更新。Godot 在 C# 中也支持 <code>async</code>/<code>await</code> 语法。</p>
+<h3 id="重新加载程序集">重新加载程序集</h3>
+<h4 id="stride-3">Stride</h4>
+<p>创建脚本后，可能需要手动重新加载程序集。为此，请点击 Game Studio 工具栏中的<strong>重新加载程序集</strong>。</p>
+<p><img src="media/reload-assemblies.png" alt="重新加载程序集"></p>
+<h4 id="godot-3">Godot</h4>
+<p>Godot 在脚本保存时会自动重新加载，无需手动重新加载。</p>
+<h3 id="向实体添加脚本">向实体添加脚本</h3>
+<h4 id="stride-4">Stride</h4>
+<ol>
+<li><p>在<strong>实体树</strong>（默认位于左侧）或场景中，选择要添加脚本的实体。</p>
+<p><img src="../scripts/media/select-entity.png" alt="选择实体"></p>
+</li>
+<li><p>在<strong>属性面板</strong>（默认位于右侧）中，点击<strong>添加组件</strong>并选择要添加的脚本。</p>
+<p><img src="../scripts/media/add-script-component.png" alt="添加脚本组件"></p>
+</li>
+</ol>
+<h4 id="godot-4">Godot</h4>
+<ol>
+<li>在<strong>场景树</strong>中选择节点。</li>
+<li>在<strong>检查器</strong>中，点击<strong>附加脚本</strong>按钮或附加现有脚本。</li>
+</ol>
+<p>在 Stride 中，脚本与其他组件一起按字母顺序列出。在 Godot 中，脚本直接附加到节点，并作为子资源出现在<strong>检查器</strong>中。</p>
+<p>有关在 Stride 中添加脚本的更多信息，请参阅<a href="../scripts/use-a-script.html">使用脚本</a>。</p>
+<h2 id="实例化预制体">实例化预制体</h2>
+<p>在 Godot 中，常见的对应做法是实例化 <code>PackedScene</code>。</p>
+<div class="tabGroup" id="tabgroup_4">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_4_csharp" role="tab" aria-controls="tabpanel_4_csharp" data-tab="csharp" tabindex="0" aria-selected="true">C#</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_4_gdscript" role="tab" aria-controls="tabpanel_4_gdscript" data-tab="gdscript" tabindex="-1">GDScript</a>
+</li>
+</ul>
+<section id="tabpanel_4_csharp" role="tabpanel" data-tab="csharp">
+
+<pre><code class="lang-csharp">var node = packedScene.Instantiate&lt;Node3D&gt;();
+AddChild(node);
+</code></pre>
+</section>
+<section id="tabpanel_4_gdscript" role="tabpanel" data-tab="gdscript" aria-hidden="true" hidden="hidden">
+
+<pre><code class="lang-gdscript">var node = packedScene.instantiate()
+add_child(node)
+</code></pre>
+</section>
+</div>
+
+<p>在 Stride 中，可以使用预制体实例化实体。但与 Godot 不同，Stride 中的预制体<strong>根级可以包含多个实体</strong>，这意味着实例化会返回<strong>多个实体实例</strong>。</p>
+<p>在 Stride 中，可以这样实例化实体：</p>
+<pre><code class="lang-cs">// 在 Game Studio 属性面板中显示的公共成员字段和属性
+public Prefab CarPrefab;
+public Vector3 SpawnPosition;
+public Quaternion SpawnRotation;
+
+public override void Start()
+{
+    // 脚本的初始化
+    List&lt;Entity&gt; carEntities = CarPrefab.Instantiate();
+    
+    // 把实例化的实体添加到根场景
+    SceneSystem.SceneInstance.RootScene.Entities.AddRange(carEntities);
+    
+    // 为列表中的第一个实体设置位置和旋转
+    carEntities[0].Transform.Position = SpawnPosition;
+    carEntities[0].Transform.Rotation = SpawnRotation;
+    
+    // 可选地，可以为实体设置名称
+    carEntities[0].Name = &quot;MyNewEntity&quot;;
+}
+</code></pre>
+<h2 id="序列化">序列化</h2>
+<h3 id="godot-5">Godot</h3>
+<p>在 Godot C# 中，暴露给检查器的成员通常使用 <code>[Export]</code>，而脚本通常附加到某个节点类型上。Export 支持与引擎能够序列化的类型绑定。</p>
+<h3 id="stride-5">Stride</h3>
+<p>Stride 采用不同的方式，力求与 C# 更紧密地集成。</p>
+<h4 id="数据契约特性">数据契约特性</h4>
+<p>要让类在 Game Studio 中可序列化，请给类添加 <code>[DataContract]</code> 特性。默认情况下，所有公共成员都会被序列化。</p>
+<pre><code class="lang-csharp">[DataContract]
+public class MyClass
+{
+    public int MyProperty { get; set; }
+}
+</code></pre>
+<h4 id="数据成员特性">数据成员特性</h4>
+<p>如果想明确指定哪些内容被序列化，可以使用 <code>[DataMember]</code> 特性。这类似于 Godot 的 <code>[Export]</code> 特性。</p>
+<pre><code class="lang-csharp">[DataContract]
+public class MyClass
+{
+    [DataMember]
+    public int MyProperty { get; set; }
+}
+</code></pre>
+<h4 id="排除成员">排除成员</h4>
+<p>要把成员排除在序列化之外，请使用 <code>[DataMemberIgnore]</code> 特性。</p>
+<pre><code class="lang-csharp">[DataContract]
+public class MyClass
+{
+    [DataMemberIgnore]
+    public int MyProperty { get; set; }
+}
+</code></pre>
+<h4 id="集合与字典">集合与字典</h4>
+<p>Stride 支持序列化 <code>ICollection</code> 和 <code>IDictionary</code> 类。注意，字典中只能使用基元类型和枚举作为键。</p>
+<p>在 Godot 中，你需要导出 Godot 集合，它们才会在编辑器中可见。</p>
+<h4 id="嵌套序列化">嵌套序列化</h4>
+<p>你可以把任何标记了 <code>[DataContract]</code> 的类序列化到编辑器中，包括抽象类或接口。<strong>Stride 编辑器</strong>会搜索与接口或抽象类匹配的类型，使它们有资格被序列化。</p>
+<h2 id="日志输出">日志输出</h2>
+<p>在 Godot 中，你可以用 <code>GD.Print</code> 打印消息。</p>
+<p>要查看日志输出，请转到 <strong>Game Studio</strong> 工具栏并点击<strong>视图</strong>，然后启用<strong>输出</strong>选项。</p>
+<p><img src="../stride-for-unity-developers/media/enable-output.png" alt="启用输出"></p>
+<p>启用后，<strong>输出</strong>选项卡会出现，通常位于 <strong>Game Studio</strong> 界面底部。</p>
+<p><img src="../stride-for-unity-developers/media/output-tab.png" alt="输出选项卡"></p>
+<h3 id="打印调试消息">打印调试消息</h3>
+<p>从 ScriptComponent 记录日志：</p>
+<pre><code class="lang-cs">public override void Start()
+{
+    // 启用日志记录。如果没有附加调试器，它还会生成一个控制台窗口。
+    // 参数决定哪些类型的消息会被过滤掉，在本例中，优先级低于警告的消息都不会显示
+    Log.ActivateLog(LogMessageType.Warning);
+    // 把此消息记录到控制台或 IDE 输出窗口
+    Log.Warning(&quot;hello&quot;);
+}
+</code></pre>
+<pre><code class="lang-cs">System.Diagnostics.Debug.WriteLine(&quot;hello&quot;);
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>要打印调试消息，必须从 IDE 运行游戏，而不是从 Game Studio 运行。正在运行的游戏无法打印到 Game Studio 的输出窗口。</p>
+</div>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

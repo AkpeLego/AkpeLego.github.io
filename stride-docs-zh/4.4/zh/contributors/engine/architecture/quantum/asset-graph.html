@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>资产属性图 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="资产属性图 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="资产属性图">资产属性图</h1>
+
+<h2 id="作用">作用</h2>
+<p><code>Stride.Core.Assets.Quantum</code> 用资产专属的语义包装核心 Quantum 图：覆盖跟踪、基础资产链接，以及原型/预制体继承。当派生预制体覆盖基础资产的值时，图会记录该覆盖并能重置它。正是这一层让 GameStudio 中&quot;此属性因被覆盖而加粗&quot;成为可能。</p>
+<h2 id="iassetnode-扩展"><code>IAssetNode</code> 扩展</h2>
+<p><code>IAssetNode</code> 用资产感知的成员扩展了 <code>IGraphNode</code>：</p>
+<table>
+<thead>
+<tr>
+<th>成员</th>
+<th>类型</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PropertyGraph</code></td>
+<td><code>AssetPropertyGraph</code></td>
+<td>拥有此节点的图</td>
+</tr>
+<tr>
+<td><code>BaseNode</code></td>
+<td><code>IGraphNode</code></td>
+<td>基础资产中对应的节点，若无则为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>OverrideChanging</code></td>
+<td>事件</td>
+<td>在覆盖状态更改之前引发</td>
+</tr>
+<tr>
+<td><code>OverrideChanged</code></td>
+<td>事件</td>
+<td>在覆盖状态更改之后引发</td>
+</tr>
+<tr>
+<td><code>ResetOverrideRecursively()</code></td>
+<td>方法</td>
+<td>把此节点及其所有后代重置为继承值</td>
+</tr>
+<tr>
+<td><code>SetContent(key, node)</code></td>
+<td>方法</td>
+<td>附加一个辅助节点（内部使用）</td>
+</tr>
+<tr>
+<td><code>GetContent(key)</code></td>
+<td>方法</td>
+<td>检索一个附加的辅助节点</td>
+</tr>
+</tbody>
+</table>
+<p><code>IAssetMemberNode</code>（继承 <code>IAssetNode</code>、<code>IMemberNode</code>）和 <code>IAssetObjectNode</code>（继承 <code>IAssetNode</code>、<code>IObjectNode</code>）是具体的资产感知节点类型。<code>IAssetObjectNode</code> 为集合增加了按项的覆盖跟踪（<code>IsItemInherited</code>、<code>IsItemOverridden</code>、<code>OverrideItem</code> 等）。</p>
+<h2 id="覆盖模型">覆盖模型</h2>
+<p>派生资产中的属性处于以下三种状态之一：</p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>含义</th>
+<th>GameStudio 中的显示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>继承</strong></td>
+<td>值来自基础资产；对基础资产的任何更改都会传播到这里</td>
+<td>正常字重，斜体</td>
+</tr>
+<tr>
+<td><strong>已覆盖</strong></td>
+<td>值被显式设置在此派生资产上，遮蔽了基础值</td>
+<td>粗体</td>
+</tr>
+<tr>
+<td><strong>无基础</strong></td>
+<td>资产没有基础（或此属性没有基础对应项）</td>
+<td>正常字重</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>ResetOverride()</code></strong> 是 <code>IAssetNodePresenter</code>（呈现器层——参见 <code>property-grid.md</code>）上的方法，而不是直接位于 <code>IAssetNode</code> 上。调用它会把被覆盖的值恢复到继承状态，然后图重新传播基础值。底层图节点的 <code>ResetOverrideRecursively()</code> 处理递归重置；呈现器方法是来自 UI 的入口点。</p>
+<p>当一个复合节点（带子节点的对象）被重置时，所有后代节点也会被递归重置。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<h5 id="注意">注意</h5>
+<p>**当只是新增一种资产类型时：** 如果你的资产没有基础/派生关系，并且你没有实现原型或预制体组合，那么覆盖模型对你是不可见的。<code>IsInherited</code> 将始终为 <code>false</code>，<code>HasBase</code> 将始终为 <code>false</code>。你无需理解这一层即可新增资产类型。</p>
+</div>
+<h2 id="assetpropertygraph"><code>AssetPropertyGraph</code></h2>
+<p><code>AssetPropertyGraph</code> 包装一个 <code>NodeContainer</code>，并在其上添加覆盖语义：</p>
+<ul>
+<li>通过 <code>AssetQuantumRegistry.ConstructPropertyGraph(container, assetItem, logger)</code> 创建，其中 <code>container</code> 是一个 <code>AssetPropertyGraphContainer</code>（不是原始的 <code>NodeContainer</code>）——这从编辑器会话获取；不要手动实例化它</li>
+<li>绑定到编辑器会话——打开资产时创建，关闭时释放</li>
+<li>把每个节点链接到基础资产图中对应的节点（如果资产有原型）</li>
+<li>加载时把基础值传播到所有继承的节点</li>
+</ul>
+<p>你很少直接与 <code>AssetPropertyGraph</code> 交互。呈现器层通过 <code>IAssetNodePresenter.Asset</code> 和 <code>IAssetNodePresenter.HasBase</code> 从它读取。</p>
+<h2 id="assetpropertygraphdefinition"><code>AssetPropertyGraphDefinition</code></h2>
+<p><code>AssetPropertyGraphDefinition</code> 告诉图哪些成员值是<strong>对象引用</strong>（共享标识，由 <code>ContentManager</code> 单独加载），哪些是<strong>内联数据</strong>（复制到资产中）。</p>
+<p>只有当你的资产类型持有对其他内容对象的引用时才提供一个。如果不提供，默认定义把所有值视为内联——这对大多数新资产类型是正确的。</p>
+<pre><code>// sources/engine/Stride.Assets/YourFeature/YourAssetPropertyGraphDefinition.cs
+using Stride.Core.Assets.Quantum;
+using Stride.Core.Quantum;
+
+namespace Stride.Assets.YourFeature;
+
+[AssetPropertyGraphDefinition(typeof(YourAsset))]
+public class YourAssetPropertyGraphDefinition : AssetPropertyGraphDefinition
+{
+    // 当存储在 'member' 中的值是对象引用时返回 true
+    // （即指向单独加载的内容对象的句柄，而非内联副本）。
+    public override bool IsMemberTargetObjectReference(IMemberNode member, object? value)
+    {
+        // 示例：把任何 Prefab 成员视为对象引用
+        if (value is Prefab)
+            return true;
+
+        return base.IsMemberTargetObjectReference(member, value);
+    }
+
+    // 当集合项是对象引用时返回 true。
+    public override bool IsTargetItemObjectReference(IObjectNode collection, NodeIndex itemIndex, object? value)
+    {
+        // 示例：把 PrefabCollection 中的项视为对象引用
+        if (collection.Descriptor.ElementType == typeof(Prefab))
+            return true;
+
+        return base.IsTargetItemObjectReference(collection, itemIndex, value);
+    }
+}
+</code></pre>
+<p>当程序集注册时，<code>[AssetPropertyGraphDefinition(typeof(YourAsset))]</code> 特性会被自动发现。除了在 <code>Module.cs</code> 中的 <code>AssetQuantumRegistry.RegisterAssembly()</code> 之外，不需要手动注册。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<h5 id="注意-1">注意</h5>
+<p>**当只是新增一种资产类型时：** 如果你资产的所有属性都是普通数据值（数字、字符串、结构体列表），你不需要 <code>AssetPropertyGraphDefinition</code>。只有当你的资产类拥有指向其他内容对象（预制体、纹理、材质等）的成员，且这些成员应保留为引用而非内联嵌入时，才需要提供一个。</p>
+</div>
+<h2 id="assetquantumregistry"><code>AssetQuantumRegistry</code></h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>调用时机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AssetQuantumRegistry.RegisterAssembly(assembly)</code></td>
+<td>在 <code>Module.cs</code> 中——每个包含资产图类型的程序集调用一次</td>
+</tr>
+<tr>
+<td><code>AssetQuantumRegistry.ConstructPropertyGraph(AssetPropertyGraphContainer, AssetItem, ILogger?)</code></td>
+<td>由编辑器会话内部调用；不要手动调用</td>
+</tr>
+<tr>
+<td><code>AssetQuantumRegistry.GetDefinition(assetType)</code></td>
+<td>内部调用；不要手动调用</td>
+</tr>
+</tbody>
+</table>
+<p><code>RegisterAssembly</code> 扫描程序集以查找 <code>AssetPropertyGraph</code> 子类（用 <code>[AssetPropertyGraph(typeof(T))]</code> 修饰）和 <code>AssetPropertyGraphDefinition</code> 子类（用 <code>[AssetPropertyGraphDefinition(typeof(T))]</code> 修饰）并注册它们。</p>
+<p>在同时包含资产类和图类型的程序集的 <code>Module.cs</code> 中：</p>
+<pre><code>[ModuleInitializer]
+public static void Initialize()
+{
+    // AssemblyRegistry.Register 对包含 Asset 子类的程序集是必需的。
+    // 如果程序集只包含图类型（没有 Asset 子类），省略此行。
+    AssemblyRegistry.Register(typeof(Module).Assembly, AssemblyCommonCategories.Assets);
+    AssetQuantumRegistry.RegisterAssembly(typeof(Module).Assembly);
+}
+</code></pre>
+<h2 id="程序集位置">程序集位置</h2>
+<p><code>Stride.Core.Assets.Quantum</code> —— <code>sources/assets/Stride.Core.Assets.Quantum/</code></p>
+<p>引擎资产的具体 <code>AssetPropertyGraphDefinition</code> 子类与其资产类放在一起（例如 <code>sources/engine/Stride.Assets/</code>）。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

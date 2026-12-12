@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>编辑器支持 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="编辑器支持 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="编辑器支持">编辑器支持</h1>
+
+<h2 id="作用">作用</h2>
+<p>编辑器层决定资产在 GameStudio 中如何呈现和编辑。存在三个层级，复杂度递增。选择满足你需求的最低层级——第 1 层完全不需要编辑器代码。</p>
+<h2 id="第-1-层自动属性网格无需代码">第 1 层：自动属性网格（无需代码）</h2>
+<p>每个资产都会在 GameStudio 中自动获得一个属性网格，无需任何成本：</p>
+<ul>
+<li>Quantum 自省资产类，并从其带 <code>[DataContract]</code> / <code>[DataMember]</code> 注解的属性构建一张节点图。</li>
+<li>属性网格根据每个属性的类型用合适的模板渲染它。</li>
+<li><code>[DataMember(N)]</code> 控制显示顺序。<code>[Display(&quot;Label&quot;, &quot;Category&quot;)]</code> 定制标签并把属性分组到一个可折叠的类别标题下。</li>
+<li><code>[DataMemberIgnore]</code> 彻底向网格隐藏某个属性。</li>
+<li>集合项显示为可展开的子列表，带内联的添加/移除控件。</li>
+</ul>
+<p>对于任何没有自定义 <code>AssetViewModel</code> 的资产，这一层自动生效。不需要额外的类、特性或注册。</p>
+<blockquote>
+<p><strong>决策：当</strong>资产的属性可以用标准类型的普通数据成员表达时（基元类型、对其他资产的引用、已知的集合类型），<strong>选择第 1 层</strong>。大多数新引擎资产从这里开始。</p>
+</blockquote>
+<h2 id="第-2-层自定义-assetviewmodelt">第 2 层：自定义 <code>AssetViewModel&lt;T&gt;</code></h2>
+<blockquote>
+<p><strong>决策：当</strong>你需要在属性网格中加入自定义命令、计算得到的显示属性、跨属性验证，或对资产浏览器中资产的自定义拖放处理，<strong>但不需要</strong>专用编辑器面板或窗口时，<strong>选择第 2 层</strong>。</p>
+</blockquote>
+<h3 id="实现">实现</h3>
+<p>创建一个继承 <code>AssetViewModel&lt;TAsset&gt;</code> 的类，并用 <code>[AssetViewModel&lt;TAsset&gt;]</code> 修饰它。当资产在 GameStudio 中被选中时，框架会自动发现并实例化它。</p>
+<pre><code>using Stride.Core.Assets.Editor.Annotations;
+using Stride.Core.Assets.Editor.ViewModel;
+
+namespace Stride.Assets.Presentation.ViewModel;
+
+[AssetViewModel&lt;%%AssetName%%Asset&gt;]
+public class %%AssetName%%ViewModel : AssetViewModel&lt;%%AssetName%%Asset&gt;
+{
+    public %%AssetName%%ViewModel(AssetViewModelConstructionParameters parameters)
+        : base(parameters)
+    {
+    }
+
+    // 按需重写或扩展。
+    // 通过 Asset 访问带类型的资产（返回 %%AssetName%%Asset）
+}
+</code></pre>
+<p>可以重写或扩展的内容：</p>
+<ul>
+<li>添加计算属性（只读，无需 Quantum 支撑节点）。</li>
+<li>重写 <code>UpdateAssetFromSource</code>（<code>protected internal virtual Task UpdateAssetFromSource(Logger logger)</code>）作为通用的刷新/同步钩子：每当资产需要与外部状态重新同步时（例如源文件更改、手动重新加载请求，或其他编辑器触发的刷新），编辑器都会调用它。</li>
+<li>当视图模型持有基于资产实例构建的状态时（例如其 Quantum 节点上的事件处理器），重写 <code>OnAssetReplaced</code>（<code>protected virtual void OnAssetReplaced(Asset previousAsset)</code>，并调用基类实现）：当资产的文件在 GameStudio 之外被更改并重新加载时，或当程序集重载把资产整体替换时，资产可能被另一个实例替换，而视图模型继续存在。</li>
+<li>通过创建 <code>AnonymousCommand</code> 实例并把它们作为属性公开来附加命令；然后可以从 XAML 模板绑定命令按钮。</li>
+<li>通过继承的 <code>ServiceProvider</code> 访问编辑器服务。</li>
+</ul>
+<p>保持 ViewModel 精简——业务逻辑属于资产类本身，而不是这里。</p>
+<h3 id="程序集位置">程序集位置</h3>
+<p><code>Stride.Assets.Editor.Wpf</code>（<code>sources/editor/Stride.Assets.Editor.Wpf/</code>）。该程序集仅限编辑器，不得被运行时或编译器程序集引用。</p>
+<h2 id="第-3-层完全自定义编辑器">第 3 层：完全自定义编辑器</h2>
+<blockquote>
+<p><strong>决策：当</strong>你的资产需要属性网格之外的专用编辑环境——画布、节点图、时间轴、精灵编辑器等，<strong>选择第 3 层</strong>。示例：<code>SpriteSheetEditorViewModel</code>、<code>GraphicsCompositorEditorViewModel</code>、<code>SceneEditorViewModel</code>。</p>
+</blockquote>
+<h3 id="viewmodel">ViewModel</h3>
+<p>创建一个继承 <code>AssetEditorViewModel</code> 的类，用 <code>[AssetEditorViewModel&lt;TViewModel&gt;]</code> 修饰，其中 <code>TViewModel</code> 是你的第 2 层 ViewModel（如果没有第 2 层类，则直接用 <code>AssetViewModel&lt;TAsset&gt;</code>）。</p>
+<pre><code>using Stride.Core.Assets.Editor.Annotations;
+using Stride.Core.Assets.Editor.ViewModel;
+
+namespace Stride.Assets.Presentation.AssetEditors.%%AssetName%%Editor.ViewModels;
+
+[AssetEditorViewModel&lt;%%AssetName%%ViewModel&gt;]
+public class %%AssetName%%EditorViewModel : AssetEditorViewModel
+{
+    public %%AssetName%%EditorViewModel(%%AssetName%%ViewModel asset)
+        : base(asset)
+    {
+    }
+
+    /// &lt;inheritdoc/&gt;
+    public override async Task&lt;bool&gt; Initialize()
+    {
+        // 执行异步初始化（加载预览数据、设置订阅等）
+        // 返回 false 以中止打开编辑器。
+        return true;
+    }
+
+    /// &lt;inheritdoc/&gt;
+    public override bool PreviewClose(bool? save)
+    {
+        // 返回 false 以取消关闭（例如提示用户保存未保存的更改）。
+        return true;
+    }
+}
+</code></pre>
+<p>从 <code>AssetEditorViewModel</code> 继承的关键成员：</p>
+<ul>
+<li><code>Asset</code> —— 传给构造函数的 <code>AssetViewModel</code>（按需把它转换到你的带类型子类）。</li>
+<li><code>UndoRedoService</code> —— 撤销/重做栈；所有变更操作都使用它，以便 Ctrl+Z/Ctrl+Y 正常工作。</li>
+<li><code>ServiceProvider</code> —— 访问编辑器服务，例如 <code>IEditorDialogService</code>。</li>
+<li><code>Session</code> —— 当前的 <code>SessionViewModel</code>，提供对完整资产数据库的访问。</li>
+</ul>
+<h3 id="视图xaml">视图（XAML）</h3>
+<p>创建一个 WPF <code>UserControl</code>（分部类），它实现 <code>IEditorView</code> 并用 <code>[AssetEditorView&lt;TEditorViewModel&gt;]</code> 修饰。视图是打开资产时显示在编辑器选项卡中的控件。</p>
+<pre><code>using Stride.Core.Assets.Editor.Annotations;
+using Stride.Core.Assets.Editor.Services;
+using Stride.Core.Assets.Editor.ViewModel;
+
+namespace Stride.Assets.Presentation.AssetEditors.%%AssetName%%Editor.Views;
+
+[AssetEditorView&lt;%%AssetName%%EditorViewModel&gt;]
+public partial class %%AssetName%%EditorView : IEditorView
+{
+    private readonly TaskCompletionSource editorInitializationNotifier = new();
+
+    public %%AssetName%%EditorView()
+    {
+        InitializeComponent();
+    }
+
+    /// &lt;inheritdoc/&gt;
+    public Task EditorInitialization =&gt; editorInitializationNotifier.Task;
+
+    /// &lt;inheritdoc/&gt;
+    public async Task&lt;bool&gt; InitializeEditor(IAssetEditorViewModel editor)
+    {
+        var result = await editor.Initialize();
+        if (!result)
+            editor.Destroy();
+        editorInitializationNotifier.SetResult();
+        return result;
+    }
+}
+</code></pre>
+<p>配套的 XAML 存根（<code>%%AssetName%%EditorView.xaml</code>）：</p>
+<pre><code>&lt;UserControl x:Class=&quot;Stride.Assets.Presentation.AssetEditors.%%AssetName%%Editor.Views.%%AssetName%%EditorView&quot;
+             xmlns=&quot;http://schemas.microsoft.com/winfx/2006/xaml/presentation&quot;
+             xmlns:x=&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;&gt;
+    &lt;!-- 编辑器 UI 放在这里 --&gt;
+&lt;/UserControl&gt;
+</code></pre>
+<h3 id="程序集位置-1">程序集位置</h3>
+<p>ViewModel 和视图都位于 <code>Stride.Assets.Presentation</code> 中。把 ViewModel 放在 <code>AssetEditors/%%AssetName%%Editor/ViewModels/</code> 下，视图放在 <code>AssetEditors/%%AssetName%%Editor/Views/</code> 下，遵循 <code>SpriteEditor</code>、<code>GraphicsCompositorEditor</code>、<code>SceneEditor</code> 等使用的约定。</p>
+<h3 id="编辑器如何打开">编辑器如何打开</h3>
+<p>当用户双击一个其 <code>AssetViewModel</code> 类型注册了 <code>[AssetEditorViewModel&lt;T&gt;]</code> 特性的资产时，GameStudio 的 <code>AssetEditorsManager</code> 找到编辑器 ViewModel 类型，实例化它，然后找到匹配的 <code>[AssetEditorView&lt;T&gt;]</code> 视图，创建它，并调用 <code>InitializeEditor</code>。除了特性之外，不需要额外的注册代码。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

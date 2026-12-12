@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 MultiValueSortedDictionary&lt;TKey, TValue&gt; | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 MultiValueSortedDictionary&lt;TKey, TValue&gt; | Stride API " name="title"/>
+<meta content="Represents a priority queue, where keys are sorted and each key might have mlutiple values." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Collections_MultiValueSortedDictionary_2.md&amp;value=---%0Auid%3A%20Stride.Core.Collections.MultiValueSortedDictionary%602%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2">
+<h1 class="text-break" data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2" id="Stride_Core_Collections_MultiValueSortedDictionary_2">
+类   MultiValueSortedDictionary&lt;TKey, TValue&gt;  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L23" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Collections.html">Collections</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>代表优先级队列，其中按键被排序，每个按键可能有mlutiple值。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class MultiValueSortedDictionary&lt;TKey, TValue&gt; : IDictionary&lt;TKey, TValue&gt;, ICollection&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;, IEnumerable&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;, IDictionary, ICollection, IEnumerable where TKey : notnull</code></pre>
+</div>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TKey</code></dt>
+<dd><p>键的类型。</p>
+</dd>
+<dt><code>TValue</code></dt>
+<dd><p>值的类型。</p>
+</dd>
+</dl>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">MultiValueSortedDictionary&lt;TKey, TValue&gt;</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">IDictionary</a>&lt;TKey, TValue&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;TKey, TValue&gt;&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;TKey, TValue&gt;&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.idictionary">IDictionary</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.icollection">ICollection</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerable">IEnumerable</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.Extensions.ArrayExtensions.html#Stride_Core_Extensions_ArrayExtensions_ComputeHash__1_System_Collections_Generic_ICollection___0__System_Collections_Generic_IEqualityComparer___0__">ArrayExtensions.ComputeHash&lt;T&gt;(ICollection&lt;T&gt;, IEqualityComparer&lt;T&gt;?)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_ForEach__1_System_Collections_Generic_IEnumerable___0__System_Action___0__">EnumerableExtensions.ForEach&lt;T&gt;(IEnumerable&lt;T&gt;, Action&lt;T&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_IndexOf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__">EnumerableExtensions.IndexOf&lt;T&gt;(IEnumerable&lt;T&gt;, Func&lt;T, bool&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_LastIndexOf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__">EnumerableExtensions.LastIndexOf&lt;T&gt;(IEnumerable&lt;T&gt;, Func&lt;T, bool&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_ForEach__1_System_Collections_IEnumerable_System_Action___0__">EnumerableExtensions.ForEach&lt;T&gt;(IEnumerable, Action&lt;T&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_IsNullOrEmpty_System_Collections_IEnumerable_">EnumerableExtensions.IsNullOrEmpty(IEnumerable?)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 id="Stride_Core_Collections_MultiValueSortedDictionary_2_remarks">备注</h2>
+<div class="markdown level0 remarks"><p>储存基于<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.sorteddictionary-2">SortedDictionary&lt;TKey, TValue&gt;</a>名单。</p>
+</div>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.#ctor*" id="Stride_Core_Collections_MultiValueSortedDictionary_2__ctor_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.#ctor" id="Stride_Core_Collections_MultiValueSortedDictionary_2__ctor">
+  MultiValueSortedDictionary()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L35" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化新实例 KoderHack。 MultiValueSorded Dictionary &lt;TKey,TValue&gt; 类为空并使用默认系统。 藏书。 通用。 comparer &lt; TKey &gt; 执行比较密钥。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public MultiValueSortedDictionary()</code></pre>
+</div>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.#ctor*" id="Stride_Core_Collections_MultiValueSortedDictionary_2__ctor_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.#ctor(System.Collections.Generic.IComparer{`0})" id="Stride_Core_Collections_MultiValueSortedDictionary_2__ctor_System_Collections_Generic_IComparer__0__">
+  MultiValueSortedDictionary(IComparer&lt;TKey&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L50" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化新实例 KoderHack。 多ValueSorded Dictionary &lt;TKey,TValue&gt;类为空并使用指定的系统。 藏书。 通用。 comparer &lt; TKey &gt; 执行比较密钥。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public MultiValueSortedDictionary(IComparer&lt;TKey&gt; comparer)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>comparer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icomparer-1">IComparer</a>&lt;TKey&gt;</dt>
+<dd><p>系统 Collections.Generic.Icomparer &lt;TKey&gt; 执行在比较密钥时使用，或者无效使用默认系统。 藏书。 通用。 比较器&lt; TKey&gt; 用于键的类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.#ctor*" id="Stride_Core_Collections_MultiValueSortedDictionary_2__ctor_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.#ctor(System.Collections.Generic.IDictionary{`0,`1})" id="Stride_Core_Collections_MultiValueSortedDictionary_2__ctor_System_Collections_Generic_IDictionary__0__1__">
+  MultiValueSortedDictionary(IDictionary&lt;TKey, TValue&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L66" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化新实例 KoderHack。 包含从指定的系统复制的元素的多等分词典&lt;TKey,TValue&gt;类。 藏书。 通用.ID词典&lt;TKey,TValue&gt;并使用默认系统。 藏书。 General.Icomparer &lt;T&gt; 对密钥类型的执行。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public MultiValueSortedDictionary(IDictionary&lt;TKey, TValue&gt; dictionary)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>dictionary</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">IDictionary</a>&lt;TKey, TValue&gt;</dt>
+<dd><p>The System.Collections.Generic.IDDctionary &lt;TKey,TValue&gt; 其元素被复制到新科德哈克。 多等词典&lt;TKey,TValue&gt;.</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>字典无效</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.#ctor*" id="Stride_Core_Collections_MultiValueSortedDictionary_2__ctor_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.#ctor(System.Collections.Generic.IDictionary{`0,`1},System.Collections.Generic.IComparer{`0})" id="Stride_Core_Collections_MultiValueSortedDictionary_2__ctor_System_Collections_Generic_IDictionary__0__1__System_Collections_Generic_IComparer__0__">
+  MultiValueSortedDictionary(IDictionary&lt;TKey, TValue&gt;, IComparer&lt;TKey&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L92" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化新实例 KoderHack。 包含从指定的系统复制的元素的多等分词典&lt;TKey,TValue&gt;类。 藏书。 通用.ID词典&lt;TKey, TValue&gt; 并使用指定的系统。 藏书。 通用。 comparer &lt; TKey &gt; 执行比较密钥。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public MultiValueSortedDictionary(IDictionary&lt;TKey, TValue&gt; dictionary, IComparer&lt;TKey&gt; comparer)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>dictionary</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">IDictionary</a>&lt;TKey, TValue&gt;</dt>
+<dd><p>The System.Collections.Generic.IDDctionary &lt;TKey,TValue&gt; 其元素被复制到新科德哈克。 多等词典&lt;TKey,TValue&gt;.</p>
+</dd>
+<dt><code>comparer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icomparer-1">IComparer</a>&lt;TKey&gt;</dt>
+<dd><p>System.Collections.Generic.Icomparer &lt;T&gt; 执行，用于比较密钥时，或无效使用默认系统。 藏书。 通用。 比较器&lt; TKey&gt; 用于键的类型。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>字典无效</p>
+</dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Comparer*" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Comparer_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Comparer" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Comparer">
+  Comparer
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L110" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>Gets the System. Collections.Generic.Icomparer &lt;TKey&gt; 用于订购KoderHack的元素。 多等词典&lt;TKey,TValue&gt;.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IComparer&lt;TKey&gt; Comparer { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icomparer-1">IComparer</a>&lt;TKey&gt;</dt>
+<dd><p>The System.Collections.Generic.Icomparer&lt;TKey&gt;用于订购科德哈克的元素。 多等词典&lt;TKey,TValue&gt;</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Count*" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Count_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Count" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Count">
+  Count
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L118" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得 KoderHack 中包含的密钥/ 值对数。 多等词典&lt;TKey,TValue&gt;.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int Count { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>包含在KoderHack中的密钥/值对的数量。 多等词典&lt;TKey,TValue&gt;.</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Item*" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Item_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Item(`0)" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Item__0_">
+  this[TKey]
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L153" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置与指定密钥相关的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public TValue this[TKey key] { get; set; }</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <span class="xref">TKey</span></dt>
+<dd><p>要获得或设定的值的密钥。</p>
+</dd>
+</dl>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">TValue</span></dt>
+<dd><p>与指定的密钥相关的值。 如果找不到指定的密钥， 操作会丢弃系统。 藏书。 通用。 KeyNotFoundExcession, 和一组操作创建了带有指定密钥的新元素。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>键无效。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keynotfoundexception">KeyNotFoundException</a></dt>
+<dd><p>属性被检索，收藏中不存在密钥。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Keys*" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Keys_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Keys" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Keys">
+  Keys
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L127" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得包含 KoderHack 中密钥的收藏。 多等词典&lt;TKey,TValue&gt;.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public SortedDictionary&lt;TKey, List&lt;TValue&gt;&gt;.KeyCollection Keys { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.sorteddictionary-2">SortedDictionary</a>&lt;TKey, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;TValue&gt;&gt;.<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.sorteddictionary-2.keycollection">KeyCollection</a></dt>
+<dd><p>一个科德哈克。 MultiValueSorded Dictionary &lt;TKey, TValue&gt;. Key Collection 包含 KoderHack 中的密钥。 多等词典&lt;TKey,TValue&gt;.</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Values*" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Values_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Values" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Values">
+  Values
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L136" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得包含 KoderHack 中值的收藏。 多等词典&lt;TKey,TValue&gt;.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public MultiValueSortedDictionary&lt;TKey, TValue&gt;.ValueCollection Values { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.MultiValueSortedDictionary-2.html">MultiValueSortedDictionary</a>&lt;TKey, TValue&gt;.<a class="xref" href="Stride.Core.Collections.MultiValueSortedDictionary-2.ValueCollection.html">ValueCollection</a></dt>
+<dd><p>一个科德哈克。 多等词典&lt;TKey,TValue&gt;. 包含 KoderHack 中的密钥的值集合。 多等词典&lt;TKey,TValue&gt;.</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Add*" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Add_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Add(`0,`1)" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Add__0__1_">
+  Add(TKey, TValue)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L184" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将带有指定密钥和值的元素添加到 KoderHack 中。 多等词典&lt;TKey,TValue&gt;.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Add(TKey key, TValue value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <span class="xref">TKey</span></dt>
+<dd><p>要添加元素的密钥。</p>
+</dd>
+<dt><code>value</code> <span class="xref">TValue</span></dt>
+<dd><p>要添加的元素值。 该值对于引用类型可能是无效的。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>键无效。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Clear*" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Clear_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Clear" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Clear">
+  Clear()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L202" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从 KoderHack 中删除所有元素。 多等词典&lt;TKey,TValue&gt;.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Clear()</code></pre>
+</div>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.ContainsKey*" id="Stride_Core_Collections_MultiValueSortedDictionary_2_ContainsKey_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.ContainsKey(`0)" id="Stride_Core_Collections_MultiValueSortedDictionary_2_ContainsKey__0_">
+  ContainsKey(TKey)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L221" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否为 KoderHack。 MultiValueSorded Dictionary &lt;TKey,TValue&gt;包含一个带有指定密钥的元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool ContainsKey(TKey key)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <span class="xref">TKey</span></dt>
+<dd><p>找到科德哈克的钥匙 多等词典&lt;TKey,TValue&gt;.</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果KoderHack是true的。 MultiValueSorded Dictionary &lt;TKey,TValue&gt;包含一个带有指定密钥的元素；否则，为假。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>键无效。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.ContainsValue*" id="Stride_Core_Collections_MultiValueSortedDictionary_2_ContainsValue_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.ContainsValue(`1)" id="Stride_Core_Collections_MultiValueSortedDictionary_2_ContainsValue__1_">
+  ContainsValue(TValue)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L238" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否为 KoderHack。 MultiValueSorded Dictionary &lt;TKey,TValue&gt;包含一个带有指定值的元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool ContainsValue(TValue value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <span class="xref">TValue</span></dt>
+<dd><p>位于 KoderHack 的值。 多等词典&lt;TKey,TValue&gt;. 该值对于引用类型可能是无效的。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果KoderHack是true的。 MultiValueSorded Dictionary &lt;TKey,TValue&gt;包含一个带有指定值的元素；否则，为假。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.CopyTo*" id="Stride_Core_Collections_MultiValueSortedDictionary_2_CopyTo_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.CopyTo(System.Collections.Generic.KeyValuePair{`0,`1}[],System.Int32)" id="Stride_Core_Collections_MultiValueSortedDictionary_2_CopyTo_System_Collections_Generic_KeyValuePair__0__1____System_Int32_">
+  CopyTo(KeyValuePair&lt;TKey, TValue&gt;[], int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L276" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>复制 KoderHack 的元素。 多等价词典&lt;TKey, TValue&gt; 到指定的数组<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair&lt;TKey, TValue&gt;</a>结构，从指定的索引开始。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void CopyTo(KeyValuePair&lt;TKey, TValue&gt;[] array, int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>array</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;TKey, TValue&gt;[]</dt>
+<dd><p>一维阵列<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">密钥ValuePair &lt; TKey, TValue &gt;</a>结构是当前 KoderHack 复制的元素的目的地。 多等词典&lt;TKey,TValue&gt; 阵列必须有零基索引。</p>
+</dd>
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>开始复制的数组中的零基索引。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>数组无效。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>索引等于或大于数组的长度。 -或者指数低于0</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>源代码KoderHack中的元素数量。 MultiValueSorded Dictionary &lt;TKey,TValue&gt; 大于从索引到目的阵列末端的可用空间。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.GetEnumerator*" id="Stride_Core_Collections_MultiValueSortedDictionary_2_GetEnumerator_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.GetEnumerator" id="Stride_Core_Collections_MultiValueSortedDictionary_2_GetEnumerator">
+  GetEnumerator()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L297" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回通过 KoderHack 移动的计数器。 多等词典&lt;TKey,TValue&gt;.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public MultiValueSortedDictionary&lt;TKey, TValue&gt;.Enumerator GetEnumerator()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.MultiValueSortedDictionary-2.html">MultiValueSortedDictionary</a>&lt;TKey, TValue&gt;.<a class="xref" href="Stride.Core.Collections.MultiValueSortedDictionary-2.Enumerator.html">Enumerator</a></dt>
+<dd><p>A KoderHack. MultiValeSorted Dictionary &lt;TKey,TValue&gt;. KoderHack 的数字器。 多等词典&lt;TKey,TValue&gt;.</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Remove*" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Remove_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Remove(System.Collections.Generic.KeyValuePair{`0,`1})" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Remove_System_Collections_Generic_KeyValuePair__0__1__">
+  Remove(KeyValuePair&lt;TKey, TValue&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L314" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从 KoderHack 中删除指定的密钥元素。 多等词典&lt;TKey,TValue&gt;.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Remove(KeyValuePair&lt;TKey, TValue&gt; item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;TKey, TValue&gt;</dt>
+<dd><p>要删除元素的密钥。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果元素被成功删除，则为真；否则，为假。 如果在 KoderHack 中找不到密钥， 此方法也会返回false。 多等词典&lt;TKey,TValue&gt;.</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>键无效。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Remove*" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Remove_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.Remove(`0)" id="Stride_Core_Collections_MultiValueSortedDictionary_2_Remove__0_">
+  Remove(TKey)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L343" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从 KoderHack 中删除带有指定密钥的元素。 多等词典&lt;TKey,TValue&gt;.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Remove(TKey key)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <span class="xref">TKey</span></dt>
+<dd><p>要删除元素的密钥。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果元素被成功删除，则为真；否则，为假。 如果在 KoderHack 中找不到密钥， 此方法也会返回false。 多等词典&lt;TKey,TValue&gt;.</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>键无效。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.TryGetValue*" id="Stride_Core_Collections_MultiValueSortedDictionary_2_TryGetValue_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.TryGetValue(`0,System.Collections.Generic.IEnumerable{`1}@)" id="Stride_Core_Collections_MultiValueSortedDictionary_2_TryGetValue__0_System_Collections_Generic_IEnumerable__1___">
+  TryGetValue(TKey, out IEnumerable&lt;TValue&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L406" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得与指定的密钥相关的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool TryGetValue(TKey key, out IEnumerable&lt;TValue&gt; values)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <span class="xref">TKey</span></dt>
+<dd><p>获得价值的关键。</p>
+</dd>
+<dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;TValue&gt;</dt>
+<dd><p>当这种方法返回时，如果找到指定的密钥，则与指定的密钥相关的值；否则无效。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果KoderHack是true的。 MultiValueSorded Dictionary &lt;TKey,TValue&gt;包含一个带有指定密钥的元素；否则，为假。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>键无效。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.TryGetValue*" id="Stride_Core_Collections_MultiValueSortedDictionary_2_TryGetValue_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.TryGetValue(`0,`1@)" id="Stride_Core_Collections_MultiValueSortedDictionary_2_TryGetValue__0__1__">
+  TryGetValue(TKey, out TValue)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L375" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得与指定的密钥相关的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool TryGetValue(TKey key, out TValue value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <span class="xref">TKey</span></dt>
+<dd><p>获得价值的关键。</p>
+</dd>
+<dt><code>value</code> <span class="xref">TValue</span></dt>
+<dd><p>当这种方法返回时，如果找到指定的密钥，则与指定的密钥相关联的值；否则，则该值参数类型的默认值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果KoderHack是true的。 MultiValueSorded Dictionary &lt;TKey,TValue&gt;包含一个带有指定密钥的元素；否则，为假。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>键无效。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.TryToGetOnNotFound*" id="Stride_Core_Collections_MultiValueSortedDictionary_2_TryToGetOnNotFound_"></a>
+<h3 data-uid="Stride.Core.Collections.MultiValueSortedDictionary`2.TryToGetOnNotFound(`0)" id="Stride_Core_Collections_MultiValueSortedDictionary_2_TryToGetOnNotFound__0_">
+  TryToGetOnNotFound(TKey)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L776" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual object TryToGetOnNotFound(TKey name)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>name</code> <span class="xref">TKey</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">object</span></dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/MultiValueSortedDictionary.cs/#L23">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

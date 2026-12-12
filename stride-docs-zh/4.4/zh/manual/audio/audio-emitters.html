@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>音频发射器 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="音频发射器 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="音频发射器">音频发射器</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">程序员</span>
+<span class="badge text-bg-success">设计</span></p>
+<p><a href="xref:Stride.Audio.AudioEmitter">音频发射器组件</a>用于发射音频，以创建<a href="spatialized-audio.html">空间化音频</a>。你可以把它们添加到任意实体上。</p>
+<p>当<a href="audio-listeners.html">音频监听器</a>靠近或远离音频发射器时，声音的音高和音量会发生变化。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>你需要在场景中至少有一个 <a href="xref:Stride.Audio.AudioListener">AudioListenerComponent</a>，才能听到音频发射器发出的音频。</p>
+</div>
+<h2 id="1-设置音频发射器资产">1. 设置音频发射器资产</h2>
+<ol>
+<li><p>在 <strong>场景编辑器</strong> 中，选中你想作为音频发射器的实体。</p>
+<p><img src="media/audio-add-audiolistener-component-select-entity.png" alt="选择实体"></p>
+</li>
+<li><p>在 <strong>属性面板</strong> 中，点击 <strong>添加组件</strong> 并选择 <strong>音频发射器</strong>。</p>
+<p><img src="media/audio-add-audioemitter-component-select-entity.png" alt="添加 AudioEmitter 组件"></p>
+<p>现在我们需要给发射器添加音频。</p>
+</li>
+<li><p>在 <strong>音频发射器</strong> 下，点击 <img src="../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）并为音频指定一个名称。</p>
+<p><img src="media/audio-play-audioemitter-component-add-new-entry.png" alt="添加新的声音条目"></p>
+</li>
+<li><p>从 <strong>资产视图</strong> 中把音频资产拖放到你刚添加的音频上：</p>
+<p><img src="media/audio-play-drag-and-drop-audio-asset.gif" alt="拖放音频资产"></p>
+<p>或者，点击 <img src="../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p><img src="media/audio-play-audioemitter-component-pick-an-asset.png" alt="选择一个资产"></p>
+<p>然后选择一个音频资产：</p>
+<p><img src="media/audio-play-audioemitter-component-add-select-audio-asset.png" alt="选择音频资产"></p>
+</li>
+<li><p>重复步骤 3 和 4，添加所需数量的音频资产。</p>
+</li>
+<li><p>配置该音频发射器的属性。</p>
+<p><img src="media/audio-emitter-properties.png" alt="音频发射器属性"></p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>使用 HRTF</td>
+<td>启用头部相关传输函数（HRTF）。启用后，声音听起来像是来自 3D 空间中的某个特定点，从而合成双耳音频。更多信息请参阅 <a href="hrtf.html">HRTF</a>。</td>
+</tr>
+<tr>
+<td>方向因子</td>
+<td>音频的方向性有多强，从 0（最小）到 1（最大）。设为 0 时，音频从所有方向发出。你可以用滑块或数值控制它。</td>
+</tr>
+<tr>
+<td>环境</td>
+<td>音频的混响类型，用于模拟真实环境（小、中、大或室外）的混响。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-创建脚本来播放音频">2. 创建脚本来播放音频</h2>
+<p>现在我们需要创建一个脚本来播放和配置音频资产。</p>
+<ol>
+<li><p>在你的脚本中，为你想在脚本里使用的每个声音实例化 <a href="xref:Stride.Audio.AudioEmitterSoundController">AudioEmitterSoundController</a>。</p>
+<p>例如，假设我们有两个声音，<strong>MySound1</strong> 和 <strong>MySound2</strong>：</p>
+<pre><code class="lang-cs">AudioEmitterComponent audioEmitterComponent = Entity.Get&lt;AudioEmitterComponent&gt;();
+AudioEmitterSoundController mySound1Controller = audioEmitterComponent[&quot;MySound1&quot;];
+AudioEmitterSoundController mySound2Controller = audioEmitterComponent[&quot;MySound2&quot;];
+</code></pre>
+</li>
+<li><p>使用以下 <a href="xref:Stride.Audio.AudioEmitterSoundController">AudioEmitterSoundController</a> 的属性和方法来播放和配置音频：</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>属性 / 方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="xref:Stride.Audio.AudioEmitterSoundController.IsLooping">IsLooping</a></td>
+<td>循环播放音频。若 <a href="xref:Stride.Audio.AudioEmitterSoundController.PlayAndForget">PlayAndForget()</a> 被设为 true 则无效。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Audio.AudioEmitterSoundController.Pitch">Pitch</a></td>
+<td>获取或设置声音的音高（频率）。对空间化音频请谨慎使用。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Audio.AudioEmitterSoundController.PlayState">PlayState</a></td>
+<td>获取音频发射器声音控制器的当前状态。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Audio.AudioEmitterSoundController.Volume">Volume</a></td>
+<td>音频的音量。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Audio.AudioEmitterSoundController.Pause">Pause()</a></td>
+<td>暂停音频。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Audio.AudioEmitterSoundController.Play">Play()</a></td>
+<td>播放音频。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Audio.AudioEmitterSoundController.PlayAndForget">PlayAndForget()</a></td>
+<td>播放一次音频，然后释放内存。适用于枪声等短促声音。会覆盖 <a href="xref:Stride.Audio.AudioEmitterSoundController.IsLooping">IsLooping</a>。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Audio.AudioEmitterSoundController.Stop">Stop()</a></td>
+<td>停止音频。</td>
+</tr>
+</tbody>
+</table>
+<p>例如：</p>
+<pre><code class="lang-cs">mySound1Controller.IsLooping = true;
+mySound1Controller.Pitch = 2.0f;
+mySound1Controller.Volume = 0.5f;
+mySound1Controller.Play();
+</code></pre>
+<p>这个声音会以两倍于原始音高的音高、一半于原始音量的音量循环播放。更多信息请参阅 <a href="xref:Stride.Audio.AudioEmitterSoundController">AudioEmitterSoundController 的 Stride API 文档</a>。</p>
+<h2 id="3-把脚本添加到音频发射器实体">3. 把脚本添加到音频发射器实体</h2>
+<p>Game Studio 会在 <strong>添加组件</strong> 下列出该脚本。把脚本添加到音频发射器实体上。</p>
+<ol>
+<li><p>在 <strong>场景编辑器</strong> 中，选中你想作为音频发射器的实体。</p>
+<p><img src="media/audio-add-audiolistener-component-select-entity.png" alt="选择实体"></p>
+</li>
+<li><p>点击 <strong>添加组件</strong> 并选择该脚本。</p>
+<p><img src="media/add-sound-script.png" alt="添加音频脚本"></p>
+</li>
+</ol>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="spatialized-audio.html">空间化音频</a></li>
+<li><a href="audio-listeners.html">音频监听器</a></li>
+<li><a href="global-audio-settings.html">全局音频设置</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

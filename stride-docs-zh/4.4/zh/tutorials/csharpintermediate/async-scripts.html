@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>异步脚本 | Stride 教程 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="异步脚本 | Stride 教程 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="异步脚本">异步脚本</h1>
+
+<p>这篇 C# 进阶教程介绍异步脚本，也就是 <code>async</code> 脚本的使用。</p>
+<h2 id="说明">说明</h2>
+<p>到目前为止，每篇教程使用的都是 <code>sync</code> 脚本。这意味着这些脚本会一个接一个地执行。如果某个同步脚本需要 1 秒才能完成，游戏就会冻结那 1 秒，直到更新循环完成。之前编写的所有 Sync 脚本都可以改成 Async 脚本。</p>
+<p>借助 Async 脚本，我们可以执行繁重的操作或访问 API，而不会冻结应用程序。游戏可以完全用 Sync 脚本或 Async 脚本编写，也可以两者混合使用。</p>
+<div class="embeddedvideo"><iframe src="https://www.youtube-nocookie.com/embed/xWozou1AJGM?rel=0" frameborder="0" allowfullscreen="true"></iframe></div>
+<h2 id="从-web-api-获取数据">从 Web API 获取数据</h2>
+<p>异步脚本的一个常见用例是从 Web API 获取数据。根据 API 速度和要获取的数据量，这可能需要 20 毫秒到 2 秒不等。</p>
+<pre><code class="lang-csharp" name="AsyncWebApi">// Copyright (c) .NET Foundation and Contributors (https://dotnetfoundation.org/ &amp; https://stride3d.net)
+// Distributed under the MIT license. See the LICENSE.md file in the project root for more information.
+using System.Collections.Generic;
+using System.Net.Http;
+using System.Text.Json;
+using System.Threading.Tasks;
+using Stride.Core.Mathematics;
+using Stride.Engine;
+
+namespace CSharpIntermediate.Code
+{
+    public class AsyncWebApi : AsyncScript
+    {
+        private List&lt;OpenCollectiveEvent&gt; openCollectiveEvents;
+
+        public override async Task Execute()
+        {
+            openCollectiveEvents = new List&lt;OpenCollectiveEvent&gt;();
+
+            while (Game.IsRunning)
+            {
+                int drawX = 500, drawY = 600;
+                DebugText.Print($&quot;Press A to get Api data from https://opencollective.com/stride3d&quot;, new Int2(drawX, drawY));
+
+                if (Input.IsKeyPressed(Stride.Input.Keys.G))
+                {
+                    await RetrieveStrideRepos();
+                    await Script.NextFrame();
+                }
+
+                foreach (var openCollectiveEvent in openCollectiveEvents)
+                {
+                    drawY += 20;
+                    DebugText.Print(openCollectiveEvent.Name, new Int2(drawX, drawY));
+                }
+
+                // 必须等待下一帧。如果不这样做，游戏会陷入无限循环
+                await Script.NextFrame();
+            }
+        }
+
+        private async Task RetrieveStrideRepos()
+        {
+            // 可以使用 HttpClient 向 Web API 发起请求
+            var client = new HttpClient();
+            HttpResponseMessage response = await client.GetAsync(&quot;https://opencollective.com/stride3d/events.json?limit=4&quot;);
+
+            if (response.StatusCode == System.Net.HttpStatusCode.OK)
+            {
+                // 把响应内容保存到字符串中
+                string responseContent = await response.Content.ReadAsStringAsync();
+
+                // 把字符串反序列化为对象
+                openCollectiveEvents = JsonSerializer.Deserialize&lt;List&lt;OpenCollectiveEvent&gt;&gt;(responseContent);
+            }
+        }
+
+        public class OpenCollectiveEvent
+        {
+            public string Name { get; set; }
+
+            public string StartsAt { get; set; }
+        }
+    }
+}
+</code></pre><h2 id="异步碰撞触发器">异步碰撞触发器</h2>
+<p>在上一篇教程中，我们编写了一个碰撞触发脚本，当对象经过它时通知用户。我们可以用 Async 脚本编写类似的脚本。</p>
+<pre><code class="lang-csharp" name="AsyncCollisionTrigger">// Copyright (c) .NET Foundation and Contributors (https://dotnetfoundation.org/ &amp; https://stride3d.net)
+// Distributed under the MIT license. See the LICENSE.md file in the project root for more information.
+using System.Threading.Tasks;
+using Stride.Engine;
+using Stride.Physics;
+using Stride.Rendering;
+
+namespace CSharpIntermediate.Code
+{
+    public class AsyncCollisionTriggerDemo : AsyncScript
+    {
+        private Material yellowMaterial;
+
+        public override async Task Execute()
+        {
+            // 保存碰撞体组件
+            var staticCollider = Entity.Get&lt;StaticColliderComponent&gt;();
+  
+            // 预加载一些材质
+            yellowMaterial = Content.Load&lt;Material&gt;(&quot;Materials/Yellow&quot;);
+
+            while (Game.IsRunning)
+            {
+                // 等待实体与触发器碰撞
+                var collision = await staticCollider.NewCollision();
+                var ballCollider = staticCollider == collision.ColliderA ? collision.ColliderB : collision.ColliderA;
+
+                // 保存当前材质
+                var modelComponent = ballCollider.Entity.Get&lt;ModelComponent&gt;();
+                var originalMaterial = modelComponent.Materials[0];
+
+                // 更改实体上的材质
+                modelComponent.Materials[0] = yellowMaterial;
+
+                // 等待实体离开触发器
+                await staticCollider.CollisionEnded();
+
+                // 另一种写法
+                // await collision.Ended(); // 检查实际碰撞对象上的碰撞是否结束
+
+                // 把材质改回原来的材质
+                modelComponent.Materials[0] = originalMaterial;
+            }
+        }
+
+        public override void Cancel()
+        {
+            Content.Unload(yellowMaterial);
+        }
+    }
+}
+</code></pre>
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

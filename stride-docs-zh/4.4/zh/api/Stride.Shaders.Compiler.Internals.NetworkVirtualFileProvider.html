@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 NetworkVirtualFileProvider | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 NetworkVirtualFileProvider | Stride API " name="title"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Shaders_Compiler_Internals_NetworkVirtualFileProvider.md&amp;value=---%0Auid%3A%20Stride.Shaders.Compiler.Internals.NetworkVirtualFileProvider%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Shaders.Compiler.Internals.NetworkVirtualFileProvider">
+<h1 class="text-break" data-uid="Stride.Shaders.Compiler.Internals.NetworkVirtualFileProvider" id="Stride_Shaders_Compiler_Internals_NetworkVirtualFileProvider">
+类   NetworkVirtualFileProvider  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Shaders.Compiler/Internals/NetworkVirtualFileProvider.cs/#L39" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<span class="xref">Shaders</span>.<a class="xref" href="Stride.Shaders.Compiler.html">Compiler</a>.<a class="xref" href="Stride.Shaders.Compiler.Internals.html">Internals</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Engine.dll</dd></dl>
+</div>
+<div class="markdown summary"></div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class NetworkVirtualFileProvider : VirtualFileProviderBase, IVirtualFileProvider, IDisposable</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.IO.VirtualFileProviderBase.html">VirtualFileProviderBase</a></div>
+<div><span class="xref">NetworkVirtualFileProvider</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="Stride.Core.IO.IVirtualFileProvider.html">IVirtualFileProvider</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.IO.VirtualFileProviderBase.html#Stride_Core_IO_VirtualFileProviderBase_RootPath">VirtualFileProviderBase.RootPath</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.VirtualFileProviderBase.html#Stride_Core_IO_VirtualFileProviderBase_TryGetFileLocation_System_String_System_String__System_Int64__System_Int64__">VirtualFileProviderBase.TryGetFileLocation(string, out string, out long, out long)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.VirtualFileProviderBase.html#Stride_Core_IO_VirtualFileProviderBase_ResolvePath_System_String_">VirtualFileProviderBase.ResolvePath(string)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.VirtualFileProviderBase.html#Stride_Core_IO_VirtualFileProviderBase_DirectoryExists_System_String_">VirtualFileProviderBase.DirectoryExists(string)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.VirtualFileProviderBase.html#Stride_Core_IO_VirtualFileProviderBase_ListFiles_System_String_System_String_Stride_Core_IO_VirtualSearchOption_">VirtualFileProviderBase.ListFiles(string, string, VirtualSearchOption)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.VirtualFileProviderBase.html#Stride_Core_IO_VirtualFileProviderBase_FileDelete_System_String_">VirtualFileProviderBase.FileDelete(string)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.VirtualFileProviderBase.html#Stride_Core_IO_VirtualFileProviderBase_FileMove_System_String_System_String_">VirtualFileProviderBase.FileMove(string, string)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.VirtualFileProviderBase.html#Stride_Core_IO_VirtualFileProviderBase_FileMove_System_String_System_String_System_Boolean_">VirtualFileProviderBase.FileMove(string, string, bool)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.VirtualFileProviderBase.html#Stride_Core_IO_VirtualFileProviderBase_FileMove_System_String_Stride_Core_IO_IVirtualFileProvider_System_String_">VirtualFileProviderBase.FileMove(string, IVirtualFileProvider, string)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.VirtualFileProviderBase.html#Stride_Core_IO_VirtualFileProviderBase_FileSize_System_String_">VirtualFileProviderBase.FileSize(string)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.VirtualFileProviderBase.html#Stride_Core_IO_VirtualFileProviderBase_GetLastWriteTime_System_String_">VirtualFileProviderBase.GetLastWriteTime(string)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.VirtualFileProviderBase.html#Stride_Core_IO_VirtualFileProviderBase_CreateDirectory_System_String_">VirtualFileProviderBase.CreateDirectory(string)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.VirtualFileProviderBase.html#Stride_Core_IO_VirtualFileProviderBase_Dispose">VirtualFileProviderBase.Dispose()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Shaders.Compiler.Internals.NetworkVirtualFileProvider.#ctor*" id="Stride_Shaders_Compiler_Internals_NetworkVirtualFileProvider__ctor_"></a>
+<h3 data-uid="Stride.Shaders.Compiler.Internals.NetworkVirtualFileProvider.#ctor(Stride.Engine.Network.SocketMessageLayer,System.String)" id="Stride_Shaders_Compiler_Internals_NetworkVirtualFileProvider__ctor_Stride_Engine_Network_SocketMessageLayer_System_String_">
+  NetworkVirtualFileProvider(SocketMessageLayer, string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Shaders.Compiler/Internals/NetworkVirtualFileProvider.cs/#L43" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public NetworkVirtualFileProvider(SocketMessageLayer socketMessageLayer, string remoteUrl)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>socketMessageLayer</code> <a class="xref" href="Stride.Engine.Network.SocketMessageLayer.html">SocketMessageLayer</a></dt>
+<dd></dd>
+<dt><code>remoteUrl</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Shaders.Compiler.Internals.NetworkVirtualFileProvider.RemoteUrl*" id="Stride_Shaders_Compiler_Internals_NetworkVirtualFileProvider_RemoteUrl_"></a>
+<h3 data-uid="Stride.Shaders.Compiler.Internals.NetworkVirtualFileProvider.RemoteUrl" id="Stride_Shaders_Compiler_Internals_NetworkVirtualFileProvider_RemoteUrl">
+  RemoteUrl
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Shaders.Compiler/Internals/NetworkVirtualFileProvider.cs/#L51" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public string RemoteUrl { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Shaders.Compiler.Internals.NetworkVirtualFileProvider.FileExists*" id="Stride_Shaders_Compiler_Internals_NetworkVirtualFileProvider_FileExists_"></a>
+<h3 data-uid="Stride.Shaders.Compiler.Internals.NetworkVirtualFileProvider.FileExists(System.String)" id="Stride_Shaders_Compiler_Internals_NetworkVirtualFileProvider_FileExists_System_String_">
+  FileExists(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Shaders.Compiler/Internals/NetworkVirtualFileProvider.cs/#L100" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定指定路径是否指向已有文件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override bool FileExists(string url)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>url</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>路径</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Shaders.Compiler.Internals.NetworkVirtualFileProvider.GetAbsolutePath*" id="Stride_Shaders_Compiler_Internals_NetworkVirtualFileProvider_GetAbsolutePath_"></a>
+<h3 data-uid="Stride.Shaders.Compiler.Internals.NetworkVirtualFileProvider.GetAbsolutePath(System.String)" id="Stride_Shaders_Compiler_Internals_NetworkVirtualFileProvider_GetAbsolutePath_System_String_">
+  GetAbsolutePath(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Shaders.Compiler/Internals/NetworkVirtualFileProvider.cs/#L81" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从此提供者获取指定本地路径的绝对路径。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override string GetAbsolutePath(string path)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>本地到这个实例的路径。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>一条绝对的道路。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Shaders.Compiler.Internals.NetworkVirtualFileProvider.OpenStream*" id="Stride_Shaders_Compiler_Internals_NetworkVirtualFileProvider_OpenStream_"></a>
+<h3 data-uid="Stride.Shaders.Compiler.Internals.NetworkVirtualFileProvider.OpenStream(System.String,Stride.Core.IO.VirtualFileMode,Stride.Core.IO.VirtualFileAccess,Stride.Core.IO.VirtualFileShare,Stride.Core.IO.StreamFlags)" id="Stride_Shaders_Compiler_Internals_NetworkVirtualFileProvider_OpenStream_System_String_Stride_Core_IO_VirtualFileMode_Stride_Core_IO_VirtualFileAccess_Stride_Core_IO_VirtualFileShare_Stride_Core_IO_StreamFlags_">
+  OpenStream(string, VirtualFileMode, VirtualFileAccess, VirtualFileShare, StreamFlags)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Shaders.Compiler/Internals/NetworkVirtualFileProvider.cs/#L86" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从指定的路径打开流。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override Stream OpenStream(string url, VirtualFileMode mode, VirtualFileAccess access, VirtualFileShare share = VirtualFileShare.Read, StreamFlags streamFlags = StreamFlags.None)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>url</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+<dt><code>mode</code> <a class="xref" href="Stride.Core.IO.VirtualFileMode.html">VirtualFileMode</a></dt>
+<dd><p>模式。</p>
+</dd>
+<dt><code>access</code> <a class="xref" href="Stride.Core.IO.VirtualFileAccess.html">VirtualFileAccess</a></dt>
+<dd><p>进入。</p>
+</dd>
+<dt><code>share</code> <a class="xref" href="Stride.Core.IO.VirtualFileShare.html">VirtualFileShare</a></dt>
+<dd><p>进程共享模式。</p>
+</dd>
+<dt><code>streamFlags</code> <a class="xref" href="Stride.Core.IO.StreamFlags.html">StreamFlags</a></dt>
+<dd><p>需要的溪流类型</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+<dd><p>开口溪流。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Shaders.Compiler.Internals.NetworkVirtualFileProvider.RegisterServer*" id="Stride_Shaders_Compiler_Internals_NetworkVirtualFileProvider_RegisterServer_"></a>
+<h3 data-uid="Stride.Shaders.Compiler.Internals.NetworkVirtualFileProvider.RegisterServer(Stride.Engine.Network.SocketMessageLayer)" id="Stride_Shaders_Compiler_Internals_NetworkVirtualFileProvider_RegisterServer_Stride_Engine_Network_SocketMessageLayer_">
+  RegisterServer(SocketMessageLayer)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Shaders.Compiler/Internals/NetworkVirtualFileProvider.cs/#L53" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void RegisterServer(SocketMessageLayer socketMessageLayer)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>socketMessageLayer</code> <a class="xref" href="Stride.Engine.Network.SocketMessageLayer.html">SocketMessageLayer</a></dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Shaders.Compiler/Internals/NetworkVirtualFileProvider.cs/#L39">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

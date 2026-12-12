@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>版本控制与发布 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="版本控制与发布 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="版本控制与发布">版本控制与发布</h1>
+
+<p>Stride 如何进行版本控制、多个本地检出如何共存、发布如何产出，以及仓库内的示例/模板如何进行版本控制。资产<em>格式</em>版本控制（每个资产的 <code>[AssetFormatVersion]</code> / <code>[AssetUpgrader]</code>）是另一个独立的维度——见 <a href="https://github.com/stride3d/stride/tree/master/asset-system/asset-class.md#versioning-and-upgraders">asset-system/asset-class.md</a>。</p>
+<h2 id="引擎版本">引擎版本</h2>
+<p>唯一事实来源是 <a href="https://github.com/stride3d/stride/tree/master/../sources/shared/SharedAssemblyInfo.cs"><code>sources/shared/SharedAssemblyInfo.cs</code></a>：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>示例</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PublicVersion</code></td>
+<td><code>4.5.3</code></td>
+<td>三段式 <code>major.minor.patch</code> 显示/包版本。会提交，并频繁递增（见下文）。</td>
+</tr>
+<tr>
+<td><code>AssemblyVersion</code></td>
+<td><code>4.5.0.0</code></td>
+<td>程序集绑定标识，按 <code>major.minor</code> 固定，因此 patch 永远不会改动它。与 <code>PublicVersion</code> 的 <code>major.minor</code> 一起递增。</td>
+</tr>
+<tr>
+<td><code>NuGetVersionSuffix</code></td>
+<td>`` / <code>-beta</code> / <code>-dev2</code></td>
+<td>预发布标签。提交的值：某个周期的 beta 期间为 <code>-beta</code>（不带数字），稳定版为空（仅包构建应用它）。开发构建会用工作树后缀替换它（<code>-devN</code>）。</td>
+</tr>
+<tr>
+<td><code>BuildMetadata</code></td>
+<td><code>+g&lt;sha&gt;</code></td>
+<td>在包构建期间设置。</td>
+</tr>
+</tbody>
+</table>
+<p><code>NuGetVersion = PublicVersion + NuGetVersionSuffix</code>；<code>StrideVersion.NuGetVersion</code>（编译后的常量）就是包升级器写入使用者项目的值。</p>
+<p>dev 和 release 生成器都会把版本覆盖写入一个生成的单一文件 <code>SharedAssemblyInfo.Generated.cs</code>，Stride SDK 在编译时用它替换 <code>SharedAssemblyInfo.cs</code>。这个覆盖<strong>总是</strong>会生成并替换；签入的 <code>SharedAssemblyInfo.cs</code> 才是唯一事实来源，它的 <code>PublicVersion</code> 是一个故意不合情理的哨兵值（<code>4.4.65534</code>），与 <code>Patch</code> 脱钩——这样任何跳过替换的构建都会产出一个明显的 <code>4.4.65534</code>，而不是一个看起来合理的版本。</p>
+<h3 id="版本是提交进仓库的且数字频繁变动">版本是提交进仓库的，且数字频繁变动</h3>
+<p>版本是提交的 <code>MajorMinor.Patch</code>（+ <code>NuGetVersionSuffix</code>）——<strong>不是</strong>从 git 标签派生的。<a href="https://github.com/stride3d/stride/tree/master/../sources/sdk/Stride.Build.Sdk/Sdk/Stride.GitVersion.targets"><code>Stride.GitVersion.targets</code></a> 定义了 <code>StrideGitVersion</code> 任务（由 <code>build/package.proj</code> 和 <code>build/samples.proj</code> 导入），它读取那个提交的值并加上 <code>+g&lt;sha&gt;</code> 构建元数据；唯一用到 git 的地方是读取 HEAD 的 sha。</p>
+<p>规则如下：</p>
+<ul>
+<li><strong>每个添加代码或项目升级器的 PR 都会递增 <code>Patch</code>，并用该数字作为其 gate。</strong> Gate（<code>registry.Code(&quot;4.5.3.0&quot;, ...)</code>、<code>registry.Project(...)</code>）只比较数字，忽略标签（<code>-beta</code>、<code>-dev3</code>、<code>-nightly.*</code>、自定义），因此一个已经在某个数字上的项目，之后永远不会再被加上位于该数字的 gate。两个升级器会递增两次。一个高于提交数字的 gate 才是真正的错误：项目被打上的版本低于它，于是每次升级都会重新运行（<code>TestUpgraderGates</code> 会拒绝这种情况）。</li>
+<li><strong>每次发布之后都会递增 <code>Patch</code></strong>，无论是 beta 还是稳定版，且无需手动提交（见<a href="#%E5%8F%91%E5%B8%83%E6%B5%81%E7%A8%8B">发布流程</a>）。因此提交的数字从未被发布过，每个 beta 都有自己的数字，正如稳定版一样。一个周期的第一个稳定版通常不是 <code>.0</code>。一个添加升级器的 PR 在此之后仍会递增，否则构建或已经处于机器人数字上的分支就会错过它的 gate。</li>
+<li><strong><code>-beta</code> 只有开或关，不带数字。</strong> 周期开始时打开，稳定过渡时关闭。只有包构建应用它：dev 和 CI 构建保持在 <code>MajorMinor.Patch</code>（+ <code>-devN</code>）。自定义标签位于两个数字之间（<code>4.5.3-mystudio</code> 位于 <code>4.5.3-beta</code> 和 <code>4.5.4-beta</code> 之间），并按数字遵循 gate。</li>
+<li><strong>YAML 资产升级器不需要递增。</strong> 它们使用自己的每个资产的版本（<code>[AssetFormatVersion]</code>），无论引擎版本如何，都会在下次加载时运行。</li>
+</ul>
+<p><code>file-guard-gate</code> 检查（<a href="https://github.com/stride3d/stride/tree/master/../.github/workflows/repo-file-guard.yml"><code>repo-file-guard.yml</code></a>）对并入 <code>master</code> 和 <code>master-*</code> 的 PR 强制实施第一条规则，并对推向那里的推送发出警告：</p>
+<ul>
+<li><strong>对升级器文件的更改</strong>（<code>StridePackageUpgrader*.cs</code>、<code>CodeUpgrade/CodeUpgrades*.cs</code>、<code>CodeUpgrade/ProjectUpgrades.cs</code>，不包括它们的辅助文件）除非版本上升，否则会失败。提交中没有豁免，也没有标签：一个并非迁移的升级器修改会一直保持红灯，管理员只能在合并时使用&quot;绕过规则&quot;，否则该 PR 就要接受一次不必要的递增。一次递增但在新数字处没有 gate 只会发出警告，因为一次不必要的递增本就没有 gate。</li>
+<li><strong>该更改新增的 gate</strong> 如果高于提交的数字，或放在同类型中一个较低 gate 之前，就会失败。</li>
+<li><strong>一组堆叠的 PR（stack）</strong> 在其最后一次 rebase 时只递增一次，其所有 gate 都使用该数字：该检查会跳过并入其他分支的 PR。一个开放分支在合并时会重新编号它的 gate。</li>
+</ul>
+<p>一个被挑选到稳定线（<code>master-4.4</code>）的迁移，当项目转移到下一条线时会从 <code>4.5.N.0</code> 再次运行，因此它必须可以安全地重复执行。</p>
+<p><strong>分支（Forks）：</strong> 要构建某个工作室自己的版本，请从一个发布标签（<code>releases/4.5.3</code>）进行 fork，而不是从分支尖端。之后在同一数字上添加的 gate 会被错过，因为分支尖端的数字尚未发布。</p>
+<h3 id="在较新版本上打开项目">在较新版本上打开项目</h3>
+<p>Game Studio 和 <code>upgrade</code> 动词仅在以下情况下才会把项目降级到它们自己的版本（<code>PackageSession.IsVersionSwitch</code>，以及启动器中 <code>RecentProjectViewModel.OpensNewerProject</code> 中的一份副本），否则它们会拒绝：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>编辑器</th>
+<th>结果</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4.5.7-beta</code></td>
+<td><code>4.5.7-nightly.*</code>，或相反</td>
+<td>打开</td>
+<td>数字相同，因此 gate 相同</td>
+</tr>
+<tr>
+<td><code>4.5.7-dev</code></td>
+<td><code>4.5.6-beta</code></td>
+<td>打开</td>
+<td>其中一方是本地构建</td>
+</tr>
+<tr>
+<td><code>4.5.7-beta</code></td>
+<td><code>4.5.6-nightly.*</code></td>
+<td>打开</td>
+<td>其中一方是每夜版</td>
+</tr>
+<tr>
+<td><code>4.5.7-beta</code></td>
+<td><code>4.5.6-beta</code></td>
+<td>拒绝</td>
+<td>真正的降级</td>
+</tr>
+<tr>
+<td><code>4.5.7-mystudio</code></td>
+<td><code>4.5.6-mystudio</code></td>
+<td>拒绝</td>
+<td>真正的降级，自定义标签不算本地构建</td>
+</tr>
+<tr>
+<td><code>4.5.0-nightly.*</code></td>
+<td><code>4.4.2</code></td>
+<td>拒绝</td>
+<td>编辑器处于较旧的 major.minor</td>
+</tr>
+</tbody>
+</table>
+<p>Game Studio 的升级对话框会说明项目将移动到较旧版本，并且加载时会记录一条警告，针对 CLI 也是如此。升级会把数字向下改写，因此除非数字没有变化，否则在其之上的 gate 会在回退过程中再次运行。4.5 之前的编辑器只接受带本地构建的切换，启动器知道这一点。</p>
+<h2 id="每个检出的-dev-版本-devn">每个检出的 dev 版本（<code>-devN</code>）</h2>
+<p>一台机器上有多个 Stride 检出（git worktree <em>或</em> 独立克隆）都会自动打包第一方包，并会在共享的 <code>%LocalAppData%/stride/nugetdev</code> 源和全局 NuGet 缓存中互相覆盖。</p>
+<p><a href="https://github.com/stride3d/stride/tree/master/../sources/sdk/Stride.Build.Sdk/Sdk/Stride.WorktreeVersion.targets"><code>sources/sdk/Stride.Build.Sdk/Sdk/Stride.WorktreeVersion.targets</code></a> 为每个检出提供不同的后缀。位于 <code>&lt;LocalAppData&gt;/stride/worktree-ids.txt</code> 的每台机器账本把每个检出路径映射到一个令牌：<strong>第一个</strong>注册的检出是 <code>dev</code>（后缀 <code>-dev</code>），其余的依次为 <code>dev2</code>、<code>dev3</code>……该令牌在两端都馈入 <code>NuGetVersionSuffix</code>（产出的 <code>.nupkg</code> 和烘焙进 <code>Stride.Assets.dll</code> 的 <code>StrideVersion.NuGetVersion</code> 常量），通过构建时替换 <code>SharedAssemblyInfo.Generated.cs</code> 实现。因此检出 <code>dev2</code> 会产出/消费 <code>4.4.0-dev2</code>。</p>
+<p><strong>每个</strong>本地构建都带后缀——包括第一个检出（<code>-dev</code>）。干净版本（<code>4.4.0</code>）保留给发布，因此本地构建永远不会与最终发布共享一个版本（从而也不会共享全局缓存槽或 <code>NugetDev</code> 文件），否则它会悄悄遮蔽后者。这也意味着从正式发布切换到本地 dev 构建再切回来是安全的：<code>4.4.0-dev</code> 和 <code>4.4.0</code> 在任何地方都是不同的。</p>
+<ul>
+<li><strong>干净构建，无后缀</strong>——给该检出赋予特殊的账本令牌 <code>(empty)</code>（或每次构建设置 <code>-p:StrideSkipWorktreeVersion=true</code>），例如在本地复现一次发布。使用 <code>(primary)</code> 的旧账本仍然被认可（视为 <code>-dev</code>）。</li>
+<li><strong>CI / 包构建上的空后缀</strong>（<code>$(CI)</code>、<code>$(GITHUB_ACTIONS)</code>、<code>$(StridePackageBuild)</code>）——覆盖仍会生成（因此版本是真实的），但没有 <code>-devN</code> 后缀，也不触碰账本，因此构建与干净的 <code>4.4.0</code> 逐字节一致。</li>
+<li>提交的版本按原样覆盖（不做标签运算）；编辑 <code>SharedAssemblyInfo.cs</code> 中的 <code>Patch</code> 即可更改它。</li>
+<li><code>dotnet msbuild build/samples.proj -t:StrideRegisterWorktree</code> 会注册/打印此检出的令牌。</li>
+</ul>
+<h2 id="发布流程">发布流程</h2>
+<p><code>.github/workflows/release.yml</code>（手动派发，仅 <code>stride-release-managers</code> 可执行 deploy）：</p>
+<ol>
+<li><strong>Validate（验证）</strong> 读取 <code>SharedAssemblyInfo.cs</code> 中提交的版本，并在任何构建之前拒绝以下情况：不是 <code>X.Y.Z</code> 或 <code>X.Y.Z-(alpha|beta|rc|preview)</code> 且标签后不带数字的版本；部署一个已发布的版本（忘记递增的防护）；部署低于其某条线某个已发布版本的版本，例如在 <code>4.5.8</code> 之后部署 <code>4.5.8-beta</code>（<a href="https://github.com/stride3d/stride/tree/master/../.github/scripts/check-version-order.ps1"><code>check-version-order.ps1</code></a>，用于递增失败时）；以及对于要部署的稳定引擎，某个示例 csproj 仍处于预发布，或在示例不在本次发布中时存在预发布内容。它还会决定本次发布是否<a href="#%E5%87%86%E5%A4%87%E4%B8%8E%E5%8F%91%E5%B8%83%E7%A4%BA%E4%BE%8B">包含示例</a>，如果不包含，则拒绝内容包不在 nuget.org 上的引擎（见<a href="#%E7%A4%BA%E4%BE%8B%E4%B8%8E%E6%A8%A1%E6%9D%BF%E5%8C%85%E7%89%88%E6%9C%AC">示例与模板包版本</a>）。最后，如果是部署，它会等待被发布提交的 CI 运行（如果仍在进行），并且除非该运行通过，否则拒绝该提交（<a href="https://github.com/stride3d/stride/tree/master/../.github/scripts/check-release-ci.ps1"><code>check-release-ci.ps1</code></a>：该提交的 push 运行，或当它之后的提交只改动 CI 忽略的文件时，取其之前最新提交的运行；<code>skip-ci-check</code> 仍会部署，用于已知不稳定测试失败时的紧急发布）。</li>
+<li><strong>Package（打包）</strong> 构建所有平台 → <code>bin/packages/*.nupkg</code>，当发布包含内容包时就带上它们，运行 <a href="https://github.com/stride3d/stride/tree/master/../.github/scripts/check-packages.ps1"><code>check-packages.ps1</code></a>（每个包都处于该版本，这些包中或 nuget.org 上的每个 <code>Stride.*</code> 依赖）以及<a href="#%E5%86%92%E7%83%9F%E6%B5%8B%E8%AF%95">冒烟测试</a>。它不签名：它没有密钥。</li>
+<li><strong>Deploy（部署）</strong>（仅在 <code>deploy</code> 时）对 Package 构建的包签名，推送到 nuget.org，然后<strong>创建并推送 <code>releases/&lt;version&gt;</code> 标签</strong>——因此该标签是一次成功发布的<em>结果</em>。带上示例时，它还会标记 <code>samples/&lt;version&gt;</code>，创建它们的 GitHub Release，并提交 <code>StrideSamplesVersion</code>。GameStudio 中的先决条件安装程序会在此重新构建，由 Advanced Installer 签名，它也会对里面的 MSI 签名（<a href="https://github.com/stride3d/stride/tree/master/../.github/scripts/sign-prerequisites-installer.ps1"><code>sign-prerequisites-installer.ps1</code></a>）。幂等的：<code>--skip-duplicate</code>。</li>
+<li><strong>Bump（递增）</strong>——发布之后，无论是 beta 还是稳定版，工作流都会把 <code>Patch+1</code> 提交到分支并推送。它在 fetch 之后从分支尖端读取数字，并在推送被拒时重试。当尖端的数字不是刚发布的那个数字时，它什么也不做：说明一个升级器 PR 已经移动了它，或者这是一次重跑。</li>
+</ol>
+<p>只有 Deploy 在某个环境中运行：<code>production</code>，它持有签名密钥和 <code>stride-release</code> 应用的密钥，只接受 <code>master</code> 和 <code>master-*</code>，并等待发布经理的批准。因此签名密钥只在该批准之后使用，一次发布在构建完成后需要一次批准。CLI 和 VS 包的工作方式相同。启动器在其构建期间签名（其安装程序嵌入已签名的启动器），因此它的构建和部署各自等待一次批准。nuget.org 对引擎的可信发布策略指定 <code>release.yml</code>，即 Deploy 作业所在的文件。</p>
+<p>因此你只需在分支上派发 <code>release.yml</code>：它会发布提交的版本、打上标签，并把源码推进到下一个 patch——无需手动提交版本递增。你只需在以下情况手动编辑版本：开启新的 major/minor 周期、结束其 beta 阶段，或在一个添加升级器的 PR 中。（递增提交是用 <code>stride-release</code> 应用的令牌推送的：该应用在 <code>master</code> 规则集的绕过列表中。）在<a href="https://github.com/stride3d/stride/tree/master/../.github/workflows/release-rollback.yml">回滚</a>之后，数字保持已移动的状态：重新发布会使用下一个数字。</p>
+<p>每次递增都会给每个检出一新的 dev 包，约 0.45 GB。构建会从 <code>bin/packages</code>、本地源和 NuGet 缓存中移除本检出的其他包，即那些带相同 <code>-devN</code> 但数字不同的包：在每个项目打包之后，或它用 <code>StrideRedirectPackages</code> 生成桩之后。新数字上的第一个桩还会移除旧数字的所有桩。正在使用中的包会完整保留到下一次打包。处于旧本地数字上的项目无法再还原，这会让 <code>upgrade</code> 动词以 <code>NU1102</code> 失败，因此请让升级测试项目保持在某个已发布的版本上。</p>
+<p>要在包发布之前测试它们，请带 <code>deploy</code> 派发并在 Deploy 等待其批准时下载它们（<code>gh run download</code>，命令在运行摘要中）：Deploy 会对那些完全相同的包签名并发布。不带 <code>deploy</code> 的运行只会构建：它之后无法被部署。</p>
+<h2 id="每夜构建">每夜构建</h2>
+<p><a href="https://github.com/stride3d/stride/tree/master/../.github/workflows/nightly.yml"><code>nightly.yml</code></a> 每晚构建 <code>master</code> 以及受维护的 <code>master-x.y</code> 分支（<code>NIGHTLY_BRANCHES</code>）的引擎包，并推送到每夜源。计划任务（19:23 UTC，在设置 <code>STRIDE_ENABLE_SCHEDULED_CI</code> 时）和任何 GitHub 计划一样只在 <code>master</code> 上运行，因此那次运行会在每个列出的分支上派发该工作流；它也可以在任何分支上手动派发。</p>
+<pre><code>https://packages.stride3d.net/nightly/index.json
+</code></pre>
+<ul>
+<li><strong>版本</strong>：<code>X.Y.Z-nightly.YYYYMMDD.N</code>，即该分支提交的 <code>MajorMinor.Patch</code>，其中提交的后缀被替换（<code>-p:StrideNightlyLabel=nightly.YYYYMMDD.N</code>，由 <code>StrideGitVersion</code> 检查；<code>N</code> 是运行编号）。它排序在相同 <code>X.Y.Z</code> 的 <code>-beta</code> 之上、稳定发布之下。每夜版从不递增：数字随提交而来，因此某个数字上的每次构建都带有直到它的所有 gate。它不是本地构建（<code>IsLocalBuild</code> 为 false），但可以像本地构建一样切换：见<a href="#%E5%9C%A8%E8%BE%83%E6%96%B0%E7%89%88%E6%9C%AC%E4%B8%8A%E6%89%93%E5%BC%80%E9%A1%B9%E7%9B%AE">在较新版本上打开项目</a>。</li>
+<li><strong>构建</strong>：发布构建，未签名且不含先决条件安装程序。某个分支自其上次发布的每夜版以来没有变化的运行不会构建任何东西（<code>force</code> 会强制重建）。带 <code>publish: false</code> 的派发只把包作为构建产物（任何分支）。</li>
+<li><strong>测试</strong>：只有当其分支最新的 CI push 运行通过时，每夜版才会发布。在 push 时，CI 会运行每个测试套件，包括 iOS、Android、最终用户和 Game Studio 截图。每次结束于 <code>master</code> 或 <code>NIGHTLY_BRANCHES</code> 中某个分支的 CI 运行都会再次检查该分支，因此因测试失败而跳过的每夜版会在失败作业重跑通过后发布。<code>force</code> 也会跳过此检查。</li>
+<li><strong>示例</strong>：不打包。引擎命名已发布的内容（<code>StrideSamplesVersion</code>），正如发布所做的那样。</li>
+<li><strong>有自己版本的包</strong>（<code>Stride.CrashReporter</code>）会追加标签（<code>5.0.1</code> → <code>5.0.1-nightly.YYYYMMDD.N</code>，<code>5.0.1-beta1</code> → <code>5.0.1-beta1.nightly.YYYYMMDD.N</code>），既作用于包，也作用于宿主依赖并烘焙的版本：一个尚未发布的数字绝不能以其发布号到达源中。如果某个包缺少标签，构建会失败。</li>
+<li><strong>源</strong>：位于 <code>stridenightly</code> 存储账户 <code>nightly</code> 容器中的静态 <a href="https://github.com/emgarten/Sleet">Sleet</a> 源，由 Front Door 的 <code>stride-nightly</code> 路由在 <code>packages.stride3d.net/nightly/</code> 提供服务（无缓存；Sleet 的索引文件在每次 push 时都会变化）。每次 push 之后，工作流按<strong>每个 major.minor</strong> 为每个包保留 <code>NIGHTLY_KEEP</code>（14）个最新的每夜版，并删除较旧的。Sleet 自身的保留策略在此源上是关闭的：它只按包计数，因此某条线的每日每夜版会挤掉一条较冷清线的版本。</li>
+<li><strong>凭据</strong>：发布作业在 <code>nightly</code> GitHub 环境中运行（仅限 <code>master</code> 和列出的 <code>master-x.y</code>），使用 GitHub OIDC 令牌以 <code>stride-nightly-ci</code> 托管身份登录 Azure，该身份只能写入 <code>nightly</code> 容器。不存储任何密钥。</li>
+<li><strong>添加分支</strong>：该分支需要此工作流和 <code>StrideNightlyLabel</code> 支持（cherry-pick），它被加入 <code>master</code> 上的 <code>NIGHTLY_BRANCHES</code>，以及 <code>nightly</code> 环境的部署分支。</li>
+</ul>
+<p>要使用每夜版，请在启动器设置中勾选&quot;显示 Stride 每夜构建&quot;（标题栏中的齿轮）：启动器会把该源添加到用户的 NuGet.config，并把每夜版列在它们自己的行中（&quot;Stride 4.5 Nightly&quot;）。使用 CLI 时，<code>--nightly</code> 会包含它们：<code>stride sdk install --nightly</code>（以及 <code>update</code>，或按版本安装某个每夜版）会以同样方式把该源添加到用户的 NuGet.config，因为 Game Studio 和处于每夜版的项目之后会从它还原；<code>stride sdk available --nightly</code> 只列出它们，<code>stride upgrade --nightly</code> 可以选择一个已安装的每夜版。不带 <code>--nightly</code> 时，最新版本永远不会是每夜版，即使带 <code>--prerelease</code>。两者都不带时，手动添加该源（6.0.6 之前的启动器会在启动时再次移除它）：</p>
+<pre><code>dotnet nuget add source https://packages.stride3d.net/nightly/index.json --name &quot;Stride Nightly&quot;
+</code></pre>
+<p>每个每夜版都会在 NuGet 缓存（<code>~/.nuget/packages</code>）中占用空间；从启动器或用 <code>stride sdk uninstall</code> 卸载旧版本。</p>
+<h2 id="stride-cli">Stride CLI</h2>
+<p><code>stride</code> 命令行工具（<a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Cli"><code>sources/launcher/Stride.Cli</code></a>）的版本控制和发布<strong>独立于引擎</strong>——它是一个由最终用户消费的 <code>dotnet tool</code>，不属于引擎的 <code>major.minor</code> 线。它的版本是 <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Cli/Stride.Cli.csproj"><code>Stride.Cli.csproj</code></a> 中的普通 SemVer（<code>&lt;Version&gt;</code>），手动递增；该项目使用 <code>Microsoft.NET.Sdk</code>（不是 Stride SDK），因此引擎的 <code>-devN</code>/覆盖机制都不适用于它。</p>
+<p><a href="https://github.com/stride3d/stride/tree/master/../.github/workflows/release-cli.yml"><code>.github/workflows/release-cli.yml</code></a>（手动派发，仅限 <code>stride-release-managers</code>）以较小规模镜像引擎流程：<a href="https://github.com/stride3d/stride/tree/master/../build/package.proj"><code>build/package.proj</code></a> 中的 <code>BuildPackageCli</code> 目标打包 <code>Stride.Cli.&lt;version&gt;.nupkg</code>，然后——当 <code>deploy</code> 时——Deploy 作业对它签名（<code>SignPackageCli</code>，共享签名），推送到 nuget.org，标记 <code>cli/&lt;version&gt;</code>，并创建一个 GitHub Release。重新发布防护会拒绝其 <code>cli/&lt;version&gt;</code> 标签已存在于另一个提交上的版本，因此忘记递增会使部署失败。没有自动递增——下次发布前请自行递增 <code>&lt;Version&gt;</code>。</p>
+<p>安装：<code>dotnet tool install -g Stride.Cli</code>。</p>
+<h2 id="崩溃报告器包版本">崩溃报告器包版本</h2>
+<p><code>Stride.CrashReporter</code>（进程外的崩溃对话框，<a href="https://github.com/stride3d/stride/tree/master/../sources/crashreport/Stride.CrashReporter"><code>sources/crashreport/Stride.CrashReporter</code></a>）带有<strong>自己的版本</strong>，位于 <a href="https://github.com/stride3d/stride/tree/master/../sources/crashreport/StrideCrashReporterVersion.props"><code>StrideCrashReporterVersion.props</code></a>，因此引擎发布只在它发生变化时才重新发布它。每个副本 26 MB（<code>tools/</code> 下三个 RID 的 Avalonia 及其原生库），过去每次引擎发布都要重新发布；现在一个未变化的版本会被打包，在推送时被跳过（<code>--skip-duplicate</code>），用户则保留其 NuGet 缓存中已有的副本。</p>
+<p>与 CLI 不同，它不需要自己的工作流：它是 Stride SDK 的一个项目，因此引擎发布会打包它（检出中为 <code>-devN</code>，包构建中为普通版本，在<a href="#%E6%AF%8F%E5%A4%9C%E6%9E%84%E5%BB%BA">每夜构建</a>中追加每夜标签，绝不使用引擎的预发布后缀）并随之一起推送。凡是随包一起发布的更改，都要递增数字，否则更改永远不会到达用户——<code>changes.yml</code> 会对忘记的 PR 发出警告。绝不重复使用某个数字。</p>
+<p>宿主通过精确版本解析它：Game Studio 和资产编译器依赖它（<code>&gt;= &lt;version&gt;</code>，NuGet 会还原为恰好该版本），而 <code>Stride.CrashReport</code> 烘焙相同的值（<code>CrashReporterVersion</code> 程序集元数据，在 dev 检出中带工作树后缀），因此 <code>NativeCrashReporting</code> 只会启动宿主为之构建的那个报告器，绝不会启动存储中找到的另一个。它会在宿主自身启动还原所用的源中查找（<code>Stride.NuGetResolver</code> 把它作为 <code>STRIDE_NUGET_PACKAGES</code> 传入，含 NuGet 配置），因为崩溃库本身不读取 NuGet 配置。启动器和 CLI 不声明依赖，因此只有在某次引擎安装留下了那个精确版本时才会捕获原生崩溃；否则它们只报告托管崩溃。</p>
+<h2 id="示例与模板包版本">示例与模板包版本</h2>
+<p>仓库内的示例提交时引用的是<strong>它们上次升级的版本</strong>，含后缀（例如 <code>4.5.3-beta</code>），因为那个数字记录了它们走过哪些 gate。在之后的发布中它保持不变，只有 <code>UpgradeSamples</code> 会移动它。在稳定过渡时它们变为普通版本，是通过一次真正的升级，而不是从文本中删除后缀——后者会跳过其间的 gate：</p>
+<ol>
+<li>移除 <code>NuGetVersionSuffix</code>，因此提交的版本例如为 <code>4.5.8</code>。</li>
+<li>运行 <code>Upgrade Samples</code> 工作流：示例错过的 gate 会运行，csproj 结束于 <code>4.5.8</code>，并打开一个 PR。</li>
+<li>修复升级器遗留的问题，合并该 PR。</li>
+<li>运行 <code>release.yml</code>：它把示例作为 <code>4.5.8</code> 包含进来。当某个示例 csproj 处于预发布时，它会拒绝稳定引擎。</li>
+</ol>
+<p>该版本在引擎发布之前不在 nuget.org 上，本地只有 <code>-devN</code> 包。因此要在你的检出中构建/运行/编辑某个示例（包括在 GameStudio 中打开它），你要把它切换到本地 dev 版本，并在提交前切换回来——独立目标位于 <a href="https://github.com/stride3d/stride/tree/master/../build/samples.proj"><code>build/samples.proj</code></a>：</p>
+<pre><code>dotnet msbuild build/samples.proj -t:SamplesToDevEngine       # 在本地编辑/构建之前
+# ... 编辑 / 构建 / 运行（例如在 GameStudio 中）...
+dotnet msbuild build/samples.proj -t:SamplesToReleaseEngine   # 提交之前
+</code></pre>
+<p>这些会通过 <code>SetStrideVersionInProjects</code> 做<strong>真正的 csproj 编辑</strong>：<code>SamplesToDevEngine</code> 把引擎数字上的 <code>Stride.*</code> <code>PackageReference</code> 重写为本检出的 dev 构建（例如 <code>4.5.3-beta</code> → <code>4.5.3-dev2</code>），以便还原/构建/GameStudio 解析到本地包；<code>SamplesToReleaseEngine</code> 把它们改回来。因此在你工作期间，示例的 csproj 会显示为已修改——提交前用 <code>SamplesToReleaseEngine</code> 收尾。没有求值时的覆盖，也没有生成的 props：csproj 中的版本始终是真实的、可解析的。处于较低数字上的示例会保持原样，并给出一条消息：把它移动到 dev 构建会跳过其间的 gate，因此它需要 <code>UpgradeSamples</code>。</p>
+<h3 id="模板包版本">模板包版本</h3>
+<p>两类模板包（<a href="https://github.com/stride3d/stride/tree/master/../sources/templates/Stride.Templates.Common.targets"><code>Stride.Templates.Common.targets</code></a>）：</p>
+<ul>
+<li><code>Stride.Templates.Games</code>（NewGame + Library）是<strong>引擎版本控制</strong>的（<code>$(StrideNuGetVersion)</code>）：很小，每次构建都会打包，随每次引擎发布而发布。</li>
+<li><code>Stride.Templates.Samples</code>、<code>Stride.Templates.Games.Starters</code> 和 <code>Stride.Templates.AssetPacks</code> 是<strong>内容版本控制</strong>的：245 MB 很少变化的包，因此引擎发布只在示例移动时才发布它们。版本是 <a href="https://github.com/stride3d/stride/tree/master/../sources/templates/StrideSamplesVersion.props"><code>StrideSamplesVersion.props</code></a> 中的 <code>StrideSamplesVersion</code>，刻意放在 <code>SharedAssemblyInfo.cs</code> 之外，这样一次示例发布只重建 <code>Stride.Assets</code>（它把该文件作为资源嵌入，位于其引用程序集之外，因此其依赖方不会重建），而不是每个程序集。它是本引擎使用的<strong>精确</strong>内容版本：即发布这些包的那个引擎发布的版本，因此 <code>4.5.3-beta</code> 随引擎 <code>4.5.3-beta</code> 而来。之后的引擎会一直命名它们，直到某次发布发布新的，并且它们会在&quot;新建项目&quot;时升级。因此一个稳定 patch 可以命名一个较旧的数字：引擎 <code>4.5.9</code> 配示例 <code>4.5.8</code>。当引擎处于 beta 时，其内容也是 <code>-beta</code> 的：一个稳定的数字会把该内容交给任何用普通 <code>dotnet new install</code> 处于稳定版的人，正如 <code>4.4.0</code> 到 <code>4.4.2</code> 那样。稳定引擎拒绝命名预发布内容。三个包共享一个数字。4.4 线保留其较旧的内容计数器和自己的 <code>release-samples.yml</code>：当该引擎处于 <code>4.4.2</code> 时会发布示例 <code>4.4.3</code>。</li>
+</ul>
+<p><strong>使用者</strong>——GameStudio 桥接器（<code>DotNetNewTemplateBridge</code>）和 <code>stride</code> CLI 共享一个解析器（<a href="https://github.com/stride3d/stride/tree/master/../sources/engine/Stride.Assets/Templates/ContentTemplateResolver.cs"><code>ContentTemplateResolver</code></a>）：精确的 <code>StrideSamplesVersion</code>，如果缺失则从包源安装一次（AssetPacks 只能通过这种方式获得）。Starters 和 Samples 同时也是 <code>Stride.GameStudio</code> 的固定依赖（<code>[4.4.0]</code>，因此如果内容不在源上，安装会大声失败），正是这一点把它们随 Stride 一起安装，并让 CLI 能读取任何已安装引擎的内容版本。唯一的例外是开发者自己的检出：一个 <code>-devN</code> 引擎会优先使用本检出中该内容的包，即精确的 <code>StrideSamplesVersion</code> 加上其后缀（<code>4.5.1-beta-dev4</code>），如果存在的话。一切都是精确版本：解析器从不采用更高的版本，安装也向 NuGet 请求恰好那个版本。从本地包源（<code>bin/packages</code>、nugetdev），一个 dev 引擎只把那个 dev 包复制到 NuGet 缓存，绝不会复制一个携带已发布版本的本地文件；一个没有检出后缀的引擎（CI）复制普通版本，这就是 CI 测试使用分支内容的方式。CLI 对 <code>Stride.Templates.Games</code> 做同样的事：它使用引擎的 <code>Stride.GameStudio</code> 所依赖的精确版本，正如 GameStudio 使用自己的一样。为一个较旧引擎打包的内容会在实例化时升级（&quot;新建项目&quot;保留打包的版本，以便在项目加载时运行包升级器；<code>stride new</code> 运行资产编译器的 <code>upgrade</code> 动词）；用普通 <code>dotnet new</code> 时，项目在首次打开时会在内存中升级，并在首次保存时写入。资产包会进入一个已存在的项目，而 <code>stride new</code> 从不升级该项目：包来自 <code>--version</code>，否则来自它要进入的项目的版本，否则来自最新安装的发布版（没有发布版时为最新安装的版本）。</p>
+<p><strong>普通构建从不打包内容</strong>（它只是用提交的版本回答 GameStudio 的依赖查询）。要打包本检出的示例，例如在编辑它们时，设置 <code>StridePackContentTemplates=true</code>（<code>PrepareSamplesForRelease</code> 和 <code>PackageSamples</code> 会设置，CI 构建默认如此）——这些包总是带工作树后缀（<code>4.5.1-beta-dev2</code>），因此永远不会被误认为已发布的内容（<code>-p:StrideSamplesVersion=</code> 会打包另一个数字，只有发布才使用）。关闭该标志就足以回到已发布的内容：下一次构建会移除本检出的 dev 包（<code>CleanContentTemplates</code>，也可以手动运行）。它还会警告本地源中某个携带已发布版本号的包，因为还原可能会选中它而非已发布的包：</p>
+<pre><code>dotnet build sources/templates/Stride.Templates.Samples -p:StridePackContentTemplates=true   # 或在 build/Stride.Local.props 中设置
+dotnet msbuild build/samples.proj -t:CleanContentTemplates                            # 立即移除 dev 包
+</code></pre>
+<h3 id="准备与发布示例">准备与发布示例</h3>
+<p><code>StrideSamplesVersion</code> 从不手动编辑。示例更改像任何其他更改一样合并，分支持续命名源上已有的内容，因此其间不会有任何东西被破坏。</p>
+<p><strong>规则</strong>：一旦某个被打包的示例处于它要发布的版本，且该版本尚未发布，<code>release.yml</code> 就会包含内容包。当一个模板 csproj 列出某个示例，或被列出的示例引用它时（如 <code>samples/Templates/Packs</code>），该示例即被打包。一个新示例与一个移动过的示例同等对待。其余示例在包中保留它们的数字，因此每个 csproj 都说明该示例走过哪些 gate，从它生成的项目在升级时会运行该数字之上的 gate。否则发布会复用上次发布的包，整个检查位于构建之前运行的 <a href="https://github.com/stride3d/stride/tree/master/../.github/scripts/plan-sample-release.ps1"><code>plan-sample-release.ps1</code></a> 中。它会拒绝某个示例处于从未发布过的数字上的包，因为普通 <code>dotnet new</code> 无法还原它。一个移动到已经又向前推进的数字上的示例只会收到警告，发布会复用上次的包。</p>
+<p><strong>每个包都保留每个示例的数字</strong>，无论发布、CI 还是本地构建。只有处于引擎自身数字上的示例会被移动到打包它的构建（<code>4.5.4-beta</code> 到 <code>4.5.4-dev2</code>），因为该引擎只以那个版本存在。因此从落后于引擎的示例生成的项目在任何地方都会像对用户一样被升级。构建示例的测试（<code>Stride.Samples.Tests</code>，<code>Stride.Packaging.Tests</code> 的消费者测试）会先对它运行 <code>upgrade</code> 动词，而对处于引擎数字上的示例跳过该步骤。处于从未发布过的数字上的示例无法通过升级，因为代码升级需要为之编写时的包：这些测试按原样移动其引用，并在输出中说明。</p>
+<p>要从头到尾发布示例：</p>
+<ol>
+<li><strong>移动示例。</strong> 对全部示例派发 <a href="https://github.com/stride3d/stride/tree/master/../.github/workflows/upgrade-samples.yml"><code>upgrade-samples.yml</code></a>：它在分支的引擎上运行 <code>UpgradeSamples</code>，构建示例并打开一个带 <code>ci-enduser</code> 和 <code>ci-gamestudio-screenshots</code> 标签的 PR，这两个标签会运行最终用户和 Game Studio 截图套件。审查差异，修复升级器遗留的问题并合并。对于单个示例中的修复，请用 <code>-p:SampleUpgradeTarget=&lt;path to .sdpkg&gt;</code> 运行 <code>UpgradeSamples</code>，并一并移动它引用的 <code>Packs</code>。</li>
+<li><strong>在 <code>Patch</code> 再次移动之前派发 <code>release.yml</code>。</strong> 它构建命名新包的引擎，把它们打包，并在一次运行中发布两者。<code>StrideSamplesVersion</code> 写入该运行的检出中，并且只在发布后才提交到分支，因此分支永远不会命名源上没有的内容：dev 和每夜引擎都依赖这一点。不带 <code>deploy</code> 时，不会发布或提交任何东西。</li>
+</ol>
+<p>故意不存在仅限示例的发布：已发布的引擎固定精确版本，因此只有下一个引擎才能使用它。</p>
+<p><code>PrepareSamplesForRelease</code> 是需要手动运行的同一升级：<code>SamplesToDevEngine</code>、<code>UpgradeSamples</code>（每个示例都经过<strong>真正的包升级器</strong>：把资产迁移到当前格式，把 <code>Stride.*</code> 重写为本检出的 dev 构建，从本地 dev 源还原）、<code>SamplesToReleaseEngine</code>，以及内容的一个 <code>-devN</code> 包用于试用。然后它会打印有意保持手动的部分。<code>MorphTargets</code> 不在 <code>StrideSamples.slnx</code> 中，因此它需要用 <code>-p:SampleUpgradeTarget=</code> 单独运行一次。</p>
+<pre><code>dotnet msbuild build/samples.proj -t:PrepareSamplesForRelease   # -p:SamplesEngineVersion= 可向 csproj 写入不同于提交的版本
+</code></pre>
+<p>升级器只写入它们改变的资产。要以当前格式写入所有资产，例如为了添加 <code>dotnet pack</code> 遵循的 <code>!file</code> 标签，请向 <code>UpgradeSamples</code> 传入 <code>-p:SampleResaveAll=true</code>。添加 <code>-p:SampleUpgradeTarget=&lt;path to .sdpkg&gt;</code> 可先在一个示例或包上试用。</p>
+<p><strong>引擎发布时的检查</strong>：一个命名了源上没有的内容的引擎会破坏每一次&quot;新建项目&quot;，因此 <code>release.yml</code> 会在构建之前拒绝这样的引擎：其 <code>StrideSamplesVersion</code> 既未发布也不在本次发布中，或者是稳定的却在命名预发布内容（<a href="https://github.com/stride3d/stride/tree/master/../.github/scripts/plan-sample-release.ps1"><code>plan-sample-release.ps1</code></a>）。自已发布内容（其 <code>samples/&lt;version&gt;</code> 标签）以来更改过的示例只会产生警告，文件列表在运行摘要中：引擎随已发布内容一起交付，这对尚未发布的工作是可以的，由发布经理决定某个示例是否应先移动。更改示例的 PR 会从变更检测作业（<a href="https://github.com/stride3d/stride/tree/master/../.github/workflows/changes.yml"><code>changes.yml</code></a>）收到警告，提醒这些更改需要一个处于已发布版本上的示例才能交付；本地构建从不检查这一点（本地内容包总是 <code>-devN</code>）。</p>
+<h3 id="冒烟测试">冒烟测试</h3>
+<p><a href="https://github.com/stride3d/stride/tree/master/../.github/scripts/smoke-test-templates.ps1"><code>smoke-test-templates.ps1</code></a> 在每次引擎发布中、在刚构建的包上、在签名之前运行。每个用例都会被实例化，如果处于较旧版本则升级，然后还原和构建，就像用户所做的那样：</p>
+<ul>
+<li>从 <code>Stride.Templates.Games</code> 新建的一个空白游戏；</li>
+<li>来自本引擎命名的一个包中的示例，无论是新的还是已发布的；</li>
+<li>来自我们测试升级自的最旧包的同一个示例，即脚本中设置的已发布版本（<code>MinSamplesVersion</code>）。模板包从 4.4 起才存在，因此更早的版本无法用这种方式测试，尽管升级器从 4.0 就开始；</li>
+<li>还原 <code>Stride.GameStudio</code>，即用户安装的东西。</li>
+</ul>
+<p>带新包的发布还会对其运行 <code>Stride.Templates.Tests</code>，它实例化每种模板但不构建。要在某个检出上运行冒烟测试，在构建之后：</p>
+<pre><code>pwsh .github/scripts/smoke-test-templates.ps1 -Version 4.5.3-dev2 -Configuration Debug -ExtraSources &quot;$LOCALAPPDATA/stride/nugetdev&quot;
+</code></pre>
+<p>CI 构建（设置了 <code>CI</code>、<code>GITHUB_ACTIONS</code> 或 <code>TF_BUILD</code>，引擎发布构建除外）默认打包内容，因此实例化模板的测试（<code>Stride.Templates.Tests</code>、<code>tests/editor</code>、<code>tests/enduser/Stride.Samples.Tests</code>、<code>Stride.Packaging.Tests</code>）会在本检出的示例上运行，而不依赖内容是否已发布。在本地，除非该标志打开，否则它们使用已发布的内容。该标志始终只是一个普通属性（Local.props、命令行、CI 默认值），绝不在单个 <code>ProjectReference</code> 上设置：那样会用不同的全局属性把模板项目及其引用的所有内容再构建一次。</p>
+<p>GameStudio 在启动时从不下载内容。缺失的 Starters 或 Samples 包会在后台下载，其模板在就绪后出现在&quot;新建项目&quot;中；AssetPacks 在&quot;新建游戏&quot;对话框首次提供它们时下载。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

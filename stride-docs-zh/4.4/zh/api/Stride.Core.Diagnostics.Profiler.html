@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 Profiler | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 Profiler | Stride API " name="title"/>
+<meta content="High level CPU Profiler. For usage see remarks." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Diagnostics_Profiler.md&amp;value=---%0Auid%3A%20Stride.Core.Diagnostics.Profiler%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Diagnostics.Profiler">
+<h1 class="text-break" data-uid="Stride.Core.Diagnostics.Profiler" id="Stride_Core_Diagnostics_Profiler">
+类   Profiler  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/Profiler.cs/#L64" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Diagnostics.html">Diagnostics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>高级CPU配置器。 使用情况见注释。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static class Profiler</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">Profiler</span></div>
+</dd>
+</dl>
+<h2 id="Stride_Core_Diagnostics_Profiler_remarks">备注</h2>
+<div class="markdown level0 remarks"><p>这个班级是轻量级的剖析器，可以登录游戏的详细KPI(Key Performance Index). 要使用它，只需将密码装入<code>using (var profile = Profiler.Begin(...))</code>块 ：</p>
+<pre><code class="lang-csharp">// Keys can also be created without a parent
+public static readonly ProfilingKey GameInitialization = new ProfilingKey(ParentKey, "Initialization");
+
+// This will log a 'Begin' profiling event.
+using (var profile = Profiler.Begin(GameInitialization))
+{
+    // Long running code here...
+
+    // You can log 'Mark' profiling event to indicate a specific part of code was executed
+    profile.Mark("CriticalPart");
+} // here's where the code stops being profiled and information is collected</code></pre>
+<p>这里最重要的事情要记住：</p>
+<ul><li>配置器 - 从所有配置收集信息</li><li>配置文件 - 为特定块代码收集信息</li><li>Key - 使用唯一标识符代表配置文件</li></ul>
+<p>默认情况下，配置器没有启用，因此在代码中存在最小的性能影响。 它不测量任何东西，也不收集任何数据。</p>
+<p>启用特定配置文件( 在使用前)<a class="xref" href="Stride.Core.Diagnostics.Profiler.html#Stride_Core_Diagnostics_Profiler_Begin_Stride_Core_Diagnostics_ProfilingKey_">Begin(ProfilingKey)</a>方法)，使用：</p>
+<pre><code class="lang-csharp">Profiler.Enable(GameInitialization);</code></pre>
+<p>要启用所有配置文件，请使用：</p>
+<pre><code class="lang-csharp">Profiler.EnableAll();</code></pre>
+<p>当一个配置文件有<code>ProfilingKeyFlags.Log</code>它的活动将使用该标准登录<a class="xref" href="Stride.Core.Diagnostics.Logger.html">Logger</a>基础设施在启用的同时。 请注意，在开始、结束或标记剖面图时，还可以传递最多4个额外的值以及一个信息。</p>
+<p>登记自己的系统<a class="xref" href="Stride.Core.Diagnostics.ProfilingEvent.html">ProfilingEvents</a>使用<a class="xref" href="Stride.Core.Diagnostics.Profiler.html#Stride_Core_Diagnostics_Profiler_Subscribe">Subscribe()</a>和<a class="xref" href="Stride.Core.Diagnostics.Profiler.html#Stride_Core_Diagnostics_Profiler_Unsubscribe_System_Threading_Channels_ChannelReader_Stride_Core_Diagnostics_ProfilingEvent__">Unsubscribe(ChannelReader&lt;ProfilingEvent&gt;)</a>方法。</p>
+</div>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Diagnostics.Profiler.MinimumProfileDuration*" id="Stride_Core_Diagnostics_Profiler_MinimumProfileDuration_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.Profiler.MinimumProfileDuration" id="Stride_Core_Diagnostics_Profiler_MinimumProfileDuration">
+  MinimumProfileDuration
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/Profiler.cs/#L128" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将抓获的最小事件持续时间。 默认为 1 μs.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static TimeSpan MinimumProfileDuration { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Diagnostics.Profiler.AppendTime*" id="Stride_Core_Diagnostics_Profiler_AppendTime_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.Profiler.AppendTime(System.Text.StringBuilder,System.Int64,System.Int64)" id="Stride_Core_Diagnostics_Profiler_AppendTime_System_Text_StringBuilder_System_Int64_System_Int64_">
+  AppendTime(StringBuilder, long, long)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/Profiler.cs/#L411" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用标准化格式将所提供时间添加到字符串的末尾。 详情见说明。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void AppendTime(StringBuilder builder, long accumulatedTicks, long tickFrequency = 0)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>builder</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
+<dd><p>附加时间的字符串构建器。</p>
+</dd>
+<dt><code>accumulatedTicks</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd><p>显示时间的勾选量。</p>
+</dd>
+<dt><code>tickFrequency</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd><p>用于测量时间的勾选频率。 如果设定为0,<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.diagnostics.stopwatch.frequency">频率</a>将改为使用。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Diagnostics_Profiler_AppendTime_System_Text_StringBuilder_System_Int64_System_Int64__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>根据测量时间的长度，文本将使用分钟，秒或毫秒。 例如：<code>001.331ms</code>1次以下，<code>002.566s</code>1分钟以下，<code>013.457m</code>1分钟以上。</p>
+</div>
+<a data-uid="Stride.Core.Diagnostics.Profiler.AppendTime*" id="Stride_Core_Diagnostics_Profiler_AppendTime_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.Profiler.AppendTime(System.Text.StringBuilder,System.TimeSpan)" id="Stride_Core_Diagnostics_Profiler_AppendTime_System_Text_StringBuilder_System_TimeSpan_">
+  AppendTime(StringBuilder, TimeSpan)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/Profiler.cs/#L426" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用标准化格式将所提供时间添加到字符串的末尾。 详情见说明。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void AppendTime(StringBuilder builder, TimeSpan accumulatedTimeSpan)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>builder</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.stringbuilder">StringBuilder</a></dt>
+<dd><p>附加时间的字符串构建器。</p>
+</dd>
+<dt><code>accumulatedTimeSpan</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+<dd><p>附加的时间量。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Diagnostics_Profiler_AppendTime_System_Text_StringBuilder_System_TimeSpan__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>根据测量时间的长度，文本将使用分钟，秒或毫秒。 例如：<code>001.331ms</code>1次以下，<code>002.566s</code>1分钟以下，<code>013.457m</code>1分钟以上。</p>
+</div>
+<a data-uid="Stride.Core.Diagnostics.Profiler.Begin*" id="Stride_Core_Diagnostics_Profiler_Begin_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.Profiler.Begin(Stride.Core.Diagnostics.ProfilingKey)" id="Stride_Core_Diagnostics_Profiler_Begin_Stride_Core_Diagnostics_ProfilingKey_">
+  Begin(ProfilingKey)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/Profiler.cs/#L301" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>开始使用所提供的密钥进行剖析。 返回的对象必须在剖面描述部分的结尾处处理。 见评论。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ProfilingState Begin(ProfilingKey profilingKey)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>profilingKey</code> <a class="xref" href="Stride.Core.Diagnostics.ProfilingKey.html">ProfilingKey</a></dt>
+<dd><p>简介密钥。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Diagnostics.ProfilingState.html">ProfilingState</a></dt>
+<dd><p>剖析器状态。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Diagnostics_Profiler_Begin_Stride_Core_Diagnostics_ProfilingKey__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>建议将这种方法称为<code>using (var profile = Profiler.Begin(...)) {...}</code>或<code>using var profile = Profiler.Begin(...);</code>以确保对返回的弃置方法进行调用<a class="xref" href="Stride.Core.Diagnostics.ProfilingState.html">ProfilingState</a>。</p>
+</div>
+<a data-uid="Stride.Core.Diagnostics.Profiler.Begin*" id="Stride_Core_Diagnostics_Profiler_Begin_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.Profiler.Begin(Stride.Core.Diagnostics.ProfilingKey,System.String,System.Nullable{Stride.Core.Diagnostics.ProfilingCustomValue},System.Nullable{Stride.Core.Diagnostics.ProfilingCustomValue},System.Nullable{Stride.Core.Diagnostics.ProfilingCustomValue},System.Nullable{Stride.Core.Diagnostics.ProfilingCustomValue})" id="Stride_Core_Diagnostics_Profiler_Begin_Stride_Core_Diagnostics_ProfilingKey_System_String_System_Nullable_Stride_Core_Diagnostics_ProfilingCustomValue__System_Nullable_Stride_Core_Diagnostics_ProfilingCustomValue__System_Nullable_Stride_Core_Diagnostics_ProfilingCustomValue__System_Nullable_Stride_Core_Diagnostics_ProfilingCustomValue__">
+  Begin(ProfilingKey, string, ProfilingCustomValue?, ProfilingCustomValue?, ProfilingCustomValue?, ProfilingCustomValue?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/Profiler.cs/#L322" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>开始使用所提供的密钥进行剖析。 返回的对象必须在剖面描述部分的结尾处处理。 见评论。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ProfilingState Begin(ProfilingKey profilingKey, string textFormat, ProfilingCustomValue? value0 = null, ProfilingCustomValue? value1 = null, ProfilingCustomValue? value2 = null, ProfilingCustomValue? value3 = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>profilingKey</code> <a class="xref" href="Stride.Core.Diagnostics.ProfilingKey.html">ProfilingKey</a></dt>
+<dd><p>简介密钥。</p>
+</dd>
+<dt><code>textFormat</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>文本改为格式。</p>
+</dd>
+<dt><code>value0</code> <a class="xref" href="Stride.Core.Diagnostics.ProfilingCustomValue.html">ProfilingCustomValue</a>?</dt>
+<dd><p>首个随 Begin 事件传递的可选值(可以是英寸，浮点，长或双倍).</p>
+</dd>
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Diagnostics.ProfilingCustomValue.html">ProfilingCustomValue</a>?</dt>
+<dd><p>与 Begin 事件一起传递的第二个可选值(可以是英寸，浮点，长或双倍).</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Diagnostics.ProfilingCustomValue.html">ProfilingCustomValue</a>?</dt>
+<dd><p>第三个随Begin事件传递的可选值(可以是英寸，浮动，长或双倍).</p>
+</dd>
+<dt><code>value3</code> <a class="xref" href="Stride.Core.Diagnostics.ProfilingCustomValue.html">ProfilingCustomValue</a>?</dt>
+<dd><p>第四个随 Begin 事件传递的可选值(可以是英寸，浮点，长或双倍).</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Diagnostics.ProfilingState.html">ProfilingState</a></dt>
+<dd><p>剖析器状态。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Diagnostics_Profiler_Begin_Stride_Core_Diagnostics_ProfilingKey_System_String_System_Nullable_Stride_Core_Diagnostics_ProfilingCustomValue__System_Nullable_Stride_Core_Diagnostics_ProfilingCustomValue__System_Nullable_Stride_Core_Diagnostics_ProfilingCustomValue__System_Nullable_Stride_Core_Diagnostics_ProfilingCustomValue___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>建议将这种方法称为<code>using (var profile = Profiler.Begin(...)) {...}</code>或<code>using var profile = Profiler.Begin(...);</code>以确保对返回的弃置方法进行调用<a class="xref" href="Stride.Core.Diagnostics.ProfilingState.html">ProfilingState</a>。</p>
+</div>
+<a data-uid="Stride.Core.Diagnostics.Profiler.Disable*" id="Stride_Core_Diagnostics_Profiler_Disable_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.Profiler.Disable(Stride.Core.Diagnostics.ProfilingKey)" id="Stride_Core_Diagnostics_Profiler_Disable_Stride_Core_Diagnostics_ProfilingKey_">
+  Disable(ProfilingKey)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/Profiler.cs/#L246" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>禁用指定的配置文件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Disable(ProfilingKey profilingKey)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>profilingKey</code> <a class="xref" href="Stride.Core.Diagnostics.ProfilingKey.html">ProfilingKey</a></dt>
+<dd><p>要禁用配置文件的密钥。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Diagnostics.Profiler.DisableAll*" id="Stride_Core_Diagnostics_Profiler_DisableAll_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.Profiler.DisableAll" id="Stride_Core_Diagnostics_Profiler_DisableAll">
+  DisableAll()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/Profiler.cs/#L198" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>禁用所有配置文件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void DisableAll()</code></pre>
+</div>
+<a data-uid="Stride.Core.Diagnostics.Profiler.Enable*" id="Stride_Core_Diagnostics_Profiler_Enable_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.Profiler.Enable(Stride.Core.Diagnostics.ProfilingKey)" id="Stride_Core_Diagnostics_Profiler_Enable_Stride_Core_Diagnostics_ProfilingKey_">
+  Enable(ProfilingKey)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/Profiler.cs/#L230" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>启用指定的配置文件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Enable(ProfilingKey profilingKey)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>profilingKey</code> <a class="xref" href="Stride.Core.Diagnostics.ProfilingKey.html">ProfilingKey</a></dt>
+<dd><p>要启用配置的密钥。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Diagnostics.Profiler.EnableAll*" id="Stride_Core_Diagnostics_Profiler_EnableAll_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.Profiler.EnableAll" id="Stride_Core_Diagnostics_Profiler_EnableAll">
+  EnableAll()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/Profiler.cs/#L187" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>启用所有配置文件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void EnableAll()</code></pre>
+</div>
+<a data-uid="Stride.Core.Diagnostics.Profiler.IsEnabled*" id="Stride_Core_Diagnostics_Profiler_IsEnabled_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.Profiler.IsEnabled(Stride.Core.Diagnostics.ProfilingKey)" id="Stride_Core_Diagnostics_Profiler_IsEnabled_Stride_Core_Diagnostics_ProfilingKey_">
+  IsEnabled(ProfilingKey)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/Profiler.cs/#L221" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>检查配置文件是否启用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsEnabled(ProfilingKey profilingKey)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>profilingKey</code> <a class="xref" href="Stride.Core.Diagnostics.ProfilingKey.html">ProfilingKey</a></dt>
+<dd><p>简介密钥。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果配置文件被启用， 返回true性， 否则是false的。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Diagnostics_Profiler_IsEnabled_Stride_Core_Diagnostics_ProfilingKey__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法不仅检查<span class="xref">Stride.Core.Diagnostics.ProfilingKey.Enabled</span>被设定为true，但如果在配置器中所有配置都是全球启用的。</p>
+</div>
+<a data-uid="Stride.Core.Diagnostics.Profiler.New*" id="Stride_Core_Diagnostics_Profiler_New_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.Profiler.New(Stride.Core.Diagnostics.ProfilingKey)" id="Stride_Core_Diagnostics_Profiler_New_Stride_Core_Diagnostics_ProfilingKey_">
+  New(ProfilingKey)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/Profiler.cs/#L282" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>为提供的密钥创建一个新的配置状态，可用于代码剖析。 创建的实例需要手动启动和处理。 见评论。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ProfilingState New(ProfilingKey profilingKey)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>profilingKey</code> <a class="xref" href="Stride.Core.Diagnostics.ProfilingKey.html">ProfilingKey</a></dt>
+<dd><p>简介的密钥。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Diagnostics.ProfilingState.html">ProfilingState</a></dt>
+<dd><p>尚未开始的剖面状态。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Diagnostics_Profiler_New_Stride_Core_Diagnostics_ProfilingKey__examples">示例</h4>
+<pre><code class="lang-csharp">public static readonly ProfilingKey MyProfilingKey = new ProfilingKey("MyProfilingKey");
+
+var state = Profiler.New(MyProfilingKey);
+state.Begin();
+
+// Execute performance heavy code here
+
+// Make sure to stop profiling
+state.End();</code></pre>
+<h4 class="section" id="Stride_Core_Diagnostics_Profiler_New_Stride_Core_Diagnostics_ProfilingKey__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>创建实例需要开始使用<a class="xref" href="Stride.Core.Diagnostics.ProfilingState.html#Stride_Core_Diagnostics_ProfilingState_Begin">Begin()</a>并停止使用<a class="xref" href="Stride.Core.Diagnostics.ProfilingState.html#Stride_Core_Diagnostics_ProfilingState_End">End()</a>或<a class="xref" href="Stride.Core.Diagnostics.ProfilingState.html#Stride_Core_Diagnostics_ProfilingState_Dispose">Dispose()</a>。</p>
+<pre><code>It's recommended to instead use &lt;code&gt;using (var profile = Profiler.Begin(...)) {...}&lt;/code&gt; or &lt;code&gt;using var
+profile = Profiler.Begin(...);&lt;/code&gt; to ensure that the profile state gets properly disposed.
+</code></pre>
+</div>
+<a data-uid="Stride.Core.Diagnostics.Profiler.ProcessEvent*" id="Stride_Core_Diagnostics_Profiler_ProcessEvent_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.Profiler.ProcessEvent(Stride.Core.Diagnostics.ProfilingEvent@,Stride.Core.Diagnostics.ProfilingEventType)" id="Stride_Core_Diagnostics_Profiler_ProcessEvent_Stride_Core_Diagnostics_ProfilingEvent__Stride_Core_Diagnostics_ProfilingEventType_">
+  ProcessEvent(ref ProfilingEvent, ProfilingEventType)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/Profiler.cs/#L344" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>处理一个剖析事件。 这个方法叫做：<a class="xref" href="Stride.Core.Diagnostics.ProfilingState.html">ProfilingState</a>以将数据转发回剖析器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void ProcessEvent(ref ProfilingEvent profilingEvent, ProfilingEventType eventType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>profilingEvent</code> <a class="xref" href="Stride.Core.Diagnostics.ProfilingEvent.html">ProfilingEvent</a></dt>
+<dd><p>活动信息。</p>
+</dd>
+<dt><code>eventType</code> <a class="xref" href="Stride.Core.Diagnostics.ProfilingEventType.html">ProfilingEventType</a></dt>
+<dd><p>事件类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Diagnostics.Profiler.Reset*" id="Stride_Core_Diagnostics_Profiler_Reset_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.Profiler.Reset" id="Stride_Core_Diagnostics_Profiler_Reset">
+  Reset()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/Profiler.cs/#L332" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将 id 计数器重置为 0 并禁用所有已注册配置文件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Reset()</code></pre>
+</div>
+<a data-uid="Stride.Core.Diagnostics.Profiler.Subscribe*" id="Stride_Core_Diagnostics_Profiler_Subscribe_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.Profiler.Subscribe" id="Stride_Core_Diagnostics_Profiler_Subscribe">
+  Subscribe()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/Profiler.cs/#L153" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个读者并订阅以描述事件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ChannelReader&lt;ProfilingEvent&gt; Subscribe()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.channels.channelreader-1">ChannelReader</a>&lt;<a class="xref" href="Stride.Core.Diagnostics.ProfilingEvent.html">ProfilingEvent</a>&gt;</dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.channels.channelreader-1">通道阅读器&lt;T&gt;</a>它将接收事件。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Diagnostics.Profiler.Unsubscribe*" id="Stride_Core_Diagnostics_Profiler_Unsubscribe_"></a>
+<h3 data-uid="Stride.Core.Diagnostics.Profiler.Unsubscribe(System.Threading.Channels.ChannelReader{Stride.Core.Diagnostics.ProfilingEvent})" id="Stride_Core_Diagnostics_Profiler_Unsubscribe_System_Threading_Channels_ChannelReader_Stride_Core_Diagnostics_ProfilingEvent__">
+  Unsubscribe(ChannelReader&lt;ProfilingEvent&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/Profiler.cs/#L169" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>不订阅接收剖析事件的读者。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Unsubscribe(ChannelReader&lt;ProfilingEvent&gt; eventReader)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>eventReader</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.channels.channelreader-1">ChannelReader</a>&lt;<a class="xref" href="Stride.Core.Diagnostics.ProfilingEvent.html">ProfilingEvent</a>&gt;</dt>
+<dd><p>之前的读者回来<a class="xref" href="Stride.Core.Diagnostics.Profiler.html#Stride_Core_Diagnostics_Profiler_Subscribe">订阅( )</a>。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Diagnostics/Profiler.cs/#L64">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

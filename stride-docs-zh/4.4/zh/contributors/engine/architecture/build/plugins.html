@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>插件——运行时、资产和编辑器包 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="插件——运行时、资产和编辑器包 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="插件运行时资产和编辑器包">插件——运行时、资产和编辑器包</h1>
+
+<p>Stride 插件通过运行时类型（组件、内容）扩展引擎，在工具侧则通过资产类型、编译器、模板和 Game Studio 部件（图标、gizmo、预览）进行扩展。它以一个<strong>运行时包</strong>以及至多两个<strong>伴随包</strong>的形式交付，工具代表运行时加载这些伴随包。游戏只引用运行时包。</p>
+<table>
+<thead>
+<tr>
+<th>包</th>
+<th>种类</th>
+<th>包含</th>
+<th>加载方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MyPlugin</code></td>
+<td>Runtime</td>
+<td>组件、脚本、内容类型</td>
+<td>游戏、资产编译器、Game Studio</td>
+</tr>
+<tr>
+<td><code>MyPlugin.Assets</code></td>
+<td><code>Assets</code></td>
+<td>资产类、编译器、导入器、资产模板、图标、静态缩略图</td>
+<td>资产编译器、Game Studio</td>
+</tr>
+<tr>
+<td><code>MyPlugin.Editor</code></td>
+<td><code>Editor</code></td>
+<td>插件类、gizmo、预览、缩略图</td>
+<td>仅 Game Studio</td>
+</tr>
+</tbody>
+</table>
+<p>引擎自身的可选包遵循同样的形态：<code>Stride.Physics</code> 声明 <code>Stride.Physics.Assets</code> 和 <code>Stride.Physics.Editor</code>，<code>Stride.Audio</code> 声明 <code>Stride.Audio.Assets</code> 和 <code>Stride.Audio.Editor</code>，等等。一个插件的所有项目（运行时、<code>Assets</code>、<code>Editor</code>、<code>Editor.Wpf</code> 和测试）都一起放在 <code>sources/plugins/&lt;Name&gt;/</code> 中：<code>sources/plugins/Audio/</code> 容纳 <code>Stride.Audio</code>、<code>Stride.Audio.Assets</code>、<code>Stride.Audio.Editor</code>、<code>Stride.Audio.Editor.Wpf</code> 和 <code>Stride.Audio.Tests</code>。文件夹以插件命名，但并不总是与其项目同名：Bullet 物理插件在 <code>sources/plugins/BulletPhysics/</code> 中保留其 <code>Stride.Physics</code> 项目和程序集名称（连同建立在它之上的 <code>Stride.Navigation</code>），与 <code>sources/plugins/BepuPhysics/</code> 并列。</p>
+<h2 id="声明包">声明包</h2>
+<p>伴随包用 <code>StridePackageKind</code> 声明它承载的内容（这也使它可被宿主加载）：</p>
+<pre><code>&lt;!-- MyPlugin.Assets.csproj --&gt;
+&lt;PropertyGroup&gt;
+  &lt;StridePackageKind&gt;Assets&lt;/StridePackageKind&gt;
+&lt;/PropertyGroup&gt;
+&lt;ItemGroup&gt;
+  &lt;PackageReference Include=&quot;Stride.Core.Assets&quot; Version=&quot;4.5.0&quot; /&gt;
+  &lt;PackageReference Include=&quot;Stride.AssetCompiler&quot; Version=&quot;4.5.0&quot; IncludeAssets=&quot;build;buildTransitive&quot; /&gt;
+  &lt;ProjectReference Include=&quot;..\MyPlugin\MyPlugin.csproj&quot; /&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<p>运行时列出它的伴随包。当它们一起构建时按项目列出：</p>
+<pre><code>&lt;!-- MyPlugin.csproj --&gt;
+&lt;ItemGroup&gt;
+  &lt;StrideCompanionProject Include=&quot;..\MyPlugin.Assets\MyPlugin.Assets.csproj&quot; /&gt;
+  &lt;StrideCompanionProject Include=&quot;..\MyPlugin.Editor\MyPlugin.Editor.csproj&quot; /&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<p>或者当伴随包来自某个源时按包列出：</p>
+<pre><code>&lt;ItemGroup&gt;
+  &lt;StrideCompanionPackage Include=&quot;MyPlugin.Editor&quot; Version=&quot;1.2.0&quot; Kind=&quot;Editor&quot; /&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<p>伴随包的包 id、版本和种类在构建和打包时从伴随项目读取，因此运行时的打包 <code>.sdpkg</code> 会准确记录被打入的内容。三个包分别打包（每个项目各执行一次 <code>dotnet pack</code>）；伴随包的版本必须等于运行时记录的版本，因此要一起发布三者。</p>
+<p>一个 <code>Editor</code> 包会记录它所面向的 UI 工具包（<code>StrideEditorToolkit</code>）：<code>Wpf</code>（Game Studio）或 <code>Avalonia</code>（跨平台编辑器）。某个编辑器只加载属于自己工具包的 <code>Editor</code> 包，无论它们来自源还是来自解决方案；每个编辑器都会加载工具包中立的包。构建从包的直接引用推断工具包：</p>
+<ul>
+<li><code>Wpf</code>：该包引用某个 <code>*.Wpf</code> 项目或包，或自身使用 WPF（<code>UseWPF</code>）；</li>
+<li><code>Avalonia</code>：该包引用某个 <code>*.Avalonia</code> 项目或包，或 Avalonia 本身（<code>Avalonia</code> 包或某个 <code>Avalonia.*</code> 包）；</li>
+<li>中立：两者都不引用。</li>
+</ul>
+<p>一个仅通过另一个插件的 <code>Editor</code> 包获得工具包的包，要自行设置它（<code>&lt;StrideEditorToolkit&gt;Wpf&lt;/StrideEditorToolkit&gt;</code>），且显式的 <code>StrideEditorToolkit</code> 始终优先于引用。一个同时引用两种工具包的包会导致构建失败，并指出带来各自的引用：没有编辑器会加载它，因此请保持它中立，并把它的视图拆分为每种工具包一个伴随包。对于 <code>Wpf</code> 和 <code>Avalonia</code> 之外的任何工具包，构建都会发出警告，因为没有编辑器会加载该包。</p>
+<p>插件、视图模型、gizmo、实体工厂和预览基类位于工具包中立的编辑器程序集中（<code>Stride.Assets.Editor</code> 及其引用），因此一个只引用这些的 <code>Editor</code> 包是中立的，任何编辑器都会加载它。请把视图放在每种工具包各自的包中，由中立的 <code>Editor</code> 包声明为它的伴随包：<code>Stride.Audio.Editor</code> 声明 <code>Stride.Audio.Editor.Wpf</code>，后者容纳声音预览的视图；<code>Stride.SpriteStudio.Editor</code> 声明 <code>Stride.SpriteStudio.Editor.Wpf</code>，后者容纳图集预览的视图；<code>Stride.UI.Editor</code>（在 UI 编辑器移植完成前仍为 <code>Wpf</code>）声明 <code>Stride.UI.Editor.Wpf</code>，后者容纳 UI 编辑器的视图和属性模板。Avalonia 视图将放在它们旁边、位于 <code>.Avalonia</code> 伴随包中（例如 <code>Stride.Audio.Editor.Avalonia</code>），由同一个中立包声明；WPF 编辑器会跳过那些，Avalonia 编辑器会跳过 <code>.Wpf</code> 的。一个 <code>.Avalonia</code> 伴随包的类型放在它自己的命名空间中（<code>Stride.Audio.Editor.Avalonia</code>、<code>Stride.UI.Editor.Avalonia.Views</code>），这样没有任何视图会与其 WPF 对应物同名，并且测试或工具可以同时引用两者。这样的包有它自己的 <code>StrideAssetsPlugin</code> 子类，因为插件只注册自身程序集的视图；读取 WPF 资源字典的子类派生自 <code>StrideAssetsWpfPlugin</code>。来自源的伴随包以 <code>Toolkit=&quot;Wpf&quot;</code> 或 <code>Toolkit=&quot;Avalonia&quot;</code> 元数据携带工具包。</p>
+<p>任一项目上的 <code>Replaces=&quot;a;b&quot;</code> 会命名在别处声明的、本项所替代的伴随包。游戏可以声明自己的带 <code>Replaces=&quot;MyPlugin.Assets&quot;</code> 的 <code>StrideCompanionProject</code>，用它自己的项目替换某个插件的 Assets 伴随包。</p>
+<h2 id="工具如何找到它们">工具如何找到它们</h2>
+<ul>
+<li><strong>资产编译器</strong>（游戏构建）：加载会话中每个包所声明的 <code>Assets</code> 伴随包，按记录的版本：先在会话中的项目，然后是本地 dev 源，最后是用游戏 NuGet 配置进行的精确 NuGet 还原。编辑器伴随包从不加载。</li>
+<li><strong>Game Studio</strong>：同上，外加 <code>Editor</code> 伴随包。解决方案中的伴随项目按原样使用，在加载时编译，编辑时重新构建。</li>
+</ul>
+<p>游戏不得直接引用伴随包（会有一条警告说明）：只有运行时的声明才能保持版本一致。</p>
+<h2 id="游戏解决方案中的插件">游戏解决方案中的插件</h2>
+<p>插件的三个项目可以作为源码放在游戏的解决方案中。游戏只引用运行时项目：</p>
+<pre><code>&lt;ProjectReference Include=&quot;..\MyPlugin\MyPlugin.csproj&quot; /&gt;
+</code></pre>
+<p>游戏的可执行项目会构建沿其项目引用声明的 <code>Assets</code> 伴随包，并在自己的清单中列出它们的构建清单，因此资产编译器无需任何还原就能找到它们，而游戏产物不会带上它们。没有任何项目引用的伴随包会在运行时项目的构建中首次被还原。<code>Editor</code> 伴随包不由游戏构建：Game Studio 从解决方案中编译它们。在 Linux 和 macOS 上，游戏构建会省略仅面向 Windows 的伴随包（一个 <code>.Wpf</code> 视图包，或仍使用 WPF 的 <code>Editor</code> 包），而不是去还原它，因为那里没有宿主加载它；工具包中立的 <code>Editor</code> 包面向 <code>net10.0</code>（引擎中的 <code>$(StrideXplatEditorTargetFramework)</code>），并像其他包一样被还原。</p>
+<h2 id="创建插件">创建插件</h2>
+<ul>
+<li><p><strong>Game Studio</strong>：会话的<em>新建项目</em>列表中的 <em>Plugin</em>。它询问名称，并且当多个游戏库拥有一个 <code>GameSettings</code> 资产时，询问哪个库引用该插件（优先建议当前项目的游戏）。三个项目加入解决方案，所选游戏库获得 <code>ProjectReference</code>。启动对话框中的 <em>Plugin</em> 会创建一个只包含该插件、以其命名的解决方案：资产编辑在那里可用（使用编辑器自身的默认设置和预览合成器），只是没有游戏可运行。</p>
+</li>
+<li><p><strong>命令行</strong>：使用 <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/README.md"><code>stride</code> CLI</a> 或 <code>Stride.Templates.Games</code> 的 <code>dotnet new</code> 安装：</p>
+<pre><code>dotnet new stride-plugin -n MyPlugin -o MyPlugin
+dotnet sln MyGame.slnx add MyPlugin/MyPlugin/MyPlugin.csproj MyPlugin/MyPlugin.Assets/MyPlugin.Assets.csproj MyPlugin/MyPlugin.Editor/MyPlugin.Editor.csproj
+dotnet add MyGame.Game reference MyPlugin/MyPlugin/MyPlugin.csproj
+</code></pre>
+</li>
+</ul>
+<p>名称可以带点，正如 NuGet 包 id 通常那样：<code>Acme.Fog</code> 得到项目 <code>Acme.Fog</code>、<code>Acme.Fog.Assets</code> 和 <code>Acme.Fog.Editor</code> 以及命名空间 <code>Acme.Fog</code>，而类型和资产文件扩展名取最后一段（<code>FogComponent</code>、<code>FogAsset</code>、<code>.sdfog</code>）。</p>
+<p>模板的内容很小但完整：一个组件和一个内容类型（运行时），一个资产及其编译器、资产模板和组件图标（Assets），带一个 gizmo 的插件类（Editor）。模板源码是 <a href="https://github.com/stride3d/stride/tree/master/../samples/Plugin/Plugin">samples/Plugin/Plugin</a>。</p>
+<h2 id="构建与打包">构建与打包</h2>
+<ul>
+<li>平台：插件的项目面向 <code>net10.0</code>，不带运行时标识符。Stride 的目标为这样的项目赋予构建它的机器的平台：Windows 上为 Windows，Linux 上为 Linux，macOS 上为 macOS。于是在 Linux 或 macOS 上构建的库或测试项目会获得 Vulkan <code>Stride.Graphics</code>，正如游戏的 Linux 和 macOS 端那样。<code>win-*</code> 运行时标识符或 Windows 目标框架（<code>net10.0-windows</code>）仍给出 Windows。</li>
+<li>版本：每个包打包出的 <code>.sdpkg</code> 声明其 NuGet 包的版本（<code>PackageVersion</code>，来自 <code>Version</code>），因此 <code>dotnet pack -p:Version=1.2.0</code> 会用该版本打包三个包，以及运行时记录的伴随包。</li>
+<li>属性描述：生成 XML 文档文件（<code>GenerateDocumentationFile</code>）的项目还会在其程序集旁边获得 <code>&lt;AssemblyName&gt;.usrdoc</code>，即其成员的 <code>&lt;userdoc&gt;</code> 描述，Game Studio 会在属性网格中显示。它的包会把该文件随程序集一起带上。</li>
+</ul>
+<h2 id="编写各个部件">编写各个部件</h2>
+<ul>
+<li><p>资产类、编译器和导入器：见<a href="https://github.com/stride3d/stride/tree/master/asset-system/README.md">资产系统</a>文档；没有任何插件专属内容，<code>Assets</code> 包像引擎程序集一样被发现。</p>
+</li>
+<li><p>已编译内容中的资产引用：只有当资产在运行时引用的资产（纹理、模型、插件的另一个资产）位于其编译器从 <code>GetRuntimeTypes</code> 返回的类型内部时，构建才会把它们加入游戏。一个资产引用其他资产的编译器要返回该资产类型，或返回持有这些引用的成员的类型（模板的编译器返回其资产类型）。没有它，游戏构建会在打包步骤失败，报<em>找不到内容 [Textures/Wood]，被 [MyAsset] 引用</em>，并指出被引用的内容和引用方内容。</p>
+</li>
+<li><p>构建命令：编译器调度的命令（<code>AssetCommand&lt;T&gt;</code>）和构建引擎的每个命令一样是数据契约，但只有在独立进程中运行时才会被序列化（它重写 <code>ShouldSpawnNewProcess</code> 返回 <code>true</code>）。序列化分析器只对这样的命令要求一个公共无参构造函数（STRDIAG010）；在编译器进程内运行的命令，如模板中的那样，不需要。</p>
+</li>
+<li><p>随附资产：插件随附的资产（默认内容、库、构建它们的源文件）放在 <code>Assets</code> 包中，位于其 <code>.sdpkg</code> 在 <code>AssetFolders</code> 和 <code>ResourceFolders</code> 下列出的文件夹中。资产编译器和 Game Studio 随运行时加载它，按 id 的引用会在游戏依赖的任何包（包括伴随包）中找到资产。运行时按 URL 加载的资产放在 <code>.sdpkg</code> 的 <code>RootAssets</code> 中：游戏依赖的每个包的根资产都会被编译进游戏。</p>
+</li>
+<li><p>资产 URL 常量：运行时用编译后内容加载的类型声明其 <code>Assets</code> 包的每个资产文件扩展名，<code>[assembly: AssetFileExtension(&quot;.sdmyasset&quot;, typeof(MyContent))]</code>，这样游戏就能获得这些资产的类型化常量。只有 <code>.sd*</code> 文件会获得常量。一条构建警告（STRDIAG014）会指向某个扩展名未被任何运行时声明的资产类型。扩展名无人声明的文件得不到常量，但在 4.5 中从引擎移到插件的资产类型除外（<code>.sdvid</code>、<code>.sdsnd</code>、<code>.sduipage</code>……）：它们保留一个非类型化常量，并有一条警告（STRDIAG015）指出要引用哪个包以获得类型化常量。</p>
+</li>
+<li><p>游戏系统：一个标记了 <code>[GameSystem]</code> 的运行时类（一个带 <code>IServiceRegistry</code> 构造函数的 <code>GameSystemBase</code>）会被每个游戏创建并注册为服务，按程序集 then 类型名的顺序。只有创建游戏时注册的程序集才算数，因此游戏必须直接引用插件的包或项目：仅通过另一个包获得的插件不会被注册，其游戏系统也不会被创建（<em>添加依赖</em>会提供这样的包，并标为&quot;已可用&quot;）。编辑器的游戏（场景、预制体和预览游戏）会跳过它，除非它用 <code>[GameSystem(Editor = true)]</code> 主动要求，正如音频系统那样。</p>
+</li>
+<li><p>图标和静态缩略图：<code>[assembly: TypeImage(typeof(MyComponent), &quot;MyComponent.png&quot;)]</code> 作用于声明程序集中的一个嵌入资源，枚举值的图片 <code>[assembly: EnumImage(MyEnum.Value, &quot;Value.png&quot;)]</code> 和静态缩略图 <code>[assembly: StaticThumbnail(typeof(MyAsset), &quot;MyThumbnail.png&quot;)]</code> 同理。它们是纯数据（<code>Stride.Core.Assets.Editor.Annotations</code>，位于 <code>Stride.Core.Assets</code> 中），因此 <code>Assets</code> 包可以声明它们：没有 <code>Editor</code> 包的插件仍能得到它的图标，而 <code>Editor</code> 包也可以声明它们。两个编辑器都会显示每个已注册程序集的图片，只要它仍处于注册状态；插件在代码中注册的图片优先于声明的图片。编辑器无法解码的图片（不是图片的文件，例如未拉取的 Git LFS 指针）会被忽略，在加载日志中留下警告，并在插件面板中把该插件（或其程序集）标为错误；项目仍能打开。</p>
+</li>
+<li><p>Game Studio 扩展：<code>Editor</code> 包中的 <code>StrideAssetsPlugin</code> 子类是入口点。一个空类就足够了：程序集用特性声明的内容（资产视图模型、编辑器、预览、gizmo、场景视图工具、设置、图片）无需它做任何事就能被发现。要注册更多内容，请重写插件上下文的两个方法，先调用基类方法：</p>
+<ul>
+<li><code>Initialize(IEditorPluginContext context)</code>，每个编辑器一次：图片（<code>context.TypeImages</code>、<code>context.EnumImages</code>）、基元类型、模板提供程序、复制和粘贴处理器、场景视图工具（<code>context.SceneViewTools()</code>，见<a href="#%E5%9C%BA%E6%99%AF%E4%B8%8E%E9%A2%84%E5%88%B6%E4%BD%93%E8%A7%86%E5%9B%BE">场景与预制体视图</a>）、设置键、配置文件设置、面板及其视图、命令和工具栏部件（见下文）；</li>
+<li><code>InitializeSession(ISessionPluginContext context)</code>，在会话打开后：服务（<code>context.Services</code>，见<a href="#%E6%9C%8D%E5%8A%A1">服务</a>）、属性网格命令和更新器（<code>context.NodePresenterCommands</code>、<code>context.NodePresenterUpdaters</code>），以及用 <code>context.OnClose(...)</code> 指定要清理的内容。</li>
+</ul>
+<p>编辑器把每个注册项记录在插件名下，并在插件离开时移除它：其程序集被重新加载或卸载，或会话关闭，后者还会运行 <code>OnClose</code> 动作，最新的先运行。较旧的 <code>Register*</code> 方法、<code>InitializePlugin</code> 和 <code>InitializeSession(ISessionViewModel)</code> 已过时（见<a href="#%E4%BB%8E%E6%97%A7%E6%8F%92%E4%BB%B6-api-%E8%BF%81%E7%A7%BB">从旧插件 API 迁移</a>）但仍可用，通过基类方法工作：编辑器也会移除它们注册的内容，唯独 <code>InitializeSession(ISessionViewModel)</code> 直接加入会话的服务，以及插件保存在静态字段中的内容除外。模板的插件类展示了这两个方法。Gizmo 的 <code>[GizmoComponent(typeof(MyComponent), true)]</code> 类、场景和预制体视图的工具 <code>[EditorViewTool]</code> 类（<code>Stride.Assets.Editor.AssetEditors.EntityHierarchyEditor.Tools</code>；注册时如同插件用 <code>context.SceneViewTools()</code> 注册它们一样）、预览及其视图模型通过 <code>AssetPreview</code> 特性注册。视图目前是 WPF 的；请把它们放在 <code>.Wpf</code> 伴随包中，使 <code>Editor</code> 包保持工具包中立（它引用 <code>Stride.Assets.Editor</code>，而非 <code>*.Wpf</code> 程序集）。编辑器的会话、实体工厂为其创建的层级项以及编辑器游戏控制器通过接口与插件交互（<code>ISessionViewModel</code>、<code>IEntityHierarchyItemViewModel</code>、<code>IEditorGameController</code> 及其 <code>IEntityHierarchyEditorController</code> / <code>ISceneEditorController</code> 细化接口）：编辑器游戏服务在其 <code>[EditorGameService]</code> 特性中声明控制器接口，并在构造函数中接受它，或接受 <code>IAssetEditorViewModel</code>。</p>
+</li>
+<li><p>编辑器设置：一个标记了 <code>[EditorSettings]</code> 的静态类，位于插件类的程序集中，保存插件的设置键（在 <code>EditorSettings.SettingsContainer</code> 中创建的静态字段或属性）。Game Studio 随插件程序集注册它们，并在程序集卸载时移除，因此重新加载的程序集（解决方案中的插件项目被重建、包被移除后又加入）会再次创建它们。<code>Stride.UI.Editor</code> 的 <code>UIEditorSettings</code> 就是这样声明的。</p>
+</li>
+<li><p>资产模板：<code>Assets</code> 包中的 <code>Templates/Assets/*.sdtpl</code>（<code>!TemplateAssetFactory</code>），列在项目旁边该包的 <code>.sdpkg</code> 的 <code>TemplateFolders</code> 下（模板的 <code>MyPlugin.Assets.sdpkg</code> 展示了形态），并随之打包。没有那个列表，资产类型就永远不会出现在<em>添加资产</em>中。</p>
+</li>
+<li><p>渲染功能：在 <code>Assets</code> 或 <code>Editor</code> 包中实现 <code>IRenderFeatureProvider</code>（位于 <code>Stride.Assets</code>）的一个类，为给定的不透明和透明阶段返回插件所需的渲染功能。编辑器的预览和缩略图合成器在运行时采用它们；<code>Stride.SpriteStudio.Editor</code>、<code>Stride.Particles.Editor</code> 和 <code>Stride.UI.Editor</code> 就是这样工作的。游戏自己的合成器资产属于游戏：它派生自的引擎默认合成器不带插件功能，因此在 Game Studio 中创建的合成器会获得其项目各包的功能（其依赖、<code>PackageTypeScope</code>），而对于已有的合成器，一旦游戏引用了插件，合成器编辑器中的<em>添加包功能</em>就会补上缺失的功能（通过属性图，因此撤销和脏标志会随之生效）。引擎的合成器自 <code>Stride.Particles</code> 和 <code>Stride.UI</code> 成为插件后不再带有粒子或 UI 功能；升级一个派生自它们的游戏合成器时，会保留它原有的每一项功能（现在归游戏的合成器所有），若游戏未引用该插件则移除。</p>
+</li>
+</ul>
+<h2 id="服务">服务</h2>
+<p>Game Studio 的视图模型通过 <code>IViewModelServiceProvider</code>（<code>Stride.Core.Presentation.ViewModels</code>）找到它们的服务，它同时也是一个 <code>System.IServiceProvider</code>。共有三个作用域，每一个都是前一个的子级：</p>
+<ul>
+<li><strong>编辑器</strong>，针对整个进程：对话框、调度器、插件服务、剪贴板。</li>
+<li><strong>会话</strong>，在项目打开期间：撤销和重做（<code>IUndoRedoService</code>）、复制和粘贴、选择、资产编辑器管理器，以及插件用 <code>context.Services</code> 添加的服务（资产构建器、游戏设置、预览……）。它是 <code>session.ServiceProvider</code>，会话关闭时随之消失。</li>
+<li><strong>某个资产编辑器的标签页</strong>，在编辑器打开期间：起初为空，用于该编辑器的服务。</li>
+</ul>
+<p>当被请求某个作用域没有的服务时，它会到父级查找，因此在父级中较晚注册的服务也能被看到，而子级的服务会遮蔽父级的同名服务。编辑器的作用域看不到会话的：要向会话（或资产、编辑器，它们的服务持有会话的服务）请求会话服务。</p>
+<p><strong>注册。</strong> 在 <code>InitializeSession(ISessionPluginContext context)</code> 中注册，而不是在 <code>Initialize(IEditorPluginContext context)</code> 中，后者没有服务：它发生在会话的编辑器初始化之前。</p>
+<ul>
+<li><code>context.Services.Register(instance)</code> 添加一个实例。按类型查找会得到可赋值给该类型的那一个实例，若有两个则抛出异常。</li>
+<li><code>context.Services.Register&lt;TService&gt;(factory, lifetime)</code> 在类型 <code>TService</code> 下添加一个由 <code>factory</code> 生成的服务（factory 获得为它所创建的作用域的服务）：恰好按该类型查找就能得到它，即使有多个实例也匹配。使用 <code>ViewModelServiceLifetime.Singleton</code>（默认）时，它在会话中只创建一次，即首次被请求时。使用 <code>ViewModelServiceLifetime.PerScope</code> 时，会话和每个请求它的编辑器标签页都会获得各自的实例，并随该作用域一起消亡。</li>
+</ul>
+<p>插件注册的内容会在它离开会话时消失（其程序集被重新加载或卸载，或会话关闭），其工厂生成的实例会被释放。直接注册的实例不会被释放：它们属于插件。</p>
+<p><strong>构造函数注入。</strong> Game Studio 为插件创建的类型可以在构造函数中接受服务，位于它们始终获得的参数之后。使用参数恰好是那些参数或服务的、最长的公共构造函数（<code>ActivatorUtilities</code>，来自 <code>Microsoft.Extensions.DependencyInjection.Abstractions</code>），因此常见签名仍然可用：</p>
+<ul>
+<li>资产编辑器：<code>(MyAssetViewModel asset)</code> 加服务。同时接受 <code>IViewModelServiceProvider</code> 的编辑器会获得其标签页的服务；它把这些传给基类构造函数 <code>AssetEditorViewModel(asset, serviceProvider)</code>，并可在那里注册自己的服务，编辑器关闭时随之消失；</li>
+<li>资产编辑器的视图、预览、它们的视图模型（<code>(SessionViewModel session)</code> 加服务）及其视图；</li>
+<li>面板、工具栏部件和命令处理器，插件通过上下文用 <code>context.CreateInstance&lt;T&gt;(arguments)</code> 创建它们：构造函数获得给定的参数、上下文（如果它请求），以及会话的服务。</li>
+</ul>
+<pre><code>public override void InitializeSession(ISessionPluginContext context)
+{
+    // One for the session, made when first asked for, disposed when the plugin leaves
+    context.Services.Register&lt;IMyLibraryIndex&gt;(services =&gt; new MyLibraryIndex(context.Session));
+}
+
+public override void Initialize(IEditorPluginContext context)
+{
+    context.Panels.Register(new PanelDescriptor
+    {
+        Id = &quot;MyPlugin.Library&quot;,
+        Title = () =&gt; &quot;My library&quot;,
+        // MyLibraryPanelViewModel(PanelContext context, IMyLibraryIndex index, IUndoRedoService undoRedo)
+        CreateViewModel = panel =&gt; panel.CreateInstance&lt;MyLibraryPanelViewModel&gt;(),
+    });
+}
+</code></pre>
+<p><code>context.Services</code> 的工厂注册和各上下文的 <code>CreateInstance</code> 是实验性的（<code>STREXP006</code>，见<a href="#%E7%BC%96%E8%BE%91%E5%99%A8%E7%89%88%E6%9C%AC%E4%B8%8E%E5%AE%9E%E9%AA%8C%E6%80%A7-api">编辑器版本与实验性 API</a>）。场景编辑器的编辑器游戏保留自己的服务（<code>IServiceRegistry</code>、<code>[EditorGameService]</code>），与这些分开。</p>
+<h2 id="面板视图和插件状态">面板、视图和插件状态</h2>
+<p>插件上下文的这些部分是跨平台 Game Studio 新增的。WPF Game Studio 会接受它们但不显示任何东西。</p>
+<ul>
+<li><strong>面板</strong>（<code>context.Panels</code>）：一个 <code>PanelDescriptor</code>（<code>Stride.Core.Assets.Editor.Panels</code>），带有发布后永不改变的 id <code>&lt;plugin&gt;.&lt;name&gt;</code>、标题、默认位置和 <code>IPanelViewModel</code> 的工厂（派生自 <code>PanelViewModel</code>）。面板列在 View 菜单中，带 <code>AllowsMultipleInstances</code> 的面板会获得一个&quot;新建&quot;条目，布局会记住它的位置。面板归插件所有：插件离开时，面板离开 View 菜单，其打开的实例关闭，保存的布局为它的回归保留位置。</li>
+<li><strong>视图</strong>（<code>context.ViewTypes</code>）：某个视图模型类型的视图类型，采用编辑器的工具包。中立的 <code>Editor</code> 包注册面板；它的工具包伴随包（<code>.Avalonia</code>、<code>.Wpf</code>）注册视图，对于跨平台编辑器是一个 Avalonia <code>Control</code>，无参创建并以视图模型作为 <code>DataContext</code>。对某个基类型的注册会覆盖其派生类型。在运行的编辑器中没有视图的视图模型会显示&quot;此编辑器没有视图&quot;，并有一条警告指出面板和插件。</li>
+<li><strong>其他层的注册表</strong>（<code>context.GetRegistry&lt;T&gt;()</code>）：编辑器的某一层声明它的贡献点注册表（<code>EditorPluginHost.DeclareRegistry&lt;T&gt;()</code>），通常还会在上下文上给它一个带类型的扩展方法。贡献随其插件一起，与其他一样。请求某个编辑器任何层都未声明的注册表会抛出异常，因此插件不会加入。</li>
+<li><strong>插件状态和失败</strong>：编辑器为每个插件保留一个状态（<code>EditorPluginHost.PluginStatuses</code>：已加入、加入失败、不兼容（见<a href="#%E7%BC%96%E8%BE%91%E5%99%A8%E7%89%88%E6%9C%AC%E4%B8%8E%E5%AE%9E%E9%AA%8C%E6%80%A7-api">编辑器版本与实验性 API</a>）、关闭（见<a href="#%E5%85%B3%E9%97%AD%E6%8F%92%E4%BB%B6%E4%B8%8E%E5%AE%89%E5%85%A8%E6%A8%A1%E5%BC%8F">关闭插件与安全模式</a>)）及其错误。编辑器通过守卫（<code>IPluginContributionGuard</code>）运行某个贡献的代码（面板的视图模型、视图）：当它抛出异常时，错误会连同插件名称一起记录并记入其状态，该贡献被关闭直到会话再次打开（面板离开 View 菜单），插件的其余部分保留。加入失败的插件会被排除，不带它注册的任何内容；<code>InitializeSession</code> 失败的插件会保留，错误被记录。</li>
+</ul>
+<h2 id="关闭插件与安全模式">关闭插件与安全模式</h2>
+<p>一个破坏 Game Studio 的插件可以在不改动项目的情况下被排除。两个 Game Studio 都遵循以下内容；只有跨平台版本会显示它，在插件面板和安全模式横幅中（见下文）。</p>
+<ul>
+<li><strong>针对某个会话关闭。</strong> 一个插件的 <code>Editor</code> 包（以及随之的 <code>.Avalonia</code> 或 <code>.Wpf</code> 伴随包）可以针对一个会话文件关闭。该列表按用户保留在 Game Studio 的内部设置中（<code>GameStudioInternal.conf</code> 中的 <code>Internal/DisabledEditorCompanions</code>，每个会话文件一个条目，含包名），在该会话下次打开时生效。被关闭的包不会加载：它的资产编辑器、预览、gizmo、对属性网格的添加、面板、命令、场景视图的工具和部件，以及渲染功能都会消失，因此它的组件所绘制的内容可能不再显示在场景编辑器中。它的 <code>Runtime</code> 和 <code>Assets</code> 包仍会加载，因此其资产能打开，只是使用通用属性网格。<code>PluginSwitchService</code> 设置和清除条目并描述会消失的内容（<code>DescribeSwitchOff</code>）；<code>PluginCatalog.Collect</code> 描述会话的每个插件（<code>PluginInfo</code>：其包 id、版本、<code>.nuspec</code> 字段、来源、构建时面向的编辑器版本、按种类划分的贡献及其状态）。</li>
+<li><strong>Stride 的插件不能关闭。</strong> 引擎自身插件（Audio、Particles、Physics、SpriteStudio、UI、Video、Voxels）的 <code>Editor</code> 包，处于编辑器的 major 和 minor 版本时，始终加载（<code>BuiltInPlugins</code>）：编辑器的场景渲染依赖其中一些。命名其中一个的条目会被忽略，并在会话日志中发出警告。</li>
+<li><strong>安全模式。</strong> 任一 Game Studio 命令行上的 <code>--safe-mode</code> 只加载 Stride 的插件：其他每个 <code>Editor</code> 包都关闭，会话中任何其他程序集（游戏自己的、它引用的某个包）中的插件类都不会加入。那些程序集仍会加载，因为项目的资产需要它们的类型：安全模式排除的是插件，而非项目的全部代码。重启（重新加载会话，或打开另一个）会保持它，直到 Game Studio 不带该参数再次启动。</li>
+<li><strong>在插件加载期间崩溃之后。</strong> Game Studio 在插件加入会话时写入一个标记（设置文件旁边的 <code>PluginLoading/&lt;process id&gt;.marker</code>），并在会话打开后移除它。当 Game Studio 在此期间停止时，下次启动会提供一次以安全模式启动，并且无论回答如何都会清除该标记。</li>
+<li><strong>插件面板</strong>（跨平台 Game Studio，View &gt; Plugins，默认隐藏）：编辑器和会话的每个插件，先是需要关注的（失败的、不兼容的或有错误的），然后是已关闭的、项目的插件和内置的。它显示每个的包 id、版本、来源、种类和工具包、作者、描述、图标和来自 <code>.nuspec</code> 的项目页面、构建时面向的 Game Studio 版本、按种类划分的贡献，以及带原因的状态。它的错误（加入、加载、守卫关闭的贡献）会连同贡献和时间一起显示，并可复制。第三方插件有一个开关：关闭它时会先询问，并说明会消失的内容；更改在项目再次打开时生效，&quot;重启以应用&quot;会在保存询问后于新的 Game Studio 中重新打开它。命名内置插件的条目可以从面板中清除。用户的扩展显示在它们自己的一组中，带<em>添加扩展</em>、每个项目的开关和<em>移除</em>（见<a href="#%E7%BC%96%E8%BE%91%E5%99%A8%E6%89%A9%E5%B1%95">编辑器扩展</a>）。</li>
+<li><strong>安全模式横幅</strong>（跨平台 Game Studio）：在安全模式下，工具栏下方的横幅说明有多少插件被关闭，带&quot;显示插件&quot;和&quot;正常重启&quot;（在新 Game Studio 中打开同一项目，不带 <code>--safe-mode</code>）。</li>
+</ul>
+<p>以这种方式被排除的包状态为 <em>off</em>（<code>PluginState.Off</code>，<code>PluginStatus.OffReason</code> 说明它是被关闭还是 Game Studio 处于安全模式；<code>Plugin</code> 为 null，<code>Name</code> 是包名），会话日志说明它为何未加载。<code>PackageSession</code> 对插件一无所知：编辑器给它一个过滤器（<code>ICompanionPackageFilter</code>，<code>PackageLoadParameters.CompanionPackageFilter</code>），它对会话中属于该编辑器工具包的每个 <code>Editor</code> 伴随包询问一次。一个同时也作为会话中另一个包的 NuGet 依赖而到达的包会按那样加载，但被关闭的包的插件类不会加入会话，无论其程序集是如何加载的。</p>
+<h2 id="编辑器扩展">编辑器扩展</h2>
+<p>扩展是一个用户为每个项目安装的 <code>Editor</code> 包，而非游戏声明的包：一个不绑定到某个游戏的工具、面板或命令。Game Studio 随每个会话加载它，如同每个项目都把它声明为伴随包。</p>
+<ul>
+<li><strong>交付一个扩展。</strong> 扩展是一个 <code>Editor</code> 包，类似插件的伴随包（<code>&lt;StridePackageKind&gt;Editor&lt;/StridePackageKind&gt;</code>，见<a href="#%E5%A3%B0%E6%98%8E%E5%8C%85">声明包</a>），用 <code>dotnet pack</code> 打包。它不被运行时包引用：游戏中没有任何需要声明的东西。它的视图放在它声明的工具包伴随包中（<code>.Avalonia</code>、<code>.Wpf</code>），随之打包；它依赖的包（<code>PackageReference</code>）随它一起还原。它的插件类注册任何插件注册的内容（<code>Initialize</code> 和 <code>InitializeSession</code>），规则相同：实验性区域、版本检查、贡献守卫。</li>
+<li><strong>安装它。</strong> 在跨平台 Game Studio 中，插件面板的<em>添加扩展</em>接受一个 <code>.nupkg</code> 文件，或一个包文件夹（<code>dotnet pack</code> 写出的内容：文件夹中每个未被文件夹内其他包声明为伴随包的 <code>Editor</code> 包就是一个扩展，取其最高版本）。Game Studio 把该包、它的伴随包和在同一文件夹中找到的依赖复制到用户的本地源中（设置文件旁的 <code>Extensions/&lt;major&gt;.&lt;minor&gt;/</code>），会话从该源和配置的 NuGet 源还原（NuGet 在它们之间没有顺序）。另一种类的包、另一种工具包的 <code>Editor</code> 包，以及引擎自身的插件会被拒绝并给出消息。同版本的另一次构建会替换先前还原的那个。还原出的包必须是源中的那个文件（NuGet 在其全局包文件夹中保留的哈希）：当另一个源提供了相同 id 和版本的包时，扩展不会加载，插件面板会显示它失败，原因在项目加载日志中。</li>
+<li><strong>按编辑器版本。</strong> 该列表按用户和 Game Studio 的 major.minor 版本保留在内部设置中（<code>GameStudioInternal.conf</code> 中的 <code>Internal/EditorExtensions</code>：每个条目含包 id、版本、工具包以及是否关闭）。为 4.5 安装的扩展不会被 4.6 加载；请在其中重新安装。针对较新 Game Studio 构建的扩展会像任何插件一样被版本检查拒绝（见<a href="#%E7%BC%96%E8%BE%91%E5%99%A8%E7%89%88%E6%9C%AC%E4%B8%8E%E5%AE%9E%E9%AA%8C%E6%80%A7-api">编辑器版本与实验性 API</a>）。</li>
+<li><strong>何时生效。</strong> 会话在打开时读取列表：添加、关闭或移除的内容在 Game Studio 再次打开项目时生效（插件面板中的&quot;重启以应用&quot;）。</li>
+<li><strong>关闭和移除它。</strong> 插件面板中扩展的开关适用于每个项目；它保持已安装。<em>移除</em>把它从列表和源中的包里拿出。安全模式会把它与其他第三方插件一起排除。</li>
+<li><strong>当项目也有它时。</strong> 一个把同一包声明为伴随包、或在解决方案中拥有它的项目会保留自己的那份：该扩展不会为该项目加载（&quot;关闭：在项目中&quot;）。</li>
+<li><strong>WPF Game Studio</strong> 会加载列表中指定的、属于其工具包的扩展，规则相同，但没有管理它们的面板。</li>
+<li><strong>扩展不能做的事。</strong> 它随会话加载：不能添加到启动屏幕（最近的项目和新建项目对话框），后者在任何会话打开之前显示。</li>
+</ul>
+<p><code>PackageSession</code> 对扩展一无所知：编辑器给它一个伴随包来源（<code>ICompanionPackageSource</code>，<code>PackageLoadParameters.CompanionPackageSource</code>），指明要加入每个会话的包以及还原它们的源，并在还原后检查每个包（<code>IsRestoredPackageExpected</code>）。会话对每个包询问伴随过滤器，不带声明包（<code>ICompanionPackageFilter.ShouldLoad(null, ...)</code>），并保留它读取的（<code>SourceCompanionPackages</code>）和它加载的（<code>LoadedSourceCompanionPackages</code>）。<code>EditorExtensionService</code> 安装、列出、关闭和移除扩展；<code>PluginCatalog</code> 以 <code>PluginSource.Extension</code> 列出它们。</p>
+<h2 id="命令菜单和工具栏">命令、菜单和工具栏</h2>
+<p>和面板一样，插件上下文的这些部分只由跨平台 Game Studio 显示。WPF Game Studio 会接受它们但不显示任何东西。</p>
+<ul>
+<li><strong>命令</strong>（<code>context.Commands</code>）：一个 <code>CommandDescriptor</code>（<code>Stride.Core.Assets.Editor.Commands</code>），带有发布后永不改变的 id <code>&lt;plugin&gt;.&lt;name&gt;</code>（用户的快捷键引用它）、标题（以及当它取决于命令作用对象时的上下文标题）、可选图标、可选默认快捷键、<code>ExecuteAsync</code>、可选 <code>CanExecute</code> 及其放置位置。一个放置位置指定一个位置、可选分组和顺序：内置菜单保留自己的条目，并在其末尾（File 菜单中 Exit 之前）显示其位置的命令，在分隔符之后，分组位于分隔符之间，各组按其最低顺序排列。<code>CommandLocations</code> 列出编辑器的位置：File、Edit、View、Project 和 Help 菜单的末尾，一个 Tools 菜单（仅当有命令时显示），构建按钮之后的主工具栏，以及资产视图、解决方案资源管理器和属性网格某个属性的上下文菜单。场景和预制体编辑器在 <code>Stride.Assets.Editor.Commands.SceneLocations</code> 中添加它们自己的位置（实体树的上下文菜单）。没有放置位置的命令只能通过其快捷键和命令面板触达。</li>
+<li><strong>命令注册表</strong>：<code>context.Commands</code> 是编辑器所有命令的注册表，包括它自己的。主菜单和主窗口的快捷键是编辑器插件注册的命令，每个都运行编辑器的现有命令：<code>Stride.File.*</code>、<code>Stride.Edit.*</code>、<code>Stride.View.ResetLayout</code>、<code>Stride.Project.*</code>、<code>Stride.Help.*</code> 以及资产视图的 <code>Stride.Asset.*</code>（如下列出；共享 id 是 <code>SessionCommands</code> 的常量）。它们没有放置位置：主菜单的条目和主工具栏的按钮按 id 引用它们（<code>Command=&quot;{cmd:Command Stride.File.Save}&quot;</code>，<code>xmlns:cmd=&quot;using:Stride.Core.Assets.Editor.Avalonia.Commands&quot;</code>），并显示它们的标题（除非条目有自己的页眉，用于其访问键）、用户的快捷键和状态；切换项会显示一个勾选。编辑器的上下文菜单用自己的条目做同样的事（见<a href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E8%8F%9C%E5%8D%95%E4%B8%8E%E7%BC%96%E8%BE%91%E5%99%A8%E5%BF%AB%E6%8D%B7%E9%94%AE">上下文菜单与编辑器快捷键</a>）。View 菜单的面板也是切换项（<code>&lt;panel id&gt;.Toggle</code>，如 <code>Stride.AssetView.Toggle</code> 或 <code>MyPlugin.Library.Toggle</code>，由编辑器为每个单实例面板注册）。新建、打开、退出、Help 命令和命令面板在没有会话时也能工作（在项目选择窗口中，带用户的快捷键）。</li>
+<li><strong>类别、关键字和面板</strong>：<code>Category</code>（<code>CommandCategories</code> 之一：File、Edit、View、Project、Asset、Scene、Tools、Help，或插件自己的名称）和 <code>Keywords</code> 是命令面板和快捷键列表除标题之外显示和搜索的内容。每个命令都在面板中，除非 <code>ShowInPalette</code> 为 false（只在放置位置才有意义的命令，例如作用于上下文菜单打开所在属性的命令）。面板用 <code>CommandContext.ForPalette</code> 运行命令：位置 <code>CommandLocations.Palette</code>，资产视图选中的资产和文件夹作为 <code>Selection</code>（即使某个编辑器拥有焦点），以及拥有焦点的编辑器作为 <code>Editor</code>。</li>
+<li><strong>切换项</strong>：打开和关闭某物的命令给出 <code>IsChecked</code>；其菜单项显示勾选。</li>
+<li><strong>命令作用的对象</strong>（<code>CommandContext</code>）：会话、调用它的位置（快捷键为 <code>CommandLocations.Shortcut</code>，面板为 <code>CommandLocations.Palette</code>）、该位置的选择（资产视图的资产、解决方案资源管理的项、属性的节点、树的实体；面板用资产视图的选择；快捷键则无）、调用它的资产编辑器（<code>Editor</code>：打开其上下文菜单的那个，或按键/打开面板时拥有焦点的那个；别处为 null），以及对于随同工具包视图而来的命令，调用它的工具包元素（<code>Source</code>；对于快捷键，是按键所在的控件）。</li>
+<li><strong>快捷键</strong>：默认快捷键写作 &quot;Ctrl+Shift+K&quot;（<code>CommandGesture</code>），顺序和大小写任意。除非其键是功能键（F1 到 F24），否则插件的需求需要 Ctrl、Alt 或 Meta，以便文本框保留其按键。快捷键分三层占用（<code>CommandGestureBindings</code>）：先是用户的，然后是编辑器自身命令的默认值（其自身程序集的），再是插件的默认值，每层按注册顺序。快捷键被占用、没有这样的修饰键、或不是快捷键的命令不会被绑定：冲突会被列出（<code>CommandGestureBindings.Conflicts</code>：谁失败、为什么、谁保留快捷键）并记录为警告。快捷键在焦点控件看到按键之后运行，在主窗口和浮动窗口中都是。</li>
+<li><strong>手势作用域</strong>：对于主窗口的快捷键，<code>GestureScope</code> 为 null；对于仅在焦点位于某类型编辑器中才有效的快捷键，它是该编辑器视图模型的类型（例如场景编辑器的），命令把它作为 <code>CommandContext.Editor</code> 获得。在那里它先于具有相同按键的主窗口快捷键；不过插件在编辑器中的默认快捷键不能占用主窗口已绑定的快捷键（用户的可以）。对于会输入字符的键（场景编辑器的 F），当焦点在文本框中时，没有 Ctrl、Alt 或 Meta 的快捷键不会运行。</li>
+<li><strong>命令面板</strong>（<code>Stride.View.CommandPalette</code>，Ctrl+Shift+P，也在 View 菜单中）：主窗口上的一个搜索框，列出面板中的命令，最近使用的在前（<code>Internal/Avalonia/RecentCommands</code>），然后是可立即运行的。输入的每个词都必须出现在某命令的标题、类别或关键字中。每行显示类别、标题、快捷键，切换项还显示勾选；上、下、Page Up 和 Page Down 移动，Enter 或点击运行命令，Escape 关闭。面板用 <code>CommandContext.ForPalette</code> 运行它，以最后拥有焦点的控件作为 <code>Source</code>，使 Edit 命令作用于用户所处的位置。</li>
+<li><strong>键盘快捷键页</strong>（<code>Stride.Edit.KeyboardShortcuts</code>，Edit &gt; Keyboard shortcuts，设置窗口中的一页）：每个命令及其类别和快捷键，可按标题、类别、id、快捷键或关键字搜索。在列表下方的框中按下即可记录快捷键（带 Ctrl、Alt 或 Meta，除非其键是功能键或命令自身的默认）；None 移除它，Reset 恢复默认，Reset all 恢复全部默认。用户改过的快捷键以粗体显示，冲突会显示在两个命令的行上。当设置窗口以&quot;保存并关闭&quot;关闭时，更改会被保存，菜单和快捷键随之更新；取消则丢弃。</li>
+<li><strong>用户的快捷键</strong>：<code>GameStudioSettings.conf</code> 的设置键 <code>Shortcuts/Overrides</code> 把命令 id 映射到快捷键，或映射到 <code>None</code>（或空）以移除该命令的：<code>Stride.File.Save: Ctrl+Alt+S</code>。它们先于每个默认值；没有任何已加载命令拥有的 id 会被跳过。键盘快捷键页会写入它们；只有跨平台 Game Studio 读取它们。</li>
+<li><strong>工具栏部件</strong>（<code>context.ToolbarWidgets</code>）：一个 <code>ToolbarWidgetDescriptor</code>，带 id、顺序和视图模型的工厂（一个 <code>IDestroyable</code>），显示在命令按钮之后，使用工具包伴随包在 <code>context.ViewTypes</code> 中注册的视图。视图模型在会话关闭或插件离开时被销毁。</li>
+<li><strong>失败</strong>：编辑器通过贡献守卫运行命令的上下文标题、<code>CanExecute</code>、<code>IsChecked</code> 和 <code>ExecuteAsync</code>，以及部件的视图模型和视图：抛出异常的那个会在本会话中被关闭（离开菜单、工具栏和快捷键），错误连同插件名称一起记录并记入其状态，插件的其余部分保留。</li>
+</ul>
+<p>编辑器自身的命令及其默认快捷键（macOS 上 Ctrl 为 Cmd）：</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td><code>Stride.File.New</code> (Ctrl+N)、<code>Stride.File.Open</code> (Ctrl+O)、<code>Stride.File.Close</code>、<code>Stride.File.ClearRecent</code>、<code>Stride.File.Save</code> (Ctrl+S)、<code>Stride.File.ReloadProject</code>、<code>Stride.File.Exit</code> (Alt+F4)</td>
+</tr>
+<tr>
+<td>Edit</td>
+<td><code>Stride.Edit.Undo</code> (Ctrl+Z)、<code>Stride.Edit.Redo</code> (Ctrl+Y)、<code>Stride.Edit.Cut</code> (Ctrl+X)、<code>Stride.Edit.Copy</code> (Ctrl+C)、<code>Stride.Edit.Paste</code> (Ctrl+V)、<code>Stride.Edit.Delete</code> (Delete)、<code>Stride.Edit.Rename</code> (F2)、<code>Stride.Edit.PreviousSelection</code> (Alt+Left)、<code>Stride.Edit.NextSelection</code> (Alt+Right)、<code>Stride.Edit.Settings</code>、<code>Stride.Edit.KeyboardShortcuts</code></td>
+</tr>
+<tr>
+<td>View</td>
+<td><code>Stride.View.ResetLayout</code>、<code>Stride.View.CommandPalette</code> (Ctrl+Shift+P)、<code>&lt;panel id&gt;.Toggle</code>（View 菜单中每个面板一个，位于面板的命名空间中）</td>
+</tr>
+<tr>
+<td>Project</td>
+<td><code>Stride.Project.Build</code> (F6)、<code>Stride.Project.Start</code> (F5)、<code>Stride.Project.CancelBuild</code> (Ctrl+F6)、<code>Stride.Project.AddDependency</code>、<code>Stride.Project.OpenInIDE</code>、<code>Stride.Project.ReloadGameAssemblies</code></td>
+</tr>
+<tr>
+<td>Asset</td>
+<td><code>Stride.Asset.EditSelected</code> (Ctrl+Enter)、<code>Stride.Asset.Add</code> (Ctrl+I)、<code>Stride.Asset.CopyRecursively</code> (Ctrl+Shift+C)、<code>Stride.Asset.UpdateSelectedFromSource</code> (Ctrl+Shift+R)、<code>Stride.Asset.UpdateAllFromSource</code> (Ctrl+R)，以及下面上下文菜单的那些</td>
+</tr>
+<tr>
+<td>Help</td>
+<td><code>Stride.Help.Documentation</code>、<code>Stride.Help.Questions</code>、<code>Stride.Help.ReportIssue</code>、<code>Stride.Help.Forum</code>、<code>Stride.Help.DebugWindow</code> (Ctrl+Shift+D)、<code>Stride.Help.About</code></td>
+</tr>
+</tbody>
+</table>
+<p>Edit 命令作用于其来源窗口中最后拥有焦点的控件，正如 Edit 菜单。平台的其他 Edit 键（如 Ctrl+Shift+Z、Ctrl+Insert、Shift+Insert 和 Shift+Delete）在命令的快捷键之后仍会运行 Redo、Copy、Paste 和 Cut；它们不是命令，无法更改。场景编辑器的工具和相机键（W、E、R，相机的 WASD）是编辑器游戏的输入，不是命令：它们保留在场景编辑器的设置中。</p>
+<p>编辑器自身的第一个命令是嵌套属性切换，位于某个属性的上下文菜单中：&quot;展开所有嵌套属性&quot;，当它们全部展开时为&quot;折叠所有嵌套属性&quot;。</p>
+<h3 id="上下文菜单与编辑器快捷键">上下文菜单与编辑器快捷键</h3>
+<p>上下文菜单的内置条目按 id 绑定注册表中的命令，正如主菜单：每次打开带位置（<code>CommandSlot.Location</code>）的菜单时，写作 <code>Command=&quot;{cmd:Command &lt;id&gt;}&quot;</code> 的条目会在菜单的上下文中获得命令（位置、菜单打开时所在的选择、打开它的控件作为 <code>Source</code>，以及打开它的编辑器）、它们的标题（除非有自己的页眉）、用户的快捷键，切换项还有勾选；然后是放置在该位置的命令。因此菜单项显示的快捷键就是运行它的那个，&quot;添加资产…&quot;显示的是用户的快捷键而非 Ctrl+I。菜单在 XAML 中保留其布局（标题、分隔符、由诸如&quot;在…中作为根资产包含在构建中&quot;和&quot;更新包&quot;的数据构成的子菜单）；插件的视图可以用同样的方式绑定自己的菜单项。</p>
+<p>上下文菜单中的 Edit 命令（<code>Stride.Edit.Cut</code>、<code>Copy</code>、<code>Paste</code>、<code>Delete</code>、<code>Rename</code>）作用于菜单打开所在的控件，通过该控件或其祖先的 Edit 绑定，而非最后拥有焦点的控件；因此资产视图的 Cut 剪切选中的资产，属性的 Copy 复制其值。</p>
+<table>
+<thead>
+<tr>
+<th>上下文菜单（位置）</th>
+<th>其条目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>资产视图（<code>AssetView/Context</code>）</td>
+<td><code>Stride.Asset.EditSelected</code>、<code>Stride.Asset.ToggleRoot</code>、Edit 命令、<code>Stride.Asset.CopyRecursively</code>、<code>Stride.Asset.CopyUrl</code>、<code>Stride.Asset.NewFolder</code>、<code>Stride.Asset.Add</code>、<code>Stride.Asset.UpdateSelectedFromSource</code>、<code>Stride.Asset.UpdateAllFromSource</code>、<code>Stride.Asset.OpenWithTextEditor</code>、<code>Stride.Asset.OpenFile</code>、<code>Stride.Asset.OpenSourceFile</code>、<code>Stride.Asset.ShowInExplorer</code>、<code>Stride.Asset.ShowSourceInExplorer</code></td>
+</tr>
+<tr>
+<td>解决方案资源管理器（<code>SolutionExplorer/Context</code>）</td>
+<td><code>Stride.Asset.NewFolder</code>、<code>Stride.Project.AddDependency</code>、<code>Stride.Project.SetCurrent</code>、<code>Stride.Project.PackageProperties</code>、<code>Stride.Project.NewProject</code>、<code>Stride.Project.AddExistingProject</code>、<code>Stride.Project.OpenInIDE</code>、Edit 命令、<code>Stride.Asset.Add</code>、<code>Stride.Asset.ShowInExplorer</code></td>
+</tr>
+<tr>
+<td>属性网格的属性（<code>PropertyGrid/Context</code>）</td>
+<td><code>Stride.PropertyGrid.ResetToBase</code>、<code>Stride.Edit.Copy</code>、<code>Stride.Edit.Paste</code>、<code>Stride.PropertyGrid.Replace</code> (Ctrl+Shift+V)，然后是其槽位中的 <code>Stride.PropertyGrid.ToggleNestedProperties</code></td>
+</tr>
+<tr>
+<td>场景或预制体的实体树（<code>EntityTree/Context</code>）</td>
+<td>在某个项上：<code>Stride.Scene.NewFolder</code>、<code>Stride.Scene.NewEntity</code>、<code>Stride.Scene.SetActiveScene</code>（仅限子场景），在空白处：<code>Stride.Scene.NewFolderInRoot</code>、<code>Stride.Scene.NewEntityInRoot</code>；然后 <code>Stride.Scene.OpenPrefab</code>、<code>Stride.Scene.SelectPrefab</code>、<code>Stride.Scene.BreakLinkToPrefab</code>、<code>Stride.Scene.CreatePrefabFromSelection</code>、<code>Stride.Scene.Duplicate</code> 和 Edit 命令（在空白处，Paste 为 <code>Stride.Scene.PasteInRoot</code>）</td>
+</tr>
+<tr>
+<td>场景视图（<code>SceneView/Context</code>）</td>
+<td><code>Stride.Scene.NewEntityAtCursor</code>、预制体命令、<code>Stride.Scene.Duplicate</code>、<code>Stride.Edit.Cut</code>、<code>Stride.Edit.Copy</code>、<code>Stride.Edit.Delete</code>、<code>Stride.Edit.Rename</code>（作用于选中的实体，通过视图的 Edit 绑定）</td>
+</tr>
+</tbody>
+</table>
+<p>资产视图的命令作用于菜单打开所在的选择，以及来自快捷键或面板的资产视图选择；解决方案资源管理器的命令作用于其选中项。只在菜单放置位置才有意义的命令（在属性上、树的根或选择上、在光标处）不在面板中。</p>
+<p>资产编辑器自身的快捷键是作用域限于其编辑器的命令（<code>GestureScope</code>）：它们在键盘快捷键页上，只在焦点位于该编辑器中时运行（先于主窗口的快捷键），并作用于该编辑器（<code>CommandContext.Editor</code>）。</p>
+<table>
+<thead>
+<tr>
+<th>编辑器</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>场景和预制体（<code>Stride.Assets.Editor.Commands.SceneEditorCommands</code>，类别 Scene）</td>
+<td><code>Stride.Scene.FocusOnSelection</code> (F)、<code>Stride.Scene.Duplicate</code> (Ctrl+D)，以及上面其上下文菜单的命令，无默认快捷键</td>
+</tr>
+<tr>
+<td>精灵图集（<code>SpriteSheetEditorCommands</code>，类别 Sprite sheet）</td>
+<td><code>Stride.SpriteSheet.PreviousSprite</code> (Ctrl+J)、<code>Stride.SpriteSheet.NextSprite</code> (Ctrl+K)、<code>Stride.SpriteSheet.AddImage</code> (Ctrl+U)、<code>Stride.SpriteSheet.Duplicate</code> (Ctrl+D)、<code>Stride.SpriteSheet.UseWholeImage</code> (Ctrl+W)、<code>Stride.SpriteSheet.ToggleMagicWand</code> (M)、<code>Stride.SpriteSheet.FocusOnRegion</code> (F)</td>
+</tr>
+<tr>
+<td>UI 页面和 UI 库（<code>Stride.UI.Editor.Avalonia.UIEditorCommands</code>，类别 UI）</td>
+<td><code>Stride.UI.Duplicate</code> (Ctrl+D)</td>
+</tr>
+</tbody>
+</table>
+<p>场景视图的工具和相机键、UI 编辑器设计区的方向键以及曲线编辑器的键都不是命令：由编辑器的游戏或视图读取。</p>
+<h2 id="场景与预制体视图">场景与预制体视图</h2>
+<p>场景和预制体编辑器在 <code>Stride.Assets.Editor</code> 中声明它们的贡献点，通过上下文的扩展方法访问（<code>ScenePluginContextExtensions</code>）。两个 Game Studio 都有这些。</p>
+<ul>
+<li><strong>工具</strong>（<code>context.SceneViewTools()</code>）：一个 <code>SceneViewToolDescriptor</code> 命名工具类型及其在工具栏中的位置（<code>Order</code>；编辑器的工具为 0 到 30，插件的默认值为 1000）。<code>SceneViewToolDescriptor.For&lt;MyTool&gt;()</code> 描述一个，类上的 <code>[EditorViewTool(Order = ...)]</code> 以同样方式注册它。每个打开的视图都创建自己的实例，因此该类型必须是一个带公共无参构造函数、实现 <code>IEditorViewTool</code> 的类：不符合的类型会连同插件名称一起记录并排除，插件的其余部分加入。打开的视图跟随注册表：插件加入时其工具出现在每个打开的视图中，离开时消失（如果其中一个处于活动状态，视图会回到选择工具，且该工具会被释放）。WPF Game Studio 通过快捷键运行插件的工具，没有工具栏按钮。</li>
+<li><strong>运行工具</strong>：编辑器通过贡献守卫调用插件的工具。抛出异常的工具会在本会话的所有视图中被关闭，错误连同插件名称一起记录并记入其状态，视图回到选择工具。<code>Update(CancellationToken)</code>（默认调用 <code>Update()</code>）在游戏线程上每帧运行一次；视图最多等待它 30 秒，然后取消令牌并关闭该工具。</li>
+<li><strong>视图的上下文菜单</strong>（跨平台 Game Studio）：不含相机拖动的右键单击会在光标处打开一个菜单，先是该活动工具的条目（<code>IEditorViewTool.GetContextMenu(EditorViewClick)</code>，默认无；它们运行在游戏线程上），然后是编辑器自身的条目（在光标处创建实体，以及对选择的操作，如同 WPF 场景视图中那样），然后是放置在 <code>SceneLocations.SceneViewContext</code> 的命令。命令获得单击信息（<code>EditorViewClick</code>：光标位置、穿过它的射线、按键），当光标位于实体上方时，还获得其 <code>EntityViewModel</code> 作为选择。工具的菜单带 <code>ReplacesOthers</code> 时会隐藏编辑器的条目和命令；空菜单会保持菜单关闭，供自己使用右键的工具。WPF Game Studio 在场景视图中保留自己的菜单（只有编辑器的条目）。</li>
+<li><strong>部件</strong>（<code>context.SceneViewWidgets()</code>，跨平台 Game Studio）：一个 <code>SceneViewWidgetDescriptor</code> 把一个小面板停靠在视图的一条边上，位于游戏之上（<code>Edge</code>：上、下、左或右，然后 <code>Order</code>）。它有唯一的 <code>Id</code>、用于切换列表的 <code>Title</code>、<code>VisibleByDefault</code> 和 <code>CreateViewModel</code>，后者获得一个 <code>SceneViewWidgetContext</code>（编辑器、其会话、工具服务）并返回一个 <code>IDestroyable</code> 视图模型。视图就是插件在 <code>context.ViewTypes</code> 中为该视图模型类型注册的视图。每个打开的场景或预制体编辑器都会在部件首次显示时通过贡献守卫创建自己的部件：抛出异常的部件会在本会话的所有编辑器中被关闭，错误记入其插件的状态。&quot;部件&quot;按钮（在 gizmo 选项旁）用复选框列出它们；选择按场景保存在包用户设置中（<code>Package/SceneViewWidgets</code>）。部件像工具一样跟随注册表。WPF Game Studio 接受注册但不显示任何东西。</li>
+</ul>
+<h2 id="从旧插件-api-迁移">从旧插件 API 迁移</h2>
+<p>插件在插件上下文之前使用的 API 已过时。它仍可用，编辑器会在插件离开时移除它注册的内容，但使用它的插件会得到一条指出替代品的构建警告。它将在以后的 major 版本中被移除。每组有自己的警告 id，因此插件可以在迁移期间让某一组静默（<code>&lt;NoWarn&gt;$(NoWarn);STRPLUGIN001&lt;/NoWarn&gt;</code> 或 <code>#pragma warning disable STRPLUGIN001</code>）。</p>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>过时内容</th>
+<th>替代品</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STRPLUGIN001</code></td>
+<td><code>AssetsPlugin</code> 和 <code>AssetsEditorPlugin</code> 的 <code>Register*</code> 方法（<code>RegisterAssetViewModelTypes</code>、<code>RegisterPrimitiveTypes</code>、<code>RegisterAssetEditorViewModelTypes</code>、<code>RegisterAssetEditorViewTypes</code>、<code>RegisterAssetPreviewViewModelTypes</code>、<code>RegisterAssetPreviewViewTypes</code>、<code>RegisterEnumImages</code>、<code>RegisterTemplateProviders</code>、<code>RegisterCopyProcessors</code>、<code>RegisterPasteProcessors</code>、<code>RegisterPostPasteProcessors</code>）</td>
+<td><code>Initialize(IEditorPluginContext context)</code>，使用同名的注册表：<code>context.AssetViewModelTypes</code>、<code>context.PrimitiveTypes</code>……<code>context.PostPasteProcessors</code></td>
+</tr>
+<tr>
+<td><code>STRPLUGIN002</code></td>
+<td><code>InitializePlugin(ILogger)</code>、<code>StrideAssetsPlugin.Initialize(ILogger)</code> 及从它调用的辅助方法：<code>RegisterEnumImage</code>、<code>RegisterTemplateProvider</code>、<code>StrideAssetsWpfPlugin</code> 和 <code>StrideAssetsAvaloniaPlugin</code> 的实例方法 <code>RegisterResourceDictionary(dictionary)</code></td>
+<td><code>Initialize(IEditorPluginContext context)</code>：<code>context.Logger</code>、<code>context.EnumImages</code>、<code>context.TemplateProviders</code>，以及静态的 <code>RegisterResourceDictionary(context, dictionary)</code></td>
+</tr>
+<tr>
+<td><code>STRPLUGIN003</code></td>
+<td><code>InitializeSession(ISessionViewModel)</code></td>
+<td><code>InitializeSession(ISessionPluginContext context)</code>：<code>context.Session</code>、<code>context.Services</code>、<code>context.NodePresenterCommands</code>、<code>context.NodePresenterUpdaters</code>、<code>context.OnClose(...)</code></td>
+</tr>
+<tr>
+<td><code>STRPLUGIN004</code></td>
+<td>静态的 <code>AssetsEditorPlugin.TypeImages</code> 和 <code>TypeImagesDictionary</code></td>
+<td><code>context.TypeImages</code>，或 <code>[assembly: TypeImage(...)]</code>；编辑器通过 <code>IAssetsPluginService.GetImageForType</code> 读取它们</td>
+</tr>
+<tr>
+<td><code>STRPLUGIN005</code></td>
+<td><code>AssetsEditorPlugin.ProfileSettings</code> 列表</td>
+<td><code>context.ProfileSettings</code></td>
+</tr>
+<tr>
+<td><code>STRPLUGIN006</code></td>
+<td><code>context.EditorViewToolTypes</code></td>
+<td><code>context.SceneViewTools()</code> 配一个 <code>SceneViewToolDescriptor</code>（<code>Stride.Assets.Editor</code>），或工具类上的 <code>[EditorViewTool]</code></td>
+</tr>
+</tbody>
+</table>
+<p>重写过时方法的插件会得到编译器自身的警告 <code>CS0672</code>（&quot;重写过时成员&quot;），而非该组的 id；基类方法的消息会指出替代品。</p>
+<p><code>AssetsPlugin.SessionLoaded</code> 和 <code>SessionDisposed</code> 已消失（它们从未被调用）：插件在 <code>InitializeSession(ISessionPluginContext context)</code> 中做会话工作，用 <code>context.OnClose(...)</code> 清理，在两个 Game Studio 中，后者在插件离开或会话关闭时运行。</p>
+<p>之前和之后，对于一个带枚举图片、模板提供程序和属性网格命令的插件：</p>
+<pre><code>// Before
+public sealed class MyEditorPlugin : StrideAssetsPlugin
+{
+    protected override void Initialize(ILogger logger)
+    {
+        RegisterEnumImage(MyMode.Fast, LoadImage(&quot;Fast.png&quot;));
+        RegisterTemplateProvider(new MyTemplateProvider());
+    }
+
+    public override void InitializeSession(ISessionViewModel session)
+    {
+        // added the command to the property grid's service directly, and nothing removed it
+    }
+}
+
+// After
+public sealed class MyEditorPlugin : StrideAssetsPlugin
+{
+    public override void Initialize(IEditorPluginContext context)
+    {
+        base.Initialize(context);
+        context.EnumImages.Register(MyMode.Fast, LoadImage(&quot;Fast.png&quot;));
+        context.TemplateProviders.Register(new MyTemplateProvider());
+    }
+
+    public override void InitializeSession(ISessionPluginContext context)
+    {
+        base.InitializeSession(context);
+        context.NodePresenterCommands.Register(new MyNodeCommand());
+        context.OnClose(() =&gt; { /* what the old SessionDisposed did */ });
+    }
+}
+</code></pre>
+<h2 id="编辑器版本与实验性-api">编辑器版本与实验性 API</h2>
+<p><strong>插件需要哪个 Game Studio。</strong> 在插件程序集加载之前，Game Studio 会读取插件是针对自身哪些程序集版本构建的（<code>Stride.Core.Presentation</code>、<code>Stride.Core.Presentation.Quantum</code>、<code>Stride.Core.Assets.Presentation</code>、<code>Stride.Core.Assets.Editor</code>、<code>Stride.Assets.Presentation</code>、<code>Stride.Editor</code>、<code>Stride.Assets.Editor</code>，以及每种工具包的 <code>.Avalonia</code> 和 <code>.Wpf</code> 程序集），而不加载它。只有 major 和 minor 版本算数：一个 patch 发布保持程序集版本不变（每个 4.5.x 都是 <code>4.5.0.0</code>），因此针对 4.5.0 构建的插件可用于 4.5.3，反之亦然。</p>
+<ul>
+<li>针对比正在运行的 Game Studio 更新的 major 或 minor 版本构建的插件不会被加载。会话日志说明它的需求（&quot;包 [MyPlugin] 的插件 [MyPlugin.Editor] 需要 Game Studio 4.6：它是针对 Stride.Assets.Editor 4.6.0.0 构建的，而此 Game Studio 是 4.5。它不会被加载。&quot;），其状态为 <em>incompatible</em>（<code>PluginState.Incompatible</code>，错误中有 <code>IncompatiblePluginException</code>；<code>PluginStatus.Plugin</code> 为 null，因为它的任何内容都未加载，<code>Name</code> 是其程序集名称）。WPF Game Studio 会记录它并继续，不带它。插件的资产仍会加载，因为它的 <code>Assets</code> 包不引用编辑器程序集，也不被检查；它们会在没有插件的编辑器、预览和 gizmo 的情况下打开。</li>
+<li>针对相同版本或更旧版本构建的插件照常加载。如果它使用了较新编辑器中已不存在的内容，使用该内容的贡献在运行时失败，贡献守卫会单独关闭它（见<a href="#%E9%9D%A2%E6%9D%BF%E8%A7%86%E5%9B%BE%E5%92%8C%E6%8F%92%E4%BB%B6%E7%8A%B6%E6%80%81">面板、视图和插件状态</a>）。</li>
+<li>不引用这些中任何一个的程序集（插件的 <code>Runtime</code> 和 <code>Assets</code> 包）不被检查。</li>
+</ul>
+<p>游戏通常用它自己 Stride 版本的 Game Studio 编辑，因此其插件遇到的是为之构建的编辑器：这条检查针对的是针对与游戏不同 Stride 版本构建的插件包。</p>
+<p><strong>实验性 API。</strong> 为跨平台 Game Studio 添加的插件 API 部分在 minor 版本之间仍可能变化。它们标记了 <code>[Experimental]</code>，每个区域一个 id，因此使用它们的插件要声明这一点：在它选择加入之前，编译器会在每次使用时报错并指出 id。</p>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>区域</th>
+<th>API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STREXP001</code></td>
+<td>面板、视图和其他层的注册表</td>
+<td><code>context.Panels</code>、<code>context.ViewTypes</code>、<code>context.GetRegistry&lt;T&gt;()</code>、<code>IAssetsPluginService.GetViewType</code>、<code>ContributionRegistry&lt;T&gt;</code>，以及它们背后的 <code>EditorPluginHost</code> 成员（<code>ViewTypes</code>、<code>GetViewType</code>、<code>DeclareRegistry</code>、<code>GetDeclaredRegistry</code>）</td>
+</tr>
+<tr>
+<td><code>STREXP002</code></td>
+<td>插件状态、贡献守卫和版本检查</td>
+<td><code>PluginState</code>、<code>PluginStatus</code>、<code>PluginError</code>、<code>PluginStatusChangedEventArgs</code>、<code>IPluginContributionGuard</code>、<code>PluginContributions</code>、<code>EditorApiCheck</code>、<code>IncompatiblePluginException</code>、<code>IAssemblyLoadCheck</code>，以及它们背后的 <code>EditorPluginHost</code> 成员（<code>PluginStatuses</code>、<code>GetPluginStatus</code>、<code>PluginStatusChanged</code>、<code>AssemblyLoadCheck</code>、<code>TryRun</code>、<code>TryRunAsync</code>、<code>IsTurnedOff</code>）；关闭插件和安全模式：<code>ICompanionPackageFilter</code> 和 <code>CompanionPackageFilter</code>（<code>PackageLoadParameters</code>、<code>PackageSession</code>）、<code>PluginOffReason</code>、<code>BuiltInPlugins</code>、<code>EditorCompanionFilter</code>、<code>DisabledEditorCompanions</code>、<code>DisabledEditorCompanionStore</code>、<code>PluginInfo</code>、<code>PluginSource</code>、<code>PluginCatalog</code>、<code>PluginSwitchService</code>、<code>PluginLoadingMarker</code>，以及背后的成员（<code>SafeMode</code>、<code>LoadingMarker</code>、<code>DisabledCompanions</code>、<code>GetCompanionPackageFilter</code>、<code>GetContributionCounts</code>）；编辑器扩展：<code>ICompanionPackageSource</code> 和 <code>CompanionPackageSource</code>（<code>PackageLoadParameters</code>、<code>PackageSession</code>）、<code>PackageSession.SourceCompanionPackages</code> 和 <code>LoadedSourceCompanionPackages</code>、<code>EditorExtension</code>、<code>EditorExtensionList</code>、<code>EditorExtensionStore</code>、<code>EditorExtensionService</code>、<code>ExtensionPackageInfo</code>、<code>EditorExtensionInstallResult</code>、<code>PackageStore</code> 和 <code>NugetStore</code> 中接受更多源的 <code>RestorePackage</code> 重载，以及背后的成员（<code>Extensions</code>、<code>GetCompanionPackageSource</code>）</td>
+</tr>
+<tr>
+<td><code>STREXP003</code></td>
+<td>命令、菜单和工具栏</td>
+<td><code>context.Commands</code>、<code>context.ToolbarWidgets</code>、<code>Stride.Core.Assets.Editor.Commands</code> 的类型（<code>CommandDescriptor</code>、<code>CommandPlacement</code>、<code>CommandLocations</code>、<code>CommandCategories</code>、<code>CommandContext</code>、<code>CommandGesture</code>、<code>CommandGestureBindings</code>、<code>SessionCommands</code>、<code>ToolbarWidgetDescriptor</code>……）、<code>SceneLocations</code>、<code>SceneEditorCommands</code>、<code>SpriteSheetEditorCommands</code>、<code>UIEditorCommands</code>，以及 Avalonia 的 <code>CommandSlot</code>、<code>CommandReference</code>、<code>DescriptorCommand</code> 和 <code>PropertyGridCommands</code></td>
+</tr>
+<tr>
+<td><code>STREXP004</code></td>
+<td>场景和预制体视图的工具</td>
+<td><code>context.SceneViewTools()</code>、<code>SceneViewToolDescriptor</code>、<code>IEditorViewTool.Update(CancellationToken)</code> 和 <code>GetContextMenu</code>、<code>EditorViewContextMenu</code>、<code>EditorViewMenuEntry</code>，以及视图的上下文菜单</td>
+</tr>
+<tr>
+<td><code>STREXP005</code></td>
+<td>场景和预制体视图的部件</td>
+<td><code>context.SceneViewWidgets()</code>、<code>SceneViewWidgetDescriptor</code>、<code>SceneViewWidgetContext</code>、<code>SceneViewEdge</code>，以及部件的视图模型</td>
+</tr>
+<tr>
+<td><code>STREXP006</code></td>
+<td>服务</td>
+<td><code>IPluginServiceRegistry</code> 和 <code>context.Services.Register&lt;TService&gt;(factory, lifetime)</code>（<code>PluginServiceRegistryExtensions</code>）、<code>PanelContext</code>、<code>ToolbarWidgetContext</code> 和 <code>CommandContext</code> 的 <code>CreateInstance&lt;T&gt;</code>；其背后的服务作用域：<code>IViewModelServiceProvider.Register&lt;TService&gt;(factory, lifetime)</code>、<code>ServiceProviderExtensions.CreateInstance</code>、<code>AssetEditorViewModel.Create</code>，以及接受 <code>IViewModelServiceProvider</code> 的资产编辑器构造函数</td>
+</tr>
+<tr>
+<td><code>STREXP007</code></td>
+<td>场景编辑器的服务</td>
+<td><code>IEntityPickerService</code> 和 <code>IPickedEntity</code>（实体和组件属性的 Pick 按钮）、<code>IGraphicsFrameCaptureService</code>（帧调试器对光照探针和立方体贴图步骤的捕获）</td>
+</tr>
+<tr>
+<td><code>STREXP008</code></td>
+<td>部署游戏</td>
+<td><code>IGameDeployer</code>、<code>BuildAndRunViewModel.RegisterDeployer</code>、<code>IGameProjectBuild.TargetOutputs</code></td>
+</tr>
+<tr>
+<td><code>STREXP009</code></td>
+<td>场景的多个视图</td>
+<td><code>IEditorGameMultiViewport</code>、<code>EditorGameViewInfo</code>、<code>IEditorGameMultiViewViewModelService</code>、<code>EditorGameMultiViewService</code>、<code>EditorViewCamera</code>、<code>EditorGameViewCamera</code>、<code>EditorGameViewCameraInfo</code>、<code>EditorGameViewCameraState</code>、<code>IEditorGameViewDependent</code>、<code>EditorViewLayout</code>、<code>EditorViewLayoutViewModel</code>、<code>EditorViewPaneViewModel</code> 和 Avalonia 的 <code>EditorViewLayoutPanel</code></td>
+</tr>
+<tr>
+<td><code>STREXP010</code></td>
+<td>节点图控件</td>
+<td>Avalonia 的 <code>NodeGraphControl</code>、<code>NodeGraphNode</code>、<code>NodeGraphConnector</code>、<code>NodeGraphLinkRequest</code>、<code>NodeGraphLinkStyle</code>、<code>NodeGraphSlotDirection</code> 和 <code>INodeGraphLinkResolver</code>，以及其事件的参数（<code>NodeGraphNodeMove</code>、<code>NodeGraphNodesMovedEventArgs</code>、<code>NodeGraphNodeEventArgs</code>）</td>
+</tr>
+<tr>
+<td><code>STREXP011</code></td>
+<td>编辑器插件的测试工具包</td>
+<td><code>Stride.Core.Assets.Editor.Testing</code> 和 <code>Stride.Assets.Editor.Testing</code> 包（见<a href="#%E6%B5%8B%E8%AF%95%E6%8F%92%E4%BB%B6%E7%9A%84%E8%A7%86%E5%9B%BE%E6%A8%A1%E5%9E%8B">测试插件的视图模型</a>）</td>
+</tr>
+</tbody>
+</table>
+<p>要使用某个区域，请在 <code>Editor</code> 项目中选择加入它的 id，针对整个项目：</p>
+<pre><code>&lt;PropertyGroup&gt;
+  &lt;NoWarn&gt;$(NoWarn);STREXP003&lt;/NoWarn&gt;
+&lt;/PropertyGroup&gt;
+</code></pre>
+<p>或者在使用它的代码周围（<code>#pragma warning disable STREXP003</code>）。选择加入意味着插件可能需要针对以后的 Game Studio minor 版本修改：实验性成员可能在任何 minor 发布中改变或移除。插件 API 的其余部分（插件上下文的其他注册表、特性、资产视图模型和编辑器）遵循通常规则：只在 major 版本中变化，且在此前一个把它标为过时的发布之后（见<a href="#%E4%BB%8E%E6%97%A7%E6%8F%92%E4%BB%B6-api-%E8%BF%81%E7%A7%BB">从旧插件 API 迁移</a>）。<code>STREXP</code> id 与过时 API 的 <code>STRPLUGIN</code> id 不同：实验性成员是新的、仍可能变动，过时成员是旧的、将会消失。</p>
+<h2 id="在-game-studio-中重新加载">在 Game Studio 中重新加载</h2>
+<p>Game Studio 会在会话保持打开时重新加载插件的程序集。它会先询问，或者用户运行<em>重新加载游戏程序集</em>。重新加载是一个撤销步骤。</p>
+<ul>
+<li><strong>解决方案中的插件项目</strong>：对其代码（<code>.cs</code>）、视图（<code>.axaml</code>、<code>.xaml</code>）、资源（<code>.resx</code>）或 <code>.csproj</code> 的编辑会重新构建它，然后重新加载。</li>
+<li><strong>本地构建的依赖</strong>（指向源码树的 dev 重定向，由 <code>build/redirect-packages.cs</code> 设置）：Game Studio 监视该检出构建的程序集。当它们被重建时，会重新加载。</li>
+<li><strong>解决方案中某个项目的 <code>PackageReference</code> 版本更改</strong>：该项目还原，依赖加载其新版本。在源码检出中（dev 重定向包），库是与该检出的构建（游戏针对它构建）比较，而非与重定向包保留的副本比较。</li>
+</ul>
+<p>以上任一情况，引用被重新加载程序集的已加载程序集也会重新加载，无论其包是什么，依赖优先：引用始终绑定到它首次加载的那份副本。每个程序集获得自己的加载上下文。引用首先解析到会话的当前副本，然后是 Game Studio 自身的副本，最后是包的文件。整个集合在重新加载任何内容之前先构建：如果其中一个构建失败，什么都不重新加载，更改保持待定。</p>
+<p>某些更改需要新会话（<em>重新加载会话</em>）。输出面板会指出是哪一个以及原因，且什么都不重新加载：</p>
+<ul>
+<li>新版本增加或移除程序集的版本更改，包附带资产，或包有伴随包（其版本随之变化）。</li>
+<li>Game Studio 自身代码绑定到的程序集：随它一起交付的（引擎的包，处于其构建时的版本），或其代码按名称查找的。旁边的新副本会混用两者的类型。</li>
+</ul>
+<p>来自 NuGet 缓存的包在其版本上永不改变，因此只有当另一个版本替换它时才会重新加载。</p>
+<p>Avalonia Game Studio 在自己进程中以同样方式重新加载游戏的代码。在无法就地重新加载的情况下，它改为在新进程中重新打开会话（在询问保存之后）：上述情况、带 Avalonia 视图的程序集（插件的视图、样式和模板仍向 Avalonia 注册），以及会话无法加载的程序集。输出面板说明原因。</p>
+<p>打开的编辑器会跟随重新加载及其撤销和重做：被重新加载类型的对象会在其资产中被替换，每个编辑器游戏（以及资产预览）会替换组件、丢弃旧类型的处理器和 <code>[GameSystem(Editor = true)]</code> 系统，并创建新的。</p>
+<h2 id="测试插件的视图模型">测试插件的视图模型</h2>
+<p>两个包在测试中像 Game Studio 那样打开会话，但不带窗口：<code>Stride.Core.Assets.Editor.Testing</code>（会话及其替代项，适用于任何编辑器层）和 <code>Stride.Assets.Editor.Testing</code>（同上，但带 Stride 的资产和编辑器，大多数插件想要的）。它们不依赖测试框架，Stride 自己的编辑器测试也使用它们。它们是实验性的（<code>STREXP011</code>）。</p>
+<pre><code>await using var session = await StrideEditorTestSession.OpenAsync(new StrideEditorTestSessionOptions
+{
+    Plugins = [new MyEditorPlugin()],
+    StandInEditors = [typeof(MyAssetEditorViewModel)],
+}, (&quot;Stories/Intro&quot;, new MyAsset()));
+
+var asset = session.Asset&lt;MyAssetViewModel&gt;(&quot;Stories/Intro&quot;);
+session.Session.EditorCollection.OpenAssetEditor(asset);
+</code></pre>
+<ul>
+<li>会话把一个带给定资产的包写入临时文件夹，并用测试和 Stride 默认资产插件的插件打开它。释放它会像 Game Studio 那样关闭会话：插件离开，其用 <code>context.OnClose</code> 注册的动作运行，然后它等待后台工作并删除文件夹。在 <code>OnClose</code> 中停止后台工作的会话服务会在那里、在等待之前停止。</li>
+<li><code>ExclusiveDispatcherService</code> 是 UI 线程。<code>OpenAsync</code> 返回一个 <code>DispatcherTask</code>：等待它的测试会在调度器中继续，在那里它更改会话并释放它，正如编辑器在其 UI 线程上所做的。视图测试改为给出工具包的 UI 线程（见下文）。</li>
+<li>只有当某个视图已注册时，会话才会打开资产的编辑器：<code>StandInEditors</code> 为测试的编辑器提供替代视图。对视图本身的测试则改为注册插件的工具包伴随包。</li>
+<li>除非测试在 <code>Services</code> 中给出自己的对话框和剪贴板服务，否则它们抛出 <code>NotSupportedException</code>。<code>TestEditorDialogService</code> 是可由测试编排的对话框服务：消息框取 <code>Answers</code> 队列的答案，然后是 <code>Answer</code>（带自身按钮的消息框取答案的按钮，或 <code>PickButton</code>）；对话框和选择器取 <code>Pick...</code> 函数返回的内容，默认取消。它记录问题（<code>Messages</code>、<code>AssetPickers</code>……），且它们都不抛异常。</li>
+<li>进度窗口不显示任何东西：会话带有 <code>TestProgressWindowService</code>，除非测试给出自己的（一个 <code>TestEditorDialogService</code> 也是一个），因此测试可以运行会话自身的保存 <code>SaveSessionAsync</code>，即通知资产它们已被保存的那个。</li>
+<li><code>InitializeSession</code> 为会话初始化插件，正如 Game Studio 在其视图就绪后所做的，用于测试它们注册的会话服务和命令。</li>
+<li>会话共享一个调度器和 Game Studio 的进程级注册表，因此打开它们的测试不能并行运行。请在测试项目中关闭并行：对于 xUnit，<code>[assembly: CollectionBehavior(DisableTestParallelization = true)]</code>；其他框架有相同设置。在某个测试已打开会话时打开另一个会话会立即失败并给出说明消息（没有该检查的话，运行会挂起）。一个测试可以打开多个会话，依次或同时。</li>
+<li>包加载时不进行 NuGet 还原，也不对其项目进行 MSBuild 求值。插件资产的程序集必须先注册（<code>AssemblyRegistry.Register(typeof(MyAsset).Assembly, AssemblyCommonCategories.Assets)</code>，在测试的模块初始化器或静态构造函数中）。</li>
+<li>测试项目是一个程序（xunit.v3 使其成为 <code>Exe</code>），但只有当它拥有自己的 Stride 包时，构建才会像游戏那样编译其资产：项目旁的 <code>.sdpkg</code>、指定一个的 <code>StrideCurrentPackagePath</code>，或设为 <code>true</code> 的 <code>StrideIsExecutable</code>。三者皆无的测试项目（测试 SDK 设置 <code>IsTestProject</code>）在没有资产编译器的情况下构建，因此不需要 <code>StrideCompilerSkipBuild</code>。</li>
+<li>会话用 .NET SDK 的 MSBuild 求值项目，而编辑器包带来的 Roslyn 包会在测试输出中放入较旧的 <code>Microsoft.Build.Framework</code>。该包把 MSBuild 程序集排除在引用它的项目的输出之外（<code>StrideEditorTestingKeepMSBuildRuntime</code> 设为 <code>true</code> 会关闭这一点）。</li>
+</ul>
+<p>插件视图的无头测试（Avalonia.Headless）运行在 Avalonia 的 UI 线程上，视图必须在那里获得会话的更改。<code>Dispatcher</code> 使该线程成为会话的 UI 线程：测试从它打开会话，永不离开它，其 await 让会话的工作得以运行。调度器服务来自 <code>Stride.Core.Presentation.Avalonia</code>，视图的项目已引用它。</p>
+<pre><code>[AvaloniaFact]
+public async Task TheViewShowsTheNewTitle()
+{
+    await using var session = await StrideEditorTestSession.OpenAsync(new StrideEditorTestSessionOptions
+    {
+        Plugins = [new MyEditorPlugin()],
+        // Stride.Core.Presentation.Avalonia.Services.DispatcherService
+        Dispatcher = DispatcherService.Create(),
+    }, (&quot;Stories/Intro&quot;, new MyAsset()));
+
+    var story = session.Asset&lt;MyAssetViewModel&gt;(&quot;Stories/Intro&quot;);
+    var window = new Window { Content = new MyAssetView { DataContext = story } };
+    window.Show();
+    story.Title = &quot;Prologue&quot;;
+    Dispatcher.UIThread.RunJobs();
+    // ... check the view, then close the window before the session is disposed
+    window.Close();
+}
+</code></pre>
+<h2 id="已知限制">已知限制</h2>
+<ul>
+<li>当编辑器无法跟随重新加载、其撤销或重做时，它仍会关闭：其资产被整体恢复（自身类型被重新加载），或者编辑器、其控制器、其游戏或某个编辑器游戏服务来自被重新加载的程序集，或者某个离开或加入的程序集声明了 gizmo（已有的不会被重新创建）或渲染功能（<code>IRenderFeatureProvider</code>，编辑器的合成器不会重建）。其更改保留在会话中；对于重新加载本身，输出面板会列出要重新打开它。</li>
+<li>缩略图保留被重新加载插件的渲染功能，一如它们被创建时那样：重新加载会话以获得新的。</li>
+<li>旧程序集留在内存中，直到 Game Studio 关闭。</li>
+<li>Game Studio 的列表不限于正在编辑的项目：它们显示会话中每个包带来的内容。这涵盖<em>添加资产</em>模板、<em>添加组件</em>和<em>创建实体</em>菜单、gizmo 列表、属性网格的类型选择器和资产选择器。当一个会话中有两个游戏（或一个游戏和一个库）时，一个的插件和脚本会在编辑另一个时出现。<code>PackageTypeScope.For(package).Contains(type)</code> 判断某个类型是否对某个项目可用，合成器的渲染功能已经在用它。</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

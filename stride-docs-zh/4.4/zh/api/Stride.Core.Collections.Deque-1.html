@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 Deque&lt;T&gt; | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 Deque&lt;T&gt; | Stride API " name="title"/>
+<meta content="A double-ended queue (deque), which provides O(1) indexed access, O(1) removals from the front and back, amortized O(1) insertions to the front and back, and O(N) insertions and removals anywhere else (with the operations getting slower as the index approaches the middle)." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Collections_Deque_1.md&amp;value=---%0Auid%3A%20Stride.Core.Collections.Deque%601%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Collections.Deque`1">
+<h1 class="text-break" data-uid="Stride.Core.Collections.Deque`1" id="Stride_Core_Collections_Deque_1">
+类   Deque&lt;T&gt;  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L43" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Collections.html">Collections</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>双限队列(deque)，提供O(1)索引访问，O(1)从前部和后部清除，摊销O(1)插入到前部和后部，O(N)插入和清除到其他任何地方(随着索引接近中间，操作变慢).</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public sealed class Deque&lt;T&gt; : IList&lt;T&gt;, ICollection&lt;T&gt;, IEnumerable&lt;T&gt;, IList, ICollection, IEnumerable</code></pre>
+</div>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>装饰中包含的元素类型。</p>
+</dd>
+</dl>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">Deque&lt;T&gt;</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;T&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;T&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ilist">IList</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.icollection">ICollection</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerable">IEnumerable</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.Extensions.ArrayExtensions.html#Stride_Core_Extensions_ArrayExtensions_ComputeHash__1_System_Collections_Generic_ICollection___0__System_Collections_Generic_IEqualityComparer___0__">ArrayExtensions.ComputeHash&lt;T&gt;(ICollection&lt;T&gt;, IEqualityComparer&lt;T&gt;?)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_ForEach__1_System_Collections_Generic_IEnumerable___0__System_Action___0__">EnumerableExtensions.ForEach&lt;T&gt;(IEnumerable&lt;T&gt;, Action&lt;T&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_IndexOf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__">EnumerableExtensions.IndexOf&lt;T&gt;(IEnumerable&lt;T&gt;, Func&lt;T, bool&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_LastIndexOf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__">EnumerableExtensions.LastIndexOf&lt;T&gt;(IEnumerable&lt;T&gt;, Func&lt;T, bool&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.CollectionExtensions.html#Stride_Core_Extensions_CollectionExtensions_SwapRemoveAt__1_System_Collections_Generic_IList___0__System_Int32_">CollectionExtensions.SwapRemoveAt&lt;T&gt;(IList&lt;T&gt;, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.CollectionExtensions.html#Stride_Core_Extensions_CollectionExtensions_SwapRemove__1_System_Collections_Generic_IList___0____0_">CollectionExtensions.SwapRemove&lt;T&gt;(IList&lt;T&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_ForEach__1_System_Collections_IEnumerable_System_Action___0__">EnumerableExtensions.ForEach&lt;T&gt;(IEnumerable, Action&lt;T&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_IsNullOrEmpty_System_Collections_IEnumerable_">EnumerableExtensions.IsNullOrEmpty(IEnumerable?)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Collections.Deque`1.#ctor*" id="Stride_Core_Collections_Deque_1__ctor_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.#ctor" id="Stride_Core_Collections_Deque_1__ctor">
+  Deque()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L86" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Collections.Deque-1.html">Deque&lt;T&gt;</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Deque()</code></pre>
+</div>
+<a data-uid="Stride.Core.Collections.Deque`1.#ctor*" id="Stride_Core_Collections_Deque_1__ctor_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.#ctor(System.Int32)" id="Stride_Core_Collections_Deque_1__ctor_System_Int32_">
+  Deque(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L71" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Collections.Deque-1.html">Deque&lt;T&gt;</a>具有指定容量的类别。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Deque(int capacity)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>capacity</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>初发力。 一定有两只比<code>0</code>。</p>
+</dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Collections.Deque`1.Capacity*" id="Stride_Core_Collections_Deque_1_Capacity_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.Capacity" id="Stride_Core_Collections_Deque_1_Capacity">
+  Capacity
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L456" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置此调值的能力。 此值必须始终大于零， 此属性不能设定为小于<a class="xref" href="Stride.Core.Collections.Deque-1.html#Stride_Core_Collections_Deque_1_Count">Count</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int Capacity { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd><p><code>Capacity</code>无法设置为小于<a class="xref" href="Stride.Core.Collections.Deque-1.html#Stride_Core_Collections_Deque_1_Count">计数</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.Deque`1.Count*" id="Stride_Core_Collections_Deque_1_Count_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.Count" id="Stride_Core_Collections_Deque_1_Count">
+  Count
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L503" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得此调值中包含的元素数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int Count { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>此处包含的元素数量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.Deque`1.Item*" id="Stride_Core_Collections_Deque_1_Item_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.Item(System.Int32)" id="Stride_Core_Collections_Deque_1_Item_System_Int32_">
+  this[int]
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L105" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在指定的索引中获取或设置项目。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public T this[int index] { get; set; }</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要获取或设定的项目索引。</p>
+</dd>
+</dl>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">index</code>在此列表中不是一个有效的索引。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>此属性设定为只读列表。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Collections.Deque`1.AddToBack*" id="Stride_Core_Collections_Deque_1_AddToBack_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.AddToBack(`0)" id="Stride_Core_Collections_Deque_1_AddToBack__0_">
+  AddToBack(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L809" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在此矩形的后面插入单个元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void AddToBack(T value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <span class="xref">T</span></dt>
+<dd><p>插入的元素。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.Deque`1.AddToFront*" id="Stride_Core_Collections_Deque_1_AddToFront_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.AddToFront(`0)" id="Stride_Core_Collections_Deque_1_AddToFront__0_">
+  AddToFront(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L819" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>3⁄4 ̄ ̧漯B</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void AddToFront(T value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <span class="xref">T</span></dt>
+<dd><p>插入的元素。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.Deque`1.BinarySearch*" id="Stride_Core_Collections_Deque_1_BinarySearch_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.BinarySearch(`0)" id="Stride_Core_Collections_Deque_1_BinarySearch__0_">
+  BinarySearch(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L179" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在此进行二进制搜索<a class="xref" href="Stride.Core.Collections.Deque-1.html">Deque&lt;T&gt;</a>要寻找<code class="paramref">value</code>使用默认比较器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int BinarySearch(T value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <span class="xref">T</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>零基指数<code class="paramref">value</code>在此排序中<a class="xref" href="Stride.Core.Collections.Deque-1.html">标准 &lt; T&gt;</a>,如果<code class="paramref">value</code>中找到；否则，负数是下一个元素的索引的位元补充，大于<code class="paramref">value</code>或，如果没有更大的元素，则以<a class="xref" href="Stride.Core.Collections.Deque-1.html#Stride_Core_Collections_Deque_1_Count">计数</a>。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Collections_Deque_1_BinarySearch__0__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>此选项中的项目未定义结果<a class="xref" href="Stride.Core.Collections.Deque-1.html">Deque&lt;T&gt;</a>没有命令。</p>
+</div>
+<a data-uid="Stride.Core.Collections.Deque`1.BinarySearch*" id="Stride_Core_Collections_Deque_1_BinarySearch_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.BinarySearch``1(`0,``0)" id="Stride_Core_Collections_Deque_1_BinarySearch__1__0___0_">
+  BinarySearch&lt;TComparer&gt;(T, TComparer)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L185" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在此进行二进制搜索<a class="xref" href="Stride.Core.Collections.Deque-1.html">Deque&lt;T&gt;</a>要寻找<code class="paramref">value</code>使用<code class="paramref">comparer</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int BinarySearch&lt;TComparer&gt;(T value, TComparer comparer) where TComparer : IComparer&lt;T&gt;, allows ref struct</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <span class="xref">T</span></dt>
+<dd></dd>
+<dt><code>comparer</code> <span class="xref">TComparer</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>零基指数<code class="paramref">value</code>在此排序中<a class="xref" href="Stride.Core.Collections.Deque-1.html">标准 &lt; T&gt;</a>,如果<code class="paramref">value</code>中找到；否则，负数是下一个元素的索引的位元补充，大于<code class="paramref">value</code>或，如果没有更大的元素，则以<a class="xref" href="Stride.Core.Collections.Deque-1.html#Stride_Core_Collections_Deque_1_Count">计数</a>。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TComparer</code></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_Collections_Deque_1_BinarySearch__1__0___0__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>此选项中的项目未定义结果<a class="xref" href="Stride.Core.Collections.Deque-1.html">Deque&lt;T&gt;</a>没有命令。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">comparer</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.Deque`1.Clear*" id="Stride_Core_Collections_Deque_1_Clear_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.Clear" id="Stride_Core_Collections_Deque_1_Clear">
+  Clear()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L899" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从此对话框中删除所有项目。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Clear()</code></pre>
+</div>
+<a data-uid="Stride.Core.Collections.Deque`1.GetEnumerator*" id="Stride_Core_Collections_Deque_1_GetEnumerator_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.GetEnumerator" id="Stride_Core_Collections_Deque_1_GetEnumerator">
+  GetEnumerator()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L287" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回通过收藏重现的计数器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IEnumerator&lt;T&gt; GetEnumerator()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerator-1">IEnumerator</a>&lt;T&gt;</dt>
+<dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerator-1">数字&lt;T&gt;</a>这可以用来通过收集方式进行迁移。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.Deque`1.IndexOf*" id="Stride_Core_Collections_Deque_1_IndexOf_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.IndexOf(`0)" id="Stride_Core_Collections_Deque_1_IndexOf__0_">
+  IndexOf(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L158" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定本列表中特定项目的索引。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int IndexOf(T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd><p>在此列表中查找对象。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>指数<code class="paramref">item</code>； 否则， - 1。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.Deque`1.Insert*" id="Stride_Core_Collections_Deque_1_Insert_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.Insert(System.Int32,`0)" id="Stride_Core_Collections_Deque_1_Insert_System_Int32__0_">
+  Insert(int, T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L131" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在指定的索引中在此列表中插入一个项目。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Insert(int index, T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>零基指数，其中<code class="paramref">item</code>应插入。</p>
+</dd>
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd><p>在此列表中插入对象。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">index</code>在此列表中不是一个有效的索引。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>此列表只读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.Deque`1.InsertRange*" id="Stride_Core_Collections_Deque_1_InsertRange_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.InsertRange(System.Int32,System.Collections.Generic.IEnumerable{`0})" id="Stride_Core_Collections_Deque_1_InsertRange_System_Int32_System_Collections_Generic_IEnumerable__0__">
+  InsertRange(int, IEnumerable&lt;T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L831" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将元素集合插入到此对话框。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void InsertRange(int index, IEnumerable&lt;T&gt; collection)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>插入收藏的索引。</p>
+</dd>
+<dt><code>collection</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</dt>
+<dd><p>要插入的元素集。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">index</code>并不是源的插入点的有效索引。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.Deque`1.Remove*" id="Stride_Core_Collections_Deque_1_Remove_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.Remove(`0)" id="Stride_Core_Collections_Deque_1_Remove__0_">
+  Remove(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L271" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从此列表中删除特定对象的第一次出现。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Remove(T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd><p>从此列表中删除的对象。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>若为<code class="paramref">item</code>已成功从列表中删除； 否则， 错误。 如果<code class="paramref">item</code>在此列表中找不到。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>此列表只读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.Deque`1.RemoveAt*" id="Stride_Core_Collections_Deque_1_RemoveAt_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.RemoveAt(System.Int32)" id="Stride_Core_Collections_Deque_1_RemoveAt_System_Int32_">
+  RemoveAt(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L147" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除指定索引中的项目。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void RemoveAt(int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要删除的项目的零基索引。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">index</code>在此列表中不是一个有效的索引。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>此列表只读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.Deque`1.RemoveFromBack*" id="Stride_Core_Collections_Deque_1_RemoveFromBack_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.RemoveFromBack" id="Stride_Core_Collections_Deque_1_RemoveFromBack">
+  RemoveFromBack()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L875" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除并返回此调值的最后一个元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public T RemoveFromBack()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>上个元素</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd><p>修行处空。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.Deque`1.RemoveFromFront*" id="Stride_Core_Collections_Deque_1_RemoveFromFront_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.RemoveFromFront" id="Stride_Core_Collections_Deque_1_RemoveFromFront">
+  RemoveFromFront()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L888" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除并返回此调值的第一个元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public T RemoveFromFront()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>前第一义。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd><p>修行处空。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.Deque`1.RemoveRange*" id="Stride_Core_Collections_Deque_1_RemoveRange_"></a>
+<h3 data-uid="Stride.Core.Collections.Deque`1.RemoveRange(System.Int32,System.Int32)" id="Stride_Core_Collections_Deque_1_RemoveRange_System_Int32_System_Int32_">
+  RemoveRange(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L858" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从此对话框中删除一系列元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void RemoveRange(int offset, int count)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>offset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>进入开始范围时的坐标。</p>
+</dd>
+<dt><code>count</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要删除的元素数。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>无论是<code class="paramref">offset</code>或<code class="paramref">count</code>低于 0。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>范围 [<code class="paramref">offset</code>, <code class="paramref">offset</code> + <code class="paramref">count</code>)不在[0]范围内，<a class="xref" href="Stride.Core.Collections.Deque-1.html#Stride_Core_Collections_Deque_1_Count">计数</a>).</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/Dequeue.cs/#L43">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

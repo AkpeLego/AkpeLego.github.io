@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>使用 Visual Studio 2026 构建 Stride | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="使用 Visual Studio 2026 构建 Stride | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="使用-visual-studio-2026-构建-stride">使用 Visual Studio 2026 构建 Stride</h1>
+
+<p>以下是使用 Visual Studio 构建 Stride 的步骤。如果你没有或不想使用 Visual Studio，请参阅<a href="building-source-windows-other-ide.html">使用其他 IDE 构建</a>。</p>
+<ol>
+<li><strong>克隆仓库</strong>，使用 Git UI 客户端或从命令行克隆：
+<pre><code class="lang-bash">git lfs clone https://github.com/stride3d/stride.git
+</code></pre>
+</li>
+<li><strong>打开解决方案：</strong>
+<ul>
+<li>用 Visual Studio 打开 <code>&lt;StrideDir&gt;\build\Stride.slnx</code>。</li>
+<li>在 <code>60-Editor</code> 解决方案文件夹中构建 <code>Stride.GameStudio</code> 工程（它应该是默认启动工程），或直接从 Visual Studio 工具栏运行它。</li>
+<li><em>可选</em>，打开并构建 <code>Stride.Android.slnf</code>、<code>Stride.iOS.slnf</code> 等。</li>
+</ul>
+</li>
+</ol>
+<div class="WARNING">
+<h5>警告</h5>
+<p><strong>不要使用 GitHub -&gt; Code -&gt; Download ZIP 选项</strong>，因为这不会包含 LFS 文件。</p>
+</div>
+<h2 id="如果构建失败">如果构建失败</h2>
+<ul>
+<li>测试项目的某些错误是正常的，GameStudio 仍然会启动。</li>
+<li>如果缺少 <a href="https://learn.microsoft.com/en-us/visualstudio/extensibility/installing-the-visual-studio-sdk?view=visualstudio">Visual Studio SDK</a>，Visual Studio 扩展可能无法构建，但 Game Studio 仍会启动。</li>
+<li>如果你认为已有最新版本而跳过了任何<strong>先决条件</strong>，请更新到最新版本以确保无误。</li>
+<li>如果 2026 旁边还装有旧版本，Visual Studio 可能无法正确构建。如果你想保留这些版本，请确保它们是最新的，并确保使用 Visual Studio 2026 构建 Stride。</li>
+<li>系统的 <code>PATH</code> 中不应包含旧版本的 MSBuild（例如，应移除 <code>...\Microsoft Visual Studio\2019\BuildTools\MSBuild\Current\Bin</code>）。</li>
+<li>某些改动可能需要重启系统。如果尚未重启，请尝试一下，例如出现以下错误时：
+<ul>
+<li><code>Could not find a compatible version of MSBuild.</code></li>
+<li><code>Path to dotnet executable is not set.</code></li>
+</ul>
+</li>
+<li>确保 Git、Git LFS 和 Visual Studio 可以访问互联网。</li>
+<li>关闭 Visual Studio，清除 NuGet 缓存（<code>dotnet nuget locals all --clear</code>），删除 <code>\build</code> 内隐藏的 <code>.vs</code> 文件夹和 <code>bin\packages</code> 中的文件，终止所有 <code>msbuild</code> 及其他 Visual Studio 进程，然后构建整个解决方案并运行 GameStudio。</li>
+</ul>
+<div class="WARNING">
+<h5>警告</h5>
+<p>测试解决方案可能会失败，但这不应阻止你构建 <code>Stride.GameStudio</code>。</p>
+</div>
+<h2 id="其他-ide">其他 IDE</h2>
+<p>使用 Visual Studio 构建 Stride 引擎并非必须。你也可以完全通过命令行或其他 IDE（例如 <a href="building-source-windows-other-ide.html">Rider 或 Visual Studio Code</a>）构建。</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

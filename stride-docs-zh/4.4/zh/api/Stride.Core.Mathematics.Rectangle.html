@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>结构体 Rectangle | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="结构体 Rectangle | Stride API " name="title"/>
+<meta content="A rectangle structure defining X,Y,Width,Height." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Mathematics_Rectangle.md&amp;value=---%0Auid%3A%20Stride.Core.Mathematics.Rectangle%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Mathematics.Rectangle">
+<h1 class="text-break" data-uid="Stride.Core.Mathematics.Rectangle" id="Stride_Core_Mathematics_Rectangle">
+结构体   Rectangle  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L33" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Mathematics.html">Mathematics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.Mathematics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>一个矩形结构定义了X,Y,Width,Height.</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataContract("Rectangle")]
+[DataStyle(DataStyle.Compact)]
+public struct Rectangle : IEquatable&lt;Rectangle&gt;, ISpanFormattable, IFormattable</code></pre>
+</div>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a>&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.ispanformattable">ISpanFormattable</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iformattable">IFormattable</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsPointer__1___0__">UnsafeUtilities.AsPointer&lt;T&gt;(ref T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__System_Int32_">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__System_Int32_">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__2___0__">UnsafeUtilities.As&lt;TFrom, TTo&gt;(ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_BitCast__2___0_">UnsafeUtilities.BitCast&lt;TFrom, TTo&gt;(TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Mathematics.Rectangle.#ctor*" id="Stride_Core_Mathematics_Rectangle__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.#ctor(System.Int32,System.Int32,System.Int32,System.Int32)" id="Stride_Core_Mathematics_Rectangle__ctor_System_Int32_System_Int32_System_Int32_System_Int32_">
+  Rectangle(int, int, int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L50" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Rectangle(int x, int y, int width, int height)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>左边</p>
+</dd>
+<dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>顶上。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>宽度。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>高处。</p>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Empty" id="Stride_Core_Mathematics_Rectangle_Empty">
+  Empty
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L41" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>空圆形。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Rectangle Empty</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Height" id="Stride_Core_Mathematics_Rectangle_Height">
+  Height
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L126" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置高度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(3)]
+public int Height</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>高处。</p>
+</dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Width" id="Stride_Core_Mathematics_Rectangle_Width">
+  Width
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L119" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置宽度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(2)]
+public int Width</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>宽度。</p>
+</dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.X" id="Stride_Core_Mathematics_Rectangle_X">
+  X
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L105" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置X位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(0)]
+public int X</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>X号位置</p>
+</dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Y" id="Stride_Core_Mathematics_Rectangle_Y">
+  Y
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L112" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置Y位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(1)]
+public int Y</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>Y位置。</p>
+</dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Bottom*" id="Stride_Core_Mathematics_Rectangle_Bottom_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Bottom" id="Stride_Core_Mathematics_Rectangle_Bottom">
+  Bottom
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L94" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置底部。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly int Bottom { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>下关。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.BottomLeft*" id="Stride_Core_Mathematics_Rectangle_BottomLeft_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.BottomLeft" id="Stride_Core_Mathematics_Rectangle_BottomLeft">
+  BottomLeft
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L211" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得矩形左下角的位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly Point BottomLeft { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Point.html">Point</a></dt>
+<dd><p>长方形左下角。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.BottomRight*" id="Stride_Core_Mathematics_Rectangle_BottomRight_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.BottomRight" id="Stride_Core_Mathematics_Rectangle_BottomRight">
+  BottomRight
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L217" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得矩形右下角的位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly Point BottomRight { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Point.html">Point</a></dt>
+<dd><p>长方形的右下角。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Center*" id="Stride_Core_Mathematics_Rectangle_Center_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Center" id="Stride_Core_Mathematics_Rectangle_Center">
+  Center
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L154" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得指定矩形中心点。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly Point Center { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Point.html">Point</a></dt>
+<dd><p>中间。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.IsEmpty*" id="Stride_Core_Mathematics_Rectangle_IsEmpty_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.IsEmpty" id="Stride_Core_Mathematics_Rectangle_IsEmpty">
+  IsEmpty
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L169" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个表示矩形是否为空的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool IsEmpty { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果[是空；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Left*" id="Stride_Core_Mathematics_Rectangle_Left_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Left" id="Stride_Core_Mathematics_Rectangle_Left">
+  Left
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L62" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置左边。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int Left { readonly get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>左边</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Location*" id="Stride_Core_Mathematics_Rectangle_Location_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Location" id="Stride_Core_Mathematics_Rectangle_Location">
+  Location
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L134" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设定位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Point Location { readonly get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Point.html">Point</a></dt>
+<dd><p>地点</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Right*" id="Stride_Core_Mathematics_Rectangle_Right_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Right" id="Stride_Core_Mathematics_Rectangle_Right">
+  Right
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L84" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置右边。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly int Right { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>右边</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Size*" id="Stride_Core_Mathematics_Rectangle_Size_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Size" id="Stride_Core_Mathematics_Rectangle_Size">
+  Size
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L181" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置矩形的大小。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Size2 Size { readonly get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Size2.html">Size2</a></dt>
+<dd><p>长方形的大小。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Top*" id="Stride_Core_Mathematics_Rectangle_Top_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Top" id="Stride_Core_Mathematics_Rectangle_Top">
+  Top
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L73" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设顶。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int Top { readonly get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>顶上。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.TopLeft*" id="Stride_Core_Mathematics_Rectangle_TopLeft_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.TopLeft" id="Stride_Core_Mathematics_Rectangle_TopLeft">
+  TopLeft
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L199" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得矩形左上角的位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly Point TopLeft { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Point.html">Point</a></dt>
+<dd><p>长方形左上角。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.TopRight*" id="Stride_Core_Mathematics_Rectangle_TopRight_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.TopRight" id="Stride_Core_Mathematics_Rectangle_TopRight">
+  TopRight
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L205" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得矩形右上角的位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly Point TopRight { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Point.html">Point</a></dt>
+<dd><p>长方形右上角。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Contains*" id="Stride_Core_Mathematics_Rectangle_Contains_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Contains(Stride.Core.Mathematics.Int2)" id="Stride_Core_Mathematics_Rectangle_Contains_Stride_Core_Mathematics_Int2_">
+  Contains(Int2)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L312" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>检查， 如果指定<a class="xref" href="Stride.Core.Mathematics.Int2.html">Int2</a>内在<a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool Contains(Int2 int2)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>int2</code> <a class="xref" href="Stride.Core.Mathematics.Int2.html">Int2</a></dt>
+<dd><p>坐标<a class="xref" href="Stride.Core.Mathematics.Int2.html">单位2</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<a class="xref" href="Stride.Core.Mathematics.Int2.html">单位2</a>内在<a class="xref" href="Stride.Core.Mathematics.Rectangle.html">矩形</a>，否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Contains*" id="Stride_Core_Mathematics_Rectangle_Contains_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Contains(Stride.Core.Mathematics.Point)" id="Stride_Core_Mathematics_Rectangle_Contains_Stride_Core_Mathematics_Point_">
+  Contains(Point)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L256" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定此矩形是否包含指定的点。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool Contains(Point value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Point.html">Point</a></dt>
+<dd><p>评估点。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Contains*" id="Stride_Core_Mathematics_Rectangle_Contains_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Contains(Stride.Core.Mathematics.Point@,System.Boolean@)" id="Stride_Core_Mathematics_Rectangle_Contains_Stride_Core_Mathematics_Point__System_Boolean__">
+  Contains(ref readonly Point, out bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L265" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定此矩形是否包含指定的点。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly void Contains(ref readonly Point value, out bool result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Point.html">Point</a></dt>
+<dd><p>评估点。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果指定的点包含在这个矩形内，则 [输出属性] 真； 假的。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Contains*" id="Stride_Core_Mathematics_Rectangle_Contains_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Contains(Stride.Core.Mathematics.Rectangle)" id="Stride_Core_Mathematics_Rectangle_Contains_Stride_Core_Mathematics_Rectangle_">
+  Contains(Rectangle)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L272" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定此矩形是否完全包含指定的矩形。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool Contains(Rectangle value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>要评价的矩形。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Contains*" id="Stride_Core_Mathematics_Rectangle_Contains_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Contains(Stride.Core.Mathematics.Rectangle@,System.Boolean@)" id="Stride_Core_Mathematics_Rectangle_Contains_Stride_Core_Mathematics_Rectangle__System_Boolean__">
+  Contains(ref readonly Rectangle, out bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L281" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定此矩形是否完全包含指定的矩形。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly void Contains(ref readonly Rectangle value, out bool result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>要评价的矩形。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>[出 退出时， 如果这个矩形完全包含指定的矩形， 则为真， 如果不是， 则为假。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Contains*" id="Stride_Core_Mathematics_Rectangle_Contains_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Contains(Stride.Core.Mathematics.Vector2)" id="Stride_Core_Mathematics_Rectangle_Contains_Stride_Core_Mathematics_Vector2_">
+  Contains(Vector2)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L302" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>检查， 如果指定<a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a>内在<a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool Contains(Vector2 vector2D)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vector2D</code> <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a></dt>
+<dd><p>坐标<a class="xref" href="Stride.Core.Mathematics.Vector2.html">矢量2</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<a class="xref" href="Stride.Core.Mathematics.Vector2.html">矢量2</a>内在<a class="xref" href="Stride.Core.Mathematics.Rectangle.html">矩形</a>，否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Contains*" id="Stride_Core_Mathematics_Rectangle_Contains_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Contains(System.Int32,System.Int32)" id="Stride_Core_Mathematics_Rectangle_Contains_System_Int32_System_Int32_">
+  Contains(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L249" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定此矩形是否包含以 x 和 Y 坐标为代表的指定点。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool Contains(int x, int y)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>指定点的x坐标。</p>
+</dd>
+<dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>指定点的y坐标。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Contains*" id="Stride_Core_Mathematics_Rectangle_Contains_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Contains(System.Single,System.Single)" id="Stride_Core_Mathematics_Rectangle_Contains_System_Single_System_Single_">
+  Contains(float, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L292" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>检查， 如果指定点在内部<a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool Contains(float x, float y)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>X点坐标。</p>
+</dd>
+<dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>Y点坐标。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果点在里面<a class="xref" href="Stride.Core.Mathematics.Rectangle.html">矩形</a>，否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Equals*" id="Stride_Core_Mathematics_Rectangle_Equals_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Equals(Stride.Core.Mathematics.Rectangle)" id="Stride_Core_Mathematics_Rectangle_Equals_Stride_Core_Mathematics_Rectangle_">
+  Equals(Rectangle)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L426" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否指定<a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a>与此实例相同。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool Equals(Rectangle other)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>other</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Mathematics.Rectangle.html">矩形</a>比较一下此实例。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定<a class="xref" href="Stride.Core.Mathematics.Rectangle.html">矩形</a>与此实例相同；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Equals*" id="Stride_Core_Mathematics_Rectangle_Equals_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Equals(System.Object)" id="Stride_Core_Mathematics_Rectangle_Equals_System_Object_">
+  Equals(object?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L414" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否指定<span class="xref">object</span>与此实例相同。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly bool Equals(object? obj)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>obj</code> <span class="xref">object</span></dt>
+<dd><p>那个<span class="xref">object</span>比较一下此实例。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定<span class="xref">object</span>与此实例相同；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.GetHashCode*" id="Stride_Core_Mathematics_Rectangle_GetHashCode_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.GetHashCode" id="Stride_Core_Mathematics_Rectangle_GetHashCode">
+  GetHashCode()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L437" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回此实例的散列代码。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly int GetHashCode()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>适合用于散列算法的散列代码和像散列表这样的数据结构。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Inflate*" id="Stride_Core_Mathematics_Rectangle_Inflate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Inflate(System.Int32,System.Int32)" id="Stride_Core_Mathematics_Rectangle_Inflate_System_Int32_System_Int32_">
+  Inflate(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L238" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以指定的水平值和垂直值将矩形边缘推出。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Inflate(int horizontalAmount, int verticalAmount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>horizontalAmount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>价值推出侧边。</p>
+</dd>
+<dt><code>verticalAmount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>值推上下推出。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Intersect*" id="Stride_Core_Mathematics_Rectangle_Intersect_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Intersect(Stride.Core.Mathematics.Rectangle,Stride.Core.Mathematics.Rectangle)" id="Stride_Core_Mathematics_Rectangle_Intersect_Stride_Core_Mathematics_Rectangle_Stride_Core_Mathematics_Rectangle_">
+  Intersect(Rectangle, Rectangle)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L341" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个矩形，定义一个矩形与另一个矩形重叠的区域。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Rectangle Intersect(Rectangle value1, Rectangle value2)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>最早的矩形比较。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>第二长方形作比较。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>交汇矩形。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Intersect*" id="Stride_Core_Mathematics_Rectangle_Intersect_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Intersect(Stride.Core.Mathematics.Rectangle@,Stride.Core.Mathematics.Rectangle@,Stride.Core.Mathematics.Rectangle@)" id="Stride_Core_Mathematics_Rectangle_Intersect_Stride_Core_Mathematics_Rectangle__Stride_Core_Mathematics_Rectangle__Stride_Core_Mathematics_Rectangle__">
+  Intersect(ref readonly Rectangle, ref readonly Rectangle, out Rectangle)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L351" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个矩形，定义一个矩形与另一个矩形重叠的区域。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Intersect(ref readonly Rectangle value1, ref readonly Rectangle value2, out Rectangle result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>最早的矩形比较。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>第二长方形作比较。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>[出 前两个参数重叠的区域。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Intersects*" id="Stride_Core_Mathematics_Rectangle_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Intersects(Stride.Core.Mathematics.Rectangle)" id="Stride_Core_Mathematics_Rectangle_Intersects_Stride_Core_Mathematics_Rectangle_">
+  Intersects(Rectangle)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L319" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定指定的矩形是否与这个矩形相交。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool Intersects(Rectangle value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>要评价的矩形。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Intersects*" id="Stride_Core_Mathematics_Rectangle_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Intersects(Stride.Core.Mathematics.Rectangle@,System.Boolean@)" id="Stride_Core_Mathematics_Rectangle_Intersects_Stride_Core_Mathematics_Rectangle__System_Boolean__">
+  Intersects(ref readonly Rectangle, out bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L330" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定指定的矩形是否与这个矩形相交。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly void Intersects(ref readonly Rectangle value, out bool result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>要评价的矩形</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果指定的矩形与这个矩形相交，则[输出属性]为真；否则为假。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Offset*" id="Stride_Core_Mathematics_Rectangle_Offset_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Offset(Stride.Core.Mathematics.Point)" id="Stride_Core_Mathematics_Rectangle_Offset_Stride_Core_Mathematics_Point_">
+  Offset(Point)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L221" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>改变矩形的位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Offset(Point amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>amount</code> <a class="xref" href="Stride.Core.Mathematics.Point.html">Point</a></dt>
+<dd><p>调整矩形位置的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Offset*" id="Stride_Core_Mathematics_Rectangle_Offset_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Offset(System.Int32,System.Int32)" id="Stride_Core_Mathematics_Rectangle_Offset_System_Int32_System_Int32_">
+  Offset(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L229" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>改变矩形的位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Offset(int offsetX, int offsetY)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>offsetX</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>X位置的变化。</p>
+</dd>
+<dt><code>offsetY</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>改变Y位置。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.ToString*" id="Stride_Core_Mathematics_Rectangle_ToString_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.ToString" id="Stride_Core_Mathematics_Rectangle_ToString">
+  ToString()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L476" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回此实例的完全合格类型名称。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly string ToString()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>完全合格的类型名称。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.ToString*" id="Stride_Core_Mathematics_Rectangle_ToString_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.ToString(System.String,System.IFormatProvider)" id="Stride_Core_Mathematics_Rectangle_ToString_System_String_System_IFormatProvider_">
+  ToString(string?, IFormatProvider?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L486" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>代表此实例。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly string ToString(string? format, IFormatProvider? formatProvider)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>format</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>这个格式</p>
+</dd>
+<dt><code>formatProvider</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iformatprovider">IFormatProvider</a></dt>
+<dd><p>格式提供者。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">字符串</a>代表此实例。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Union*" id="Stride_Core_Mathematics_Rectangle_Union_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Union(Stride.Core.Mathematics.Rectangle,Stride.Core.Mathematics.Int2)" id="Stride_Core_Mathematics_Rectangle_Union_Stride_Core_Mathematics_Rectangle_Stride_Core_Mathematics_Int2_">
+  Union(Rectangle, Int2)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L373" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个新的矩形，将给定的矩形的点纳入其中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Rectangle Union(Rectangle rectangle, Int2 point)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>rectangle</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>原长方形。</p>
+</dd>
+<dt><code>point</code> <a class="xref" href="Stride.Core.Mathematics.Int2.html">Int2</a></dt>
+<dd><p>纳入的要点。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>工会矩形。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Union*" id="Stride_Core_Mathematics_Rectangle_Union_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Union(Stride.Core.Mathematics.Rectangle,Stride.Core.Mathematics.Rectangle)" id="Stride_Core_Mathematics_Rectangle_Union_Stride_Core_Mathematics_Rectangle_Stride_Core_Mathematics_Rectangle_">
+  Union(Rectangle, Rectangle)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L386" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个完全包含另外两个矩形的新矩形。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Rectangle Union(Rectangle value1, Rectangle value2)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>最早的矩形内置。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>第二圆矩所蕴。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>工会矩形。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.Union*" id="Stride_Core_Mathematics_Rectangle_Union_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.Union(Stride.Core.Mathematics.Rectangle@,Stride.Core.Mathematics.Rectangle@,Stride.Core.Mathematics.Rectangle@)" id="Stride_Core_Mathematics_Rectangle_Union_Stride_Core_Mathematics_Rectangle__Stride_Core_Mathematics_Rectangle__Stride_Core_Mathematics_Rectangle__">
+  Union(ref readonly Rectangle, ref readonly Rectangle, out Rectangle)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L398" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个完全包含另外两个矩形的新矩形。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Union(ref readonly Rectangle value1, ref readonly Rectangle value2, out Rectangle result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>最早的矩形内置。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>第二圆矩所蕴。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>[出 矩形必须是前两个矩形的结合。</p>
+</dd>
+</dl>
+<h2 class="section" id="operators">运算符</h2>
+<a data-uid="Stride.Core.Mathematics.Rectangle.op_Equality*" id="Stride_Core_Mathematics_Rectangle_op_Equality_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.op_Equality(Stride.Core.Mathematics.Rectangle,Stride.Core.Mathematics.Rectangle)" id="Stride_Core_Mathematics_Rectangle_op_Equality_Stride_Core_Mathematics_Rectangle_Stride_Core_Mathematics_Rectangle_">
+  operator ==(Rectangle, Rectangle)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L448" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行操作员 ===</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator ==(Rectangle left, Rectangle right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>左边</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>右边</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>接线员的结果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Rectangle.op_Implicit*" id="Stride_Core_Mathematics_Rectangle_op_Implicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.op_Implicit(Stride.Core.Mathematics.Rectangle)~Stride.Core.Mathematics.RectangleF" id="Stride_Core_Mathematics_Rectangle_op_Implicit_Stride_Core_Mathematics_Rectangle__Stride_Core_Mathematics_RectangleF">
+  implicit operator RectangleF(Rectangle)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L470" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行默认转换为<a class="xref" href="Stride.Core.Mathematics.RectangleF.html">RectangleF</a>结构。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static implicit operator RectangleF(Rectangle value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>来源<a class="xref" href="Stride.Core.Mathematics.Rectangle.html">矩形</a>数值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.RectangleF.html">RectangleF</a></dt>
+<dd><p>转换的结构。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Rectangle_op_Implicit_Stride_Core_Mathematics_Rectangle__Stride_Core_Mathematics_RectangleF_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>从直角到浮点</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Rectangle.op_Inequality*" id="Stride_Core_Mathematics_Rectangle_op_Inequality_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Rectangle.op_Inequality(Stride.Core.Mathematics.Rectangle,Stride.Core.Mathematics.Rectangle)" id="Stride_Core_Mathematics_Rectangle_op_Inequality_Stride_Core_Mathematics_Rectangle_Stride_Core_Mathematics_Rectangle_">
+  operator !=(Rectangle, Rectangle)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L459" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行操作员!=。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator !=(Rectangle left, Rectangle right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>左边</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>右边</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>接线员的结果。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Rectangle.cs/#L33">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 MathUtil | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 MathUtil | Stride API " name="title"/>
+<meta content="Common utility methods for math operations." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Mathematics_MathUtil.md&amp;value=---%0Auid%3A%20Stride.Core.Mathematics.MathUtil%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Mathematics.MathUtil">
+<h1 class="text-break" data-uid="Stride.Core.Mathematics.MathUtil" id="Stride_Core_Mathematics_MathUtil">
+类   MathUtil  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L39" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Mathematics.html">Mathematics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.Mathematics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>数学操作的常用方法。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static class MathUtil</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">MathUtil</span></div>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.Pi" id="Stride_Core_Mathematics_MathUtil_Pi">
+  Pi
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L54" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>指定近似为 180 度的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public const float Pi = 3.1415927</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.PiOverFour" id="Stride_Core_Mathematics_MathUtil_PiOverFour">
+  PiOverFour
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L69" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>指定 QQ/4 的近似值为 45 度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public const float PiOverFour = 0.7853982</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.PiOverTwo" id="Stride_Core_Mathematics_MathUtil_PiOverTwo">
+  PiOverTwo
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L64" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>指定% 2 的近似值为 90 度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public const float PiOverTwo = 1.5707964</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.TwoPi" id="Stride_Core_Mathematics_MathUtil_TwoPi">
+  TwoPi
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L59" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>指定为 360 度的 2 的近似值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public const float TwoPi = 6.2831855</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.ZeroTolerance" id="Stride_Core_Mathematics_MathUtil_ZeroTolerance">
+  ZeroTolerance
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L44" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>所有绝对数字小于等于零的数值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public const float ZeroTolerance = 1E-06</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.ZeroToleranceDouble" id="Stride_Core_Mathematics_MathUtil_ZeroToleranceDouble">
+  ZeroToleranceDouble
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L49" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>所有绝对数字小于等于零的数值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public const double ZeroToleranceDouble = 4E-323</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Mathematics.MathUtil.AlignDown*" id="Stride_Core_Mathematics_MathUtil_AlignDown_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.AlignDown(System.Int32,System.Int32)" id="Stride_Core_Mathematics_MathUtil_AlignDown_System_Int32_System_Int32_">
+  AlignDown(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L563" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>向下调整值以匹配欲望对齐。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int AlignDown(int value, int alignment)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>其价值。</p>
+</dd>
+<dt><code>alignment</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>校对</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>对齐值(多对齐值).</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.AlignUp*" id="Stride_Core_Mathematics_MathUtil_AlignUp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.AlignUp(System.Int32,System.Int32)" id="Stride_Core_Mathematics_MathUtil_AlignUp_System_Int32_System_Int32_">
+  AlignUp(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L550" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>对齐以匹配欲望对齐。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int AlignUp(int value, int alignment)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>其价值。</p>
+</dd>
+<dt><code>alignment</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>校对</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>对齐值(多对齐值).</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.Array*" id="Stride_Core_Mathematics_MathUtil_Array_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.Array``1(``0,System.Int32)" id="Stride_Core_Mathematics_MathUtil_Array__1___0_System_Int32_">
+  Array&lt;T&gt;(T, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L156" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建指定的一维数组<code class="typeparamref">T</code>和<code class="paramref">length</code>由指定的填充<code class="paramref">value</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static T[] Array&lt;T&gt;(T value, int length)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <span class="xref">T</span></dt>
+<dd><p>填充数组的值。</p>
+</dd>
+<dt><code>length</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要创建的数组大小。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt>T[]</dt>
+<dd><p>指定类型的新一维数组，其长度为指定，并填充指定值。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>要创建的数组类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.BilinearSample*" id="Stride_Core_Mathematics_MathUtil_BilinearSample_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.BilinearSample(Stride.Core.Mathematics.Vector2,Stride.Core.Mathematics.Int2,System.ReadOnlySpan{System.Single})" id="Stride_Core_Mathematics_MathUtil_BilinearSample_Stride_Core_Mathematics_Vector2_Stride_Core_Mathematics_Int2_System_ReadOnlySpan_System_Single__">
+  BilinearSample(Vector2, Int2, ReadOnlySpan&lt;float&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L917" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>四点的样本<code class="paramref">coord</code>输入<code class="paramref">texture</code>，并返回基于<code class="paramref">coord</code>从这些点</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float BilinearSample(Vector2 coord, Int2 textureSize, ReadOnlySpan&lt;float&gt; texture)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>coord</code> <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a></dt>
+<dd><p>纹理中的一个分数坐标，其中0是第一个像素，0.5是第一个像素和第二个像素之间的半个像素等。<br/>这不同于常见的GPU纹理取样，其中0.5将是第一个像素，而0将是第一个像素和最后一个像素之间的中间，并用环绕取样。</p>
+</dd>
+<dt><code>textureSize</code> <a class="xref" href="Stride.Core.Mathematics.Int2.html">Int2</a></dt>
+<dd><p>纹理每个维的像素量</p>
+</dd>
+<dt><code>texture</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+<dd><p>纹理像素数据设置以匹配以下访问模式 [x + y * 大小。 X].</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>加权平均数<code class="paramref">coord</code></p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>像素数据的数量与指定的大小不符</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.BilinearSample*" id="Stride_Core_Mathematics_MathUtil_BilinearSample_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.BilinearSample(Stride.Core.Mathematics.Vector2,Stride.Core.Mathematics.Int2,System.Single*)" id="Stride_Core_Mathematics_MathUtil_BilinearSample_Stride_Core_Mathematics_Vector2_Stride_Core_Mathematics_Int2_System_Single__">
+  BilinearSample(Vector2, Int2, float*)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L937" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>四点的样本<code class="paramref">coord</code>输入<code class="paramref">texture</code>，并返回基于<code class="paramref">coord</code>从这些点</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float BilinearSample(Vector2 coord, Int2 textureSize, float* texture)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>coord</code> <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a></dt>
+<dd><p>纹理中的一个分数坐标，其中0是第一个像素，0.5是第一个像素和第二个像素之间的半个像素等。<br/>这不同于常见的GPU纹理取样，其中0.5将是第一个像素，而0将是第一个像素和最后一个像素之间的中间，并用环绕取样。</p>
+</dd>
+<dt><code>textureSize</code> <a class="xref" href="Stride.Core.Mathematics.Int2.html">Int2</a></dt>
+<dd><p>纹理每个维的像素量</p>
+</dd>
+<dt><code>texture</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>*</dt>
+<dd><p>纹理像素数据设置以匹配以下访问模式 [x + y * 大小。 X].</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>加权平均数<code class="paramref">coord</code></p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.BilinearSample*" id="Stride_Core_Mathematics_MathUtil_BilinearSample_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.BilinearSample``1(Stride.Core.Mathematics.Vector2,Stride.Core.Mathematics.Int2,System.ReadOnlySpan{``0})" id="Stride_Core_Mathematics_MathUtil_BilinearSample__1_Stride_Core_Mathematics_Vector2_Stride_Core_Mathematics_Int2_System_ReadOnlySpan___0__">
+  BilinearSample&lt;T&gt;(Vector2, Int2, ReadOnlySpan&lt;T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L865" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>四点的样本<code class="paramref">coord</code>输入<code class="paramref">texture</code>，并返回基于<code class="paramref">coord</code>从这些点</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static T BilinearSample&lt;T&gt;(Vector2 coord, Int2 textureSize, ReadOnlySpan&lt;T&gt; texture) where T : unmanaged, IMultiplyOperators&lt;T, float, T&gt;, IAdditionOperators&lt;T, T, T&gt;</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>coord</code> <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a></dt>
+<dd><p>纹理中的一个分数坐标，其中0是第一个像素，0.5是第一个像素和第二个像素之间的半个像素等。<br/>这不同于常见的GPU纹理取样，其中0.5将是第一个像素，而0将是第一个像素和最后一个像素之间的中间，并用环绕取样。</p>
+</dd>
+<dt><code>textureSize</code> <a class="xref" href="Stride.Core.Mathematics.Int2.html">Int2</a></dt>
+<dd><p>纹理每个维的像素量</p>
+</dd>
+<dt><code>texture</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;T&gt;</dt>
+<dd><p>纹理像素数据设置以匹配以下访问模式 [x + y * 大小。 X].</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>加权平均数<code class="paramref">coord</code></p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>包含在一个像素中的数据</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>像素数据的数量与指定的大小不符</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.BilinearSample*" id="Stride_Core_Mathematics_MathUtil_BilinearSample_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.BilinearSample``1(Stride.Core.Mathematics.Vector2,Stride.Core.Mathematics.Int2,``0*)" id="Stride_Core_Mathematics_MathUtil_BilinearSample__1_Stride_Core_Mathematics_Vector2_Stride_Core_Mathematics_Int2___0__">
+  BilinearSample&lt;T&gt;(Vector2, Int2, T*)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L886" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>四点的样本<code class="paramref">coord</code>输入<code class="paramref">texture</code>，并返回基于<code class="paramref">coord</code>从这些点</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static T BilinearSample&lt;T&gt;(Vector2 coord, Int2 textureSize, T* texture) where T : unmanaged, IMultiplyOperators&lt;T, float, T&gt;, IAdditionOperators&lt;T, T, T&gt;</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>coord</code> <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a></dt>
+<dd><p>纹理中的一个分数坐标，其中0是第一个像素，0.5是第一个像素和第二个像素之间的半个像素等。<br/>这不同于常见的GPU纹理取样，其中0.5将是第一个像素，而0将是第一个像素和最后一个像素之间的中间，并用环绕取样。</p>
+</dd>
+<dt><code>textureSize</code> <a class="xref" href="Stride.Core.Mathematics.Int2.html">Int2</a></dt>
+<dd><p>纹理每个维的像素量</p>
+</dd>
+<dt><code>texture</code> T*</dt>
+<dd><p>纹理像素数据设置以匹配以下访问模式 [x + y * 大小。 X].</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>加权平均数<code class="paramref">coord</code></p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>包含在一个像素中的数据</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.Clamp*" id="Stride_Core_Mathematics_MathUtil_Clamp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.Clamp(System.Double,System.Double,System.Double)" id="Stride_Core_Mathematics_MathUtil_Clamp_System_Double_System_Double_System_Double_">
+  Clamp(double, double, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L294" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>粘贴指定的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static double Clamp(double value, double min, double max)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>其价值。</p>
+</dd>
+<dt><code>min</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>一分钟。</p>
+</dd>
+<dt><code>max</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>最大一个。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>夹在分钟和最大值之间的结果</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.Clamp*" id="Stride_Core_Mathematics_MathUtil_Clamp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.Clamp(System.Int32,System.Int32,System.Int32)" id="Stride_Core_Mathematics_MathUtil_Clamp_System_Int32_System_Int32_System_Int32_">
+  Clamp(int, int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L306" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>粘贴指定的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int Clamp(int value, int min, int max)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>其价值。</p>
+</dd>
+<dt><code>min</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>一分钟。</p>
+</dd>
+<dt><code>max</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>最大一个。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>夹在分钟和最大值之间的结果</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.Clamp*" id="Stride_Core_Mathematics_MathUtil_Clamp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.Clamp(System.Single,System.Single,System.Single)" id="Stride_Core_Mathematics_MathUtil_Clamp_System_Single_System_Single_System_Single_">
+  Clamp(float, float, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L282" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>粘贴指定的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float Clamp(float value, float min, float max)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>其价值。</p>
+</dd>
+<dt><code>min</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>一分钟。</p>
+</dd>
+<dt><code>max</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>最大一个。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>夹在分钟和最大值之间的结果</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.DegreesToRadians*" id="Stride_Core_Mathematics_MathUtil_DegreesToRadians_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.DegreesToRadians(System.Single)" id="Stride_Core_Mathematics_MathUtil_DegreesToRadians_System_Single_">
+  DegreesToRadians(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L210" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将学位转换为弧度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float DegreesToRadians(float degree)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>degree</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>要转换的值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>转换值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.DegreesToRevolutions*" id="Stride_Core_Mathematics_MathUtil_DegreesToRevolutions_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.DegreesToRevolutions(System.Single)" id="Stride_Core_Mathematics_MathUtil_DegreesToRevolutions_System_Single_">
+  DegreesToRevolutions(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L200" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将学位转换为革命。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float DegreesToRevolutions(float degree)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>degree</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>要转换的值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>转换值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.ExpDecay*" id="Stride_Core_Mathematics_MathUtil_ExpDecay_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.ExpDecay(System.Double,System.Double,System.Double,System.Double)" id="Stride_Core_Mathematics_MathUtil_ExpDecay_System_Double_System_Double_System_Double_System_Double_">
+  ExpDecay(double, double, double, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L707" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>标志性堤坝。 替代品<code>a = lerp(a, b, damping * dt)</code>使用绕 Y 轴翻转的指数函数： e^ (- t)</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static double ExpDecay(double a, double b, double lambda, double dt)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>a</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>初始价值</p>
+</dd>
+<dt><code>b</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>高原值</p>
+</dd>
+<dt><code>lambda</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>拦板</p>
+</dd>
+<dt><code>dt</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>离散时间单位 三角洲时间</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>a到b的值依羊肉和dt而定。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.ExpDecay*" id="Stride_Core_Mathematics_MathUtil_ExpDecay_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.ExpDecay(System.Single,System.Single,System.Single,System.Single)" id="Stride_Core_Mathematics_MathUtil_ExpDecay_System_Single_System_Single_System_Single_System_Single_">
+  ExpDecay(float, float, float, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L691" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>标志性堤坝。 替代品<code>a = lerp(a, b, damping * dt)</code>使用绕 Y 轴翻转的指数函数： e^ (- t)</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float ExpDecay(float a, float b, float lambda, float dt)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>a</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>初始价值</p>
+</dd>
+<dt><code>b</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>高原值</p>
+</dd>
+<dt><code>lambda</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>拦板</p>
+</dd>
+<dt><code>dt</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>离散时间单位 三角洲时间</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>a到b的值依羊肉和dt而定。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.FindMax*" id="Stride_Core_Mathematics_MathUtil_FindMax_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.FindMax``1(System.ReadOnlySpan{``0})" id="Stride_Core_Mathematics_MathUtil_FindMax__1_System_ReadOnlySpan___0__">
+  FindMax&lt;T&gt;(ReadOnlySpan&lt;T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L762" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回包含在<code class="paramref">values</code></p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static T FindMax&lt;T&gt;(ReadOnlySpan&lt;T&gt; values) where T : INumber&lt;T&gt;</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;T&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_MathUtil_FindMax__1_System_ReadOnlySpan___0___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>如果类型和架构支持， 可能加速模拟</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">values</code>为空</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.FindMinMax*" id="Stride_Core_Mathematics_MathUtil_FindMinMax_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.FindMinMax``1(System.ReadOnlySpan{``0},``0@,``0@)" id="Stride_Core_Mathematics_MathUtil_FindMinMax__1_System_ReadOnlySpan___0____0____0__">
+  FindMinMax&lt;T&gt;(ReadOnlySpan&lt;T&gt;, out T, out T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L805" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回包含在<code class="paramref">values</code></p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void FindMinMax&lt;T&gt;(ReadOnlySpan&lt;T&gt; values, out T min, out T max) where T : INumber&lt;T&gt;</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;T&gt;</dt>
+<dd></dd>
+<dt><code>min</code> <span class="xref">T</span></dt>
+<dd></dd>
+<dt><code>max</code> <span class="xref">T</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_MathUtil_FindMinMax__1_System_ReadOnlySpan___0____0____0___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>如果类型和架构支持， 可能加速模拟</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">values</code>为空</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.FindMin*" id="Stride_Core_Mathematics_MathUtil_FindMin_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.FindMin``1(System.ReadOnlySpan{``0})" id="Stride_Core_Mathematics_MathUtil_FindMin__1_System_ReadOnlySpan___0__">
+  FindMin&lt;T&gt;(ReadOnlySpan&lt;T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L719" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回包含在<code class="paramref">values</code></p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static T FindMin&lt;T&gt;(ReadOnlySpan&lt;T&gt; values) where T : INumber&lt;T&gt;</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;T&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_MathUtil_FindMin__1_System_ReadOnlySpan___0___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>如果类型和架构支持， 可能加速模拟</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">values</code>为空</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.GradiansToDegrees*" id="Stride_Core_Mathematics_MathUtil_GradiansToDegrees_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.GradiansToDegrees(System.Single)" id="Stride_Core_Mathematics_MathUtil_GradiansToDegrees_System_Single_">
+  GradiansToDegrees(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L250" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将格氏转换为学位。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float GradiansToDegrees(float gradian)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>gradian</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>要转换的值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>转换值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.GradiansToRadians*" id="Stride_Core_Mathematics_MathUtil_GradiansToRadians_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.GradiansToRadians(System.Single)" id="Stride_Core_Mathematics_MathUtil_GradiansToRadians_System_Single_">
+  GradiansToRadians(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L260" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将格氏转化为弧度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float GradiansToRadians(float gradian)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>gradian</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>要转换的值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>转换值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.GradiansToRevolutions*" id="Stride_Core_Mathematics_MathUtil_GradiansToRevolutions_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.GradiansToRevolutions(System.Single)" id="Stride_Core_Mathematics_MathUtil_GradiansToRevolutions_System_Single_">
+  GradiansToRevolutions(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L240" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>转格为革命。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float GradiansToRevolutions(float gradian)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>gradian</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>要转换的值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>转换值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.InverseLerp*" id="Stride_Core_Mathematics_MathUtil_InverseLerp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.InverseLerp(System.Double,System.Double,System.Double)" id="Stride_Core_Mathematics_MathUtil_InverseLerp_System_Double_System_Double_System_Double_">
+  InverseLerp(double, double, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L332" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>反插值为线性值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static double InverseLerp(double min, double max, double value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>min</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>逆插值中发生的最小值。</p>
+</dd>
+<dt><code>max</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>逆插值的最大值。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>得到反插值值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>返回反线性插座。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.InverseLerp*" id="Stride_Core_Mathematics_MathUtil_InverseLerp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.InverseLerp(System.Single,System.Single,System.Single)" id="Stride_Core_Mathematics_MathUtil_InverseLerp_System_Single_System_Single_System_Single_">
+  InverseLerp(float, float, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L318" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>反插值为线性值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float InverseLerp(float min, float max, float value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>min</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>逆插值中发生的最小值。</p>
+</dd>
+<dt><code>max</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>逆插值的最大值。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>得到反插值值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>返回反线性插座。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.IsAligned*" id="Stride_Core_Mathematics_MathUtil_IsAligned_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.IsAligned(System.Int32,System.Int32)" id="Stride_Core_Mathematics_MathUtil_IsAligned_System_Int32_System_Int32_">
+  IsAligned(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L576" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定指定的值是否对齐。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsAligned(int value, int alignment)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>其价值。</p>
+</dd>
+<dt><code>alignment</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>校对</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定值对齐；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.IsInRange*" id="Stride_Core_Mathematics_MathUtil_IsInRange_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.IsInRange(System.Int32,System.Int32,System.Int32)" id="Stride_Core_Mathematics_MathUtil_IsInRange_System_Int32_System_Int32_System_Int32_">
+  IsInRange(int, int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L434" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定该值是否在给定范围内(包括其中)。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsInRange(int value, int min, int max)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>其价值。</p>
+</dd>
+<dt><code>min</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>范围最小值。</p>
+</dd>
+<dt><code>max</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>范围的最大值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果值在指定范围内；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.IsInRange*" id="Stride_Core_Mathematics_MathUtil_IsInRange_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.IsInRange(System.Single,System.Single,System.Single)" id="Stride_Core_Mathematics_MathUtil_IsInRange_System_Single_System_Single_System_Single_">
+  IsInRange(float, float, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L422" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定该值是否在给定范围内(包括其中)。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsInRange(float value, float min, float max)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>其价值。</p>
+</dd>
+<dt><code>min</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>范围最小值。</p>
+</dd>
+<dt><code>max</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>范围的最大值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果值在指定范围内；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.IsOne*" id="Stride_Core_Mathematics_MathUtil_IsOne_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.IsOne(System.Single)" id="Stride_Core_Mathematics_MathUtil_IsOne_System_Single_">
+  IsOne(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L131" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定指定的值是否接近一个值(1.0f)。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsOne(float a)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>a</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>浮华之值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定的值接近一个(1.0f)； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.IsPow2*" id="Stride_Core_Mathematics_MathUtil_IsPow2_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.IsPow2(System.Int32)" id="Stride_Core_Mathematics_MathUtil_IsPow2_System_Int32_">
+  IsPow2(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L444" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定指定的 x 是否为 pow2.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsPow2(int x)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>这X。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定的 x 是 pow2; 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.IsZero*" id="Stride_Core_Mathematics_MathUtil_IsZero_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.IsZero(System.Double)" id="Stride_Core_Mathematics_MathUtil_IsZero_System_Double_">
+  IsZero(double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L121" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定指定的值是否接近零(0.0f).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsZero(double a)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>a</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>浮华之值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定的值接近0(0.0f)；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.IsZero*" id="Stride_Core_Mathematics_MathUtil_IsZero_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.IsZero(System.Single)" id="Stride_Core_Mathematics_MathUtil_IsZero_System_Single_">
+  IsZero(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L111" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定指定的值是否接近零(0.0f).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsZero(float a)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>a</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>浮华之值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定的值接近0(0.0f)；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.Lerp*" id="Stride_Core_Mathematics_MathUtil_Lerp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.Lerp(System.Byte,System.Byte,System.Single)" id="Stride_Core_Mathematics_MathUtil_Lerp_System_Byte_System_Byte_System_Single_">
+  Lerp(byte, byte, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L382" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用线性函数用给定的量在两个值之间内插。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static byte Lerp(byte from, byte to, float amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>from</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></dt>
+<dd><p>内插值从。</p>
+</dd>
+<dt><code>to</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></dt>
+<dd><p>内插值。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>内插量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></dt>
+<dd><p>基于数值的线性插值的结果。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_MathUtil_Lerp_System_Byte_System_Byte_System_Single__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a href="http://www.encyclopediaofmath.org/index.php/Linear_interpolation">http://www.encyclopediaofmath.org/index.php/Linear_interpolation</a>和<a href="http://fgiesen.wordpress.com/2012/08/15/linear-interpolation-past-present-and-future/">http://fgiesen.wordpress.com/2012/08/15/linear-interpolation-past-present-and-future/</a></p>
+</div>
+<a data-uid="Stride.Core.Mathematics.MathUtil.Lerp*" id="Stride_Core_Mathematics_MathUtil_Lerp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.Lerp(System.Double,System.Double,System.Double)" id="Stride_Core_Mathematics_MathUtil_Lerp_System_Double_System_Double_System_Double_">
+  Lerp(double, double, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L350" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用线性函数用给定的量在两个值之间内插。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static double Lerp(double from, double to, double amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>from</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>内插值从。</p>
+</dd>
+<dt><code>to</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>内插值。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>内插量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>基于数值的线性插值的结果。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_MathUtil_Lerp_System_Double_System_Double_System_Double__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a href="http://www.encyclopediaofmath.org/index.php/Linear_interpolation">http://www.encyclopediaofmath.org/index.php/Linear_interpolation</a>和<a href="http://fgiesen.wordpress.com/2012/08/15/linear-interpolation-past-present-and-future/">http://fgiesen.wordpress.com/2012/08/15/linear-interpolation-past-present-and-future/</a></p>
+</div>
+<a data-uid="Stride.Core.Mathematics.MathUtil.Lerp*" id="Stride_Core_Mathematics_MathUtil_Lerp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.Lerp(System.Single,System.Single,System.Single)" id="Stride_Core_Mathematics_MathUtil_Lerp_System_Single_System_Single_System_Single_">
+  Lerp(float, float, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L366" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用线性函数用给定的量在两个值之间内插。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float Lerp(float from, float to, float amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>from</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>内插值从。</p>
+</dd>
+<dt><code>to</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>内插值。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>内插量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>基于数值的线性插值的结果。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_MathUtil_Lerp_System_Single_System_Single_System_Single__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a href="http://www.encyclopediaofmath.org/index.php/Linear_interpolation">http://www.encyclopediaofmath.org/index.php/Linear_interpolation</a>和<a href="http://fgiesen.wordpress.com/2012/08/15/linear-interpolation-past-present-and-future/">http://fgiesen.wordpress.com/2012/08/15/linear-interpolation-past-present-and-future/</a></p>
+</div>
+<a data-uid="Stride.Core.Mathematics.MathUtil.LinearToSRgb*" id="Stride_Core_Mathematics_MathUtil_LinearToSRgb_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.LinearToSRgb(System.Single)" id="Stride_Core_Mathematics_MathUtil_LinearToSRgb_System_Single_">
+  LinearToSRgb(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L465" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将浮点值从线性转换为 SRGB。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float LinearToSRgb(float linearValue)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>linearValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>线性值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>编码的 SRGB 值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.Log2*" id="Stride_Core_Mathematics_MathUtil_Log2_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.Log2(System.Int32)" id="Stride_Core_Mathematics_MathUtil_Log2_System_Int32_">
+  Log2(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L486" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算整数的对数 2。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int Log2(int i)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>i</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>输入整数</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p><returns>对数2(i) 四舍五入到较低的整数</returns></p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.Log2*" id="Stride_Core_Mathematics_MathUtil_Log2_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.Log2(System.Single)" id="Stride_Core_Mathematics_MathUtil_Log2_System_Single_">
+  Log2(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L476" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算浮动点的对数 2。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float Log2(float x)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>输入浮动</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p><returns>日志2(x)</returns></p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.Mod*" id="Stride_Core_Mathematics_MathUtil_Mod_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.Mod(System.Int32,System.Int32)" id="Stride_Core_Mathematics_MathUtil_Mod_System_Int32_System_Int32_">
+  Mod(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L663" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算标准数学modulo(相对于剩余).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int Mod(int value, int divisor)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>其价值。</p>
+</dd>
+<dt><code>divisor</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>师曰。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>0和divisor之间的值。 结果会和divisor一样</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_MathUtil_Mod_System_Int32_System_Int32__examples">示例</h4>
+<pre><code class="lang-csharp">Mod(-2, 8) -&gt; 6</code></pre>
+<a data-uid="Stride.Core.Mathematics.MathUtil.Mod*" id="Stride_Core_Mathematics_MathUtil_Mod_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.Mod(System.Single,System.Single)" id="Stride_Core_Mathematics_MathUtil_Mod_System_Single_System_Single_">
+  Mod(float, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L675" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算标准数学modulo(相对于剩余).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float Mod(float value, float divisor)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>其价值。</p>
+</dd>
+<dt><code>divisor</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>师曰。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>0和divisor之间的值。 结果会和divisor一样</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_MathUtil_Mod_System_Single_System_Single__examples">示例</h4>
+<pre><code class="lang-csharp">Mod(-2, 8) -&gt; 6</code></pre>
+<a data-uid="Stride.Core.Mathematics.MathUtil.NearEqual*" id="Stride_Core_Mathematics_MathUtil_NearEqual_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.NearEqual(System.Single,System.Single)" id="Stride_Core_Mathematics_MathUtil_NearEqual_System_Single_System_Single_">
+  NearEqual(float, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L82" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>检查 a 和 b 是否几乎相等，同时考虑到浮点数的大小( 不同于<a class="xref" href="Stride.Core.Mathematics.MathUtil.html#Stride_Core_Mathematics_MathUtil_WithinEpsilon_System_Single_System_Single_System_Single_">WithinEpsilon(float, float, float)</a>见评论。 见评论。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool NearEqual(float a, float b)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>a</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>左值比较。</p>
+</dd>
+<dt><code>b</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>比较的正确值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果一个几乎等于b,<code>false</code>否则</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_MathUtil_NearEqual_System_Single_System_Single__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>密码是用布鲁斯·道森在<a href="http://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/">Comparing Floating point numbers 2012 edition</a>。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.MathUtil.NextPowerOfTwo*" id="Stride_Core_Mathematics_MathUtil_NextPowerOfTwo_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.NextPowerOfTwo(System.Int32)" id="Stride_Core_Mathematics_MathUtil_NextPowerOfTwo_System_Int32_">
+  NextPowerOfTwo(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L502" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个整数中两个的下一个功率。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int NextPowerOfTwo(int x)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>尺寸。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>系统，Int32</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_MathUtil_NextPowerOfTwo_System_Int32__remarks">备注</h4>
+<div class="markdown level1 remarks"><p><a href="https://graphics.stanford.edu/%7Eseander/bithacks.html#RoundUpPowerOf2">https://graphics.stanford.edu/~seander/bithacks.html#RoundUpPowerOf2</a></p>
+</div>
+<a data-uid="Stride.Core.Mathematics.MathUtil.NextPowerOfTwo*" id="Stride_Core_Mathematics_MathUtil_NextPowerOfTwo_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.NextPowerOfTwo(System.Single)" id="Stride_Core_Mathematics_MathUtil_NextPowerOfTwo_System_Single_">
+  NextPowerOfTwo(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L521" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得下一力二为大小。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float NextPowerOfTwo(float size)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>size</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>尺寸。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>系统，Int32</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.PreviousPowerOfTwo*" id="Stride_Core_Mathematics_MathUtil_PreviousPowerOfTwo_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.PreviousPowerOfTwo(System.Int32)" id="Stride_Core_Mathematics_MathUtil_PreviousPowerOfTwo_System_Int32_">
+  PreviousPowerOfTwo(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L530" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取所提供整数中两个的先前功率。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int PreviousPowerOfTwo(int size)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>size</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>值</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.PreviousPowerOfTwo*" id="Stride_Core_Mathematics_MathUtil_PreviousPowerOfTwo_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.PreviousPowerOfTwo(System.Single)" id="Stride_Core_Mathematics_MathUtil_PreviousPowerOfTwo_System_Single_">
+  PreviousPowerOfTwo(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L539" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得之前提供的2个浮点的能量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float PreviousPowerOfTwo(float size)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>size</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>值</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.RadiansToDegrees*" id="Stride_Core_Mathematics_MathUtil_RadiansToDegrees_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.RadiansToDegrees(System.Single)" id="Stride_Core_Mathematics_MathUtil_RadiansToDegrees_System_Single_">
+  RadiansToDegrees(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L270" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将弧度转换为度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float RadiansToDegrees(float radian)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>radian</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>要转换的值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>转换值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.RadiansToGradians*" id="Stride_Core_Mathematics_MathUtil_RadiansToGradians_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.RadiansToGradians(System.Single)" id="Stride_Core_Mathematics_MathUtil_RadiansToGradians_System_Single_">
+  RadiansToGradians(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L230" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将弧度转换为格氏。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float RadiansToGradians(float radian)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>radian</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>要转换的值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>转换值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.RadiansToRevolutions*" id="Stride_Core_Mathematics_MathUtil_RadiansToRevolutions_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.RadiansToRevolutions(System.Single)" id="Stride_Core_Mathematics_MathUtil_RadiansToRevolutions_System_Single_">
+  RadiansToRevolutions(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L220" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将弧度转换为革命。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float RadiansToRevolutions(float radian)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>radian</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>要转换的值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>转换值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.RevolutionsToDegrees*" id="Stride_Core_Mathematics_MathUtil_RevolutionsToDegrees_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.RevolutionsToDegrees(System.Single)" id="Stride_Core_Mathematics_MathUtil_RevolutionsToDegrees_System_Single_">
+  RevolutionsToDegrees(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L170" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将革命转换为学位。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float RevolutionsToDegrees(float revolution)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>revolution</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>要转换的值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>转换值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.RevolutionsToGradians*" id="Stride_Core_Mathematics_MathUtil_RevolutionsToGradians_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.RevolutionsToGradians(System.Single)" id="Stride_Core_Mathematics_MathUtil_RevolutionsToGradians_System_Single_">
+  RevolutionsToGradians(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L190" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将革命转换为格鲁派。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float RevolutionsToGradians(float revolution)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>revolution</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>要转换的值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>转换值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.RevolutionsToRadians*" id="Stride_Core_Mathematics_MathUtil_RevolutionsToRadians_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.RevolutionsToRadians(System.Single)" id="Stride_Core_Mathematics_MathUtil_RevolutionsToRadians_System_Single_">
+  RevolutionsToRadians(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L180" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将革命转换为弧度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float RevolutionsToRadians(float revolution)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>revolution</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>要转换的值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>转换值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.SRgbToLinear*" id="Stride_Core_Mathematics_MathUtil_SRgbToLinear_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.SRgbToLinear(System.Single)" id="Stride_Core_Mathematics_MathUtil_SRgbToLinear_System_Single_">
+  SRgbToLinear(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L454" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从 sRGB 转换为线性浮点数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float SRgbToLinear(float sRgbValue)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>sRgbValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>SRGB 数值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>线性值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.SmoothStep*" id="Stride_Core_Mathematics_MathUtil_SmoothStep_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.SmoothStep(System.Single)" id="Stride_Core_Mathematics_MathUtil_SmoothStep_System_Single_">
+  SmoothStep(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L394" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>进行0到1之间的平滑(立方赫米特)插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float SmoothStep(float amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>0到1之间的数值表示插值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_MathUtil_SmoothStep_System_Single__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a href="https://en.wikipedia.org/wiki/Smoothstep">https://en.wikipedia.org/wiki/Smoothstep</a></p>
+</div>
+<a data-uid="Stride.Core.Mathematics.MathUtil.SmootherStep*" id="Stride_Core_Mathematics_MathUtil_SmootherStep_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.SmootherStep(System.Single)" id="Stride_Core_Mathematics_MathUtil_SmootherStep_System_Single_">
+  SmootherStep(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L408" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>进行0到1之间的平滑(er)插值，并在端点上以0为第一和第二顺序的衍生物。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float SmootherStep(float amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>0到1之间的数值表示插值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_MathUtil_SmootherStep_System_Single__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>见<a href="https://en.wikipedia.org/wiki/Smoothstep">https://en.wikipedia.org/wiki/Smoothstep</a></p>
+</div>
+<a data-uid="Stride.Core.Mathematics.MathUtil.Snap*" id="Stride_Core_Mathematics_MathUtil_Snap_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.Snap(Stride.Core.Mathematics.Vector2,System.Single)" id="Stride_Core_Mathematics_MathUtil_Snap_Stride_Core_Mathematics_Vector2_System_Single_">
+  Snap(Vector2, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L614" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将所有矢量组件对准最近的间隔。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Vector2 Snap(Vector2 value, float gap)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a></dt>
+<dd><p>向量来抓</p>
+</dd>
+<dt><code>gap</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>间隔间隙。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector2.html">Vector2</a></dt>
+<dd><p>组件崩溃到最近间隔的向量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.Snap*" id="Stride_Core_Mathematics_MathUtil_Snap_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.Snap(Stride.Core.Mathematics.Vector3,System.Single)" id="Stride_Core_Mathematics_MathUtil_Snap_Stride_Core_Mathematics_Vector3_System_Single_">
+  Snap(Vector3, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L629" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将所有矢量组件对准最近的间隔。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Vector3 Snap(Vector3 value, float gap)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>向量来抓</p>
+</dd>
+<dt><code>gap</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>间隔间隙。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>组件崩溃到最近间隔的向量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.Snap*" id="Stride_Core_Mathematics_MathUtil_Snap_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.Snap(Stride.Core.Mathematics.Vector4,System.Single)" id="Stride_Core_Mathematics_MathUtil_Snap_Stride_Core_Mathematics_Vector4_System_Single_">
+  Snap(Vector4, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L645" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将所有矢量组件对准最近的间隔。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Vector4 Snap(Vector4 value, float gap)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a></dt>
+<dd><p>向量来抓</p>
+</dd>
+<dt><code>gap</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>间隔间隙。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a></dt>
+<dd><p>组件崩溃到最近间隔的向量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.Snap*" id="Stride_Core_Mathematics_MathUtil_Snap_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.Snap(System.Double,System.Double)" id="Stride_Core_Mathematics_MathUtil_Snap_System_Double_System_Double_">
+  Snap(double, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L601" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将一个值对准最近的间隔。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static double Snap(double value, double gap)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>破解的价值。</p>
+</dd>
+<dt><code>gap</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>间隔间隙。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>提供值的最近间隔。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.Snap*" id="Stride_Core_Mathematics_MathUtil_Snap_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.Snap(System.Single,System.Single)" id="Stride_Core_Mathematics_MathUtil_Snap_System_Single_System_Single_">
+  Snap(float, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L588" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将一个值对准最近的间隔。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float Snap(float value, float gap)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>破解的价值。</p>
+</dd>
+<dt><code>gap</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>间隔间隙。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>提供值的最近间隔。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.TrilinearSample*" id="Stride_Core_Mathematics_MathUtil_TrilinearSample_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.TrilinearSample(Stride.Core.Mathematics.Vector3,Stride.Core.Mathematics.Int3,System.ReadOnlySpan{System.Single})" id="Stride_Core_Mathematics_MathUtil_TrilinearSample_Stride_Core_Mathematics_Vector3_Stride_Core_Mathematics_Int3_System_ReadOnlySpan_System_Single__">
+  TrilinearSample(Vector3, Int3, ReadOnlySpan&lt;float&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L1047" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>八点的样本<code class="paramref">coord</code>输入<code class="paramref">texture</code>，并返回基于<code class="paramref">coord</code>从这些点</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float TrilinearSample(Vector3 coord, Int3 textureSize, ReadOnlySpan&lt;float&gt; texture)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>coord</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>纹理中的一个分数坐标，其中0是第一个像素，0.5是第一个像素和第二个像素之间的半个像素等。<br/>这不同于常见的GPU纹理取样，其中0.5将是第一个像素，而0将是第一个像素和最后一个像素之间的中间，并用环绕取样。</p>
+</dd>
+<dt><code>textureSize</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>纹理每个维的像素量</p>
+</dd>
+<dt><code>texture</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>&gt;</dt>
+<dd><p>纹理像素数据下架，以匹配以下访问模式[x + y *大小。 X + z *大小。 X *大小。 Y].</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>加权平均数<code class="paramref">coord</code></p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>像素数据的数量与指定的大小不符</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.TrilinearSample*" id="Stride_Core_Mathematics_MathUtil_TrilinearSample_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.TrilinearSample(Stride.Core.Mathematics.Vector3,Stride.Core.Mathematics.Int3,System.Single*)" id="Stride_Core_Mathematics_MathUtil_TrilinearSample_Stride_Core_Mathematics_Vector3_Stride_Core_Mathematics_Int3_System_Single__">
+  TrilinearSample(Vector3, Int3, float*)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L1067" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>八点的样本<code class="paramref">coord</code>输入<code class="paramref">texture</code>，并返回基于<code class="paramref">coord</code>从这些点</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float TrilinearSample(Vector3 coord, Int3 textureSize, float* texture)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>coord</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>纹理中的一个分数坐标，其中0是第一个像素，0.5是第一个像素和第二个像素之间的半个像素等。<br/>这不同于常见的GPU纹理取样，其中0.5将是第一个像素，而0将是第一个像素和最后一个像素之间的中间，并用环绕取样。</p>
+</dd>
+<dt><code>textureSize</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>纹理每个维的像素量</p>
+</dd>
+<dt><code>texture</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>*</dt>
+<dd><p>纹理像素数据下架，以匹配以下访问模式[x + y *大小。 X + z *大小。 X *大小。 Y].</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>加权平均数<code class="paramref">coord</code></p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.TrilinearSample*" id="Stride_Core_Mathematics_MathUtil_TrilinearSample_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.TrilinearSample``1(Stride.Core.Mathematics.Vector3,Stride.Core.Mathematics.Int3,System.ReadOnlySpan{``0})" id="Stride_Core_Mathematics_MathUtil_TrilinearSample__1_Stride_Core_Mathematics_Vector3_Stride_Core_Mathematics_Int3_System_ReadOnlySpan___0__">
+  TrilinearSample&lt;T&gt;(Vector3, Int3, ReadOnlySpan&lt;T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L974" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>八点的样本<code class="paramref">coord</code>输入<code class="paramref">texture</code>，并返回基于<code class="paramref">coord</code>从这些点</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static T TrilinearSample&lt;T&gt;(Vector3 coord, Int3 textureSize, ReadOnlySpan&lt;T&gt; texture) where T : unmanaged, IMultiplyOperators&lt;T, float, T&gt;, IAdditionOperators&lt;T, T, T&gt;</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>coord</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>纹理中的一个分数坐标，其中0是第一个像素，0.5是第一个像素和第二个像素之间的半个像素等。<br/>这不同于常见的GPU纹理取样，其中0.5将是第一个像素，而0将是第一个像素和最后一个像素之间的中间，并用环绕取样。</p>
+</dd>
+<dt><code>textureSize</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>纹理每个维的像素量</p>
+</dd>
+<dt><code>texture</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;T&gt;</dt>
+<dd><p>纹理像素数据下架，以匹配以下访问模式[x + y *大小。 X + z *大小。 X *大小。 Y].</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>加权平均数<code class="paramref">coord</code></p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>包含在一个像素中的数据</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>像素数据的数量与指定的大小不符</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.TrilinearSample*" id="Stride_Core_Mathematics_MathUtil_TrilinearSample_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.TrilinearSample``1(Stride.Core.Mathematics.Vector3,Stride.Core.Mathematics.Int3,``0*)" id="Stride_Core_Mathematics_MathUtil_TrilinearSample__1_Stride_Core_Mathematics_Vector3_Stride_Core_Mathematics_Int3___0__">
+  TrilinearSample&lt;T&gt;(Vector3, Int3, T*)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L995" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>八点的样本<code class="paramref">coord</code>输入<code class="paramref">texture</code>，并返回基于<code class="paramref">coord</code>从这些点</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static T TrilinearSample&lt;T&gt;(Vector3 coord, Int3 textureSize, T* texture) where T : unmanaged, IMultiplyOperators&lt;T, float, T&gt;, IAdditionOperators&lt;T, T, T&gt;</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>coord</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>纹理中的一个分数坐标，其中0是第一个像素，0.5是第一个像素和第二个像素之间的半个像素等。<br/>这不同于常见的GPU纹理取样，其中0.5将是第一个像素，而0将是第一个像素和最后一个像素之间的中间，并用环绕取样。</p>
+</dd>
+<dt><code>textureSize</code> <a class="xref" href="Stride.Core.Mathematics.Int3.html">Int3</a></dt>
+<dd><p>纹理每个维的像素量</p>
+</dd>
+<dt><code>texture</code> T*</dt>
+<dd><p>纹理像素数据下架，以匹配以下访问模式[x + y *大小。 X + z *大小。 X *大小。 Y].</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>加权平均数<code class="paramref">coord</code></p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>包含在一个像素中的数据</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.MathUtil.WithinEpsilon*" id="Stride_Core_Mathematics_MathUtil_WithinEpsilon_"></a>
+<h3 data-uid="Stride.Core.Mathematics.MathUtil.WithinEpsilon(System.Single,System.Single,System.Single)" id="Stride_Core_Mathematics_MathUtil_WithinEpsilon_System_Single_System_Single_System_Single_">
+  WithinEpsilon(float, float, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L143" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>检查 a - b 是否在浮动的 epsilon 中几乎相等。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool WithinEpsilon(float a, float b, float epsilon)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>a</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>左值比较。</p>
+</dd>
+<dt><code>b</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>比较的正确值。</p>
+</dd>
+<dt><code>epsilon</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>Epsilon 值</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果一个漂浮的epsilon几乎等于b,<code>false</code>否则</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/MathUtil.cs/#L39">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

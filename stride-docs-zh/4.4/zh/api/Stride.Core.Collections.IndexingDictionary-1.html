@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 IndexingDictionary&lt;T&gt; | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 IndexingDictionary&lt;T&gt; | Stride API " name="title"/>
+<meta content="A dictionary that maps index values to items. It uses a sparse list internally for storage." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Collections_IndexingDictionary_1.md&amp;value=---%0Auid%3A%20Stride.Core.Collections.IndexingDictionary%601%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Collections.IndexingDictionary`1">
+<h1 class="text-break" data-uid="Stride.Core.Collections.IndexingDictionary`1" id="Stride_Core_Collections_IndexingDictionary_1">
+类   IndexingDictionary&lt;T&gt;  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L16" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Collections.html">Collections</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>用于绘制项目索引值的词典。 它使用一个稀疏的列表 内部存储。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataSerializer(typeof(IndexingDictionarySerializer&lt;&gt;), Mode = DataSerializerGenericMode.GenericArguments)]
+public class IndexingDictionary&lt;T&gt; : IDictionary&lt;int, T&gt;, ICollection&lt;KeyValuePair&lt;int, T&gt;&gt;, IEnumerable&lt;KeyValuePair&lt;int, T&gt;&gt;, IEnumerable where T : class</code></pre>
+</div>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>此收藏中已索引的项目类型。</p>
+</dd>
+</dl>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">IndexingDictionary&lt;T&gt;</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">IDictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>, T&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>, T&gt;&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>, T&gt;&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerable">IEnumerable</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.Extensions.ArrayExtensions.html#Stride_Core_Extensions_ArrayExtensions_ComputeHash__1_System_Collections_Generic_ICollection___0__System_Collections_Generic_IEqualityComparer___0__">ArrayExtensions.ComputeHash&lt;T&gt;(ICollection&lt;T&gt;, IEqualityComparer&lt;T&gt;?)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_ForEach__1_System_Collections_Generic_IEnumerable___0__System_Action___0__">EnumerableExtensions.ForEach&lt;T&gt;(IEnumerable&lt;T&gt;, Action&lt;T&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_IndexOf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__">EnumerableExtensions.IndexOf&lt;T&gt;(IEnumerable&lt;T&gt;, Func&lt;T, bool&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_LastIndexOf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__">EnumerableExtensions.LastIndexOf&lt;T&gt;(IEnumerable&lt;T&gt;, Func&lt;T, bool&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_ForEach__1_System_Collections_IEnumerable_System_Action___0__">EnumerableExtensions.ForEach&lt;T&gt;(IEnumerable, Action&lt;T&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_IsNullOrEmpty_System_Collections_IEnumerable_">EnumerableExtensions.IsNullOrEmpty(IEnumerable?)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Collections.IndexingDictionary`1.Count*" id="Stride_Core_Collections_IndexingDictionary_1_Count_"></a>
+<h3 data-uid="Stride.Core.Collections.IndexingDictionary`1.Count" id="Stride_Core_Collections_IndexingDictionary_1_Count">
+  Count
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L23" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取该<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int Count { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>《公约》所载要素的数目<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.IndexingDictionary`1.IsReadOnly*" id="Stride_Core_Collections_IndexingDictionary_1_IsReadOnly_"></a>
+<h3 data-uid="Stride.Core.Collections.IndexingDictionary`1.IsReadOnly" id="Stride_Core_Collections_IndexingDictionary_1_IsReadOnly">
+  IsReadOnly
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L25" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个表示是否为<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>仅读。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsReadOnly { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.IndexingDictionary`1.Item*" id="Stride_Core_Collections_IndexingDictionary_1_Item_"></a>
+<h3 data-uid="Stride.Core.Collections.IndexingDictionary`1.Item(System.Int32)" id="Stride_Core_Collections_IndexingDictionary_1_Item_System_Int32_">
+  this[int]
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L27" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>用指定的密钥获取或设置元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public T this[int index] { get; set; }</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>带有指定密钥的元素。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">key</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keynotfoundexception">KeyNotFoundException</a></dt>
+<dd><p>收回财产，<code class="paramref">key</code>无法找到。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>财产设定和<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.IndexingDictionary`1.Keys*" id="Stride_Core_Collections_IndexingDictionary_1_Keys_"></a>
+<h3 data-uid="Stride.Core.Collections.IndexingDictionary`1.Keys" id="Stride_Core_Collections_IndexingDictionary_1_Keys">
+  Keys
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L29" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>得到一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>包含<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">IDictionary&lt;TKey, TValue&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ICollection&lt;int&gt; Keys { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+<dd><p>一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>包含执行对象的密钥<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.IndexingDictionary`1.Values*" id="Stride_Core_Collections_IndexingDictionary_1_Values_"></a>
+<h3 data-uid="Stride.Core.Collections.IndexingDictionary`1.Values" id="Stride_Core_Collections_IndexingDictionary_1_Values">
+  Values
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L46" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>得到一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>包含在<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">IDictionary&lt;TKey, TValue&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ICollection&lt;T&gt; Values { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;T&gt;</dt>
+<dd><p>一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>包含执行对象中的值<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Collections.IndexingDictionary`1.Add*" id="Stride_Core_Collections_IndexingDictionary_1_Add_"></a>
+<h3 data-uid="Stride.Core.Collections.IndexingDictionary`1.Add(System.Collections.Generic.KeyValuePair{System.Int32,`0})" id="Stride_Core_Collections_IndexingDictionary_1_Add_System_Collections_Generic_KeyValuePair_System_Int32__0__">
+  Add(KeyValuePair&lt;int, T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L73" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将项目添加到<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Add(KeyValuePair&lt;int, T&gt; item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>, T&gt;</dt>
+<dd><p>要添加的对象<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.IndexingDictionary`1.Add*" id="Stride_Core_Collections_IndexingDictionary_1_Add_"></a>
+<h3 data-uid="Stride.Core.Collections.IndexingDictionary`1.Add(System.Int32,`0)" id="Stride_Core_Collections_IndexingDictionary_1_Add_System_Int32__0_">
+  Add(int, T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L115" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加带有所提供密钥和值的元素到<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">IDictionary&lt;TKey, TValue&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Add(int key, T value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>用作要添加元素的密钥的对象。</p>
+</dd>
+<dt><code>value</code> <span class="xref">T</span></dt>
+<dd><p>用作要添加元素的值的对象。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">key</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>键相同的元素已经存在于<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.IndexingDictionary`1.Clear*" id="Stride_Core_Collections_IndexingDictionary_1_Clear_"></a>
+<h3 data-uid="Stride.Core.Collections.IndexingDictionary`1.Clear" id="Stride_Core_Collections_IndexingDictionary_1_Clear">
+  Clear()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L78" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除全部项目<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Clear()</code></pre>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.IndexingDictionary`1.Contains*" id="Stride_Core_Collections_IndexingDictionary_1_Contains_"></a>
+<h3 data-uid="Stride.Core.Collections.IndexingDictionary`1.Contains(System.Collections.Generic.KeyValuePair{System.Int32,`0})" id="Stride_Core_Collections_IndexingDictionary_1_Contains_System_Collections_Generic_KeyValuePair_System_Int32__0__">
+  Contains(KeyValuePair&lt;int, T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L86" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>包含特定值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Contains(KeyValuePair&lt;int, T&gt; item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>, T&gt;</dt>
+<dd><p>位于<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>若为<code class="paramref">item</code>可见于<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>否则<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.IndexingDictionary`1.ContainsKey*" id="Stride_Core_Collections_IndexingDictionary_1_ContainsKey_"></a>
+<h3 data-uid="Stride.Core.Collections.IndexingDictionary`1.ContainsKey(System.Int32)" id="Stride_Core_Collections_IndexingDictionary_1_ContainsKey_System_Int32_">
+  ContainsKey(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L110" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">IDictionary&lt;TKey, TValue&gt;</a>包含带有指定密钥的元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool ContainsKey(int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>包含带有密钥的元素；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">key</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.IndexingDictionary`1.CopyTo*" id="Stride_Core_Collections_IndexingDictionary_1_CopyTo_"></a>
+<h3 data-uid="Stride.Core.Collections.IndexingDictionary`1.CopyTo(System.Collections.Generic.KeyValuePair{System.Int32,`0}[],System.Int32)" id="Stride_Core_Collections_IndexingDictionary_1_CopyTo_System_Collections_Generic_KeyValuePair_System_Int32__0____System_Int32_">
+  CopyTo(KeyValuePair&lt;int, T&gt;[], int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L91" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>复制本摘要的要点<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>改为：<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.array">Array</a>,从特定的开始<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.array">Array</a>索引。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void CopyTo(KeyValuePair&lt;int, T&gt;[] array, int arrayIndex)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>array</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>, T&gt;[]</dt>
+<dd><p>一维<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.array">阵列</a>是从<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>编辑<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.array">阵列</a>必须有基于零的索引。</p>
+</dd>
+<dt><code>arrayIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>零基指数<code class="paramref">array</code>复制开始。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">array</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">arrayIndex</code>低于 0。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>来源中的元素数量<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>大于可用空间<code class="paramref">arrayIndex</code>目的地<code class="paramref">array</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.IndexingDictionary`1.GetEnumerator*" id="Stride_Core_Collections_IndexingDictionary_1_GetEnumerator_"></a>
+<h3 data-uid="Stride.Core.Collections.IndexingDictionary`1.GetEnumerator" id="Stride_Core_Collections_IndexingDictionary_1_GetEnumerator">
+  GetEnumerator()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L63" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回通过收藏重现的计数器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IEnumerator&lt;KeyValuePair&lt;int, T&gt;&gt; GetEnumerator()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerator-1">IEnumerator</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>, T&gt;&gt;</dt>
+<dd><p>一个可以用来通过收藏进行斜拉的点数器。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.IndexingDictionary`1.Remove*" id="Stride_Core_Collections_IndexingDictionary_1_Remove_"></a>
+<h3 data-uid="Stride.Core.Collections.IndexingDictionary`1.Remove(System.Collections.Generic.KeyValuePair{System.Int32,`0})" id="Stride_Core_Collections_IndexingDictionary_1_Remove_System_Collections_Generic_KeyValuePair_System_Int32__0__">
+  Remove(KeyValuePair&lt;int, T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L105" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除特定对象的首次发生<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Remove(KeyValuePair&lt;int, T&gt; item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>, T&gt;</dt>
+<dd><p>删除对象<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>若为<code class="paramref">item</code>已成功删除<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>否则<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。这种方法也返回<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>若为<code class="paramref">item</code>在原始文件中找不到<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.IndexingDictionary`1.Remove*" id="Stride_Core_Collections_IndexingDictionary_1_Remove_"></a>
+<h3 data-uid="Stride.Core.Collections.IndexingDictionary`1.Remove(System.Int32)" id="Stride_Core_Collections_IndexingDictionary_1_Remove_System_Int32_">
+  Remove(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L121" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从中删除带有指定密钥的元素<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">IDictionary&lt;TKey, TValue&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Remove(int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果元素被成功删除； 否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。这种方法也返回<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>若为<code class="paramref">key</code>原图中找不到<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">key</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.IndexingDictionary`1.SafeGet*" id="Stride_Core_Collections_IndexingDictionary_1_SafeGet_"></a>
+<h3 data-uid="Stride.Core.Collections.IndexingDictionary`1.SafeGet(System.Int32)" id="Stride_Core_Collections_IndexingDictionary_1_SafeGet_System_Int32_">
+  SafeGet(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L148" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public T? SafeGet(int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Collections.IndexingDictionary`1.TryGetValue*" id="Stride_Core_Collections_IndexingDictionary_1_TryGetValue_"></a>
+<h3 data-uid="Stride.Core.Collections.IndexingDictionary`1.TryGetValue(System.Int32,`0@)" id="Stride_Core_Collections_IndexingDictionary_1_TryGetValue_System_Int32__0__">
+  TryGetValue(int, out T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L142" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得与指定的密钥相关的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool TryGetValue(int key, out T value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>这把钥匙的价值</p>
+</dd>
+<dt><code>value</code> <span class="xref">T</span></dt>
+<dd><p>当此方法返回时， 与指定的密钥相关的值， 如果找到该密钥； 否则， 默认该密钥类型的值<code class="paramref">value</code>参数。 此参数未初始化。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果执行对象<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>包含带有指定密钥的元素；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">key</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/IndexingDictionary.cs/#L16">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

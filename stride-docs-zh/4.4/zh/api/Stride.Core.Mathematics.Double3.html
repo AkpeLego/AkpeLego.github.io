@@ -1,0 +1,3010 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>结构体 Double3 | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="结构体 Double3 | Stride API " name="title"/>
+<meta content="Represents a three dimensional mathematical vector with double-precision floats." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Mathematics_Double3.md&amp;value=---%0Auid%3A%20Stride.Core.Mathematics.Double3%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Mathematics.Double3">
+<h1 class="text-break" data-uid="Stride.Core.Mathematics.Double3" id="Stride_Core_Mathematics_Double3">
+结构体   Double3  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L13" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Mathematics.html">Mathematics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.Mathematics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>代表一个带有双精度浮点的三维数学矢量。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataContract("double3")]
+[DataStyle(DataStyle.Compact)]
+public struct Double3 : IEquatable&lt;Double3&gt;, ISpanFormattable, IFormattable</code></pre>
+</div>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.ispanformattable">ISpanFormattable</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iformattable">IFormattable</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsPointer__1___0__">UnsafeUtilities.AsPointer&lt;T&gt;(ref T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__System_Int32_">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__System_Int32_">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__2___0__">UnsafeUtilities.As&lt;TFrom, TTo&gt;(ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_BitCast__2___0_">UnsafeUtilities.BitCast&lt;TFrom, TTo&gt;(TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Mathematics.Double3.#ctor*" id="Stride_Core_Mathematics_Double3__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.#ctor(Stride.Core.Mathematics.Double2,System.Double)" id="Stride_Core_Mathematics_Double3__ctor_Stride_Core_Mathematics_Double2_System_Double_">
+  Double3(Double2, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L95" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Double3(Double2 value, double z)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double2.html">Double2</a></dt>
+<dd><p>含有初始化 X 和 Y 组件的值的矢量。</p>
+</dd>
+<dt><code>z</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>矢量的 Z 组件的初始值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.#ctor*" id="Stride_Core_Mathematics_Double3__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.#ctor(Stride.Core.Mathematics.Vector3)" id="Stride_Core_Mathematics_Double3__ctor_Stride_Core_Mathematics_Vector3_">
+  Double3(Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L123" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Double3(Vector3 v)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>v</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>矢量3用来构造双3从。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.#ctor*" id="Stride_Core_Mathematics_Double3__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.#ctor(System.Double)" id="Stride_Core_Mathematics_Double3__ctor_System_Double_">
+  Double3(double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L70" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Double3(double value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>为所有组件分配的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.#ctor*" id="Stride_Core_Mathematics_Double3__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.#ctor(System.Double,System.Double,System.Double)" id="Stride_Core_Mathematics_Double3__ctor_System_Double_System_Double_System_Double_">
+  Double3(double, double, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L83" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Double3(double x, double y, double z)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>矢量的 X 组件的初始值。</p>
+</dd>
+<dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>矢量的 Y 组件的初始值。</p>
+</dd>
+<dt><code>z</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>矢量的 Z 组件的初始值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.#ctor*" id="Stride_Core_Mathematics_Double3__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.#ctor(System.Double[])" id="Stride_Core_Mathematics_Double3__ctor_System_Double___">
+  Double3(double[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L108" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Double3(double[] values)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a>[]</dt>
+<dd><p>指定向量的 X, Y 和 Z 组件的值。 这必须是包含三个要素的阵列。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">values</code>这是<code>null</code>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>丢弃时<code class="paramref">values</code>包含多或少三个元素。</p>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.Mathematics.Double3.One" id="Stride_Core_Mathematics_Double3_One">
+  One
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L46" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>将全部部件设置为一。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Double3 One</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double3.SizeInBytes" id="Stride_Core_Mathematics_Double3_SizeInBytes">
+  SizeInBytes
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L21" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>面积<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>类型，以字节表示。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly int SizeInBytes</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double3.UnitX" id="Stride_Core_Mathematics_Double3_UnitX">
+  UnitX
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L31" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>X单位<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>(一，○,○.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Double3 UnitX</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double3.UnitY" id="Stride_Core_Mathematics_Double3_UnitY">
+  UnitY
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L36" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>Y股<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>(0, 1, 0).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Double3 UnitY</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double3.UnitZ" id="Stride_Core_Mathematics_Double3_UnitZ">
+  UnitZ
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L41" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>Z单位<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>(0, 0, 1).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Double3 UnitZ</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double3.X" id="Stride_Core_Mathematics_Double3_X">
+  X
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L52" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>矢量的X组件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(0)]
+public double X</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Y" id="Stride_Core_Mathematics_Double3_Y">
+  Y
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L58" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>矢量的Y部分。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(1)]
+public double Y</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Z" id="Stride_Core_Mathematics_Double3_Z">
+  Z
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L64" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>矢量的 Z 组件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(2)]
+public double Z</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Zero" id="Stride_Core_Mathematics_Double3_Zero">
+  Zero
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L26" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>其所有组件设置为零。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly Double3 Zero</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Mathematics.Double3.IsNormalized*" id="Stride_Core_Mathematics_Double3_IsNormalized_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.IsNormalized" id="Stride_Core_Mathematics_Double3_IsNormalized">
+  IsNormalized
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L133" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个值， 用于起诉此事件是否正常化。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool IsNormalized { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Item*" id="Stride_Core_Mathematics_Double3_Item_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Item(System.Int32)" id="Stride_Core_Mathematics_Double3_Item_System_Int32_">
+  this[int]
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L145" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在指定的索引中获取或设置组件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public double this[int index] { readonly get; set; }</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>访问组件的索引。 0用于X组件，1用于Y组件，2用于Z组件。</p>
+</dd>
+</dl>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>X,Y,或Z组件的值取决于指数。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>扔的时候<code class="paramref">index</code>范围 [0, 2]。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Mathematics.Double3.Add*" id="Stride_Core_Mathematics_Double3_Add_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Add(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_Add_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  Add(Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L264" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加两个向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Add(Double3 left, Double3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>初标向量加。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二向量所加。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>两向量之和。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Add*" id="Stride_Core_Mathematics_Double3_Add_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Add(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Add_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__">
+  Add(ref readonly Double3, ref readonly Double3, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L252" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加两个向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Add(ref readonly Double3 left, ref readonly Double3 right, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>初标向量加。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二向量所加。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含两个向量的总和。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Barycentric*" id="Stride_Core_Mathematics_Double3_Barycentric_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Barycentric(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3,System.Double,System.Double)" id="Stride_Core_Mathematics_Double3_Barycentric_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_System_Double_System_Double_">
+  Barycentric(Double3, Double3, Double3, double, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L437" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>包含Barycentral坐标中指定的点相对于3D三角形的3D笛卡尔坐标。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Barycentric(Double3 value1, Double3 value2, Double3 value3, double amount1, double amount2)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Double3.html">双人3</a>包含三角形顶点1的3D笛卡尔坐标。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Double3.html">双人3</a>包含三角形顶点2的3D笛卡尔坐标。</p>
+</dd>
+<dt><code>value3</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Double3.html">双人3</a>包含三角形顶点3的3D笛卡尔坐标。</p>
+</dd>
+<dt><code>amount1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>Barycentral 坐标b2,表示对顶点2的加权系数(详见<code class="paramref">value2</code>).</p>
+</dd>
+<dt><code>amount2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>Barycentral 坐标b3,表示对顶点3的加权因子(详见<code class="paramref">value3</code>).</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>一个新的<a class="xref" href="Stride.Core.Mathematics.Double3.html">双人3</a>包含指定点的3D笛卡尔坐标。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Barycentric*" id="Stride_Core_Mathematics_Double3_Barycentric_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Barycentric(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,System.Double,System.Double,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Barycentric_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__System_Double_System_Double_Stride_Core_Mathematics_Double3__">
+  Barycentric(ref readonly Double3, ref readonly Double3, ref readonly Double3, double, double, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L421" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>包含Barycentral坐标中指定的点相对于3D三角形的3D笛卡尔坐标。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Barycentric(ref readonly Double3 value1, ref readonly Double3 value2, ref readonly Double3 value3, double amount1, double amount2, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Double3.html">双人3</a>包含三角形顶点1的3D笛卡尔坐标。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Double3.html">双人3</a>包含三角形顶点2的3D笛卡尔坐标。</p>
+</dd>
+<dt><code>value3</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>A <a class="xref" href="Stride.Core.Mathematics.Double3.html">双人3</a>包含三角形顶点3的3D笛卡尔坐标。</p>
+</dd>
+<dt><code>amount1</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>Barycentral 坐标b2,表示对顶点2的加权系数(详见<code class="paramref">value2</code>).</p>
+</dd>
+<dt><code>amount2</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>Barycentral 坐标b3,表示对顶点3的加权因子(详见<code class="paramref">value3</code>).</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含指定点的3D笛卡尔坐标。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.CatmullRom*" id="Stride_Core_Mathematics_Double3_CatmullRom_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.CatmullRom(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3,System.Double)" id="Stride_Core_Mathematics_Double3_CatmullRom_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_System_Double_">
+  CatmullRom(Double3, Double3, Double3, Double3, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L777" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用指定的位置进行 Catmull-Rom 插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 CatmullRom(Double3 value1, Double3 value2, Double3 value3, Double3 value4, double amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>内插中的第一个位置。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>插图中的第二个位置。</p>
+</dd>
+<dt><code>value3</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>内经第三位。</p>
+</dd>
+<dt><code>value4</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>插图中的第四位置。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>加权因子。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>由Catmull-Rom插值产生的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.CatmullRom*" id="Stride_Core_Mathematics_Double3_CatmullRom_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.CatmullRom(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,System.Double,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_CatmullRom_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__System_Double_Stride_Core_Mathematics_Double3__">
+  CatmullRom(ref readonly Double3, ref readonly Double3, ref readonly Double3, ref readonly Double3, double, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L750" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用指定的位置进行 Catmull-Rom 插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void CatmullRom(ref readonly Double3 value1, ref readonly Double3 value2, ref readonly Double3 value3, ref readonly Double3 value4, double amount, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>内插中的第一个位置。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>插图中的第二个位置。</p>
+</dd>
+<dt><code>value3</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>内经第三位。</p>
+</dd>
+<dt><code>value4</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>插图中的第四位置。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>加权因子。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成后，包含Catmull-Rom插值的结果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Clamp*" id="Stride_Core_Mathematics_Double3_Clamp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Clamp(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_Clamp_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  Clamp(Double3, Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L474" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>限制在指定范围内的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Clamp(Double3 value, Double3 min, Double3 max)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>夹的值。</p>
+</dd>
+<dt><code>min</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>最低数值。</p>
+</dd>
+<dt><code>max</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>最大值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>夹着的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Clamp*" id="Stride_Core_Mathematics_Double3_Clamp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Clamp(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Clamp_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__">
+  Clamp(ref readonly Double3, ref readonly Double3, ref readonly Double3, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L450" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>限制在指定范围内的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Clamp(ref readonly Double3 value, ref readonly Double3 min, ref readonly Double3 max, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>夹的值。</p>
+</dd>
+<dt><code>min</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>最低数值。</p>
+</dd>
+<dt><code>max</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>最大值。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含被夹的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Cross*" id="Stride_Core_Mathematics_Double3_Cross_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Cross(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_Cross_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  Cross(Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L500" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个向量的交叉产品。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Cross(Double3 left, Double3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>两向量的交叉产物。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Cross*" id="Stride_Core_Mathematics_Double3_Cross_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Cross(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Cross_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__">
+  Cross(ref readonly Double3, ref readonly Double3, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L486" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个向量的交叉产品。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Cross(ref readonly Double3 left, ref readonly Double3 right, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含他交叉两个向量的产物。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Deconstruct*" id="Stride_Core_Mathematics_Double3_Deconstruct_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Deconstruct(System.Double@,System.Double@,System.Double@)" id="Stride_Core_Mathematics_Double3_Deconstruct_System_Double__System_Double__System_Double__">
+  Deconstruct(out double, out double, out double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1682" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将矢量的组件解析成命名变量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly void Deconstruct(out double x, out double y, out double z)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>X部分</p>
+</dd>
+<dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>Y部分</p>
+</dd>
+<dt><code>z</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>Z部分</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Demodulate*" id="Stride_Core_Mathematics_Double3_Demodulate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Demodulate(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_Demodulate_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  Demodulate(Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L384" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过按组件进行分割来调制一个矢量和另一个矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Demodulate(Double3 left, Double3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>降级的第一个向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>降级的第二个矢量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>降级矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Demodulate*" id="Stride_Core_Mathematics_Double3_Demodulate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Demodulate(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Demodulate_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__">
+  Demodulate(ref readonly Double3, ref readonly Double3, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L372" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过按组件进行分割来调制一个矢量和另一个矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Demodulate(ref readonly Double3 left, ref readonly Double3 right, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>降级的第一个向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>降级的第二个矢量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含降级矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Distance*" id="Stride_Core_Mathematics_Double3_Distance_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Distance(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_Distance_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  Distance(Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L535" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个向量之间的距离。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static double Distance(Double3 value1, Double3 value2)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一向量者。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二载体。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>两个向量之间的距离。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_Distance_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3__remarks">备注</h4>
+<div class="markdown level1 remarks"><p><a class="xref" href="Stride.Core.Mathematics.Double3.html#Stride_Core_Mathematics_Double3_DistanceSquared_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">DistanceSquared(Double3, Double3)</a>如果只需要相对距离，速度是关键，则可能更可取。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double3.Distance*" id="Stride_Core_Mathematics_Double3_Distance_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Distance(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,System.Double@)" id="Stride_Core_Mathematics_Double3_Distance_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__System_Double__">
+  Distance(ref readonly Double3, ref readonly Double3, out double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L516" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个向量之间的距离。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Distance(ref readonly Double3 value1, ref readonly Double3 value2, out double result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一向量者。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二载体。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>当方法完成时，包含两个向量之间的距离。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_Distance_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__System_Double___remarks">备注</h4>
+<div class="markdown level1 remarks"><p><a class="xref" href="Stride.Core.Mathematics.Double3.html#Stride_Core_Mathematics_Double3_DistanceSquared_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__System_Double__">DistanceSquared(ref readonly Double3, ref readonly Double3, out double)</a>如果只需要相对距离，速度是关键，则可能更可取。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double3.DistanceSquared*" id="Stride_Core_Mathematics_Double3_DistanceSquared_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.DistanceSquared(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_DistanceSquared_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  DistanceSquared(Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L579" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个向量之间的平方距离。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static double DistanceSquared(Double3 value1, Double3 value2)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一向量者。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二载体。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>两个向量之间的平方距离。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_DistanceSquared_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>距离平方是取方根之前的值。 如果进行相对比较，通常可以使用距离平方。 例如，考虑三点A、B和C。 为了确定B或C是否比A更远，将A和B之间的距离与A和C之间的距离进行比较。 计算这两个距离涉及两个平方根，计算成本昂贵。 然而，使用距离平方提供了相同的信息，避免了计算两个平方根。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double3.DistanceSquared*" id="Stride_Core_Mathematics_Double3_DistanceSquared_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.DistanceSquared(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,System.Double@)" id="Stride_Core_Mathematics_Double3_DistanceSquared_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__System_Double__">
+  DistanceSquared(ref readonly Double3, ref readonly Double3, out double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L557" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个向量之间的平方距离。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void DistanceSquared(ref readonly Double3 value1, ref readonly Double3 value2, out double result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一向量者。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二载体。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>当方法完成时，包含两个向量之间的平方距离。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_DistanceSquared_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__System_Double___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>距离平方是取方根之前的值。 如果进行相对比较，通常可以使用距离平方。 例如，考虑三点A、B和C。 为了确定B或C是否比A更远，将A和B之间的距离与A和C之间的距离进行比较。 计算这两个距离涉及两个平方根，计算成本昂贵。 然而，使用距离平方提供了相同的信息，避免了计算两个平方根。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double3.Divide*" id="Stride_Core_Mathematics_Double3_Divide_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Divide(Stride.Core.Mathematics.Double3,System.Double)" id="Stride_Core_Mathematics_Double3_Divide_Stride_Core_Mathematics_Double3_System_Double_">
+  Divide(Double3, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L360" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Divide(Double3 value, double scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Divide*" id="Stride_Core_Mathematics_Double3_Divide_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Divide(Stride.Core.Mathematics.Double3@,System.Double,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Divide_Stride_Core_Mathematics_Double3__System_Double_Stride_Core_Mathematics_Double3__">
+  Divide(ref readonly Double3, double, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L348" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Divide(ref readonly Double3 value, double scale, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Dot*" id="Stride_Core_Mathematics_Double3_Dot_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Dot(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_Dot_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  Dot(Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L606" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个向量的点产品。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static double Dot(Double3 left, Double3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>两个向量的点产品。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Dot*" id="Stride_Core_Mathematics_Double3_Dot_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Dot(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,System.Double@)" id="Stride_Core_Mathematics_Double3_Dot_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__System_Double__">
+  Dot(ref readonly Double3, ref readonly Double3, out double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L594" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算两个向量的点产品。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Dot(ref readonly Double3 left, ref readonly Double3 right, out double result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>当方法完成时，包含两个向量的点产物。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Equals*" id="Stride_Core_Mathematics_Double3_Equals_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Equals(Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_Equals_Stride_Core_Mathematics_Double3_">
+  Equals(Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1657" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否指定<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>与此实例相同。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool Equals(Double3 other)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>other</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Mathematics.Double3.html">双人3</a>比较一下此实例。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定<a class="xref" href="Stride.Core.Mathematics.Double3.html">双人3</a>与此实例相同；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Equals*" id="Stride_Core_Mathematics_Double3_Equals_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Equals(System.Object)" id="Stride_Core_Mathematics_Double3_Equals_System_Object_">
+  Equals(object?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1671" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否指定<span class="xref">object</span>与此实例相同。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly bool Equals(object? value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <span class="xref">object</span></dt>
+<dd><p>那个<span class="xref">object</span>比较一下此实例。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定<span class="xref">object</span>与此实例相同；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.GetHashCode*" id="Stride_Core_Mathematics_Double3_GetHashCode_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.GetHashCode" id="Stride_Core_Mathematics_Double3_GetHashCode">
+  GetHashCode()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1645" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回此实例的散列代码。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly int GetHashCode()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>适合用于散列算法的散列代码和像散列表这样的数据结构。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Hermite*" id="Stride_Core_Mathematics_Double3_Hermite_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Hermite(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3,System.Double)" id="Stride_Core_Mathematics_Double3_Hermite_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_System_Double_">
+  Hermite(Double3, Double3, Double3, Double3, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L735" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行一个赫米特线性插图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Hermite(Double3 value1, Double3 tangent1, Double3 value2, Double3 tangent2, double amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一源位向量。</p>
+</dd>
+<dt><code>tangent1</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一源正切矢量。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二源位向量。</p>
+</dd>
+<dt><code>tangent2</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二源正切矢量。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>加权因子。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>赫米特斜线插图的结果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Hermite*" id="Stride_Core_Mathematics_Double3_Hermite_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Hermite(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,System.Double,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Hermite_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__System_Double_Stride_Core_Mathematics_Double3__">
+  Hermite(ref readonly Double3, ref readonly Double3, ref readonly Double3, ref readonly Double3, double, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L712" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行一个赫米特线性插图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Hermite(ref readonly Double3 value1, ref readonly Double3 tangent1, ref readonly Double3 value2, ref readonly Double3 tangent2, double amount, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value1</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一源位向量。</p>
+</dd>
+<dt><code>tangent1</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一源正切矢量。</p>
+</dd>
+<dt><code>value2</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二源位向量。</p>
+</dd>
+<dt><code>tangent2</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二源正切矢量。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>加权因子。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含赫米特斜线插值的结果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Length*" id="Stride_Core_Mathematics_Double3_Length_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Length" id="Stride_Core_Mathematics_Double3_Length">
+  Length()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L190" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算矢量的长度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly double Length()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的长度。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_Length_remarks">备注</h4>
+<div class="markdown level1 remarks"><p><a class="xref" href="Stride.Core.Mathematics.Double3.html#Stride_Core_Mathematics_Double3_LengthSquared">LengthSquared()</a>如果只需要相对长度，速度是关键，则可能更可取。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double3.LengthSquared*" id="Stride_Core_Mathematics_Double3_LengthSquared_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.LengthSquared" id="Stride_Core_Mathematics_Double3_LengthSquared">
+  LengthSquared()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L204" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算矢量的平方长度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly double LengthSquared()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的平方长度。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_LengthSquared_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法可能更可取<a class="xref" href="Stride.Core.Mathematics.Double3.html#Stride_Core_Mathematics_Double3_Length">Length()</a>当只需要一个相对长度，速度是关键的时候。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double3.Lerp*" id="Stride_Core_Mathematics_Double3_Lerp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Lerp(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3,System.Double)" id="Stride_Core_Mathematics_Double3_Lerp_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_System_Double_">
+  Lerp(Double3, Double3, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L667" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行两个向量之间的线性插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Lerp(Double3 start, Double3 end, double amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>开始向量。</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>结束向量。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>两个向量的线性插值。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_Lerp_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_System_Double__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法根据以下公式进行线性插值。<code>start + (end - start) * amount</code>通过<code class="paramref">amount</code>0 的值将导致<code class="paramref">start</code>待返回； 值为 1 将导致<code class="paramref">end</code>将返回。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double3.Lerp*" id="Stride_Core_Mathematics_Double3_Lerp_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Lerp(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,System.Double,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Lerp_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__System_Double_Stride_Core_Mathematics_Double3__">
+  Lerp(ref readonly Double3, ref readonly Double3, double, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L648" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行两个向量之间的线性插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Lerp(ref readonly Double3 start, ref readonly Double3 end, double amount, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>开始向量。</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>结束向量。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含两个向量的线性插值。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_Lerp_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__System_Double_Stride_Core_Mathematics_Double3___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这种方法根据以下公式进行线性插值。<code>start + (end - start) * amount</code>通过<code class="paramref">amount</code>0 的值将导致<code class="paramref">start</code>待返回； 值为 1 将导致<code class="paramref">end</code>将返回。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double3.Max*" id="Stride_Core_Mathematics_Double3_Max_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Max(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_Max_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  Max(Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L803" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回含有指定矢量最大组件的矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Max(Double3 left, Double3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>含有源矢量最大组件的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Max*" id="Stride_Core_Mathematics_Double3_Max_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Max(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Max_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__">
+  Max(ref readonly Double3, ref readonly Double3, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L789" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回含有指定矢量最小组件的矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Max(ref readonly Double3 left, ref readonly Double3 right, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成后，包含一个由源矢量最大组成部分组成的新矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Min*" id="Stride_Core_Mathematics_Double3_Min_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Min(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_Min_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  Min(Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L830" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回含有指定矢量最小组件的矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Min(Double3 left, Double3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>含有源矢量最小组件的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Min*" id="Stride_Core_Mathematics_Double3_Min_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Min(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Min_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__">
+  Min(ref readonly Double3, ref readonly Double3, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L816" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回含有指定矢量最小组件的矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Min(ref readonly Double3 left, ref readonly Double3 right, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一源向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二源向量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含一个由源矢量最小的成分组成的新矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Modulate*" id="Stride_Core_Mathematics_Double3_Modulate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Modulate(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_Modulate_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  Modulate(Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L336" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过执行组件的乘法使矢量与另一个矢量发生移动。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Modulate(Double3 left, Double3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一个调制矢量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二向量调伏。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>调性向量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Modulate*" id="Stride_Core_Mathematics_Double3_Modulate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Modulate(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Modulate_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__">
+  Modulate(ref readonly Double3, ref readonly Double3, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L324" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过执行组件的乘法使矢量与另一个矢量发生移动。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Modulate(ref readonly Double3 left, ref readonly Double3 right, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一个调制矢量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二向量调伏。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含调制矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Multiply*" id="Stride_Core_Mathematics_Double3_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Multiply(Stride.Core.Mathematics.Double3,System.Double)" id="Stride_Core_Mathematics_Double3_Multiply_Stride_Core_Mathematics_Double3_System_Double_">
+  Multiply(Double3, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L312" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Multiply(Double3 value, double scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Multiply*" id="Stride_Core_Mathematics_Double3_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Multiply(Stride.Core.Mathematics.Double3@,System.Double,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Multiply_Stride_Core_Mathematics_Double3__System_Double_Stride_Core_Mathematics_Double3__">
+  Multiply(ref readonly Double3, double, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L300" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Multiply(ref readonly Double3 value, double scale, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.NearEqual*" id="Stride_Core_Mathematics_Double3_NearEqual_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.NearEqual(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_NearEqual_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  NearEqual(Double3, Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1579" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>测试一个3D矢量是否靠近另一个3D矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool NearEqual(Double3 left, Double3 right, Double3 epsilon)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>左边向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>右向量者。</p>
+</dd>
+<dt><code>epsilon</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>爱普西隆。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果左右靠近另一个3D,<code>false</code>否则</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.NearEqual*" id="Stride_Core_Mathematics_Double3_NearEqual_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.NearEqual(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_NearEqual_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__">
+  NearEqual(ref readonly Double3, ref readonly Double3, ref readonly Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1591" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>测试一个3D矢量是否靠近另一个3D矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool NearEqual(ref readonly Double3 left, ref readonly Double3 right, ref readonly Double3 epsilon)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>左边向量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>右向量者。</p>
+</dd>
+<dt><code>epsilon</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>爱普西隆。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果左右靠近另一个3D,<code>false</code>否则</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Negate*" id="Stride_Core_Mathematics_Double3_Negate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Negate(Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_Negate_Stride_Core_Mathematics_Double3_">
+  Negate(Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L406" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>反转给定向量的方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Negate(Double3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>矢量否定。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向相反方向面对的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Negate*" id="Stride_Core_Mathematics_Double3_Negate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Negate(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Negate_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__">
+  Negate(ref readonly Double3, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L395" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>反转给定向量的方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Negate(ref readonly Double3 value, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>矢量否定。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含一个向相反方向面对的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Normalize*" id="Stride_Core_Mathematics_Double3_Normalize_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Normalize" id="Stride_Core_Mathematics_Double3_Normalize">
+  Normalize()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L213" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将矢量转换成单位矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Normalize()</code></pre>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double3.Normalize*" id="Stride_Core_Mathematics_Double3_Normalize_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Normalize(Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_Normalize_Stride_Core_Mathematics_Double3_">
+  Normalize(Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L629" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将矢量转换成单位矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Normalize(Double3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向量正常化。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>正常化的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Normalize*" id="Stride_Core_Mathematics_Double3_Normalize_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Normalize(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Normalize_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__">
+  Normalize(ref readonly Double3, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L617" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将矢量转换成单位矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Normalize(ref readonly Double3 value, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向量正常化。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含正态矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Orthogonalize*" id="Stride_Core_Mathematics_Double3_Orthogonalize_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Orthogonalize(Stride.Core.Mathematics.Double3[],Stride.Core.Mathematics.Double3[])" id="Stride_Core_Mathematics_Double3_Orthogonalize_Stride_Core_Mathematics_Double3___Stride_Core_Mathematics_Double3___">
+  Orthogonalize(Double3[], params Double3[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L963" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>整形化一个向量列表。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Orthogonalize(Double3[] destination, params Double3[] source)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>destination</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>[]</dt>
+<dd><p>正交矢量列表。</p>
+</dd>
+<dt><code>source</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>[]</dt>
+<dd><p>向量列表为正向化。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_Orthogonalize_Stride_Core_Mathematics_Double3___Stride_Core_Mathematics_Double3____remarks">备注</h4>
+<div class="markdown level1 remarks"><p>正交化是使所有向量正交对彼此的过程。 这意味着列表中任何给定的矢量都会对应于列表中任何其他给定的矢量。</p>
+<p>由于这种方法采用了经过修改的Gram-Schmidt过程，因此所产生的矢量往往在数值上不稳定。 数值稳定性根据列表中的矢量位置降低，这样第一个矢量是最稳定的，最后一个矢量是最不稳定的。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">source</code>或<code class="paramref">destination</code>这是<code>null</code>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>丢弃时<code class="paramref">destination</code>长度短于<code class="paramref">source</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Orthonormalize*" id="Stride_Core_Mathematics_Double3_Orthonormalize_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Orthonormalize(Stride.Core.Mathematics.Double3[],Stride.Core.Mathematics.Double3[])" id="Stride_Core_Mathematics_Double3_Orthonormalize_Stride_Core_Mathematics_Double3___Stride_Core_Mathematics_Double3___">
+  Orthonormalize(Double3[], params Double3[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1006" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>向量列表的正态化。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Orthonormalize(Double3[] destination, params Double3[] source)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>destination</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>[]</dt>
+<dd><p>正统矢量列表。</p>
+</dd>
+<dt><code>source</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>[]</dt>
+<dd><p>向量列表为正态。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_Orthonormalize_Stride_Core_Mathematics_Double3___Stride_Core_Mathematics_Double3____remarks">备注</h4>
+<div class="markdown level1 remarks"><p>整形化(英語：orthoralization)是使所有矢量正向相互交替，使所有单位长度的矢量相互交替的过程。 这意味着任何给定的矢量都会对列表中其他给定的矢量进行正交。</p>
+<p>由于这种方法采用了经过修改的Gram-Schmidt过程，因此所产生的矢量往往在数值上不稳定。 数值稳定性根据列表中的矢量位置降低，这样第一个矢量是最稳定的，最后一个矢量是最不稳定的。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">source</code>或<code class="paramref">destination</code>这是<code>null</code>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>丢弃时<code class="paramref">destination</code>长度短于<code class="paramref">source</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Pow*" id="Stride_Core_Mathematics_Double3_Pow_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Pow(System.Double)" id="Stride_Core_Mathematics_Double3_Pow_System_Double_">
+  Pow(double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L230" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>提高每个组件的参数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Pow(double exponent)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>exponent</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>释者。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Project*" id="Stride_Core_Mathematics_Double3_Project_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Project(Stride.Core.Mathematics.Double3,System.Double,System.Double,System.Double,System.Double,System.Double,System.Double,Stride.Core.Mathematics.Matrix)" id="Stride_Core_Mathematics_Double3_Project_Stride_Core_Mathematics_Double3_System_Double_System_Double_System_Double_System_Double_System_Double_System_Double_Stride_Core_Mathematics_Matrix_">
+  Project(Double3, double, double, double, double, double, double, Matrix)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L868" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从天体空间将一个3D向量投射到屏幕空间。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Project(Double3 vector, double x, double y, double width, double height, double minZ, double maxZ, Matrix worldViewProjection)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vector</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>矢量投影。</p>
+</dd>
+<dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区X位置。</p>
+</dd>
+<dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景点的Y位置。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区宽度。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区高度。</p>
+</dd>
+<dt><code>minZ</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区最小深度。</p>
+</dd>
+<dt><code>maxZ</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区最大深度。</p>
+</dd>
+<dt><code>worldViewProjection</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>世界观-预测综合矩阵。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>屏幕空间中的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Project*" id="Stride_Core_Mathematics_Double3_Project_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Project(Stride.Core.Mathematics.Double3@,System.Double,System.Double,System.Double,System.Double,System.Double,System.Double,Stride.Core.Mathematics.Matrix@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Project_Stride_Core_Mathematics_Double3__System_Double_System_Double_System_Double_System_Double_System_Double_System_Double_Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Double3__">
+  Project(ref readonly Double3, double, double, double, double, double, double, ref readonly Matrix, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L849" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从天体空间将一个3D向量投射到屏幕空间。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Project(ref readonly Double3 vector, double x, double y, double width, double height, double minZ, double maxZ, ref readonly Matrix worldViewProjection, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vector</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>矢量投影。</p>
+</dd>
+<dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区X位置。</p>
+</dd>
+<dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景点的Y位置。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区宽度。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区高度。</p>
+</dd>
+<dt><code>minZ</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区最小深度。</p>
+</dd>
+<dt><code>maxZ</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区最大深度。</p>
+</dd>
+<dt><code>worldViewProjection</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>世界观-预测综合矩阵。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成后，在屏幕空间中包含矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Reflect*" id="Stride_Core_Mathematics_Double3_Reflect_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Reflect(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_Reflect_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  Reflect(Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L941" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回具有指定正常的表面向量的反射。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Reflect(Double3 vector, Double3 normal)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vector</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>源向量。</p>
+</dd>
+<dt><code>normal</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>表面的正常情况</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>反射向量。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_Reflect_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>反射只给出了表面外反射的方向，它不能确定原始矢量是否足够接近表面来击中它。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double3.Reflect*" id="Stride_Core_Mathematics_Double3_Reflect_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Reflect(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Reflect_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__">
+  Reflect(ref readonly Double3, ref readonly Double3, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L924" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回具有指定正常的表面向量的反射。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Reflect(ref readonly Double3 vector, ref readonly Double3 normal, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vector</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>源向量。</p>
+</dd>
+<dt><code>normal</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>表面的正常情况</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含反射矢量。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_Reflect_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>反射只给出了表面外反射的方向，它不能确定原始矢量是否足够接近表面来击中它。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double3.RotationYawPitchRoll*" id="Stride_Core_Mathematics_Double3_RotationYawPitchRoll_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.RotationYawPitchRoll(Stride.Core.Mathematics.Quaternion)" id="Stride_Core_Mathematics_Double3_RotationYawPitchRoll_Stride_Core_Mathematics_Quaternion_">
+  RotationYawPitchRoll(Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1329" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算 yaw/ pitch/ 滚动旋转 等值于 提供的 ternion。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 RotationYawPitchRoll(Quaternion quaternion)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>quaternion</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>输入旋转为四角形</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>相等的 yaw/pitch/ 滚动旋转</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.RotationYawPitchRoll*" id="Stride_Core_Mathematics_Double3_RotationYawPitchRoll_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.RotationYawPitchRoll(Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_RotationYawPitchRoll_Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Double3__">
+  RotationYawPitchRoll(ref readonly Quaternion, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1341" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算 yaw/ pitch/ 滚动旋转 等值于 提供的 ternion。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void RotationYawPitchRoll(ref readonly Quaternion quaternion, out Double3 yawPitchRoll)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>quaternion</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>输入旋转为四角形</p>
+</dd>
+<dt><code>yawPitchRoll</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>相等的 yaw/pitch/ 滚动旋转</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.SmoothStep*" id="Stride_Core_Mathematics_Double3_SmoothStep_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.SmoothStep(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3,System.Double)" id="Stride_Core_Mathematics_Double3_SmoothStep_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_System_Double_">
+  SmoothStep(Double3, Double3, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L697" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在两个向量之间进行立方插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 SmoothStep(Double3 start, Double3 end, double amount)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>开始向量。</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>结束向量。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>两个向量的立方内插。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.SmoothStep*" id="Stride_Core_Mathematics_Double3_SmoothStep_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.SmoothStep(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,System.Double,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_SmoothStep_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__System_Double_Stride_Core_Mathematics_Double3__">
+  SmoothStep(ref readonly Double3, ref readonly Double3, double, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L680" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在两个向量之间进行立方插值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void SmoothStep(ref readonly Double3 start, ref readonly Double3 end, double amount, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>start</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>开始向量。</p>
+</dd>
+<dt><code>end</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>结束向量。</p>
+</dd>
+<dt><code>amount</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>0至1之间的数值表示<code class="paramref">end</code>。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含两个向量的立方插值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Subtract*" id="Stride_Core_Mathematics_Double3_Subtract_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Subtract(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_Subtract_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  Subtract(Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L288" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>减二向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Subtract(Double3 left, Double3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一个要减去的矢量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二向量减。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>二向量之别。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Subtract*" id="Stride_Core_Mathematics_Double3_Subtract_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Subtract(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Subtract_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double3__">
+  Subtract(ref readonly Double3, ref readonly Double3, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L276" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>减二向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Subtract(ref readonly Double3 left, ref readonly Double3 right, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一个要减去的矢量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二向量减。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含两个向量的区别。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.ToArray*" id="Stride_Core_Mathematics_Double3_ToArray_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.ToArray" id="Stride_Core_Mathematics_Double3_ToArray">
+  ToArray()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L241" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建包含向量元素的数组。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly double[] ToArray()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a>[]</dt>
+<dd><p>包含矢量组件的三元素阵列。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.ToString*" id="Stride_Core_Mathematics_Double3_ToString_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.ToString" id="Stride_Core_Mathematics_Double3_ToString">
+  ToString()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1604" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>代表此实例。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly string ToString()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">字符串</a>代表此实例。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.ToString*" id="Stride_Core_Mathematics_Double3_ToString_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.ToString(System.String,System.IFormatProvider)" id="Stride_Core_Mathematics_Double3_ToString_System_String_System_IFormatProvider_">
+  ToString(string?, IFormatProvider?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1614" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>代表此实例。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly string ToString(string? format, IFormatProvider? formatProvider)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>format</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>这个格式</p>
+</dd>
+<dt><code>formatProvider</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iformatprovider">IFormatProvider</a></dt>
+<dd><p>格式提供者。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">字符串</a>代表此实例。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Transform*" id="Stride_Core_Mathematics_Double3_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Transform(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Matrix)" id="Stride_Core_Mathematics_Double3_Transform_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Matrix_">
+  Transform(Double3, Matrix)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1158" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过给定的转换 3D 向量<a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double4 Transform(Double3 vector, Matrix transform)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vector</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>源向量。</p>
+</dd>
+<dt><code>transform</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>转变<a class="xref" href="Stride.Core.Mathematics.Matrix.html">矩阵</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>转变<a class="xref" href="Stride.Core.Mathematics.Double4.html">双倍4</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Transform*" id="Stride_Core_Mathematics_Double3_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Transform(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Quaternion)" id="Stride_Core_Mathematics_Double3_Transform_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Quaternion_">
+  Transform(Double3, Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1069" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过给定的转换 3D 向量<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>旋转。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Transform(Double3 vector, Quaternion rotation)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vector</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向量旋转。</p>
+</dd>
+<dt><code>rotation</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>旋转应用。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>转变<a class="xref" href="Stride.Core.Mathematics.Double4.html">双倍4</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Transform*" id="Stride_Core_Mathematics_Double3_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Transform(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Matrix@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Transform_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Double3__">
+  Transform(ref readonly Double3, ref readonly Matrix, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1144" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过给定的转换 3D 向量<a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Transform(ref readonly Double3 vector, ref readonly Matrix transform, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vector</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>源向量。</p>
+</dd>
+<dt><code>transform</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>转变<a class="xref" href="Stride.Core.Mathematics.Matrix.html">矩阵</a>。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含转换<a class="xref" href="Stride.Core.Mathematics.Double3.html">双人3</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Transform*" id="Stride_Core_Mathematics_Double3_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Transform(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Matrix@,Stride.Core.Mathematics.Double4@)" id="Stride_Core_Mathematics_Double3_Transform_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Double4__">
+  Transform(ref readonly Double3, ref readonly Matrix, out Double4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1129" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过给定的转换 3D 向量<a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Transform(ref readonly Double3 vector, ref readonly Matrix transform, out Double4 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vector</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>源向量。</p>
+</dd>
+<dt><code>transform</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>转变<a class="xref" href="Stride.Core.Mathematics.Matrix.html">矩阵</a>。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>当方法完成时，包含转换<a class="xref" href="Stride.Core.Mathematics.Double4.html">双倍4</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Transform*" id="Stride_Core_Mathematics_Double3_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Transform(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Transform_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Double3__">
+  Transform(ref readonly Double3, ref readonly Quaternion, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1042" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过给定的转换 3D 向量<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>旋转。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Transform(ref readonly Double3 vector, ref readonly Quaternion rotation, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vector</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向量旋转。</p>
+</dd>
+<dt><code>rotation</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>旋转应用。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含转换<a class="xref" href="Stride.Core.Mathematics.Double4.html">双倍4</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Transform*" id="Stride_Core_Mathematics_Double3_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Transform(Stride.Core.Mathematics.Double3[],Stride.Core.Mathematics.Matrix@,Stride.Core.Mathematics.Double4[])" id="Stride_Core_Mathematics_Double3_Transform_Stride_Core_Mathematics_Double3___Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Double4___">
+  Transform(Double3[], ref readonly Matrix, Double4[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1172" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>由给定的 3D 向量转换数组<a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Transform(Double3[] source, ref readonly Matrix transform, Double4[] destination)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>[]</dt>
+<dd><p>要变换的矢量阵列。</p>
+</dd>
+<dt><code>transform</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>转变<a class="xref" href="Stride.Core.Mathematics.Matrix.html">矩阵</a>。</p>
+</dd>
+<dt><code>destination</code> <a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>[]</dt>
+<dd><p>用于存储变换矢量的阵列。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">source</code>或<code class="paramref">destination</code>这是<code>null</code>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>丢弃时<code class="paramref">destination</code>长度短于<code class="paramref">source</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Transform*" id="Stride_Core_Mathematics_Double3_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Transform(Stride.Core.Mathematics.Double3[],Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Double3[])" id="Stride_Core_Mathematics_Double3_Transform_Stride_Core_Mathematics_Double3___Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Double3___">
+  Transform(Double3[], ref readonly Quaternion, Double3[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1084" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>由给定的向量数组转换<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a>旋转。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Transform(Double3[] source, ref readonly Quaternion rotation, Double3[] destination)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>[]</dt>
+<dd><p>要变换的矢量阵列。</p>
+</dd>
+<dt><code>rotation</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Mathematics.Quaternion.html">质子</a>旋转应用。</p>
+</dd>
+<dt><code>destination</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>[]</dt>
+<dd><p>用于存储变换矢量的阵列。 此数组可能与<code class="paramref">source</code>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">source</code>或<code class="paramref">destination</code>这是<code>null</code>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>丢弃时<code class="paramref">destination</code>长度短于<code class="paramref">source</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.TransformCoordinate*" id="Stride_Core_Mathematics_Double3_TransformCoordinate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.TransformCoordinate(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Matrix)" id="Stride_Core_Mathematics_Double3_TransformCoordinate_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Matrix_">
+  TransformCoordinate(Double3, Matrix)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1220" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用给定的坐标转换<a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 TransformCoordinate(Double3 coordinate, Matrix transform)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>coordinate</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>坐标矢量转换。</p>
+</dd>
+<dt><code>transform</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>转变<a class="xref" href="Stride.Core.Mathematics.Matrix.html">矩阵</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>变形坐标</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_TransformCoordinate_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Matrix__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>坐标变换进行变换，假设W组件是一元。 从转换操作中获得的四维矢量在矢量中每个元件除以w元件。 这迫使W成分为一，因此使矢量趋同。 在使用坐标工作时，往往倾向于使用同质矢量，因为W部分可以安全地忽略。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double3.TransformCoordinate*" id="Stride_Core_Mathematics_Double3_TransformCoordinate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.TransformCoordinate(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Matrix@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_TransformCoordinate_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Double3__">
+  TransformCoordinate(ref readonly Double3, ref readonly Matrix, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1198" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用给定的坐标转换<a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void TransformCoordinate(ref readonly Double3 coordinate, ref readonly Matrix transform, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>coordinate</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>坐标矢量转换。</p>
+</dd>
+<dt><code>transform</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>转变<a class="xref" href="Stride.Core.Mathematics.Matrix.html">矩阵</a>。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含变换的坐标。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_TransformCoordinate_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Double3___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>坐标变换进行变换，假设W组件是一元。 从转换操作中获得的四维矢量在矢量中每个元件除以w元件。 这迫使W成分为一，因此使矢量趋同。 在使用坐标工作时，往往倾向于使用同质矢量，因为W部分可以安全地忽略。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double3.TransformCoordinate*" id="Stride_Core_Mathematics_Double3_TransformCoordinate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.TransformCoordinate(Stride.Core.Mathematics.Double3[],Stride.Core.Mathematics.Matrix@,Stride.Core.Mathematics.Double3[])" id="Stride_Core_Mathematics_Double3_TransformCoordinate_Stride_Core_Mathematics_Double3___Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Double3___">
+  TransformCoordinate(Double3[], ref readonly Matrix, Double3[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1242" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用给定的向量数组执行坐标转换<a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void TransformCoordinate(Double3[] source, ref readonly Matrix transform, Double3[] destination)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>[]</dt>
+<dd><p>坐标向量到曲折的阵列。</p>
+</dd>
+<dt><code>transform</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>转变<a class="xref" href="Stride.Core.Mathematics.Matrix.html">矩阵</a>。</p>
+</dd>
+<dt><code>destination</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>[]</dt>
+<dd><p>用于存储变换矢量的阵列。 此数组可能与<code class="paramref">source</code>。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_TransformCoordinate_Stride_Core_Mathematics_Double3___Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Double3____remarks">备注</h4>
+<div class="markdown level1 remarks"><p>坐标变换进行变换，假设W组件是一元。 从转换操作中获得的四维矢量在矢量中每个元件除以w元件。 这迫使W成分为一，因此使矢量趋同。 在使用坐标工作时，往往倾向于使用同质矢量，因为W部分可以安全地忽略。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">source</code>或<code class="paramref">destination</code>这是<code>null</code>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>丢弃时<code class="paramref">destination</code>长度短于<code class="paramref">source</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.TransformNormal*" id="Stride_Core_Mathematics_Double3_TransformNormal_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.TransformNormal(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Matrix)" id="Stride_Core_Mathematics_Double3_TransformNormal_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Matrix_">
+  TransformNormal(Double3, Matrix)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1289" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用给定的转换进行正常的转换<a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 TransformNormal(Double3 normal, Matrix transform)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>normal</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>普通矢量变换。</p>
+</dd>
+<dt><code>transform</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>转变<a class="xref" href="Stride.Core.Mathematics.Matrix.html">矩阵</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>转变的正常。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_TransformNormal_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Matrix__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>普通变换以W组件为零的假设来完成变换。 这导致矩阵的第四行和第四列凸起被使用。 最终结果是一个没有翻译的矢量，但所有其他转换属性都适用。 这经常被偏好于正常的矢量，因为正常的矢量纯粹代表方向而不是位置，因为正常的矢量不应该被翻译出来。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double3.TransformNormal*" id="Stride_Core_Mathematics_Double3_TransformNormal_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.TransformNormal(Stride.Core.Mathematics.Double3@,Stride.Core.Mathematics.Matrix@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_TransformNormal_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Double3__">
+  TransformNormal(ref readonly Double3, ref readonly Matrix, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1268" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用给定的转换进行正常的转换<a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void TransformNormal(ref readonly Double3 normal, ref readonly Matrix transform, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>normal</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>普通矢量变换。</p>
+</dd>
+<dt><code>transform</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>转变<a class="xref" href="Stride.Core.Mathematics.Matrix.html">矩阵</a>。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，包含变换的正常。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_TransformNormal_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Double3___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>普通变换以W组件为零的假设来完成变换。 这导致矩阵的第四行和第四列凸起被使用。 最终结果是一个没有翻译的矢量，但所有其他转换属性都适用。 这经常被偏好于正常的矢量，因为正常的矢量纯粹代表方向而不是位置，因为正常的矢量不应该被翻译出来。</p>
+</div>
+<a data-uid="Stride.Core.Mathematics.Double3.TransformNormal*" id="Stride_Core_Mathematics_Double3_TransformNormal_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.TransformNormal(Stride.Core.Mathematics.Double3[],Stride.Core.Mathematics.Matrix@,Stride.Core.Mathematics.Double3[])" id="Stride_Core_Mathematics_Double3_TransformNormal_Stride_Core_Mathematics_Double3___Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Double3___">
+  TransformNormal(Double3[], ref readonly Matrix, Double3[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1311" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用给定的向量数组进行正常的转换<a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void TransformNormal(Double3[] source, ref readonly Matrix transform, Double3[] destination)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>[]</dt>
+<dd><p>普通向量变换的阵列。</p>
+</dd>
+<dt><code>transform</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>转变<a class="xref" href="Stride.Core.Mathematics.Matrix.html">矩阵</a>。</p>
+</dd>
+<dt><code>destination</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>[]</dt>
+<dd><p>用于存储变换矢量的阵列。 此数组可能与<code class="paramref">source</code>。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Mathematics_Double3_TransformNormal_Stride_Core_Mathematics_Double3___Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Double3____remarks">备注</h4>
+<div class="markdown level1 remarks"><p>普通变换以W组件为零的假设来完成变换。 这导致矩阵的第四行和第四列凸起被使用。 最终结果是一个没有翻译的矢量，但所有其他转换属性都适用。 这经常被偏好于正常的矢量，因为正常的矢量纯粹代表方向而不是位置，因为正常的矢量不应该被翻译出来。</p>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">source</code>或<code class="paramref">destination</code>这是<code>null</code>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>丢弃时<code class="paramref">destination</code>长度短于<code class="paramref">source</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Unproject*" id="Stride_Core_Mathematics_Double3_Unproject_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Unproject(Stride.Core.Mathematics.Double3,System.Double,System.Double,System.Double,System.Double,System.Double,System.Double,Stride.Core.Mathematics.Matrix)" id="Stride_Core_Mathematics_Double3_Unproject_Stride_Core_Mathematics_Double3_System_Double_System_Double_System_Double_System_Double_System_Double_System_Double_Stride_Core_Mathematics_Matrix_">
+  Unproject(Double3, double, double, double, double, double, double, Matrix)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L910" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从屏幕空间将3D向量投射到物体空间。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 Unproject(Double3 vector, double x, double y, double width, double height, double minZ, double maxZ, Matrix worldViewProjection)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vector</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>矢量投影。</p>
+</dd>
+<dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区X位置。</p>
+</dd>
+<dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景点的Y位置。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区宽度。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区高度。</p>
+</dd>
+<dt><code>minZ</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区最小深度。</p>
+</dd>
+<dt><code>maxZ</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区最大深度。</p>
+</dd>
+<dt><code>worldViewProjection</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>世界观-预测综合矩阵。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>物体空间中的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.Unproject*" id="Stride_Core_Mathematics_Double3_Unproject_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.Unproject(Stride.Core.Mathematics.Double3@,System.Double,System.Double,System.Double,System.Double,System.Double,System.Double,Stride.Core.Mathematics.Matrix@,Stride.Core.Mathematics.Double3@)" id="Stride_Core_Mathematics_Double3_Unproject_Stride_Core_Mathematics_Double3__System_Double_System_Double_System_Double_System_Double_System_Double_System_Double_Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Double3__">
+  Unproject(ref readonly Double3, double, double, double, double, double, double, ref readonly Matrix, out Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L886" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从屏幕空间将3D向量投射到物体空间。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Unproject(ref readonly Double3 vector, double x, double y, double width, double height, double minZ, double maxZ, ref readonly Matrix worldViewProjection, out Double3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vector</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>矢量投影。</p>
+</dd>
+<dt><code>x</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区X位置。</p>
+</dd>
+<dt><code>y</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景点的Y位置。</p>
+</dd>
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区宽度。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区高度。</p>
+</dd>
+<dt><code>minZ</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区最小深度。</p>
+</dd>
+<dt><code>maxZ</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>景区最大深度。</p>
+</dd>
+<dt><code>worldViewProjection</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>世界观-预测综合矩阵。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>当方法完成时，在物体空间中包含矢量。</p>
+</dd>
+</dl>
+<h2 class="section" id="operators">运算符</h2>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Addition*" id="Stride_Core_Mathematics_Double3_op_Addition_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Addition(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_op_Addition_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  operator +(Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1354" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加两个向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 operator +(Double3 left, Double3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>初标向量加。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二向量所加。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>两向量之和。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Addition*" id="Stride_Core_Mathematics_Double3_op_Addition_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Addition(Stride.Core.Mathematics.Double3,System.Double)" id="Stride_Core_Mathematics_Double3_op_Addition_Stride_Core_Mathematics_Double3_System_Double_">
+  operator +(Double3, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1436" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加带有给定值的矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 operator +(Double3 value, double scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向量偏移。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Division*" id="Stride_Core_Mathematics_Double3_op_Division_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Division(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_op_Division_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  operator /(Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1484" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定的矢量按组件除以矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 operator /(Double3 value, Double3 by)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>by</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>路边。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Division*" id="Stride_Core_Mathematics_Double3_op_Division_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Division(Stride.Core.Mathematics.Double3,System.Double)" id="Stride_Core_Mathematics_Double3_op_Division_Stride_Core_Mathematics_Double3_System_Double_">
+  operator /(Double3, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1472" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 operator /(Double3 value, double scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Division*" id="Stride_Core_Mathematics_Double3_op_Division_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Division(System.Double,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_op_Division_System_Double_Stride_Core_Mathematics_Double3_">
+  operator /(double, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1460" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以向量除以数字。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 operator /(double numerator, Double3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>numerator</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>数者。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Equality*" id="Stride_Core_Mathematics_Double3_op_Equality_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Equality(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_op_Equality_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  operator ==(Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1496" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>二物平等之验。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator ==(Double3 left, Double3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>比较的第一个值。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二值相比较。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<code class="paramref">left</code>具有与<code class="paramref">right</code>否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Explicit*" id="Stride_Core_Mathematics_Double3_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Explicit(Stride.Core.Mathematics.Double3)~Stride.Core.Mathematics.Double2" id="Stride_Core_Mathematics_Double3_op_Explicit_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double2">
+  explicit operator Double2(Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1557" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>改为<a class="xref" href="Stride.Core.Mathematics.Double2.html">Double2</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Double2(Double3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double2.html">Double2</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Explicit*" id="Stride_Core_Mathematics_Double3_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Explicit(Stride.Core.Mathematics.Double3)~Stride.Core.Mathematics.Double4" id="Stride_Core_Mathematics_Double3_op_Explicit_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Double4">
+  explicit operator Double4(Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1567" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>改为<a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Double4(Double3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double4.html">Double4</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Explicit*" id="Stride_Core_Mathematics_Double3_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Explicit(Stride.Core.Mathematics.Double3)~Stride.Core.Mathematics.Half3" id="Stride_Core_Mathematics_Double3_op_Explicit_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Half3">
+  explicit operator Half3(Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1537" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>改为<a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Half3(Double3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Explicit*" id="Stride_Core_Mathematics_Double3_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Explicit(Stride.Core.Mathematics.Double3)~Stride.Core.Mathematics.Vector3" id="Stride_Core_Mathematics_Double3_op_Explicit_Stride_Core_Mathematics_Double3__Stride_Core_Mathematics_Vector3">
+  explicit operator Vector3(Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1517" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>改为<a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Vector3(Double3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Explicit*" id="Stride_Core_Mathematics_Double3_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Explicit(Stride.Core.Mathematics.Double3)~System.Numerics.Vector3" id="Stride_Core_Mathematics_Double3_op_Explicit_Stride_Core_Mathematics_Double3__System_Numerics_Vector3">
+  explicit operator Vector3(Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L180" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>斯特里德的铸造品 数学到系统。 数字向量</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Vector3(Double3 v)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>v</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>要铸造的值</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector3">Vector3</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Explicit*" id="Stride_Core_Mathematics_Double3_op_Explicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Explicit(Stride.Core.Mathematics.Half3)~Stride.Core.Mathematics.Double3" id="Stride_Core_Mathematics_Double3_op_Explicit_Stride_Core_Mathematics_Half3__Stride_Core_Mathematics_Double3">
+  explicit operator Double3(Half3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1547" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a>改为<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static explicit operator Double3(Half3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Half3.html">Half3</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Implicit*" id="Stride_Core_Mathematics_Double3_op_Implicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Implicit(Stride.Core.Mathematics.Vector3)~Stride.Core.Mathematics.Double3" id="Stride_Core_Mathematics_Double3_op_Implicit_Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Double3">
+  implicit operator Double3(Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1527" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>执行从<a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a>改为<a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static implicit operator Double3(Vector3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>转法之果。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Implicit*" id="Stride_Core_Mathematics_Double3_op_Implicit_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Implicit(System.Numerics.Vector3)~Stride.Core.Mathematics.Double3" id="Stride_Core_Mathematics_Double3_op_Implicit_System_Numerics_Vector3__Stride_Core_Mathematics_Double3">
+  implicit operator Double3(Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L174" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>系统铸造品 数字到斯特里德。 数学向量</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static implicit operator Double3(Vector3 v)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>v</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector3">Vector3</a></dt>
+<dd><p>要铸造的值</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Inequality*" id="Stride_Core_Mathematics_Double3_op_Inequality_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Inequality(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_op_Inequality_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  operator !=(Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1507" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>测试两个对象之间的不平等。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator !=(Double3 left, Double3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>比较的第一个值。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二值相比较。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<code class="paramref">left</code>具有与<code class="paramref">right</code>否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Multiply*" id="Stride_Core_Mathematics_Double3_op_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Multiply(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_op_Multiply_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  operator *(Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1424" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过执行组件的乘法使矢量与另一个矢量发生移动。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 operator *(Double3 left, Double3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>初向量倍增者。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二向量增益。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>两向量的乘法。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Multiply*" id="Stride_Core_Mathematics_Double3_op_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Multiply(Stride.Core.Mathematics.Double3,System.Double)" id="Stride_Core_Mathematics_Double3_op_Multiply_Stride_Core_Mathematics_Double3_System_Double_">
+  operator *(Double3, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1412" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 operator *(Double3 value, double scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Multiply*" id="Stride_Core_Mathematics_Double3_op_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Multiply(System.Double,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_op_Multiply_System_Double_Stride_Core_Mathematics_Double3_">
+  operator *(double, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1400" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值缩放矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 operator *(double scale, Double3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>缩放的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Subtraction*" id="Stride_Core_Mathematics_Double3_op_Subtraction_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Subtraction(Stride.Core.Mathematics.Double3,Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_op_Subtraction_Stride_Core_Mathematics_Double3_Stride_Core_Mathematics_Double3_">
+  operator -(Double3, Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1377" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>减二向量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 operator -(Double3 left, Double3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第一个要减去的矢量。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>第二向量减。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>二向量之别。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_Subtraction*" id="Stride_Core_Mathematics_Double3_op_Subtraction_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_Subtraction(Stride.Core.Mathematics.Double3,System.Double)" id="Stride_Core_Mathematics_Double3_op_Subtraction_Stride_Core_Mathematics_Double3_System_Double_">
+  operator -(Double3, double)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1448" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以给定值减去矢量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 operator -(Double3 value, double scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向量至规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>向量的缩放量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向量偏移。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_UnaryNegation*" id="Stride_Core_Mathematics_Double3_op_UnaryNegation_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_UnaryNegation(Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_op_UnaryNegation_Stride_Core_Mathematics_Double3_">
+  operator -(Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1388" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>反转给定向量的方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 operator -(Double3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>矢量否定。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>向相反方向面对的矢量。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Double3.op_UnaryPlus*" id="Stride_Core_Mathematics_Double3_op_UnaryPlus_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Double3.op_UnaryPlus(Stride.Core.Mathematics.Double3)" id="Stride_Core_Mathematics_Double3_op_UnaryPlus_Stride_Core_Mathematics_Double3_">
+  operator +(Double3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L1365" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>显示一个向量( 返回它 )。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Double3 operator +(Double3 value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>要断言的矢量( 不变 )。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Double3.html">Double3</a></dt>
+<dd><p>所谓(未改变)矢量。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Double3.cs/#L13">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

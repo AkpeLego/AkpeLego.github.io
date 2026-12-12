@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>&#128200; C# 进阶 | Stride 教程 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="&#128200; C# 进阶 | Stride 教程 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="-c-进阶">📈 C# 进阶</h1>
+
+<p><span class="badge text-bg-info">11 节课</span>
+<span class="badge text-bg-warning">4 小时</span></p>
+<p>这些教程介绍使用 Stride 游戏引擎时 C# 的各种中级原理。</p>
+<p>建议在进入进阶教程之前，先完成所有 <a href="../csharpbeginner/index.html">C# 入门教程</a>。</p>
+<p>要创建 C# 进阶教程工程：</p>
+<ol>
+<li>启动 Stride 启动器</li>
+<li>创建新工程</li>
+<li>选择模板：教程 -&gt; C# 进阶</li>
+</ol>
+<p>每个教程都有一个“Start”场景和一个“Completed”场景。</p>
+<p>你可以查看 Completed 场景，了解每个教程的最终结果大致是什么样。如果你跟着视频学习，Start 场景是很好的起点。这些场景只包含最基本的设置。</p>
+<h2 id="stride-c-进阶-youtube-教程系列">Stride C# 进阶 YouTube 教程系列</h2>
+<div class="embeddedvideo"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLRZx2y7uC8mOE6_L0ZiFxNBE7HmzU2dP7&rel=0" frameborder="0" allowfullscreen="true"></iframe></div>
+<h2 id="全部教程">全部教程</h2>
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <img src="media/introduction.webp" class="card-img-top" alt="简介">
+            <div class="card-body">
+                <h2 class="card-title h5">简介</h2>
+                <p class="card-text">简要介绍 Stride 游戏引擎的 C# 进阶教程。</p>
+            </div>
+            <p class="px-3 mb-4">📺 观看 <a class="stretched-link" href="introduction.html">简介</a> 教程</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <img src="media/ui-basics_thumb.webp" class="card-img-top" alt="UI 基础">
+            <div class="card-body">
+                <h2 class="card-title h5">UI 基础</h2>
+                <p class="card-text">了解 UI 编辑器、事件挂钩以及通过代码创建 UI。</p>
+            </div>
+            <p class="px-3 mb-4">📺 观看 <a class="stretched-link" href="ui-basics.html">UI 基础</a> 教程</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <img src="media/collision-triggers_thumb.webp" class="card-img-top" alt="碰撞触发器">
+            <div class="card-body">
+                <h2 class="card-title h5">碰撞触发器</h2>
+                <p class="card-text">探索碰撞体、触发事件和发生碰撞的实体。</p>
+            </div>
+            <p class="px-3 mb-4">📺 观看 <a class="stretched-link" href="collision-triggers.html">碰撞触发器</a> 教程</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <img src="media/raycasting_thumb.webp" class="card-img-top" alt="射线检测">
+            <div class="card-body">
+                <h2 class="card-title h5">射线检测</h2>
+                <p class="card-text">理解射线检测、碰撞组和穿透式射线检测。</p>
+            </div>
+            <p class="px-3 mb-4">📺 观看 <a class="stretched-link" href="raycasting.html">射线检测</a> 教程</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <img src="media/project-unproject_thumb.webp" class="card-img-top" alt="Project 与 Unproject">
+            <div class="card-body">
+                <h2 class="card-title h5">Project 与 Unproject</h2>
+                <p class="card-text">深入了解投影、反投影以及使用视口。</p>
+            </div>
+            <p class="px-3 mb-4">📺 观看 <a class="stretched-link" href="project-and-unproject.html">Project 与 Unproject</a> 教程</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <img src="media/async-scripts_thumb.webp" class="card-img-top" alt="异步脚本">
+            <div class="card-body">
+                <h2 class="card-title h5">异步脚本</h2>
+                <p class="card-text">了解异步脚本、异步碰撞触发器和异步 Web API 使用。</p>
+            </div>
+            <p class="px-3 mb-4">📺 观看 <a class="stretched-link" href="async-scripts.html">异步脚本</a> 教程</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <img src="media/scenes_thumb.webp" class="card-img-top" alt="场景">
+            <div class="card-body">
+                <h2 class="card-title h5">场景</h2>
+                <p class="card-text">熟悉子场景、移除场景以及（重新）加载场景。</p>
+            </div>
+            <p class="px-3 mb-4">📺 观看 <a class="stretched-link" href="scenes.html">场景</a> 教程</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <img src="media/animation-basics_thumb.webp" class="card-img-top" alt="动画基础">
+            <div class="card-body">
+                <h2 class="card-title h5">动画基础</h2>
+                <p class="card-text">掌握动画剪辑、播放与暂停，以及动画交叉淡入淡出。</p>
+            </div>
+            <p class="px-3 mb-4">📺 观看 <a class="stretched-link" href="animation-basics.html">动画基础</a> 教程</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <img src="media/audio_thumb.webp" class="card-img-top" alt="音频">
+            <div class="card-body">
+                <h2 class="card-title h5">音频</h2>
+                <p class="card-text">了解声音与音乐、空间化声音和流式播放音乐。</p>
+            </div>
+            <p class="px-3 mb-4">📺 观看 <a class="stretched-link" href="audio.html">音频</a> 教程</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <img src="media/first-person-camera_thumb.webp" class="card-img-top" alt="第一人称摄像机">
+            <div class="card-body">
+                <h2 class="card-title h5">第一人称摄像机</h2>
+                <p class="card-text">探索鼠标移动、应用旋转以及限制摄像机角度。</p>
+            </div>
+            <p class="px-3 mb-4">📺 观看 <a class="stretched-link" href="first-person-camera.html">第一人称摄像机</a> 教程</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <img src="media/third-person-camera_thumb.webp" class="card-img-top" alt="第三人称摄像机">
+            <div class="card-body">
+                <h2 class="card-title h5">第三人称摄像机</h2>
+                <p class="card-text">理解第三人称偏移、墙面限制和第一人称回退。</p>
+            </div>
+            <p class="px-3 mb-4">📺 观看 <a class="stretched-link" href="third-person-camera.html">第三人称摄像机</a> 教程</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <img src="media/navigation_thumb.webp" class="card-img-top" alt="导航">
+            <div class="card-body">
+                <h2 class="card-title h5">导航</h2>
+                <p class="card-text">深入了解导航网格、导航设置和寻路。</p>
+            </div>
+            <p class="px-3 mb-4">📺 观看 <a class="stretched-link" href="navigation.html">导航</a> 教程</p>
+        </div>
+    </div>
+</div>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

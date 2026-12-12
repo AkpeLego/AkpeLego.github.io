@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>从源码构建 Stride — 详细指南 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="从源码构建 Stride — 详细指南 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="从源码构建-stride--详细指南">从源码构建 Stride — 详细指南</h1>
+
+<p>本文档涵盖详细的构建前置条件、替代构建路径，以及顶层 <a href="https://github.com/stride3d/stride/tree/master/../README.md">README</a> 之外的故障排除。</p>
+<h2 id="详细前置条件">详细前置条件</h2>
+<h3 id="visual-studio-2026--必需的组件">Visual Studio 2026 —— 必需的组件</h3>
+<p>安装 VS 2026 时，确保选中这些组件：</p>
+<p><strong>.NET 桌面开发工作负载</strong> —— 默认设置即可。</p>
+<p><strong>使用 C++ 的桌面开发工作负载</strong> —— 默认设置即可。使用的特定组件：</p>
+<ul>
+<li><strong>Windows 11 SDK（10.0.22621.0 或更高版本）</strong> <em>（默认）</em></li>
+<li><strong>用于 x64/x86 的 MSVC 构建工具（最新）</strong> <em>（默认 —— 目前在 VS 2026 中是 v145.x）</em></li>
+</ul>
+<p><strong>可选组件：</strong></p>
+<ul>
+<li><strong>用于 ARM64/ARM64EC 的 MSVC 构建工具（最新）</strong> —— 仅当你积极为 Windows ARM64 开发或打包时才需要。如果缺失，ARM64 本机构建会<strong>自动跳过并给出警告</strong>（构建的其余部分仍然成功）。</li>
+<li><strong>.NET 多平台应用 UI 开发</strong> + <strong>Android NDK 20.1+</strong>（通过<em>工具 &gt; Android &gt; Android SDK 管理器</em>）—— 用于面向 iOS/Android。</li>
+<li><strong>Visual Studio 扩展开发</strong> + <strong>.NET Framework 4.7.2 目标包</strong> —— 用于构建 VSIX 包。</li>
+</ul>
+<div class="NOTE">
+<h5>注意</h5>
+<h5 id="注意">注意</h5>
+<p>带 C++ + .NET 工作负载的 Visual Studio 安装通常占用约 19 GB 磁盘空间。</p>
+</div>
+<div class="WARNING">
+<h5>警告</h5>
+<h5 id="警告">警告</h5>
+<p>如果这是你首次安装 .NET SDK，可能需要重启以使环境变量生效。</p>
+</div>
+<h2 id="用-visual-studio-构建">用 Visual Studio 构建</h2>
+<ol>
+<li><code>git clone https://github.com/stride3d/stride.git</code></li>
+<li>在 Visual Studio 2026 中打开 <code>Stride.slnx</code>。</li>
+<li>构建 <code>Stride.GameStudio</code> 项目（默认启动项目，位于 <code>60-Editor</code> 文件夹中），或直接从工具栏运行它。</li>
+</ol>
+<h2 id="不使用-visual-studio-构建">不使用 Visual Studio 构建</h2>
+<h3 id="使用-build-tools--msbuild">使用 Build Tools + MSBuild</h3>
+<p>如果你不想安装完整的 Visual Studio IDE：</p>
+<ol>
+<li><p>安装 <strong><a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10.0 SDK</a></strong>（随 VS 桌面开发工作负载捆绑，否则单独安装）。</p>
+</li>
+<li><p>安装 <a href="https://visualstudio.microsoft.com/downloads/">Visual Studio Build Tools</a>（在<em>用于 Visual Studio 的工具</em> → Build Tools for Visual Studio 2026 下），并选中上面列出的相同工作负载。</p>
+</li>
+<li><p>把 MSBuild 加入 <code>PATH</code>（例如 <code>C:\Program Files\Microsoft Visual Studio\18\BuildTools\MSBuild\Current\Bin</code>）。</p>
+</li>
+<li><p>克隆仓库：</p>
+<pre><code>git clone https://github.com/stride3d/stride.git
+</code></pre>
+</li>
+<li><p>从仓库根目录运行：</p>
+<pre><code>msbuild -restore Stride.slnx
+</code></pre>
+</li>
+</ol>
+<h3 id="使用-dotnet-build">使用 <code>dotnet build</code></h3>
+<p><code>dotnet build</code> 在无需加载 Visual Studio 的情况下也能工作——它会为本机 C++ 项目自动选择 Clang 工具链：</p>
+<pre><code>dotnet build Stride.slnx
+</code></pre>
+<p>Stride 会自动选择本机工具链：在 <code>MSBuild.exe</code> 下运行并加载了 VS C++ 工具时（VS 开发者命令行或 IDE）使用 MSVC，其他所有情况（包括从开发者命令行运行 <code>dotnet build</code>）使用 Clang。完整逻辑参见 <a href="SDK-GUIDE.html#%E6%9C%AC%E6%9C%BA%E6%9E%84%E5%BB%BA%E6%A8%A1%E5%BC%8Fclang--msvc">SDK-GUIDE.md → 本机构建模式</a>。</p>
+<h2 id="针对本地构建运行示例">针对本地构建运行示例</h2>
+<p>从本地构建的模板包实例化一个示例，并绑定到本次检出版本的引擎构建（<code>-devN</code> 开发版本——参见 <a href="versioning.html">versioning.md</a>）。在两种包模式下都有效：</p>
+<ol>
+<li><p><strong>生成包。</strong></p>
+<ul>
+<li><p>开发重定向模式（<code>StrideRedirectPackages</code>，检出版本中的默认值——引擎迭代最快）：每次引擎构建都会把它构建的项目部署重定向包到 <code>%LocalAppData%\stride\nugetdev</code>（Linux 上为 <code>~/.local/share/stride/nugetdev</code>），并镜像到 <code>bin\packages</code>，使仓库自己的源保持最新。本节需要的模板包只来自完整运行，完整运行会部署整套：</p>
+<pre><code>dotnet run --file build/redirect-packages.cs
+</code></pre>
+<p>在 Linux 和 macOS 上，它会跳过需要 Windows 的项目（WPF 或 Windows Forms，以及引用它们的项目）。</p>
+</li>
+<li><p>普通模式（在 <code>build/Stride.Local.props</code> 中 <code>StrideRedirectPackages=false</code>，CI 和发布构建中如此）：任何引擎构建（Visual Studio 或 <code>dotnet build Stride.slnx</code>）都会自动把真实的包打包到 <code>bin\packages</code>。</p>
+</li>
+</ul>
+</li>
+<li><p><strong>把包的闭包部署到 NuGet 缓存</strong> —— 这让一个版本对 <code>stride</code> CLI 来说&quot;已安装&quot;，并清除 stale 的同版本解压内容，使重新构建的包真正生效：</p>
+<pre><code>dotnet msbuild build/install-gamestudio.proj -t:Deploy
+</code></pre>
+</li>
+<li><p><strong>实例化</strong>（用 <code>stride new list --version 4.4.0-devN</code> 浏览）。构建后，<code>sources/shared/SharedAssemblyInfo.Generated.cs</code> 中的 <code>PublicVersion</code> 和 <code>NuGetVersionSuffix</code> 给出本次检出的版本：</p>
+<pre><code>stride new stride-animatedmodel --version 4.4.0-devN -n MySample -o C:\path\MySample
+</code></pre>
+<p><code>stride new</code> 会为较旧 Stride 编写的示例升级到这个版本，因此生成的项目无需修改即可还原。如果没有安装 <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/README.md"><code>stride</code> CLI</a>，从源码运行它：<code>dotnet run --project sources/launcher/Stride.Cli -- new ...</code>。</p>
+</li>
+<li><p><strong>构建并运行。</strong> 图形 API 是每个游戏的选择；它必须是构建引擎时 <code>build/Stride.Local.props</code> 中 <code>StrideGraphicsApis</code> 的值之一：</p>
+<pre><code>dotnet build C:\path\MySample\MySample.Windows\MySample.Windows.csproj -p:StrideGraphicsApi=Vulkan
+C:\path\MySample\Bin\Windows\Debug\MySample.Windows.exe
+</code></pre>
+</li>
+</ol>
+<p>引擎更改后：在开发重定向模式下重新构建引擎项目，然后重新构建游戏（重定向会把树的 DLL 重新复制到它的 <code>Bin</code>）；在普通模式下重新构建（自动重新打包）并再次运行 Deploy 步骤。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<h5 id="注意-1">注意</h5>
+<p>任何带 <code>-p:StrideRedirectPackages=false</code> 运行的构建，在部署了开发重定向包时会删除它们（这是关闭模式时预期的清理）。下一次不带该参数的构建会再次逐项目部署它们，或者重新运行 <code>redirect-packages.cs</code>。</p>
+</div>
+<p>关于模板包本身的迭代，另参见 <a href="https://github.com/stride3d/stride/tree/master/../sources/templates/README.md">sources/templates/README.md</a>。</p>
+<h2 id="在-linuxwsl上构建和测试">在 Linux（WSL）上构建和测试</h2>
+<p>Linux 机器或 Windows 上的 WSL2 可以构建 Linux 运行时、其本机代码和单元测试，并在 CPU 上运行 Vulkan 测试。这是复现某个 Linux CI 通道失败的好方法。</p>
+<ol>
+<li><p>安装 <a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10.0 SDK</a> 和本机工具：</p>
+<pre><code>sudo apt install clang lld git-lfs libvulkan1
+git lfs install
+</code></pre>
+</li>
+<li><p>在 Linux 文件系统内克隆，例如在 <code>~/stride</code> 中。不要通过 <code>/mnt/c</code> 在 Windows 检出中构建：那很慢，并会导致许多构建问题。</p>
+<ul>
+<li>要测试 Windows 检出中的某个分支，把它抓取到 Linux 克隆中：<code>git fetch /mnt/c/&lt;检出路径&gt; &lt;分支&gt;</code>。这只复制 git 对象，因此行尾保持正确。</li>
+<li>永远不要把 Windows 检出的文件复制到 Linux。在 <code>core.autocrlf=true</code> 下它们带有 CRLF 行尾，git 随后会把每个文件都显示为已更改，而没有 <code>.sh</code> 扩展名的脚本会失败并报 <code>bash\r: No such file or directory</code>。</li>
+<li>从 Windows 编写的脚本（例如通过 <code>\\wsl.localhost\</code>）也会得到 CRLF 行尾：运行前先执行 <code>sed -i 's/\r$//' &lt;文件&gt;</code>。</li>
+</ul>
+</li>
+<li><p>像 <a href="https://github.com/stride3d/stride/tree/master/../.github/workflows/test-linux-simple.yml">Linux CI 通道</a> 那样构建和测试：</p>
+<pre><code>dotnet build sources/Stride.Tests.Simple.Linux.slnf -p:StridePlatforms=Linux -p:StrideGraphicsApis=Vulkan -p:StrideTestRuntimeIdentifier=linux-x64
+dotnet test sources/Stride.Tests.Simple.Linux.slnf --no-build
+</code></pre>
+<p>一个把文本与 <code>\r\n</code> 字符串比较的测试在 Linux 上会失败：那是真实的 bug，CI 也会看到它。</p>
+</li>
+</ol>
+<p><strong>CPU 上的 Vulkan。</strong> CI 在 Lavapipe（一个软件驱动）上运行 Vulkan 测试，来自 <code>Stride.Dependencies.Lavapipe</code> 包（<a href="https://github.com/stride3d/stride/tree/master/../.github/actions/setup-lavapipe-linux/action.yml">setup-lavapipe-linux</a>）。在本地，Mesa 的 Lavapipe 也能用：</p>
+<pre><code>sudo apt install mesa-vulkan-drivers
+export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+</code></pre>
+<p>另一个版本的 Lavapipe 可能渲染出略有不同的图像，因此只在 CI 上与 gold 图像比较。</p>
+<p><strong>GPU 上的 Vulkan。</strong> WSL 没有 Linux GPU 驱动，只有 Mesa 的 Dozen，它在 Direct3D 12 之上运行 Vulkan。那里的结果不能说明真实 Linux 驱动的行为。</p>
+<p><strong>游戏窗口。</strong> 在 WSLg 下，游戏窗口会在 Windows 桌面上打开。除非强制交互模式，图形测试运行时不带窗口。</p>
+<h2 id="故障排除">故障排除</h2>
+<ul>
+<li>测试项目报错通常是正常的——GameStudio 仍会启动。</li>
+<li>如果没有 <a href="https://learn.microsoft.com/en-us/visualstudio/extensibility/installing-the-visual-studio-sdk?view=vs-2026">Visual Studio SDK</a>，Visual Studio 扩展可能无法构建，但 Game Studio 仍会启动。</li>
+<li>某些更改需要系统重启——如果你看到 <code>Could not find a compatible version of MSBuild</code> 或 <code>Path to dotnet executable is not set</code>，试试重启。</li>
+<li>确保你的 <code>PATH</code> 中不含较旧的 MSBuild 版本（例如应移除 <code>...\Microsoft Visual Studio\2019\BuildTools\MSBuild\Current\Bin</code>）。</li>
+<li>如果 VS 2026 旁边还装有较旧的 Visual Studio，确保你用的是 VS 2026。</li>
+<li>确保 Git、Git LFS 和 Visual Studio 能访问互联网。</li>
+<li>如果问题持续：关闭 Visual Studio，清除 NuGet 缓存（<code>dotnet nuget locals all --clear</code>），删除仓库根目录的 <code>.vs</code> 和 <code>bin/packages/</code> 中的文件，终止任何正在运行的 <code>msbuild</code>/<code>dotnet</code> 进程，然后重新构建。</li>
+</ul>
+<h2 id="延伸阅读">延伸阅读</h2>
+<ul>
+<li><a href="SDK-GUIDE.html">SDK-GUIDE.md</a> —— Stride 构建 SDK 内部机制（目标结构、项目 SDK 选择、本机构建模式）</li>
+<li><a href="versioning.html">versioning.md</a> —— 版本控制与发布：引擎版本、每次检出的 <code>-devN</code> 开发版本、发布流程，以及示例/模板包版本</li>
+<li><a href="aot.html">aot.md</a> —— NativeAOT 与裁剪：发布游戏、可选子系统的功能开关、保持引擎 AOT 干净</li>
+<li><a href="plugins.html">plugins.md</a> —— 插件：运行时、Assets 和 Editor 包、工具如何找到它们、游戏解决方案中的插件、<code>stride-plugin</code> 模板</li>
+<li><a href="https://github.com/stride3d/stride/tree/master/../sources/templates/README.md">../../sources/templates/README.md</a> —— <code>dotnet new</code> 模板包（Stride.Templates.Games / .Games.Starters / .Samples）：最终用户用法、本地开发流程、添加新示例</li>
+<li><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/README.md">../../sources/launcher/README.md</a> —— <code>stride</code> CLI 工具和 WPF 启动器：用法、构建（<code>PackageCli</code>）和独立的 CLI 发布流程</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

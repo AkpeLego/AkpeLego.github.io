@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>重叠检测 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="重叠检测 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="重叠检测">重叠检测</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">程序员</span>
+<span class="badge text-bg-secondary">Bepu</span></p>
+<p><strong>重叠检测</strong>检查某个形状边界内的相交碰撞。用更基础的话说，<strong>它检查哪些碰撞器位于某个形状内部或部分位于其中</strong>。</p>
+<h2 id="重叠检测查询">重叠检测查询</h2>
+<p>要查询<strong>重叠</strong>，请使用 <a href="xref:Stride.BepuPhysics.BepuSimulation.Overlap*"><code>Simulation.Overlap</code></a>。</p>
+<h3 id="形状">形状</h3>
+<p>重叠检测需要一个<strong>形状</strong>，可以是以下之一：<a href="https://docs.bepuphysics.com/api/BepuPhysics.Collidables.Box.html"><code>Box</code></a>、<a href="https://docs.bepuphysics.com/api/BepuPhysics.Collidables.Capsule.html"><code>Capsule</code></a>、<a href="https://docs.bepuphysics.com/api/BepuPhysics.Collidables.ConvexHull.html"><code>ConvexHull</code></a>、<a href="https://docs.bepuphysics.com/api/BepuPhysics.Collidables.Sphere.html"><code>Sphere</code></a>、<a href="https://docs.bepuphysics.com/api/BepuPhysics.Collidables.Triangle.html"><code>Triangle</code></a>。</p>
+<h3 id="姿态">姿态</h3>
+<p><strong>姿态</strong>描述形状在世界中的位置和朝向。</p>
+<p>创建新的 <a href="xref:Stride.BepuPhysics.Definitions.RigidPose">RigidPose</a> 实例需要两个参数：位置和旋转。</p>
+<p>如果想使用场景中实体的位置和旋转，可以使用 <a href="xref:Stride.Engine.EntityTransformExtensions.GetWorldTransformation*"><code>Transform.GetWorldTransform</code></a>。</p>
+<pre><code class="lang-csharp">Entity.Transform.GetWorldTransformation(out var position, out var rotation, out _);
+var pose = new RigidPose(position, rotation);
+</code></pre>
+<h3 id="集合">集合</h3>
+<p><strong>集合</strong>用于从重叠检测中获取相交的<a href="xref:Stride.BepuPhysics.CollidableComponent">碰撞体</a>。</p>
+<p>最简单可用的集合是<a href="https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1">列表</a>。</p>
+<pre><code class="lang-csharp">var collection = new List&lt;OverlapInfo&gt;();
+</code></pre>
+<h2 id="重叠检测查询使用-stackalloc">重叠检测查询（使用 <code>stackalloc</code>）</h2>
+<p>反复执行重叠检测时，必须不断在堆上为结果分配内存，这会给垃圾回收器带来更大压力（意味着更多内存占用）。更优的方案是使用 <code>stackalloc</code>。</p>
+<p>使用栈时，该方法不再需要集合，而是返回一个可枚举对象。</p>
+<pre><code class="lang-csharp">public void Overlap()
+{
+    // 分配一个最多可容纳 16 个元素的缓冲区
+    Span&lt;CollidableStack&gt; buffer = stackalloc CollidableStack[16];
+    
+    // 遍历所有结果
+    foreach (var collidable in simulation.Overlap(shape, pose, buffer))
+    {
+        // 处理成功命中
+    }
+}
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p><strong>span 能包含的元素数量有限</strong>。如果命中数超过缓冲区大小，只会返回最近的那些。</p>
+</div>
+<h2 id="overlapinfo-查询">OverlapInfo 查询</h2>
+<p>此查询的工作方式与其他查询几乎相同。主要区别在于它会分别处理<a href="../collider-shapes.html#%E5%A4%8D%E5%90%88">复合碰撞体</a>的每个形状。这可能导致同一个<a href="xref:Stride.BepuPhysics.CollidableComponent">碰撞体</a>被多次返回。</p>
+<pre><code class="lang-csharp">public void Overlap()
+{
+    // 分配一个最多可容纳 16 个元素的缓冲区
+    Span&lt;CollidableStack&gt; buffer = stackalloc CollidableStack[16];
+    
+    // 遍历所有结果
+    foreach (var info in simulation.OverlapInfo(shape, pose, buffer))
+    {
+        // 处理成功命中
+    }
+}
+</code></pre>
+<h2 id="使用碰撞掩码">使用碰撞掩码</h2>
+<p>每个查询都有一个可选参数，用于指定应在哪些碰撞器层上执行。</p>
+<p>有关如何使用碰撞掩码的更多信息，请访问<a href="index.html#%E6%9F%A5%E8%AF%A2%E7%89%B9%E5%AE%9A%E7%9A%84%E7%A2%B0%E6%92%9E%E6%8E%A9%E7%A0%81">物理查询主页</a>。</p>
+<h2 id="示例">示例</h2>
+<p>下面是几个在游戏中使用<strong>重叠检测</strong>的示例。</p>
+<h3 id="检查玩家是否在地面上">检查玩家是否在地面上</h3>
+<p>此示例会在玩家下方稍微靠下的位置用一个球体执行重叠检测，以检查它是否接触地面。</p>
+<p>假设玩家使用高度为 <code>2</code> 的胶囊体进行碰撞。因此，重叠检测需要从中心偏移 <code>-0.5</code>，使球体与胶囊体底部完美对齐，然后再偏移一个很小的值 <code>-0.01</code>，以便能够检查地面。</p>
+<pre><code class="lang-csharp">public bool CheckGrounded(BodyComponent body)
+{
+    var sim = body.Simulation;
+    
+    // 球体半径需要与胶囊体半径匹配
+    var shape = new Sphere(0.5f);
+    var pose = new RigidPose(Entity.Transform.WorldMatrix.TranslationVector - 0.51f, Vector3.Zero);
+    
+    // 检查除玩家所在层之外的每一层
+    var mask = ~body.CollisionLayer.ToMask();
+    
+    Span&lt;CollidableStack&gt; buffer = stackalloc CollidableStack[1];
+    
+    // 如果玩家下方有任何碰撞，玩家就在地面上
+    foreach (var item in sim.Overlap(sphere, pose, buffer, mask))
+        return true;
+
+    return false;
+}
+</code></pre>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

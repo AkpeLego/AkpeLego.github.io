@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>编辑器属性 | Stride 教程 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="编辑器属性 | Stride 教程 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="编辑器属性">编辑器属性</h1>
+
+<p>你可以在教程工程中找到这个示例：<strong>菜单</strong> → <strong>编辑器属性</strong></p>
+<h2 id="说明">说明</h2>
+<p>这篇 C# 入门教程介绍如何为 Stride Game Studio 公开编辑器属性。</p>
+<p>通过在脚本顶部创建公共变量，我们可以创建编辑器属性。教程演示了一些最常见的属性。我们还可以创建不在编辑器中显示的公共变量。</p>
+<p><img src="media/editor-properties2.webp" alt="编辑器属性"></p>
+<div class="embeddedvideo"><iframe src="https://www.youtube-nocookie.com/embed/GPiWbfsG5F0?rel=0" frameborder="0" allowfullscreen="true"></iframe></div>
+<h2 id="代码">代码</h2>
+<pre><code class="lang-csharp" name="Entity">using System.Collections.Generic;
+using Stride.Core;
+using Stride.Core.Annotations;
+using Stride.Core.Mathematics;
+using Stride.Engine;
+
+namespace CSharpBeginner.Code
+{
+    /// &lt;summary&gt;
+    /// 该脚本演示可以向编辑器公开的最常见属性。
+    /// 给变量加上 public 关键字后，它们会作为属性显示在编辑器中。
+    /// &lt;para&gt;
+    /// https://doc.stride3d.net/latest/en/tutorials/csharpbeginner/editor-properties.html
+    /// &lt;/para&gt;
+    /// &lt;/summary&gt;
+    public class PropertiesDemo : SyncScript
+    {
+        // 默认情况下，公共属性按字母顺序排列
+        public string SomeString = &quot;Hello Stride&quot;;
+        public int SomeInteger = 10;
+
+        // 在 DataMember 后跟一个数字，可以按数字顺序排列属性
+        [DataMember(5)]
+        public bool SomeBoolean = true;
+
+        // 除了使用变量名，也可以定义自己的文本
+        [DataMember(4, &quot;My custom text&quot;)]
+        public float SomeFloat = 5.6f;
+
+        // 向量
+        public Vector2 SomeVector2; // Is the same as = new Vector2(0, 0);
+        public Vector3 SomeVector3 = new Vector3(1, 2, 3);
+        public Vector4 SomeVector4 = new Vector4(5); // All 4 float value get the value of 5
+        public Color SomeColor = Color.Red;
+
+        // 把 float 变成范围滑块
+        // 拖动滑块使用 smallstep 值
+        // 点击滑块使用 bigstep 值
+        [DataMemberRange(1, 100, 0.1, 1, 3)]
+        public float RangedFloat = 10.0f;
+
+        // 实体与组件
+        public Entity ASingleEntity;
+        public CameraComponent ASingleCameraComponent;
+
+        // 如果想要一个对象列表，例如字符串、实体或特定组件，
+        // 必须立即初始化新的 List&lt;&gt;
+        public List&lt;string&gt; StringList = new List&lt;string&gt;();
+        public List&lt;Entity&gt; EntityList = new List&lt;Entity&gt;();
+        public List&lt;CameraComponent&gt; CameraList = new List&lt;CameraComponent&gt;();
+
+        // 字典也需要初始化。第一个值需要是 string 之类的基本类型
+        public Dictionary&lt;string, int&gt; aSimpleDictionary = new Dictionary&lt;string, int&gt;();
+
+        // 如果不希望某个公共属性在编辑器中显示，可以使用 &#x27;[DataMemberIgnore]&#x27;
+        [DataMemberIgnore]
+        public string HideMe;
+
+        // 枚举可用于下拉框
+        public CharacterType Character;
+        public enum CharacterType
+        {
+            Warrior,
+            Archer,
+            Mage
+        }
+
+        /// &lt;userdoc&gt;这是一段很长的说明。用它帮助使用你组件的人理解某个属性的作用。&lt;/userdoc&gt;
+        /// 上面的文本会在 Game Studio 中选中属性时显示，鼠标悬停在属性上时也会出现
+        public string Explanation;
+
+        public override void Update()
+        {
+            var x = 400;
+            DebugText.Print(&quot;Integer: &quot; + SomeInteger,  new Int2(x, 200));
+            DebugText.Print(&quot;Float: &quot; + SomeFloat,      new Int2(x, 220));
+            DebugText.Print(&quot;Boolean: &quot; + SomeBoolean,  new Int2(x, 240));
+            DebugText.Print(&quot;String: &quot; + SomeString,    new Int2(x, 260));
+            DebugText.Print(&quot;Vector2: &quot; + SomeVector2,  new Int2(x, 280));
+            DebugText.Print(&quot;Vector3: &quot; + SomeVector3,  new Int2(x, 300));
+            DebugText.Print(&quot;Vector4: &quot; + SomeVector4,  new Int2(x, 320));
+            DebugText.Print(&quot;Color: &quot; + SomeColor,      new Int2(x, 340));
+            DebugText.Print(&quot;String list count: &quot; + StringList.Count, new Int2(x, 360));
+            DebugText.Print(&quot;Entity list count: &quot; + EntityList.Count, new Int2(x, 380));
+            DebugText.Print(&quot;Camera list count: &quot; + CameraList.Count, new Int2(x, 400));
+        }
+    }
+}
+</code></pre>
+<p>上面的代码会在 Stride Game Studio 中生成以下属性。</p>
+<p><img src="media/editor-properties.webp" alt="编辑器属性"></p>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

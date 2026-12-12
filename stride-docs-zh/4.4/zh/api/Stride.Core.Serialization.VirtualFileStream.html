@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 VirtualFileStream | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 VirtualFileStream | Stride API " name="title"/>
+<meta content="A multithreaded wrapper over a Stream, used by the VirtualFileSystem. It also allows restricted access to subparts of the Stream (useful for serialization and data streaming)." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Serialization_VirtualFileStream.md&amp;value=---%0Auid%3A%20Stride.Core.Serialization.VirtualFileStream%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Serialization.VirtualFileStream">
+<h1 class="text-break" data-uid="Stride.Core.Serialization.VirtualFileStream" id="Stride_Core_Serialization_VirtualFileStream">
+类   VirtualFileStream  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L10" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Serialization.html">Serialization</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.IO.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>跨流的多线程包装器，由VirtualFileSystem使用。 它还允许限制对流子部分的访问(用于序列化和数据流).</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class VirtualFileStream : Stream, IAsyncDisposable, IDisposable</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.marshalbyrefobject">MarshalByRefObject</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></div>
+<div><span class="xref">VirtualFileStream</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iasyncdisposable">IAsyncDisposable</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.null">Stream.Null</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.beginread">Stream.BeginRead(byte[], int, int, AsyncCallback, object)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.beginwrite">Stream.BeginWrite(byte[], int, int, AsyncCallback, object)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.close">Stream.Close()</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.copyto#system-io-stream-copyto(system-io-stream)">Stream.CopyTo(Stream)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.copyto#system-io-stream-copyto(system-io-stream-system-int32)">Stream.CopyTo(Stream, int)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.copytoasync#system-io-stream-copytoasync(system-io-stream)">Stream.CopyToAsync(Stream)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.copytoasync#system-io-stream-copytoasync(system-io-stream-system-int32)">Stream.CopyToAsync(Stream, int)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.copytoasync#system-io-stream-copytoasync(system-io-stream-system-int32-system-threading-cancellationtoken)">Stream.CopyToAsync(Stream, int, CancellationToken)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.copytoasync#system-io-stream-copytoasync(system-io-stream-system-threading-cancellationtoken)">Stream.CopyToAsync(Stream, CancellationToken)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.createwaithandle">Stream.CreateWaitHandle()</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.dispose#system-io-stream-dispose">Stream.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.disposeasync">Stream.DisposeAsync()</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.endread">Stream.EndRead(IAsyncResult)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.endwrite">Stream.EndWrite(IAsyncResult)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.flushasync#system-io-stream-flushasync">Stream.FlushAsync()</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.flushasync#system-io-stream-flushasync(system-threading-cancellationtoken)">Stream.FlushAsync(CancellationToken)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.objectinvariant">Stream.ObjectInvariant()</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.readasync#system-io-stream-readasync(system-byte()-system-int32-system-int32)">Stream.ReadAsync(byte[], int, int)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.readasync#system-io-stream-readasync(system-byte()-system-int32-system-int32-system-threading-cancellationtoken)">Stream.ReadAsync(byte[], int, int, CancellationToken)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.readasync#system-io-stream-readasync(system-memory((system-byte))-system-threading-cancellationtoken)">Stream.ReadAsync(Memory&lt;byte&gt;, CancellationToken)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.readatleast">Stream.ReadAtLeast(Span&lt;byte&gt;, int, bool)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.readatleastasync">Stream.ReadAtLeastAsync(Memory&lt;byte&gt;, int, bool, CancellationToken)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.readexactly#system-io-stream-readexactly(system-byte()-system-int32-system-int32)">Stream.ReadExactly(byte[], int, int)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.readexactly#system-io-stream-readexactly(system-span((system-byte)))">Stream.ReadExactly(Span&lt;byte&gt;)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.readexactlyasync#system-io-stream-readexactlyasync(system-byte()-system-int32-system-int32-system-threading-cancellationtoken)">Stream.ReadExactlyAsync(byte[], int, int, CancellationToken)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.readexactlyasync#system-io-stream-readexactlyasync(system-memory((system-byte))-system-threading-cancellationtoken)">Stream.ReadExactlyAsync(Memory&lt;byte&gt;, CancellationToken)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.synchronized">Stream.Synchronized(Stream)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.validatebufferarguments">Stream.ValidateBufferArguments(byte[], int, int)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.validatecopytoarguments">Stream.ValidateCopyToArguments(Stream, int)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.writeasync#system-io-stream-writeasync(system-byte()-system-int32-system-int32)">Stream.WriteAsync(byte[], int, int)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.writeasync#system-io-stream-writeasync(system-byte()-system-int32-system-int32-system-threading-cancellationtoken)">Stream.WriteAsync(byte[], int, int, CancellationToken)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.writeasync#system-io-stream-writeasync(system-readonlymemory((system-byte))-system-threading-cancellationtoken)">Stream.WriteAsync(ReadOnlyMemory&lt;byte&gt;, CancellationToken)</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.cantimeout">Stream.CanTimeout</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.readtimeout">Stream.ReadTimeout</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.writetimeout">Stream.WriteTimeout</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.marshalbyrefobject.getlifetimeservice">MarshalByRefObject.GetLifetimeService()</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.marshalbyrefobject.initializelifetimeservice">MarshalByRefObject.InitializeLifetimeService()</a>
+</div>
+<div>
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.marshalbyrefobject.memberwiseclone">MarshalByRefObject.MemberwiseClone(bool)</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Engine.Network.SocketExtensions.html#Stride_Engine_Network_SocketExtensions_Read7BitEncodedInt_System_IO_Stream_">SocketExtensions.Read7BitEncodedInt(Stream)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Engine.Network.SocketExtensions.html#Stride_Engine_Network_SocketExtensions_ReadAllAsync_System_IO_Stream_System_Byte___System_Int32_System_Int32_">SocketExtensions.ReadAllAsync(Stream, byte[], int, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Engine.Network.SocketExtensions.html#Stride_Engine_Network_SocketExtensions_ReadGuidAsync_System_IO_Stream_">SocketExtensions.ReadGuidAsync(Stream)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Engine.Network.SocketExtensions.html#Stride_Engine_Network_SocketExtensions_ReadInt16Async_System_IO_Stream_">SocketExtensions.ReadInt16Async(Stream)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Engine.Network.SocketExtensions.html#Stride_Engine_Network_SocketExtensions_ReadInt32Async_System_IO_Stream_">SocketExtensions.ReadInt32Async(Stream)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Engine.Network.SocketExtensions.html#Stride_Engine_Network_SocketExtensions_ReadStringAsync_System_IO_Stream_">SocketExtensions.ReadStringAsync(Stream)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Engine.Network.SocketExtensions.html#Stride_Engine_Network_SocketExtensions_Write7BitEncodedInt_System_IO_Stream_System_Int32_">SocketExtensions.Write7BitEncodedInt(Stream, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Engine.Network.SocketExtensions.html#Stride_Engine_Network_SocketExtensions_WriteGuidAsync_System_IO_Stream_System_Guid_">SocketExtensions.WriteGuidAsync(Stream, Guid)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Engine.Network.SocketExtensions.html#Stride_Engine_Network_SocketExtensions_WriteInt16Async_System_IO_Stream_System_Int16_">SocketExtensions.WriteInt16Async(Stream, short)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Engine.Network.SocketExtensions.html#Stride_Engine_Network_SocketExtensions_WriteInt32Async_System_IO_Stream_System_Int32_">SocketExtensions.WriteInt32Async(Stream, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Engine.Network.SocketExtensions.html#Stride_Engine_Network_SocketExtensions_WriteStringAsync_System_IO_Stream_System_String_">SocketExtensions.WriteStringAsync(Stream, string)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.#ctor*" id="Stride_Core_Serialization_VirtualFileStream__ctor_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.#ctor(System.IO.Stream,System.Int64,System.Int64,System.Boolean,System.Boolean)" id="Stride_Core_Serialization_VirtualFileStream__ctor_System_IO_Stream_System_Int64_System_Int64_System_Boolean_System_Boolean_">
+  VirtualFileStream(Stream, long, long, bool, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L38" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Serialization.VirtualFileStream.html">VirtualFileStream</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public VirtualFileStream(Stream internalStream, long startPosition = 0, long endPosition = -1, bool disposeInternalStream = true, bool seekToBeginning = true)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>internalStream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+<dd><p>内流。</p>
+</dd>
+<dt><code>startPosition</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd><p>开始位置</p>
+</dd>
+<dt><code>endPosition</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd><p>端处。</p>
+</dd>
+<dt><code>disposeInternalStream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果设置为<code>true</code>这个实例对内部流拥有所有权，并将予以处理]。</p>
+</dd>
+<dt><code>seekToBeginning</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>启动 Postition 和 endposition 不符合当前界限</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>试图从流中创建一个不支持寻求的虚拟文件结构。</p>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.endPosition" id="Stride_Core_Serialization_VirtualFileStream_endPosition">
+  endPosition
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L15" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected readonly long endPosition</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.startPosition" id="Stride_Core_Serialization_VirtualFileStream_startPosition">
+  startPosition
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L14" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected readonly long startPosition</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.virtualFileStream" id="Stride_Core_Serialization_VirtualFileStream_virtualFileStream">
+  virtualFileStream
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L13" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected VirtualFileStream virtualFileStream</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Serialization.VirtualFileStream.html">VirtualFileStream</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.CanRead*" id="Stride_Core_Serialization_VirtualFileStream_CanRead_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.CanRead" id="Stride_Core_Serialization_VirtualFileStream_CanRead">
+  CanRead
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L82" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当在衍生类中被覆盖时，获得一个值，表示当前流是否支持读取。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override bool CanRead { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果流支持读取； 否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.CanSeek*" id="Stride_Core_Serialization_VirtualFileStream_CanSeek_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.CanSeek" id="Stride_Core_Serialization_VirtualFileStream_CanSeek">
+  CanSeek
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L88" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当在衍生类中被覆盖时， 获得一个值， 表示当前流是否支持查找。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override bool CanSeek { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果流支持查找；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.CanWrite*" id="Stride_Core_Serialization_VirtualFileStream_CanWrite_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.CanWrite" id="Stride_Core_Serialization_VirtualFileStream_CanWrite">
+  CanWrite
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L94" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当在衍生类中被覆盖时，获得一个值，表示当前流是否支持写入。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override bool CanWrite { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果流支持写入； 否则<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.EndPosition*" id="Stride_Core_Serialization_VirtualFileStream_EndPosition_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.EndPosition" id="Stride_Core_Serialization_VirtualFileStream_EndPosition">
+  EndPosition
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L23" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public long EndPosition { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.InternalStream*" id="Stride_Core_Serialization_VirtualFileStream_InternalStream_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.InternalStream" id="Stride_Core_Serialization_VirtualFileStream_InternalStream">
+  InternalStream
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L12" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Stream InternalStream { get; protected set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.Length*" id="Stride_Core_Serialization_VirtualFileStream_Length_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.Length" id="Stride_Core_Serialization_VirtualFileStream_Length">
+  Length
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L106" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当在一个衍生类中被覆盖时，可以得到溪流的字节中的长度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override long Length { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd><p>表示流长的长值， 以字节计。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>来源于<code>Stream</code>不支持查找，长度未知。</p>
+</dd>
+<dt><span class="xref">ObjectDisposedException</span></dt>
+<dd><p>方法在溪流关闭后被调用。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.Position*" id="Stride_Core_Serialization_VirtualFileStream_Position_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.Position" id="Stride_Core_Serialization_VirtualFileStream_Position">
+  Position
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L117" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当在一个衍生的类中被覆盖时，会获得或设定当前流中的位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override long Position { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd><p>溪流内的当前位置。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+<dd><p>发生 I/O 错误。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>溪流不支持寻求。</p>
+</dd>
+<dt><span class="xref">ObjectDisposedException</span></dt>
+<dd><p>方法在溪流关闭后被调用。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.StartPosition*" id="Stride_Core_Serialization_VirtualFileStream_StartPosition_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.StartPosition" id="Stride_Core_Serialization_VirtualFileStream_StartPosition">
+  StartPosition
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L18" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public long StartPosition { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.Dispose*" id="Stride_Core_Serialization_VirtualFileStream_Dispose_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.Dispose(System.Boolean)" id="Stride_Core_Serialization_VirtualFileStream_Dispose_System_Boolean_">
+  Dispose(bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L67" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>释放联合国使用的非管理资源<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a>并且可选择释放管理的资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void Dispose(bool disposing)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>disposing</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>(b) 释放经管理和未经管理的资源；<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>仅释放未管理的资源。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.Flush*" id="Stride_Core_Serialization_VirtualFileStream_Flush_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.Flush" id="Stride_Core_Serialization_VirtualFileStream_Flush">
+  Flush()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L100" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当在一个衍生类中被覆盖时，清除此流的所有缓冲，并导致任何缓冲数据被写入到基础设备中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override void Flush()</code></pre>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+<dd><p>发生 I/O 错误。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.Read*" id="Stride_Core_Serialization_VirtualFileStream_Read_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.Read(System.Byte[],System.Int32,System.Int32)" id="Stride_Core_Serialization_VirtualFileStream_Read_System_Byte___System_Int32_System_Int32_">
+  Read(byte[], int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L124" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当在衍生类中被覆盖时，读取当前流中的字节序列，并通过读取的字节数推进流中的位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override int Read(byte[] buffer, int offset, int count)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>buffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+<dd><p>一组字节。 当这种方法返回时，缓冲器包含指定的字节数组，其值介于<code class="paramref">offset</code>和(a)<code class="paramref">offset</code> + <code class="paramref">count</code>- 1)替换为从当前来源读取的字节。</p>
+</dd>
+<dt><code>offset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>零基字节在<code class="paramref">buffer</code>开始存储当前流中读取的数据。</p>
+</dd>
+<dt><code>count</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>从当前流读取的最大字节数。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>读入缓冲器的字节总数。 如果目前无法提供许多字节， 则这可以小于请求的字节数， 如果是零 (0)<code class="paramref">count</code>0 或 流的结束已经到达。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>总计<code class="paramref">offset</code>和<code class="paramref">count</code>大于缓冲长度。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">buffer</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">offset</code>或<code class="paramref">count</code>阴性。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+<dd><p>发生 I/O 错误。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>溪流不支持阅读。</p>
+</dd>
+<dt><span class="xref">ObjectDisposedException</span></dt>
+<dd><p>方法在溪流关闭后被调用。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.Read*" id="Stride_Core_Serialization_VirtualFileStream_Read_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.Read(System.Span{System.Byte})" id="Stride_Core_Serialization_VirtualFileStream_Read_System_Span_System_Byte__">
+  Read(Span&lt;byte&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L138" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当在衍生类中被覆盖时，读取当前流中的字节序列，并通过读取的字节数推进流中的位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override int Read(Span&lt;byte&gt; buffer)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>buffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.span-1">Span</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+<dd><p>一个记忆区域。 当这种方法返回时，这个区域的内容会被从当前来源读取的字节所取代。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>读入缓冲器的字节总数。 如果目前无法提供许多字节，这可以小于缓冲器的大小，如果缓冲器的长度为0,或者流的结束已经达到0(0).</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.ReadByte*" id="Stride_Core_Serialization_VirtualFileStream_ReadByte_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.ReadByte" id="Stride_Core_Serialization_VirtualFileStream_ReadByte">
+  ReadByte()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L152" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从流中读取一个字节，并将流中的位置以一个字节推进，或者返回 -1 如果在流的末尾。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override int ReadByte()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>未签名的字节投给<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">单位</a>，或 -1 如果在溪流的尽头。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>溪流不支持阅读。</p>
+</dd>
+<dt><span class="xref">ObjectDisposedException</span></dt>
+<dd><p>方法在溪流关闭后被调用。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.Seek*" id="Stride_Core_Serialization_VirtualFileStream_Seek_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.Seek(System.Int64,System.IO.SeekOrigin)" id="Stride_Core_Serialization_VirtualFileStream_Seek_System_Int64_System_IO_SeekOrigin_">
+  Seek(long, SeekOrigin)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L165" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当在衍生的类中被覆盖时，将位置设置在当前流中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override long Seek(long offset, SeekOrigin origin)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>offset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd><p>相对于<code class="paramref">origin</code>参数。</p>
+</dd>
+<dt><code>origin</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.seekorigin">SeekOrigin</a></dt>
+<dd><p>类型值<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.seekorigin">寻找奥里金</a>表示用于获取新位置的参考点。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd><p>本流内的新位置。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+<dd><p>发生 I/O 错误。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>溪流不支持寻求，例如溪流是由管道或控制台输出构建的。</p>
+</dd>
+<dt><span class="xref">ObjectDisposedException</span></dt>
+<dd><p>方法在溪流关闭后被调用。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+<dd><p>那个<code class="paramref">offset</code>和<code class="paramref">origin</code>将力求在溪流开始之前或结束之后找到一个位置。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.SetLength*" id="Stride_Core_Serialization_VirtualFileStream_SetLength_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.SetLength(System.Int64)" id="Stride_Core_Serialization_VirtualFileStream_SetLength_System_Int64_">
+  SetLength(long)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L199" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当在衍生类中被覆盖时，设定当前流的长度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override void SetLength(long value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd><p>以字节表示的当前流的预期长度。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+<dd><p>发生 I/O 错误。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>溪流不支持书写和寻求，比如溪流是由管道或控制台输出构建的。</p>
+</dd>
+<dt><span class="xref">ObjectDisposedException</span></dt>
+<dd><p>方法在溪流关闭后被调用。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.Write*" id="Stride_Core_Serialization_VirtualFileStream_Write_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.Write(System.Byte[],System.Int32,System.Int32)" id="Stride_Core_Serialization_VirtualFileStream_Write_System_Byte___System_Int32_System_Int32_">
+  Write(byte[], int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L212" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当在衍生类中被覆盖时，将一个字节序列写到当前流中，并通过写入的字节数推进当前流中的位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override void Write(byte[] buffer, int offset, int count)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>buffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+<dd><p>一组字节。 这种方法副本<code class="paramref">count</code>字节来自<code class="paramref">buffer</code>到当前流。</p>
+</dd>
+<dt><code>offset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>零基字节在<code class="paramref">buffer</code>开始将字节复制到当前流。</p>
+</dd>
+<dt><code>count</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要写入当前流的字节数。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>总计<code class="paramref">offset</code>和<code class="paramref">count</code>大于缓冲长度。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">buffer</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">offset</code>或<code class="paramref">count</code>阴性。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+<dd><p>发生了 I/O 错误， 如无法找到指定的文件。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>溪流不支持写作。</p>
+</dd>
+<dt><span class="xref">ObjectDisposedException</span></dt>
+<dd><p><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.write#system-io-stream-write(system-byte()-system-int32-system-int32)">写( 字节 [], int, int)</a>在溪流关闭后被调用。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+<dd><p>流中的剩余容量不足以写入指定的<code class="paramref">buffer</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.Write*" id="Stride_Core_Serialization_VirtualFileStream_Write_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.Write(System.ReadOnlySpan{System.Byte})" id="Stride_Core_Serialization_VirtualFileStream_Write_System_ReadOnlySpan_System_Byte__">
+  Write(ReadOnlySpan&lt;byte&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L225" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当在衍生类中被覆盖时，将一个字节序列写到当前流中，并通过写入的字节数推进当前流中的位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override void Write(ReadOnlySpan&lt;byte&gt; buffer)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>buffer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</dt>
+<dd><p>一个记忆区域。 这种方法将这个区域的内容复制到当前流中。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+<dd><p>流中的剩余容量不足以写入指定的<code class="paramref">buffer</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Serialization.VirtualFileStream.WriteByte*" id="Stride_Core_Serialization_VirtualFileStream_WriteByte_"></a>
+<h3 data-uid="Stride.Core.Serialization.VirtualFileStream.WriteByte(System.Byte)" id="Stride_Core_Serialization_VirtualFileStream_WriteByte_System_Byte_">
+  WriteByte(byte)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L238" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将一个字节写入流中当前位置，并将流中位置推进一个字节。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override void WriteByte(byte value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></dt>
+<dd><p>字节写溪。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+<dd><p>发生 I/O 错误。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>流不支持写入， 或流已经关闭。</p>
+</dd>
+<dt><span class="xref">ObjectDisposedException</span></dt>
+<dd><p>方法在溪流关闭后被调用。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+<dd><p>流中的剩余容量不足以写入指定的<code class="paramref">value</code>。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.IO/VirtualFileStream.cs/#L10">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

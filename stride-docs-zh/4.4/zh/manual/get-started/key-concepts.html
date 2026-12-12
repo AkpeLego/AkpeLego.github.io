@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>核心概念 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="核心概念 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="核心概念">核心概念</h1>
+
+<p><span class="badge text-bg-primary">入门</span></p>
+<p>本文重点介绍引擎中最常用的概念。</p>
+<h2 id="场景">场景</h2>
+<p>场景是一组可以按需加载和卸载的实体。它们通常包含游戏的不同关卡或菜单。</p>
+<p>在 Stride 中，场景可以包含可以分别管理的子场景。</p>
+<p><img src="media/scene-nesting.webp" alt="一张展示场景结构的图片，其中包含多个子场景，子场景中包含实体。"></p>
+<h2 id="实体">实体</h2>
+<p>实体表示场景中的不同对象，例如玩家、敌人、墙壁等。它们包含决定其外观和行为的组件。</p>
+<h2 id="组件">组件</h2>
+<p>组件是可自定义的代码片段，可以添加到实体上以赋予其新功能。例如：一个玩家移动组件，让实体在按下键盘按键时移动。</p>
+<p>在代码中，组件是一个继承 <a href="xref:Stride.Engine.StartupScript"><code>StartupScript</code></a>、<a href="xref:Stride.Engine.SyncScript"><code>SyncScript</code></a> 或 <a href="xref:Stride.Engine.AsyncScript"><code>AsyncScript</code></a> 的类。</p>
+<pre><code class="lang-csharp">using Stride.Engine;
+
+namespace MyGame;
+
+public class MyComponent : StartupScript
+{
+    public override void Start()
+    {
+        // 在这里编写你的代码
+    }
+}
+</code></pre>
+<h2 id="脚本类型">脚本类型</h2>
+<p>在 Stride 中，组件可以由 3 种脚本之一创建：</p>
+<ul>
+<li><a href="../scripts/types-of-script/startup-script.html"><strong>启动脚本（Startup Script）</strong></a> - 只在添加时运行一次的脚本。</li>
+<li><a href="../scripts/types-of-script/sync-script.html"><strong>同步脚本（Sync Script）</strong></a> - 在添加时运行，之后每帧运行的脚本。</li>
+<li><a href="../scripts/types-of-script/async-script.html"><strong>异步脚本（Async Script）</strong></a> - 一种<strong>异步</strong>脚本，只在添加时运行一次，但可以持续等待下一帧。</li>
+</ul>
+<p>更多信息请参阅<a href="../scripts/types-of-script/index.html">脚本类型</a>。</p>
+<h2 id="资产与资源">资产与资源</h2>
+<p><strong>资产</strong>是工程中某个元素的表示（例如纹理），包含该元素在引擎中的属性列表（例如 <code>.sdmat</code>、<code>.sdprefab</code>）。</p>
+<p><strong>资源</strong>是磁盘上包含数据的文件，例如图像（例如 <code>.png</code>、<code>.mp3</code>），在工程中使用。</p>
+<p>资产不包含资源数据，而是引用资源。例如：纹理资产（<code>.sdtex</code>）引用位于资源文件夹中的图像（<code>.png</code>）。</p>
+<h2 id="工程结构">工程结构</h2>
+<p>Stride 工程分为多个<a href="../files-and-folders/project-packages/index.html">工程包</a>，每个包都有自己的代码、资产和资源。</p>
+<p>例如，一个新工程包含：</p>
+<ul>
+<li><strong>MyGame.Game</strong> - 包含游戏内容。</li>
+<li><strong>MyGame.NameOfPlatform</strong>（例如 MyGame.Windows） - 包含特定平台版本游戏的内容（例如窗口图标）。</li>
+</ul>
+<p>更多信息请参阅<a href="../files-and-folders/project-structure.html">工程结构</a>。</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

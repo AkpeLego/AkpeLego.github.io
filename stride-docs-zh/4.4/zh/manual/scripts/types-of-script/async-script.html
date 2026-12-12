@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>异步脚本 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="异步脚本 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="异步脚本">异步脚本</h1>
+
+<p><span class="badge text-bg-primary">高级</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>异步脚本只以异步方式执行一次。它们可用于初始化场景及其内容，或逐帧执行游戏逻辑。</p>
+<pre><code class="lang-csharp">public class Example : AsyncScript
+{
+    public override Task Execute()
+    {
+        // 执行异步代码
+    }
+    
+    public override void Cancel()
+    {
+        // 脚本卸载时执行操作
+    }
+}
+</code></pre>
+<h2 id="何时使用">何时使用</h2>
+<p>异步脚本用于执行需要等待某些事情的游戏逻辑。</p>
+<p>如果<strong>不需要等待任何任务</strong>，请考虑<strong>改用<a href="startup-script.html">启动脚本</a>或<a href="sync-script.html">同步脚本</a></strong>。</p>
+<h2 id="什么是异步代码">什么是异步代码？</h2>
+<p>C# 中的异步编程指的是编写<strong>可以并行运行</strong>的代码。</p>
+<p>例如：假设我们有一个保存游戏状态的方法，<strong>需要 10 秒</strong>才能执行完。与其暂停所有事情直到它运行完毕，<strong>我们可以异步运行它</strong>，也就是说<strong>在保存玩家进度的同时，游戏可以继续执行</strong>。</p>
+<p>异步方法就是一个返回 <code>Task</code> 的普通方法，然后可以等待它。在它运行期间，其他非异步和异步代码都允许运行。</p>
+<pre><code class="lang-csharp">protected override async Task Execute()
+{
+    // 等待 1 秒而不冻结游戏
+    await Task.Delay(1000);
+}
+</code></pre>
+<h2 id="每帧执行代码">每帧执行代码</h2>
+<p>要像同步脚本那样持续逐帧执行逻辑，可以在循环中使用 <code>Script.NextFrame()</code>。</p>
+<pre><code class="lang-csharp">public class Example : AsyncScript
+{
+    public override async Task Execute()
+    {
+        // 初始化代码放在这里
+        
+        // 只要脚本处于活动状态，这个循环就会持续运行
+        while (Game.IsRunning)
+        {
+            // 每帧执行的代码放在这里
+            
+            await Script.NextFrame();
+        }
+    }
+}
+</code></pre>
+<h2 id="并行执行任务">并行执行任务</h2>
+<p>有时在同一个脚本中执行两个异步任务很有用。这可以通过 <a href="xref:Stride.Engine.Processors.ScriptSystem.AddTask*"><code>Script.AddTask()</code></a> 实现。</p>
+<pre><code class="lang-csharp">public class Example : AsyncScript
+{
+    public override async Task Execute()
+    {
+        Script.AddTask(ParallelTask);
+        
+        // 与 ParallelTask 同时执行代码
+    }
+    
+    private async Task ParallelTask()
+    {        
+        // 与 Execute 同时执行代码
+    }
+}
+</code></pre>
+<div class="WARNING">
+<h5>警告</h5>
+<p><strong>避免对并行任务使用 <a href="https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.run"><code>Task.Run</code></a></strong>，因为它会在<strong>线程池而不是主线程</strong>上执行你的代码。这会让与引擎的交互变得<strong>不安全</strong>，并可能导致<strong>意外行为</strong>。</p>
+</div>
+<h2 id="可覆盖的方法">可覆盖的方法</h2>
+<p>异步脚本有两个可覆盖的方法，用于执行游戏逻辑。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>这些方法<strong>只在运行时调用</strong> —— 在 Game Studio 中永远不会被调用。</p>
+</div>
+<h3 id="execute"><code>Execute()</code></h3>
+<p><a href="xref:Stride.Engine.AsyncScript.Execute">Execute</a> 方法在脚本被添加到游戏时调用。例如：</p>
+<ul>
+<li>脚本所在的场景被加载时</li>
+<li>包含脚本的新实体被添加到场景时</li>
+<li>脚本被添加到已有实体时</li>
+</ul>
+<p>如果脚本所附加的实体被移出场景后又重新添加，此方法可能会执行多次。</p>
+<h3 id="cancel"><code>Cancel()</code></h3>
+<p><a href="xref:Stride.Engine.ScriptComponent.Cancel">Cancel</a> 方法在脚本从游戏中移除时调用。这包括：</p>
+<ul>
+<li>脚本所在的场景被卸载时</li>
+<li>脚本所附加的实体从其场景中被移除时</li>
+<li>脚本从场景实体中被移除时</li>
+<li>游戏关闭时</li>
+</ul>
+<p>如果脚本所附加的实体被重新添加到场景后又移除，此方法可能会执行多次。</p>
+<h2 id="教程">教程</h2>
+<p>查看<a href="../../../tutorials/csharpintermediate/async-scripts.html">异步脚本教程</a>了解更多示例。</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>发布 NuGet 包 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="发布 NuGet 包 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="发布-nuget-包">发布 NuGet 包</h1>
+
+<p><span class="badge text-bg-primary">中级</span></p>
+<p>本指南介绍如何发布和分享 Stride 包。</p>
+<h2 id="设置">设置</h2>
+<p>在发布包之前，必须先正确设置它，使其能与 Stride 和 C# 一起工作。</p>
+<h3 id="更改元数据">更改元数据</h3>
+<p>要在互联网上发布包，需要更改包的元数据。</p>
+<div class="tabGroup" id="tabgroup_1">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_1_metadata-visual-studio" role="tab" aria-controls="tabpanel_1_metadata-visual-studio" data-tab="metadata-visual-studio" tabindex="0" aria-selected="true">Visual Studio</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_metadata-manual" role="tab" aria-controls="tabpanel_1_metadata-manual" data-tab="metadata-manual" tabindex="-1">手动</a>
+</li>
+</ul>
+<section id="tabpanel_1_metadata-visual-studio" role="tabpanel" data-tab="metadata-visual-studio">
+
+<p>在<strong>解决方案资源管理器</strong>面板中，右键单击你的包并选择<strong>属性</strong>。</p>
+<p><img src="media/visual-studio-package-properties-context-menu.webp" alt=""></p>
+<p>在<strong>包</strong>选项卡中，填写所需的所有字段。</p>
+<p><img src="media/visual-studio-package-properties-package-tab.webp" alt=""></p>
+</section>
+<section id="tabpanel_1_metadata-manual" role="tabpanel" data-tab="metadata-manual" aria-hidden="true" hidden="hidden">
+
+<p>可以通过编辑要发布的包的 <code>.csproj</code> 文件来手动更改元数据。</p>
+<p>配置示例：</p>
+<pre><code class="lang-xml">&lt;PropertyGroup&gt;
+  &lt;PackageId&gt;MyGame.MyLibrary&lt;/PackageId&gt;
+  &lt;Version&gt;1.0.0&lt;/Version&gt;
+  &lt;Authors&gt;ProfileName1,ProfileName2&lt;/Authors&gt;
+  &lt;Description&gt;My Description&lt;/Description&gt;
+&lt;/PropertyGroup&gt;
+</code></pre>
+</section>
+</div>
+
+<div class="WARNING">
+<h5>警告</h5>
+<p><strong>包 ID</strong> 必须与 <code>.csproj</code> 文件的名称相同，以避免出现复杂问题。</p>
+</div>
+<p>有关如何<strong>正确</strong>填写元数据的更多信息，请访问<a href="https://learn.microsoft.com/en-us/nuget/create-packages/package-authoring-best-practices">微软文档</a>。</p>
+<h3 id="添加模块初始化器">添加模块初始化器</h3>
+<p>如果 Stride 无法加载你的自定义包，就必须使用<strong>模块初始化器</strong>手动注册它。</p>
+<p>为此，在包的根目录中创建一个 <code>Module.cs</code> 文件，并添加以下代码：</p>
+<pre><code class="lang-csharp">using Stride.Core.Reflection;
+using Stride.Core;
+using System.Reflection;
+
+namespace MyNamespaceHere;
+
+internal class Module
+{
+    [ModuleInitializer]
+    public static void Initialize()
+    {
+        AssemblyRegistry.Register(typeof(Module).GetTypeInfo().Assembly, AssemblyCommonCategories.Assets);
+    }
+}
+</code></pre>
+<h3 id="检查-sdpkg-文件">检查 <code>.sdpkg</code> 文件</h3>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果你的包<strong>没有 <code>.sdpkg</code> 文件</strong>且<strong>只包含代码</strong>，可以跳过此步骤。</p>
+</div>
+<p><code>.sdpkg</code> 文件的名称<strong>必须与包 ID 和 <code>.csproj</code> 文件的名称完全一致</strong>。如果不正确，引擎就不会加载它，进而阻止其资产加载。</p>
+<h3 id="包含资产和资源">包含资产和资源</h3>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果你的包<strong>没有 <code>.sdpkg</code> 文件</strong>且<strong>只包含代码</strong>，可以跳过此步骤。</p>
+</div>
+<p>如果没有正确设置，打包过程会忽略任何非代码内容。</p>
+<p>要让 NuGet 把 Stride 文件包含在包中，必须修改包的 <code>.csproj</code> 文件并加入以下几行：</p>
+<pre><code class="lang-xml">&lt;ItemGroup&gt;
+    &lt;None Include=&quot;*.sdpkg&quot; Pack=&quot;true&quot; PackagePath=&quot;stride&quot;/&gt;
+    &lt;None Include=&quot;Assets/*.*&quot; Pack=&quot;true&quot; PackagePath=&quot;stride/Assets&quot;/&gt;
+    &lt;None Include=&quot;Resources/*.*&quot; Pack=&quot;true&quot; PackagePath=&quot;stride/Resources&quot;/&gt;
+    &lt;None Include=&quot;Effects/*.*&quot; Pack=&quot;true&quot; PackagePath=&quot;stride/Effects&quot;/&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<p><strong>说明</strong> <br>
+<code>&lt;None&gt;</code> 项告诉 C# 不要把 <code>Include</code> 中指定的文件当作代码。它原本就是这么做的，但通过显式声明，我们可以设置额外的参数。这包括把 <code>Pack</code> 设置为 <code>true</code> 以把这些项作为普通文件包含在包中，以及指定 <code>PackagePath</code> 来确保它们被放置在包内的正确目录中。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果你的包包含 <code>Assets</code>、<code>Resources</code> 和 <code>Effects</code> 之外的目录，请务必为它们创建单独的条目。</p>
+</div>
+<h2 id="打包">打包</h2>
+<p>正确设置包之后，就可以<strong>打包</strong>它，创建一个便于与他人分享的 <code>.nupkg</code> 文件。</p>
+<div class="tabGroup" id="tabgroup_2">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_2_packing-visual-studio" role="tab" aria-controls="tabpanel_2_packing-visual-studio" data-tab="packing-visual-studio" tabindex="0" aria-selected="true">Visual Studio</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_2_packing-command-line" role="tab" aria-controls="tabpanel_2_packing-command-line" data-tab="packing-command-line" tabindex="-1">命令行</a>
+</li>
+</ul>
+<section id="tabpanel_2_packing-visual-studio" role="tabpanel" data-tab="packing-visual-studio">
+
+<p>开始之前，把工程的配置改为<strong>发布</strong>。</p>
+<p><img src="media/visual-studio-change-configuration.webp" alt=""></p>
+<p>之后，在<strong>解决方案资源管理器</strong>面板中右键单击包并选择<strong>打包</strong>。</p>
+<p><img src="media/visual-studio-pack.webp" alt=""></p>
+<p>过程完成后，<code>.nupkg</code> 文件会在 <code>/packageLocation/bin/Release</code> 中创建。</p>
+</section>
+<section id="tabpanel_2_packing-command-line" role="tabpanel" data-tab="packing-command-line" aria-hidden="true" hidden="hidden">
+
+<p>要使用命令行打包，请使用 <code>dotnet</code> 命令。</p>
+<pre><code class="lang-bash">dotnet pack path/to/the/package
+</code></pre>
+<p>这会在 <code>/path/to/the/package/bin/Release</code> 下创建 <code>.nupkg</code> 文件。</p>
+</section>
+</div>
+<h2 id="检查包内容">检查包内容</h2>
+<p>可以使用 <a href="https://nuget.info">nuget.info</a>（一个用于检查 <code>.nupkg</code> 文件的网站）来检查包的内容是否正确生成。</p>
+<p><img src="media/nuget-info.webp" alt=""></p>
+<p>需要注意的事项：</p>
+<ol>
+<li>确保所有与 Stride 相关的内容都位于 <code>stride</code> 文件夹中。</li>
+<li>确保 <code>.sdpkg</code> 文件位于 <strong>~/stride</strong>，并且其名称与包 ID 匹配。</li>
+</ol>
+<h2 id="发布你的包">发布你的包</h2>
+<p>可以在 <a href="https://nuget.org">nuget.org</a> 网站上直接发布你的包，也可以使用 <code>dotnet</code> 或 <code>nuget</code> 等命令。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="using-nuget-packages.html">使用 NuGet 包</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

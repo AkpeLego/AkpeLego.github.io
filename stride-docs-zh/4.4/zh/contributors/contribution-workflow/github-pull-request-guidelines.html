@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>GitHub 拉取请求指南 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="GitHub 拉取请求指南 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="github-拉取请求指南">GitHub 拉取请求指南</h1>
+
+<p>本指南假定你熟悉 Git 和 GitHub 的基础知识，重点介绍如何创建便于 Stride 团队审核和合并的拉取请求（PR）。</p>
+<p>关于向 Stride 做贡献的推荐工作流程，请参阅我们的<a href="index.html">贡献流程</a>。</p>
+<p>提交拉取请求时，你会使用一个<a href="https://github.com/stride3d/stride/blob/master/.github/pull_request_template.md">模板</a>，它引导你提供所有必要的细节，以顺利完成审核。该模板包含以下部分：改动简要总结、详细描述、相关问题、改动背后的动机，以及所提议改动的类型。</p>
+<p>该模板的一个关键部分是清单，其中包括核对文档需求、为新功能添加测试、确保所有测试通过，尤其是确认你<strong>已构建并运行编辑器</strong>来亲自测试改动。这一步尤为重要，因为它表明你对贡献做了尽职测试，通过确保功能正常并减少潜在的集成问题，显著助力审核流程。</p>
+<p>该模板的结构涵盖：</p>
+<ul>
+<li><strong>摘要</strong>：对改动的简要概述。</li>
+<li><strong>描述</strong>：对已更改或新增内容的深入说明。</li>
+<li><strong>相关问题</strong>：链接到与 PR 相关的讨论或 bug 报告。</li>
+<li><strong>动机与背景</strong>：做出这些改动的原因。</li>
+<li><strong>改动类型</strong>：对改动性质进行分类。</li>
+<li><strong>清单</strong>：一系列验证步骤，确保 PR 完整且经过测试。</li>
+</ul>
+<p>这种系统化的方法有助于简化审核流程，让 Stride 团队更容易理解、审核并高效合并你的贡献。</p>
+<h2 id="合并拉取请求">合并拉取请求</h2>
+<h3 id="标题前缀">标题前缀</h3>
+<p>合并拉取请求时，标题应根据标签添加前缀：</p>
+<ul>
+<li>对于通用标签，用方括号注明 PR 所属的 Stride 类别，例如 <code>[Assets]</code>、<code>[OpenXR]</code>、<code>[Tests]</code>、<code>[Graphics]</code>、<code>[Physics]</code>、<code>[UI]</code>、<code>[Audio]</code>、<code>[Input]</code>、<code>[Launcher]</code>、<code>[GameStudio]</code>、<code>[Build]</code>、<code>[Doc]</code>、<code>[Samples]</code>、<code>[Shaders]</code>、<code>[Performance]</code>、<code>[Engineering]</code>，或维护者认为合适的任何类别。</li>
+<li>对于 Stride 特定标签，前缀应遵循提交约定，例如 <code>feat:</code>、<code>fix:</code>、<code>perf:</code>、<code>docs:</code>、<code>style:</code>、<code>refactor:</code>、<code>test:</code>、<code>chore:</code>，或维护者认为合适的任何标识。</li>
+</ul>
+<h3 id="标签">标签</h3>
+<p>PR 合并后，Stride 团队会应用一个标签（<strong>每个 PR 仅一个</strong>），根据引入的改动类型对 PR 进行分类。这些标签会被 GitHub Releases 自动化用于对接 changelog 中的改动排序。</p>
+<p>分类设置在 <a href="https://github.com/stride3d/stride/blob/master/.github/release.yml">release.yml</a> 中。</p>
+<p>社区已同意采用基于通用类别和 Stride 特定类别的混合分类方式。</p>
+<p>标签应按以下规则和优先级顺序应用：</p>
+<p><strong>通用类别：</strong></p>
+<ul>
+<li><code>breaking-change</code> 标签：如果 PR 引入了破坏性变更，应以此标签标记。</li>
+<li><code>enhancement</code> 标签：如果 PR 引入了新功能或改进，应相应标记。</li>
+<li><code>bug-fix</code> 标签：如果 PR 修复了 bug，应以此标签标记。</li>
+</ul>
+<p><strong>Stride 特定类别：</strong></p>
+<ul>
+<li><code>performance</code></li>
+<li><code>engineering</code></li>
+<li><code>area-Asset</code></li>
+<li><code>area-Audio</code></li>
+<li><code>area-Build</code></li>
+<li><code>area-Doc</code></li>
+<li><code>area-GameStudio</code></li>
+<li><code>area-Graphics</code></li>
+<li><code>area-Input</code></li>
+<li><code>area-Launcher</code></li>
+<li><code>area-Physics</code></li>
+<li><code>area-Samples</code></li>
+<li><code>area-Shaders</code></li>
+<li><code>area-UI</code></li>
+<li><code>area-Rendering</code></li>
+</ul>
+<p>带有其他标签或未打标签的 PR 将自动归入 <strong>Other Changes</strong> 类别。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果应用了多个标签，发布自动化会优先考虑通用类别，其次是 Stride 特定类别。这意味着发布说明中只会自动应用一个标签。</p>
+</div>
+<h2 id="示例">示例</h2>
+<p>生成的 PR 标题示例。注意通用类别与 Stride 特定类别的前缀差异：</p>
+<h3 id="-破坏性变更">💥 破坏性变更</h3>
+<ul>
+<li>[Physics] Bepu codebase refactoring and clean-up</li>
+</ul>
+<h3 id="-新功能">🎉 新功能</h3>
+<ul>
+<li>[Input] Add haptic support to OpenVR and Oculus runtimes</li>
+</ul>
+<h3 id="-bug-修复">🐞 Bug 修复</h3>
+<ul>
+<li>[Audio] fix: Audio emitter multiple references to same asset bugfix</li>
+</ul>
+<h3 id="-工程">🔧 工程</h3>
+<ul>
+<li>feat: Add editor settings for the camera speed increase/decrease hotkeys</li>
+</ul>
+<h3 id="-输入">⌨️ 输入</h3>
+<ul>
+<li>fix: Fixes mouse release for Winforms</li>
+<li>fix: Fixes detecting WinForms right shift key (fixes #754, fixes #929)</li>
+</ul>
+<h3 id="-物理">⚙️ 物理</h3>
+<ul>
+<li>fix: Fixes inconsistent box2D collision, see #1707 and #2019</li>
+<li>feat: Add ray test flags</li>
+</ul>
+<h2 id="压缩提交">压缩提交</h2>
+<p>合并拉取请求时，Stride 团队可能会将多个提交压缩为单个提交。这是为了保持 git 历史整洁，并让日后更容易理解所做的改动。</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

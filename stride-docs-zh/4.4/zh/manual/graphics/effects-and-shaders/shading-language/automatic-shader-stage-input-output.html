@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>着色器阶段输入/输出的自动管理 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="着色器阶段输入/输出的自动管理 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="着色器阶段输入输出的自动管理">着色器阶段输入/输出的自动管理</h1>
+
+<p><span class="badge text-bg-primary">高级</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>当你编写 HLSL 着色器时，必须精确地定义顶点属性，并小心地把它们传递到最终着色器的各个阶段。</p>
+<p>下面是一个简单的 HLSL 着色器示例，它使用了顶点上的颜色。</p>
+<pre><code class="lang-cs">struct VS_IN
+{
+    float4 pos : POSITION;
+    float4 col : COLOR;
+};
+
+struct PS_IN
+{
+    float4 pos : SV_POSITION;
+    float4 col : COLOR;
+};
+
+PS_IN VS( VS_IN input )
+{
+    PS_IN output = (PS_IN)0;
+
+    output.pos = input.pos;
+    output.col = input.col;
+
+    return output;
+}
+
+float4 PS( PS_IN input ) : SV_Target
+{
+    return input.col;
+}
+
+technique10 Render
+{
+    pass P0
+    {
+        SetGeometryShader( 0 );
+        SetVertexShader( CompileShader( vs_4_0, VS() ) );
+        SetPixelShader( CompileShader( ps_4_0, PS() ) );
+    }
+}
+</code></pre>
+<p>想象你想为模型添加一个法线，并相应地修改最终的颜色。你必须修改计算颜色的代码，并调整中间结构，把该属性从顶点着色器传递到像素着色器。你还必须小心所使用的语义。</p>
+<p><strong>代码：</strong> 修改后的 HLSL 着色器</p>
+<pre><code class="lang-cs">struct VS_IN
+{
+    float4 pos : POSITION;
+    float4 col : COLOR;
+    float3 normal : NORMAL;
+};
+
+struct PS_IN
+{
+    float4 pos : SV_POSITION;
+    float4 col : COLOR;
+    float3 normal : TEXCOORD0;
+};
+
+PS_IN VS( VS_IN input )
+{
+    PS_IN output = (PS_IN)0;
+
+    output.pos = input.pos;
+    output.col = input.col;
+    output.normal = input.normal;
+
+    return output;
+}
+
+float4 PS( PS_IN input ) : SV_Target
+{
+    return input.col * max(input.normal.z, 0.0);
+}
+
+technique10 Render
+{
+    pass P0
+    {
+        SetGeometryShader( 0 );
+        SetVertexShader( CompileShader( vs_4_0, VS() ) );
+        SetPixelShader( CompileShader( ps_4_0, PS() ) );
+    }
+}
+</code></pre>
+<p>这个示例很简单。真实工程中的着色器要多得多，因此一处改动可能意味着重写大量着色器、结构等等。</p>
+<p>示意性地讲，添加一个新属性需要你更新从顶点输入到你要使用该属性的最后一个阶段之间的所有阶段和中间结构。</p>
+<p><img src="media/hlsl_add_normal.png" alt="media/hlsl_add_normal.png"></p>
+<h2 id="sdsl">SDSL</h2>
+<p>SDSL 提供了一种便捷的方式，在着色器的不同阶段之间传递参数。流变量是：</p>
+<ul>
+<li>变量</li>
+<li>用 stream 关键字像其他着色器成员一样定义</li>
+<li>使用时带 stream 前缀（省略它会导致编译错误）。当流存在歧义（同名）时，你应该在变量前提供着色器名称（即 <code>streams.&lt;my_shader&gt;.&lt;my_variable&gt;</code>）</li>
+</ul>
+<p>流把属性、varying 和输出这几个概念合并为一个概念。</p>
+<ul>
+<li>属性是在顶点着色器中先读取再写入的流。</li>
+<li>varying 是跨越着色器阶段存在的流。</li>
+<li>输出是先赋值再读取的流。</li>
+</ul>
+<p>可以把流看作全局对象，你可以在任何地方访问它们，而不必把它们声明为函数的参数。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>你不必为这些变量创建语义；编译器会自动创建。不过请记住，<strong>共享相同语义的变量会在最终着色器中被合并</strong>。当你想在局部使用某个流变量、又不想继承声明它的着色器时，这种行为会很有用。</p>
+</div>
+<p>声明流之后，你可以在着色器的任何阶段访问它。着色器编译器会处理一切。这些变量只需要像其他变量一样，对调用代码可见（即在继承层次结构中）即可。</p>
+<p><strong>代码：</strong> 流的定义与使用：</p>
+<pre><code class="lang-cs">shader BaseShader
+{
+    stream float3 myVar;
+ 
+    float3 Compute()
+    {
+        return streams.myVar;
+    }
+};
+</code></pre>
+<p><strong>代码：</strong> 流的指定</p>
+<pre><code class="lang-cs">shader StreamShader
+{
+    stream float3 myVar;
+};
+
+shader ShaderA : BaseShader, StreamShader
+{
+    float3 Test()
+    {
+        return streams.BaseShader.myVar + streams.StreamShader.myVar;
+    }
+}
+</code></pre>
+<h3 id="sdsl-着色器示例">SDSL 着色器示例</h3>
+<p>我们来看与第一个示例相同的 HLSL 着色器，但用 SDSL 编写。</p>
+<p><strong>代码：</strong> 用 SDSL 编写的同一个着色器</p>
+<pre><code class="lang-cs">shader MyShader : ShaderBase
+{
+    stream float4 pos : POSITION;
+    stream float4 col : COLOR;
+
+    override void VSMain()
+    {
+        streams.ShadingPosition = streams.pos;
+    }
+
+    override void PSMain()
+    {
+        streams.ColorTarget = streams.col;
+    }
+};
+</code></pre>
+<p>现在我们来添加法线计算。</p>
+<p><strong>代码：</strong> 用 SDSL 编写的修改后着色器</p>
+<pre><code class="lang-cs">shader MyShader : ShaderBase
+{
+    stream float4 pos : POSITION;
+    stream float4 col : COLOR;
+    stream float3 normal : NORMAL;
+
+    override void VSMain()
+    {
+        streams.ShadingPosition = streams.pos;
+    }
+
+    override void PSMain()
+    {
+        streams.ColorTarget = streams.col * max(streams.normal.z, 0.0);
+    }
+};
+</code></pre>
+<p>在 SDSL 中，添加一个新属性就像把它加入流池并在需要的地方使用它一样简单。</p>
+<p><img src="media/sdsl_add_normal.png" alt="media/sdsl_add_normal.png"></p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="../effect-language.html">效果语言</a></li>
+<li><a href="index.html">着色语言索引</a>
+<ul>
+<li><a href="shader-classes-mixins-and-inheritance.html">着色器类、混入与继承</a></li>
+<li><a href="composition.html">组合</a></li>
+<li><a href="templates.html">模板</a></li>
+<li><a href="shader-stages.html">着色器阶段</a></li>
+</ul>
+</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Stride 构建系统（SDK） | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Stride 构建系统（SDK） | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="stride-构建系统sdk">Stride 构建系统（SDK）</h1>
+
+<p>Stride 构建系统是 <code>sources/sdk/</code> 下的一组四个 MSBuild SDK（props 和 targets）。每个项目都直接从源码导入它们（参见<a href="#%E9%A1%B9%E7%9B%AE%E5%A6%82%E4%BD%95%E5%AF%BC%E5%85%A5-sdk">项目如何导入 SDK</a>）；它们不是 NuGet 包。</p>
+<h2 id="各-sdk">各 SDK</h2>
+<table>
+<thead>
+<tr>
+<th>SDK</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stride.Build.Sdk</strong></td>
+<td>所有 Stride 项目的基础 SDK。平台检测、目标框架、图形 API 多目标化、程序集处理器、本机依赖、着色器支持。</td>
+</tr>
+<tr>
+<td><strong>Stride.Build.Sdk.Editor</strong></td>
+<td>组合 <code>Stride.Build.Sdk</code>。增加 <code>StrideEditorTargetFramework</code> 和 <code>StrideXplatEditorTargetFramework</code>。</td>
+</tr>
+<tr>
+<td><strong>Stride.Build.Sdk.Tests</strong></td>
+<td>组合 <code>Stride.Build.Sdk.Editor</code>。增加 xunit 包、测试基础设施、启动器代码和资产编译支持。</td>
+</tr>
+<tr>
+<td><strong>Stride.Build.Sdk.MultiPlatform.Tests</strong></td>
+<td>为在多个平台上运行的测试组合 <code>Stride.Build.Sdk.Tests</code>（多 TFM，来自 <code>$(StridePlatforms)</code>）。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="层级">层级</h3>
+<pre><code>Stride.Build.Sdk (base: platform, graphics, assembly processor, shaders)
+  +-- Stride.Build.Sdk.Editor (adds editor framework properties)
+        +-- Stride.Build.Sdk.Tests (adds xunit, test infrastructure, asset compilation)
+              +-- Stride.Build.Sdk.MultiPlatform.Tests (multi-platform tests)
+</code></pre>
+<p>每个 SDK 在内部导入 <code>Microsoft.NET.Sdk</code>（内部链接模式，与 <code>Microsoft.NET.Sdk.Web</code> 做法相同）。一个项目只导入一个 SDK。</p>
+<hr>
+<h2 id="项目如何导入-sdk">项目如何导入 SDK</h2>
+<p>所有 Stride 项目都直接从源码导入 SDK 文件：</p>
+<pre><code>&lt;Project&gt;
+  &lt;Import Project=&quot;$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildProjectDirectory), 'Directory.Build.props'))/sdk/Stride.Build.Sdk/Sdk/Sdk.props&quot; /&gt;
+
+  &lt;PropertyGroup&gt;
+    &lt;TargetFrameworks&gt;$(StrideRuntimeTargetFrameworks)&lt;/TargetFrameworks&gt;
+  &lt;/PropertyGroup&gt;
+
+  &lt;Import Project=&quot;$(StrideRoot)sources/sdk/Stride.Build.Sdk/Sdk/Sdk.targets&quot; /&gt;
+&lt;/Project&gt;
+</code></pre>
+<p><strong>props 导入</strong>使用 <code>GetDirectoryNameOfFileAbove</code> —— 一个静态 MSBuild 函数，它定位最近的 <code>Directory.Build.props</code> 而不依赖任何预设属性（为什么需要这样做，参见 <a href="#strideroot-%E5%A6%82%E4%BD%95%E8%AE%BE%E7%BD%AE"><code>$(StrideRoot)</code> 如何设置</a>）。</p>
+<p><strong>targets 导入</strong>使用 <code>$(StrideRoot)</code>，因为到那时 <code>Directory.Build.props</code> 已经被求值了。</p>
+<p>项目以前使用 <code>&lt;Project Sdk=&quot;Stride.Build.Sdk&quot;&gt;</code>（参见<a href="#%E5%8E%86%E5%8F%B2">历史</a>）。</p>
+<h3 id="为什么直接导入">为什么直接导入？</h3>
+<p><code>Sdk=&quot;...&quot;</code> 属性会在任何目标运行之前触发 MSBuild SDK 解析，因此缺失的包会阻止解决方案在 Visual Studio 中打开。使用直接导入时，<code>.props</code> 和 <code>.targets</code> 文件从它们的源码位置加载——编辑会立即生效，无需重新构建或清除缓存。</p>
+<h3 id="strideroot-如何设置"><code>$(StrideRoot)</code> 如何设置</h3>
+<p><code>sources/Directory.Build.props</code> 定义：</p>
+<pre><code>&lt;StrideRoot&gt;$(MSBuildThisFileDirectory)../&lt;/StrideRoot&gt;
+</code></pre>
+<p><code>$(MSBuildThisFileDirectory)</code> 求值为 <code>Directory.Build.props</code> 自身所在的目录——即 <code>sources/</code>。因此 <code>$(StrideRoot)</code> 成为仓库根目录。</p>
+<p><strong>引导约束：</strong> <code>Directory.Build.props</code> 在 <code>Microsoft.Common.props</code> 求值期间被自动发现，而这发生在 <code>Microsoft.NET.Sdk/Sdk.props</code> 内部——后者本身又在 <code>Stride.Build.Sdk/Sdk/Sdk.props</code> 内部被导入。这意味着当 MSBuild 求值项目文件中的起始 props <code>&lt;Import&gt;</code> 时，<code>$(StrideRoot)</code> <strong>尚未设置</strong>，因为加载 <code>Sdk.props</code> 正是触发 <code>Directory.Build.props</code> 发现的原因。</p>
+<p>因此 props 导入使用一个不需要预设属性的静态 MSBuild 函数：</p>
+<pre><code>&lt;Import Project=&quot;$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildProjectDirectory), 'Directory.Build.props'))/sdk/Stride.Build.Sdk/Sdk/Sdk.props&quot; /&gt;
+</code></pre>
+<p>当项目文件到达结束处的 targets <code>&lt;Import&gt;</code> 时，<code>Directory.Build.props</code> 已经被求值，<code>$(StrideRoot)</code> 可用：</p>
+<pre><code>&lt;Import Project=&quot;$(StrideRoot)sources/sdk/Stride.Build.Sdk/Sdk/Sdk.targets&quot; /&gt;
+</code></pre>
+<h3 id="历史">历史</h3>
+<p>这些 SDK 最初是 NuGet 包，用作 <code>&lt;Project Sdk=&quot;Stride.Build.Sdk&quot;&gt;</code>（<a href="https://github.com/stride3d/stride/pull/3085">#3085</a>）。MSBuild 在任何项目文件加载之前解析这样的 SDK，因此包必须先被构建到 NuGet 缓存中，Visual Studio 才能打开解决方案。提交 <code>11de67077d</code> 把每个项目切换为直接导入，包项目后来被移除。要重新审视包式 SDK，从这两处着手。</p>
+<hr>
+<h2 id="项目示例">项目示例</h2>
+<h3 id="运行时库">运行时库</h3>
+<pre><code>&lt;Project&gt;
+  &lt;Import Project=&quot;$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildProjectDirectory), 'Directory.Build.props'))/sdk/Stride.Build.Sdk/Sdk/Sdk.props&quot; /&gt;
+  &lt;PropertyGroup&gt;
+    &lt;TargetFrameworks&gt;$(StrideRuntimeTargetFrameworks)&lt;/TargetFrameworks&gt;
+    &lt;StrideAssemblyProcessor&gt;true&lt;/StrideAssemblyProcessor&gt;
+  &lt;/PropertyGroup&gt;
+  &lt;ItemGroup&gt;
+    &lt;ProjectReference Include=&quot;..\Stride.Core\Stride.Core.csproj&quot; /&gt;
+  &lt;/ItemGroup&gt;
+  &lt;Import Project=&quot;$(StrideRoot)sources/sdk/Stride.Build.Sdk/Sdk/Sdk.targets&quot; /&gt;
+&lt;/Project&gt;
+</code></pre>
+<h3 id="编辑器--工具项目">编辑器 / 工具项目</h3>
+<pre><code>&lt;Project&gt;
+  &lt;Import Project=&quot;$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildProjectDirectory), 'Directory.Build.props'))/sdk/Stride.Build.Sdk.Editor/Sdk/Sdk.props&quot; /&gt;
+  &lt;PropertyGroup&gt;
+    &lt;TargetFramework&gt;$(StrideEditorTargetFramework)&lt;/TargetFramework&gt;
+  &lt;/PropertyGroup&gt;
+  &lt;Import Project=&quot;$(StrideRoot)sources/sdk/Stride.Build.Sdk.Editor/Sdk/Sdk.targets&quot; /&gt;
+&lt;/Project&gt;
+</code></pre>
+<h3 id="测试项目">测试项目</h3>
+<pre><code>&lt;Project&gt;
+  &lt;Import Project=&quot;$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildProjectDirectory), 'Directory.Build.props'))/sdk/Stride.Build.Sdk.Tests/Sdk/Sdk.props&quot; /&gt;
+  &lt;PropertyGroup&gt;
+    &lt;TargetFramework&gt;$(StrideXplatEditorTargetFramework)&lt;/TargetFramework&gt;
+  &lt;/PropertyGroup&gt;
+  &lt;ItemGroup&gt;
+    &lt;ProjectReference Include=&quot;..\Stride.Core\Stride.Core.csproj&quot; /&gt;
+  &lt;/ItemGroup&gt;
+  &lt;Import Project=&quot;$(StrideRoot)sources/sdk/Stride.Build.Sdk.Tests/Sdk/Sdk.targets&quot; /&gt;
+&lt;/Project&gt;
+</code></pre>
+<p>必须在多个平台上运行的测试改为导入 <code>Stride.Build.Sdk.MultiPlatform.Tests</code>，并声明 <code>&lt;TargetFrameworks&gt;$(StrideTestTargetFrameworks)&lt;/TargetFrameworks&gt;</code>（<code>…MacOS</code> 变体还构建 <code>net10.0-macos</code>）。该集合由 <code>$(StrideTestPlatforms)</code> 计算得出——参见<a href="#%E5%B1%9E%E6%80%A7%E6%B1%82%E5%80%BC%E9%A1%BA%E5%BA%8F">属性求值顺序</a>。</p>
+<hr>
+<h2 id="sdk-文件结构">SDK 文件结构</h2>
+<pre><code>sources/sdk/
++-- Stride.Build.Sdk/
+|   +-- Stride.PackageMetadata.props           # 引擎包共享的 NuGet 元数据
+|   +-- nuget-icon.png                         # 引擎包的图标
+|   +-- Sdk/
+|       +-- Sdk.props                          # 入口点（项目文件之前）
+|       +-- Sdk.targets                        # 入口点（项目文件之后）
+|       +-- Stride.Frameworks.props            # 框架常量（net10.0、net10.0-android……）
+|       +-- Stride.Frameworks.targets          # 按 TFM 重新推导 StrideTargetFramework/StridePlatform
+|       +-- Stride.Platform.props              # 平台检测、输出路径、运行时 TargetFrameworks 集合
+|       +-- Stride.Platform.targets            # 平台专用的编译器定义
+|       +-- Stride.Graphics.props              # 各平台默认图形 API
+|       +-- Stride.Graphics.targets            # 图形 API 定义和 UI 框架
+|       +-- Stride.GraphicsApi.InnerBuild.targets  # 多 API 内部构建调度
+|       +-- Stride.AssemblyProcessor.targets   # IL 后处理
+|       +-- Stride.Dependencies.targets        # .ssdeps 本机依赖系统
+|       +-- Stride.CodeAnalysis.targets        # 代码分析规则
+|       +-- Stride.PackageInfo.targets         # NuGet 元数据、版本控制
+|       +-- Stride.NuGetVersion.props          # 来自 SharedAssemblyInfo.cs 的包版本
+|       +-- Stride.GitVersion.targets          # 发布版本 + git 元数据（package.proj）
+|       +-- Stride.WorktreeVersion.targets     # 每次检出的开发版本后缀
+|       +-- Stride.RedirectPackages.targets    # 开发重定向包存根（StrideRedirectPackages=true）
+|       +-- Stride.AutoPackDeploy.targets      # 自动打包到 bin/packages
+|       +-- StrideVersionTasks.cs              # 版本 targets 的内联任务
+|       +-- StrideRedirectPackagesTasks.cs     # Stride.RedirectPackages.targets 的内联任务
+|       +-- Stride.NativeBuildMode.props       # Clang/MSVC 选择
+|       +-- Stride.DisableBuild.targets        # 用于跳过构建的空目标
+|       +-- Stride.ruleset                     # 代码分析规则集
++-- Stride.Build.Sdk.Editor/
+|   +-- Sdk/
+|       +-- Sdk.props                          # 导入 Stride.Build.Sdk + 编辑器框架
+|       +-- Sdk.targets                        # 透传到 Stride.Build.Sdk
+|       +-- Stride.Editor.Frameworks.props     # 编辑器框架定义
++-- Stride.Build.Sdk.MultiPlatform.Tests/
+|   +-- Sdk/
+|       +-- Sdk.props                          # 设置 StrideMultiPlatformTest，导入 Stride.Build.Sdk.Tests
+|       +-- Sdk.targets                        # 透传到 Stride.Build.Sdk.Tests
++-- Stride.Build.Sdk.Tests/
+    +-- Sdk/
+        +-- Sdk.props                          # 测试默认值、输出路径
+        +-- Sdk.targets                        # xunit 包、着色器支持、启动器
+        +-- LauncherGame.Desktop.cs            # 图形测试的测试启动器
+        +-- LauncherSimple.Desktop.cs          # 简单测试的测试启动器
+</code></pre>
+<hr>
+<h2 id="属性求值顺序">属性求值顺序</h2>
+<p>这是理解和修改 SDK 最重要的概念。</p>
+<p>当 MSBuild 加载一个 Stride 项目时，它按以下严格顺序求值文件：</p>
+<pre><code>Phase 1: Stride.Build.Sdk/Sdk/Sdk.props       &lt;-- 在项目文件之前
+                |
+Phase 2: YourProject.csproj              &lt;-- 用户属性
+                |
+Phase 3: Stride.Build.Sdk/Sdk/Sdk.targets     &lt;-- 在项目文件之后
+</code></pre>
+<h3 id="这意味着什么">这意味着什么</h3>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>能看到 .csproj 属性？</th>
+<th>用于</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sdk.props</td>
+<td>否</td>
+<td>默认值、框架常量</td>
+</tr>
+<tr>
+<td>.csproj</td>
+<td>是（自身 + Sdk.props）</td>
+<td>用户配置</td>
+</tr>
+<tr>
+<td>Sdk.targets</td>
+<td>是（全部）</td>
+<td>条件逻辑、派生属性、构建目标</td>
+</tr>
+</tbody>
+</table>
+<h3 id="正确的模式">正确的模式</h3>
+<pre><code>&lt;!-- Sdk.props：设置默认值（用户还没定义任何东西） --&gt;
+&lt;StrideCodeAnalysis Condition=&quot;'$(StrideCodeAnalysis)' == ''&quot;&gt;false&lt;/StrideCodeAnalysis&gt;
+
+&lt;!-- .csproj：覆盖默认值 --&gt;
+&lt;StrideCodeAnalysis&gt;true&lt;/StrideCodeAnalysis&gt;
+
+&lt;!-- Sdk.targets：对最终值采取行动（能看到用户的值） --&gt;
+&lt;PropertyGroup Condition=&quot;'$(StrideCodeAnalysis)' == 'true'&quot;&gt;
+  &lt;EnableNETAnalyzers&gt;true&lt;/EnableNETAnalyzers&gt;
+&lt;/PropertyGroup&gt;
+</code></pre>
+<blockquote>
+<p>框架选择是反证该规则的例外：因为在 <code>.targets</code> 中消费用户标志很别扭，运行时/测试项目改为从 SDK 在 props 阶段预计算的一个集合中<strong>显式声明 <code>&lt;TargetFrameworks&gt;</code></strong>（<code>StrideRuntimeTargetFrameworks</code> / <code>StrideTestTargetFrameworks</code>），因此没有需要延迟消费的用户标志。</p>
+</blockquote>
+<h3 id="经验法则">经验法则</h3>
+<ul>
+<li><strong>设置默认值</strong>的属性 → Sdk.props</li>
+<li><strong>检查用户值</strong>或<strong>计算派生值</strong>的属性 → Sdk.targets</li>
+<li>构建<strong>目标和任务</strong> → Sdk.targets</li>
+</ul>
+<h3 id="完整导入顺序">完整导入顺序</h3>
+<pre><code>Stride.Build.Sdk/Sdk/Sdk.props (top)
+  +-- Stride.Frameworks.props       (framework constants)
+  +-- Stride.Platform.props         (platform detection, output paths)
+  +-- Stride.Graphics.props         (default graphics APIs)
+  +-- Stride.NativeBuildMode.props   (Clang/MSVC)
+  +-- Microsoft.NET.Sdk/Sdk.props   (base .NET SDK)
+  +-- Sdk.props (bottom)             (AllowUnsafeBlocks, etc.)
+      |
+YourProject.csproj
+      |
+Stride.Build.Sdk/Sdk/Sdk.targets (top)
+  +-- Microsoft.NET.Sdk/Sdk.targets (base .NET SDK)
+  +-- Stride.Platform.targets       (platform defines, mobile properties)
+  +-- Stride.Frameworks.targets     (per-TFM StrideTargetFramework/StridePlatform)
+  +-- Stride.Graphics.targets       (API defines, UI framework)
+  +-- Stride.GraphicsApi.InnerBuild.targets (multi-API dispatch)
+  +-- Stride.Dependencies.targets   (native .ssdeps system)
+  +-- Stride.AssemblyProcessor.targets
+  +-- Stride.CodeAnalysis.targets
+  +-- Stride.PackageInfo.targets
+  +-- Sdk.targets (bottom)           (shader codegen, auto-pack, etc.)
+</code></pre>
+<hr>
+<h2 id="属性参考">属性参考</h2>
+<h3 id="平台">平台</h3>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>用途</th>
+<th>设置者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StridePlatform</code></td>
+<td>当前平台（Windows、Linux、macOS、Android、iOS）</td>
+<td>在 Stride.Platform.props 中自动检测</td>
+</tr>
+<tr>
+<td><code>StridePlatformOriginal</code></td>
+<td>基于 TFM 覆盖之前的原始平台值</td>
+<td>Stride.Platform.props</td>
+</tr>
+<tr>
+<td><code>StridePlatformFullName</code></td>
+<td>平台名 + 可选的 <code>StrideBuildDirExtension</code> 后缀</td>
+<td>Stride.Platform.props</td>
+</tr>
+<tr>
+<td><code>StridePlatforms</code></td>
+<td>以分号分隔的目标平台列表</td>
+<td>按操作系统自动检测</td>
+</tr>
+<tr>
+<td><code>StridePlatformDeps</code></td>
+<td>本机依赖的平台标识符（dotnet、Android、iOS）</td>
+<td>Stride.Platform.props</td>
+</tr>
+</tbody>
+</table>
+<p><strong>平台定义</strong>（添加到 <code>DefineConstants</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows/Linux/macOS</td>
+<td><code>STRIDE_PLATFORM_DESKTOP</code></td>
+</tr>
+<tr>
+<td>Android</td>
+<td><code>STRIDE_PLATFORM_MONO_MOBILE;STRIDE_PLATFORM_ANDROID</code></td>
+</tr>
+<tr>
+<td>iOS</td>
+<td><code>STRIDE_PLATFORM_MONO_MOBILE;STRIDE_PLATFORM_IOS</code></td>
+</tr>
+<tr>
+<td>所有 .NET</td>
+<td><code>STRIDE_RUNTIME_CORECLR</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="图形-api">图形 API</h3>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>用途</th>
+<th>设置者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StrideGraphicsApi</code></td>
+<td>当前 API（Direct3D11、Direct3D12、Vulkan）</td>
+<td>Stride.Graphics.props（平台默认）</td>
+</tr>
+<tr>
+<td><code>StrideGraphicsApis</code></td>
+<td>以分号分隔的目标 API 列表</td>
+<td>Stride.Graphics.props</td>
+</tr>
+<tr>
+<td><code>StrideDefaultGraphicsApi</code></td>
+<td>该平台的默认/回退 API</td>
+<td>Stride.Graphics.props</td>
+</tr>
+<tr>
+<td><code>StrideGraphicsApiDependent</code></td>
+<td>启用多 API 内部构建</td>
+<td>项目（.csproj）</td>
+</tr>
+<tr>
+<td><code>StrideGraphicsApiDependentBuildAll</code></td>
+<td>强制构建所有 API（CI 模式）</td>
+<td>命令行 / 构建脚本</td>
+</tr>
+</tbody>
+</table>
+<p><strong>各平台默认图形 API：</strong></p>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>默认</th>
+<th>可用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>Direct3D11</td>
+<td>Direct3D11、Direct3D12、Vulkan</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>Vulkan</td>
+<td>Vulkan</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>Vulkan</td>
+<td>Vulkan</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>Vulkan</td>
+<td>Vulkan</td>
+</tr>
+<tr>
+<td>iOS</td>
+<td>Vulkan</td>
+<td>Vulkan</td>
+</tr>
+</tbody>
+</table>
+<p><strong>图形 API 定义</strong>（添加到 <code>DefineConstants</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct3D11</td>
+<td><code>STRIDE_GRAPHICS_API_DIRECT3D;STRIDE_GRAPHICS_API_DIRECT3D11</code></td>
+</tr>
+<tr>
+<td>Direct3D12</td>
+<td><code>STRIDE_GRAPHICS_API_DIRECT3D;STRIDE_GRAPHICS_API_DIRECT3D12</code></td>
+</tr>
+<tr>
+<td>Vulkan</td>
+<td><code>STRIDE_GRAPHICS_API_VULKAN</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="构建控制">构建控制</h3>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>用途</th>
+<th>设置者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StrideRuntimeTargetFrameworks</code></td>
+<td>SDK 计算出的运行时 TFM 集合；运行时项目把 <code>&lt;TargetFrameworks&gt;</code> 设为它（或 <code>…Windows</code>/<code>…MacOS</code> 变体）</td>
+<td>SDK（Stride.Platform.props）</td>
+</tr>
+<tr>
+<td><code>StrideAssemblyProcessor</code></td>
+<td>启用 IL 后处理（序列化、模块初始化）</td>
+<td>项目（.csproj）</td>
+</tr>
+<tr>
+<td><code>StrideAssemblyProcessorOptions</code></td>
+<td>处理器标志（例如 <code>--serialization --auto-module-initializer</code>）</td>
+<td>项目（.csproj）</td>
+</tr>
+<tr>
+<td><code>StrideCodeAnalysis</code></td>
+<td>启用代码分析规则</td>
+<td>项目（.csproj）</td>
+</tr>
+<tr>
+<td><code>StrideCompileAssets</code></td>
+<td>启用资产编译</td>
+<td>项目（.csproj）</td>
+</tr>
+<tr>
+<td><code>StrideScript</code></td>
+<td>项目是脚本程序集（自动启用 StrideAssemblyProcessor）</td>
+<td>项目（.csproj）</td>
+</tr>
+<tr>
+<td><code>StridePublicApi</code></td>
+<td>生成 .usrdoc 文档文件</td>
+<td>项目（.csproj）</td>
+</tr>
+<tr>
+<td><code>StridePackageBuild</code></td>
+<td>为 NuGet 发布而构建</td>
+<td>构建脚本</td>
+</tr>
+<tr>
+<td><code>StrideSkipUnitTests</code></td>
+<td>跳过测试项目（加快构建）</td>
+<td>命令行</td>
+</tr>
+<tr>
+<td><code>StrideLocalized</code></td>
+<td>项目有本地化附属程序集</td>
+<td>项目（.csproj）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="框架">框架</h3>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>值</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StrideFramework</code></td>
+<td><code>net10.0</code></td>
+<td>基础目标框架</td>
+</tr>
+<tr>
+<td><code>StrideFrameworkWindows</code></td>
+<td><code>net10.0-windows</code></td>
+<td>Windows 专用 TFM</td>
+</tr>
+<tr>
+<td><code>StrideFrameworkAndroid</code></td>
+<td><code>net10.0-android</code></td>
+<td>Android TFM</td>
+</tr>
+<tr>
+<td><code>StrideFrameworkiOS</code></td>
+<td><code>net10.0-ios</code></td>
+<td>iOS TFM</td>
+</tr>
+<tr>
+<td><code>StrideEditorTargetFramework</code></td>
+<td><code>net10.0-windows</code></td>
+<td>编辑器 TFM（WPF）</td>
+</tr>
+<tr>
+<td><code>StrideXplatEditorTargetFramework</code></td>
+<td><code>net10.0</code></td>
+<td>跨平台编辑器 TFM</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ui-框架">UI 框架</h3>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StrideUI</code></td>
+<td>以分号分隔的 UI 框架：SDL、WINFORMS、WPF</td>
+</tr>
+<tr>
+<td><code>StrideUIList</code></td>
+<td>从 <code>$(StrideUI)</code> 生成的项组</td>
+</tr>
+</tbody>
+</table>
+<p>所有非 UWP 平台都包含 SDL。使用 Direct3D11、Direct3D12 或 Vulkan 时，在 Windows 上添加 WINFORMS 和 WPF。</p>
+<p>定义：<code>STRIDE_UI_SDL</code>、<code>STRIDE_UI_WINFORMS</code>、<code>STRIDE_UI_WPF</code>。</p>
+<hr>
+<h2 id="图形-api-多目标化">图形 API 多目标化</h2>
+<p>带 <code>StrideGraphicsApiDependent=true</code> 的项目为每个 API 构建单独的二进制：</p>
+<pre><code>bin/Release/net10.0/
+    Direct3D11/Stride.Graphics.dll
+    Direct3D12/Stride.Graphics.dll
+    Vulkan/Stride.Graphics.dll
+</code></pre>
+<p>这通过一个自定义的内部构建系统（<code>Stride.GraphicsApi.InnerBuild.targets</code>）实现，它：</p>
+<ol>
+<li>为每个 API 分派单独的 MSBuild 内部构建，每个都设置了 <code>StrideGraphicsApi</code></li>
+<li>调整输出路径以包含 API 名称</li>
+<li>通过 ProjectReference 链传播 <code>StrideGraphicsApiDependent</code></li>
+<li>创建带 API 专用子目录的正确 NuGet 包布局</li>
+</ol>
+<p><strong>注意：</strong> 这是非标准的 MSBuild。IDE 可能默认把 IntelliSense 指向第一个 API。</p>
+<hr>
+<h2 id="程序集处理器">程序集处理器</h2>
+<p>当 <code>StrideAssemblyProcessor=true</code> 时，SDK 在编译后运行 IL 后处理：</p>
+<ul>
+<li><strong>序列化代码生成</strong> —— 为 <code>[DataContract]</code> 类型生成二进制序列化器</li>
+<li><strong>参数键生成</strong> —— 用于着色器参数键</li>
+<li><strong>自动模块初始化器</strong> —— 在启动时注册程序集</li>
+</ul>
+<p>处理器被复制到一个临时目录（以哈希为键），以避免并行构建期间的文件锁定。</p>
+<p>常用选项组合：</p>
+<table>
+<thead>
+<tr>
+<th>项目类型</th>
+<th>选项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>引擎库</td>
+<td><code>--parameter-key --auto-module-initializer --serialization</code></td>
+</tr>
+<tr>
+<td>核心库</td>
+<td><code>--auto-module-initializer --serialization</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="本机构建模式clang--msvc">本机构建模式（Clang / MSVC）</h2>
+<p>本机 C++ 项目（<code>sources/native/</code> 下的 <code>.vcxproj</code>）使用两种工具链之一构建，由 <code>Stride.NativeBuildMode.props</code> 选择：</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>编译器</th>
+<th>链接器</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MSVC</strong></td>
+<td>clang</td>
+<td>MSVC <code>link.exe</code></td>
+<td>Windows PE</td>
+</tr>
+<tr>
+<td><strong>Clang</strong></td>
+<td>clang</td>
+<td>LLVM LLD</td>
+<td>PE / ELF / Mach-O（跨平台）</td>
+</tr>
+</tbody>
+</table>
+<p>自动选择规则（按顺序）：</p>
+<ol>
+<li>通过 <code>-p:StrideNativeBuildMode=Clang|MSVC</code>、环境变量或属性显式覆盖 → 胜出。</li>
+<li>交叉编译（<code>StridePlatform</code> 设为 <code>Windows</code> 以外的任何值）→ <strong>Clang</strong>（MSVC 链接器无法产出 ELF/Mach-O）。</li>
+<li>设置了 <code>VCINSTALLDIR</code>（VS 开发者命令行）<strong>并且</strong> <code>MSBuildRuntimeType == Full</code>（在 <code>MSBuild.exe</code> 下运行，而非 <code>dotnet build</code>）→ <strong>MSVC</strong>。</li>
+<li>其他一切 → <strong>Clang</strong>。</li>
+</ol>
+<p><code>MSBuildRuntimeType == Full</code> 这一要求是关键：<code>dotnet build</code> 和 <code>dotnet msbuild</code> 使用的 .NET Core MSBuild 引擎无法端到端构建 <code>.vcxproj</code>（它加载 Cpp 目标，但在任务执行时失败，因为 <code>Microsoft.Build.CPPTasks.Common</code> 依赖仅限 Framework 的 <code>Microsoft.Build.Utilities.Core</code>）。没有这道门控，从开发者命令行运行 <code>dotnet build</code> 会选择 MSVC 并以 <code>MSB4278</code> / <code>TypeLoadException</code> 失败。参考：<a href="https://github.com/dotnet/msbuild/issues/6482">dotnet/msbuild#6482</a>、<a href="https://github.com/dotnet/sdk/issues/10239">dotnet/sdk#10239</a>。</p>
+<p>实际效果：</p>
+<table>
+<thead>
+<tr>
+<th>Shell</th>
+<th>工具</th>
+<th>模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows 上的普通 shell</td>
+<td><code>dotnet build</code></td>
+<td>Clang</td>
+</tr>
+<tr>
+<td>VS 开发者命令行</td>
+<td><code>MSBuild.exe</code></td>
+<td>MSVC</td>
+</tr>
+<tr>
+<td>VS 开发者命令行</td>
+<td><code>dotnet build</code> / <code>dotnet msbuild</code></td>
+<td>Clang</td>
+</tr>
+<tr>
+<td>VS IDE</td>
+<td>（msbuild.exe）</td>
+<td>MSVC</td>
+</tr>
+<tr>
+<td>Linux/macOS</td>
+<td><code>dotnet build</code></td>
+<td>Clang</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="本机依赖ssdeps">本机依赖（.ssdeps）</h2>
+<p><code>.ssdeps</code> 系统（<code>Stride.Dependencies.targets</code>）处理本机库分发：</p>
+<ul>
+<li><code>.ssdeps</code> 文件与被引用的 DLL 放在一起，列出本机库（.dll/.so/.dylib）和内容文件</li>
+<li>构建时，本机库被解析并复制到输出目录</li>
+<li>NuGet 打包期间，本机库被放到正确的 <code>runtimes/</code> 布局中</li>
+<li>对桌面、Android 和 iOS 有平台专属处理</li>
+</ul>
+<hr>
+<h2 id="开发工作流">开发工作流</h2>
+<p>SDK 文件是从源码导入的，因此一次编辑在下一次构建时就生效：没有需要重新构建或清除的东西。</p>
+<h3 id="测试改动">测试改动</h3>
+<pre><code># 测试单个项目
+dotnet build sources\core\Stride.Core\Stride.Core.csproj
+
+# 带还原测试（捕获还原阶段的问题）
+dotnet msbuild -restore -t:Build sources\core\Stride.Core\Stride.Core.csproj
+</code></pre>
+<h3 id="调试-msbuild-求值">调试 MSBuild 求值</h3>
+<p>预处理一个项目以查看完全展开的 MSBuild XML：</p>
+<pre><code>dotnet msbuild -preprocess:output.xml sources\core\Stride.Core\Stride.Core.csproj
+dotnet msbuild -property:TargetFramework=net10.0 -preprocess:output.xml sources\core\Stride.Core\Stride.Core.csproj
+</code></pre>
+<p>详细构建输出：</p>
+<pre><code>dotnet build -v:detailed sources\core\Stride.Core\Stride.Core.csproj
+</code></pre>
+<hr>
+<h2 id="设计决策">设计决策</h2>
+<h3 id="sdk-组合内部链接">SDK 组合：内部链接</h3>
+<p><code>Stride.Build.Sdk</code> 在内部导入 <code>Microsoft.NET.Sdk</code>。一个项目只导入某一个 Stride SDK 的 <code>Sdk.props</code>/<code>Sdk.targets</code>。这遵循 <code>Microsoft.NET.Sdk.Web</code> 使用的模式，让 SDK 完全控制导入顺序。</p>
+<p>另一种方案（在每个项目中导入 <code>Microsoft.NET.Sdk</code>，然后在其上叠加 Stride SDK）被否决了：更冗长、可能有顺序问题，而且每个项目要管理两次导入。</p>
+<h3 id="三个-sdk-而非一个">三个 SDK 而非一个</h3>
+<p>分离 <code>Stride.Build.Sdk.Editor</code> 防止引擎运行时项目意外依赖编辑器框架（WPF）。分离 <code>Stride.Build.Sdk.Tests</code> 把 xunit 依赖挡在产品代码之外。层级确保每种项目类型都恰好获得正确的默认值。</p>
+<h3 id="没有-stridebuildsdkruntime">没有 <code>Stride.Build.Sdk.Runtime</code></h3>
+<p>最初考虑过，但没必要。运行时项目直接使用 <code>Stride.Build.Sdk</code> 并声明 <code>&lt;TargetFrameworks&gt;$(StrideRuntimeTargetFrameworks)&lt;/TargetFrameworks&gt;</code> —— 这是 SDK 在 <code>Stride.Platform.props</code> 中根据活动平台预计算的一个集合。</p>
+<h3 id="求值时机默认值放-props逻辑放-targets">求值时机：默认值放 props，逻辑放 targets</h3>
+<p>所有用户可配置的标志（<code>StrideAssemblyProcessor</code>、<code>StrideCodeAnalysis</code> 等）在 <code>Sdk.props</code> 中获得默认值，并在 <code>Sdk.targets</code> 中被检查。这是标准的 MSBuild SDK 模式。（框架选择以不同方式绕开了它——参见<a href="#%E6%AD%A3%E7%A1%AE%E7%9A%84%E6%A8%A1%E5%BC%8F">正确的模式</a>下的注释。）</p>
+<hr>
+<h2 id="故障排除">故障排除</h2>
+<h3 id="csproj-中的属性不可见">.csproj 中的属性不可见</h3>
+<p>该属性很可能在 <code>Sdk.props</code> 中被读取（太早）。把逻辑移到 <code>Sdk.targets</code>。</p>
+<h3 id="多目标化不工作">多目标化不工作</h3>
+<p>确保 .csproj 声明了 <code>&lt;TargetFrameworks&gt;$(StrideRuntimeTargetFrameworks)&lt;/TargetFrameworks&gt;</code>（或 <code>…Windows</code>/<code>…MacOS</code> 变体；测试使用 <code>$(StrideTestTargetFrameworks)</code>）。该集合在 <code>Stride.Platform.props</code> 中由 <code>$(StridePlatforms)</code> 计算，因此传入 <code>-p:StridePlatforms=Windows;Android</code>（等）以面向其他平台。</p>
+<h3 id="程序集处理器不运行">程序集处理器不运行</h3>
+<p>检查是否设置了 <code>StrideAssemblyProcessor=true</code>。确认处理器二进制存在于 <code>deps/AssemblyProcessor/</code>。</p>
+<hr>
+<h2 id="参考">参考</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/visualstudio/msbuild/how-to-use-project-sdk">MSBuild SDK 文档</a></li>
+<li><a href="https://github.com/dotnet/sdk">.NET SDK 源码</a></li>
+<li><a href="https://github.com/microsoft/MSBuildSdks">Microsoft.Build.* SDK</a> —— 自定义 SDK 的示例</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

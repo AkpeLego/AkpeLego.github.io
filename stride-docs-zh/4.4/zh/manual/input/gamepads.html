@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>游戏手柄 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="游戏手柄 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="游戏手柄">游戏手柄</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p><strong>游戏手柄</strong>（例如 Xbox Elite 无线控制器和 PS4 DualShock）是主机和桌面平台上流行的输入设备。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>Stride 目前针对 Xbox Elite 手柄进行了优化。其他控制器也能使用，但按钮映射可能不符合预期。不支持 PS4 DualShock 触摸板等手柄专属特性。</p>
+</div>
+<h2 id="数字按钮和模拟按钮">数字按钮和模拟按钮</h2>
+<ul>
+<li><p><strong>数字</strong>按钮有两种状态：<strong>松开</strong>和<strong>按下</strong>。方向键、Start、Back、摇杆按下、A、B、X 和 Y 按钮都是数字按钮。</p>
+</li>
+<li><p><strong>模拟</strong>按钮根据用户按下的力度返回一个值。扳机是模拟按钮，返回 0 到 1 之间的值。摇杆也是模拟的，在 X 和 Y 轴上返回 -1 到 1 之间的值。</p>
+</li>
+</ul>
+<p>Xbox Elite 控制器的按钮在 Stride 中具有以下名称：</p>
+<p><img src="media/input-gamepad-standard-gamepad.png" alt="Xbox 手柄"></p>
+<h2 id="处理手柄输入">处理手柄输入</h2>
+<h3 id="检查手柄是否已连接">检查手柄是否已连接</h3>
+<p>处理手柄输入之前：</p>
+<ul>
+<li><p>要检查是否连接了任何手柄，请使用 <a href="xref:Stride.Input.InputManager.HasGamePad">InputManager.HasGamePad</a>。</p>
+</li>
+<li><p>要检查连接了多少个手柄，请使用 <a href="xref:Stride.Input.InputManager.GamePadCount">InputManager.GamePadCount</a>。</p>
+</li>
+<li><p>要检查当前设备是否已断开连接，请使用 <a href="xref:Stride.Input.InputManager.DeviceRemoved">InputManager.DeviceRemoved</a> 事件。</p>
+</li>
+<li><p>要检查是否连接了设备，请使用 <a href="xref:Stride.Input.InputManager.DeviceAdded">InputManager.DeviceAdded</a> 事件。</p>
+</li>
+</ul>
+<h3 id="数字按钮">数字按钮</h3>
+<p>要查询手柄数字按钮的状态和状态变化，请在 <code>GamePad</code> 对象上调用：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="xref:Stride.Input.GamePadDeviceExtensions.IsButtonDown(Stride.Input.IGamePadDevice,Stride.Input.GamePadButton)">IsButtonDown(IGamePadDevice, GamePadButton)</a></td>
+<td>检查按钮是否处于 <em>按下</em> 状态。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Input.GamePadDeviceExtensions.IsButtonPressed(Stride.Input.IGamePadDevice,Stride.Input.GamePadButton)">IsButtonPressed(IGamePadDevice, GamePadButton)</a></td>
+<td>检查自上次更新以来用户是否 <em>按下</em> 了按钮。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Input.GamePadDeviceExtensions.IsButtonReleased(Stride.Input.IGamePadDevice,Stride.Input.GamePadButton)">IsButtonReleased(IGamePadDevice, GamePadButton)</a></td>
+<td>检查自上次更新以来用户是否 <em>释放</em> 了按钮。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Button (GamePadButton)</strong> 是你要检查的手柄按钮。</p>
+<p>你也可以使用 <a href="xref:Stride.Input.GamePadState.Buttons">GamePadState.Buttons</a> 获取数字按钮的状态。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p><a href="xref:Stride.Input.GamePadState.Buttons">GamePadState.Buttons</a> 字段是一个使用二进制的位掩码。根据位掩码值，你可以确定哪些按钮处于 <em>松开</em> 或 <em>按下</em> 状态。</p>
+</div>
+<p>要获取手柄状态，请使用 <a href="xref:Stride.Input.IGamePadDevice.State">IGamePadDevice.State</a>。</p>
+<h3 id="模拟按钮">模拟按钮</h3>
+<p>要查询模拟按钮的值，首先使用 <a href="xref:Stride.Input.InputManager.GetGamePadByIndex(System.Int32)">GetGamePadByIndex(index)</a> 获取手柄的当前状态，其中 <em>index (Integer)</em> 是你要检查的手柄索引。</p>
+<div class="WARNING">
+<h5>警告</h5>
+<p><a href="xref:Stride.Input.IGamePadDevice.State">IGamePadDevice.State</a> 返回的值是手柄在<strong>当前</strong>更新中的状态。你不能在后续更新中复用此值，必须在每次更新中重新查询。</p>
+</div>
+<p>要获取扳机和摇杆位置，请使用以下 <a href="xref:Stride.Input.GamePadState">GamePadState</a> 字段：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="xref:Stride.Input.GamePadState.LeftThumb">GamePadState.LeftThumb</a></td>
+<td>左摇杆 X 轴/Y 轴值，两个轴的范围均为 [-1.0f, 1.0f]。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Input.GamePadState.RightThumb">GamePadState.RightThumb</a></td>
+<td>右摇杆 X 轴/Y 轴值，两个轴的范围均为 [-1.0f, 1.0f]。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Input.GamePadState.LeftTrigger">GamePadState.LeftTrigger</a></td>
+<td>左扳机模拟控制值，单轴范围为 [0, 1.0f]。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Input.GamePadState.RightTrigger">GamePadState.RightTrigger</a></td>
+<td>右扳机模拟控制值，单轴范围为 [0, 1.0f]。</td>
+</tr>
+</tbody>
+</table>
+<p>摇杆沿 X 和 Y 轴移动。其位置读取如下：</p>
+<p><img src="media/index-gamepad-stick-position-1.png" alt="查询摇杆位置">
+<img src="media/index-gamepad-stick-position-2.png" alt="查询摇杆位置"></p>
+<p>扳机沿 X 轴移动。其位置读取如下：</p>
+<p><img src="media/index-gamepad-trigger-position.png" alt="查询扳机位置"></p>
+<h3 id="振动">振动</h3>
+<p>要设置手柄振动级别，请使用 <a href="xref:Stride.Input.IGamePadDevice.SetVibration(System.Single,System.Single,System.Single,System.Single)">IGamePadDevice.SetVibration</a>。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>Stride 目前仅支持 Xbox 手柄振动。</p>
+</div>
+<h2 id="示例代码">示例代码</h2>
+<pre><code class="lang-cs">using Stride.Core.Mathematics;
+using Stride.Engine;
+
+public class TestScript : SyncScript
+{
+    public override void Update()
+    {
+        // 检查是否连接了手柄
+        if (Input.HasGamePad)
+        {
+            // 获取已连接手柄的数量
+            int gamepadCount = Input.GamePadCount;
+
+            // 检查每个手柄的状态
+            foreach(var gamepad in Input.GamePads)
+            {
+                // 获取模拟摇杆位置
+                Vector2 speed = gamepad.State.LeftThumb;
+                Vector2 direction = gamepad.State.RightThumb;
+
+                // 获取数字按钮状态
+                if (gamepad.IsButtonDown(GamePadButton.X))
+                {
+                    // 只要用户按住按钮，操作就会重复。
+                    // 这适用于连续动作，例如用机枪射击。
+                }
+                if (gamepad.IsButtonPressed(GamePadButton.A))
+                {
+                    // 即使用户按住按钮，操作也只触发一次。
+                    // 这适用于一次性动作，例如跳跃。
+                }
+            }
+        }
+    }
+}
+</code></pre>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="keyboards.html">键盘</a></li>
+<li><a href="virtual-buttons.html">虚拟按钮</a></li>
+<li><a href="index.html">输入概述</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

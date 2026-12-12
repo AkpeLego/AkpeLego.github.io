@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>粒子初始化器 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="粒子初始化器 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="粒子初始化器">粒子初始化器</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p><strong>初始化器</strong>控制粒子首次生成时的状态，例如位置、速度、尺寸等。它们对之前帧中生成的粒子没有影响。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>某些<a href="updaters.html">更新器</a>会在帧的<em>末尾</em>更改粒子的值。它们实际上会覆盖由类似初始化器设置的任何初始值。所有动画都是如此。它们基于粒子的生命周期运行，颜色动画更新器会覆盖颜色初始化器的任何初始值。</p>
+</div>
+<p>同样，作用于同一字段的初始化器是互斥的，由于它们按顺序执行，只有最下面的那个会生效。例如，如果你指定了两个颜色初始化器，只有第二个会生效。]</p>
+<h2 id="通用属性">通用属性</h2>
+<p>许多初始化器都有一些共同的属性。</p>
+<p><img src="media/particles-reference-initializers-1.png" alt="media/particles-reference-initializers-1.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>调试绘制</td>
+<td>在场景中绘制调试线框，以显示初始化器的边界。它只在场景编辑器中可见，运行时不可见。</td>
+</tr>
+<tr>
+<td>位置继承</td>
+<td>继承粒子系统组件的位置，如粒子实体的变换组件中所定义</td>
+</tr>
+<tr>
+<td>位置偏移</td>
+<td>模块的额外平移。如果继承了父级位置，它会叠加在继承的位置上。</td>
+</tr>
+<tr>
+<td>旋转继承</td>
+<td>继承粒子系统组件的旋转，如变换组件中所定义</td>
+</tr>
+<tr>
+<td>旋转偏移</td>
+<td>模块的额外旋转。如果继承了父级旋转，它会叠加在继承的旋转上。</td>
+</tr>
+<tr>
+<td>缩放继承</td>
+<td>继承粒子系统组件的均匀缩放，如变换组件中所定义</td>
+</tr>
+<tr>
+<td>缩放偏移</td>
+<td>模块的额外缩放。如果继承了父级缩放，它会叠加在继承的缩放上。</td>
+</tr>
+</tbody>
+</table>
+<p>例如，速度初始化器可以根据父级的旋转改变方向，也可以决定忽略它，始终向固定方向发射粒子。</p>
+<p>另一方面，尺寸初始化器不会根据父级的旋转而改变，因此根本不会出现旋转字段。</p>
+<h2 id="位置">位置</h2>
+<p>粒子在轴对齐包围盒中生成，该包围盒由左后下角和右前上角定义。</p>
+<p><img src="media/particles-reference-initializers-2.png" alt="media/particles-reference-initializers-2.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>种子偏移</td>
+<td>用于随机数。把它设为相同的值，可以强制位置与其他具有三个属性（X、Y、Z）的粒子字段（例如速度）耦合。把它们设为不同值，可以强制位置唯一且独立于其他字段</td>
+</tr>
+<tr>
+<td>最小位置</td>
+<td>盒体的左后下角</td>
+</tr>
+<tr>
+<td>最大位置</td>
+<td>盒体的右前上角</td>
+</tr>
+</tbody>
+</table>
+<p>这张图显示了该发射器中粒子最初出现的包围盒。除了两个角点 (-1, 0.8, -1) ~ (1, 1, 1) 之外，盒体还从偏移旋转看旋转了 45 度。</p>
+<p><img src="media/particles-reference-initializers-3.png" alt="media/particles-reference-initializers-3.png"></p>
+<h2 id="速度">速度</h2>
+<p>粒子以介于定义值之间的初始速度生成。X、Y 和 Z 三个方向的速度彼此独立。</p>
+<p><img src="media/particles-reference-initializers-4.png" alt="media/particles-reference-initializers-4.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>种子偏移</td>
+<td>用于随机数。把它设为相同的值，可以强制速度与其他具有三个属性（X、Y、Z）的粒子字段（例如位置）耦合。把它们设为不同值，可以强制速度唯一且独立于其他字段。</td>
+</tr>
+<tr>
+<td>最小速度</td>
+<td>盒体的左后下角</td>
+</tr>
+<tr>
+<td>最大速度</td>
+<td>盒体的右前上角</td>
+</tr>
+</tbody>
+</table>
+<h2 id="尺寸">尺寸</h2>
+<p>初始尺寸设置粒子首次生成时的均匀尺寸。尺寸为 1 时，渲染出来会是 1 米 x 1 米的公告板或四边形。</p>
+<p><img src="media/particles-reference-initializers-5.png" alt="media/particles-reference-initializers-5.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>种子偏移</td>
+<td>用于随机数。把它设为相同的值，可以强制尺寸与其他只有一个属性的粒子字段（例如颜色）耦合。把它们设为不同值，可以强制尺寸唯一且独立于其他字段</td>
+</tr>
+<tr>
+<td>随机尺寸</td>
+<td>显示粒子在生成时可以具有的最小和最大尺寸</td>
+</tr>
+</tbody>
+</table>
+<h2 id="旋转">旋转</h2>
+<p>初始旋转设置粒子面向相机时的角度旋转。正值表示顺时针旋转。该字段只对面向相机的粒子（例如公告板）有意义。它对定向四边形和模型没有影响。</p>
+<p><img src="media/particles-reference-initializers-6.png" alt="media/particles-reference-initializers-6.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>种子偏移</td>
+<td>用于随机数。把它设为相同的值，可以强制角度与其他只有一个属性的粒子字段（例如颜色）耦合。把它们设为不同值，可以强制角度唯一且独立于其他字段</td>
+</tr>
+<tr>
+<td>角度（度）</td>
+<td>初始旋转的最小值和最大值，单位为度</td>
+</tr>
+</tbody>
+</table>
+<h2 id="颜色">颜色</h2>
+<p>初始颜色设置粒子在生成时的初始颜色。在构建粒子时，它会进入顶点缓冲区，并可由材质使用，但如果材质本身没有设置相应选项，它可能不会被使用。如果设置颜色没有效果，请参阅<a href="materials.html">材质</a>页面进一步讨论。</p>
+<p><img src="media/particles-reference-initializers-7.png" alt="media/particles-reference-initializers-7.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>种子偏移</td>
+<td>用于随机数。把它设为相同的值，可以强制颜色与其他只有一个属性的粒子字段（例如尺寸）耦合。把它们设为不同值，可以强制颜色唯一且独立于其他字段</td>
+</tr>
+<tr>
+<td>颜色 A</td>
+<td>第一个值，用十六进制代码表示。颜色将是在此颜色和第二个颜色之间的随机色调。</td>
+</tr>
+<tr>
+<td>颜色 B</td>
+<td>第二个值，用十六进制代码表示。颜色将是在此颜色和第一个颜色之间的随机色调。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3d-朝向">3D 朝向</h2>
+<p>初始 3D 朝向设置 3D 感知粒子首次生成时的朝向。可编辑字段使用欧几里得旋转，引擎会将其打包为四元数朝向。插值值位于两个朝向之间的最短路径上，而不是分别对每个值进行插值。</p>
+<p><img src="media/particles-reference-initializers-8.png" alt="media/particles-reference-initializers-8.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>种子偏移</td>
+<td>用于随机数。把它设为相同的值，可以强制朝向与其他只有一个属性的粒子字段（例如尺寸）耦合。把它们设为不同值，可以强制朝向唯一且独立于其他字段。</td>
+</tr>
+<tr>
+<td>朝向 A</td>
+<td>第一个朝向位置</td>
+</tr>
+<tr>
+<td>朝向 B</td>
+<td>第二个朝向位置</td>
+</tr>
+</tbody>
+</table>
+<h2 id="方向">方向</h2>
+<p>此初始化器会在粒子属性中创建<strong>方向</strong>字段并设置其初始值。某些形状构建器（例如拖尾形状或方向对齐精灵形状）会使用粒子的方向来正确显示它。</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>种子偏移</td>
+<td>用于随机数。把它设为相同的值，可以强制方向与其他具有三个属性（X、Y、Z）的粒子字段（例如位置）耦合。把它们设为不同值，可以强制速度唯一且独立于其他字段。</td>
+</tr>
+<tr>
+<td>最小方向</td>
+<td>盒体的左后下角</td>
+</tr>
+<tr>
+<td>最大方向</td>
+<td>盒体的右前上角</td>
+</tr>
+</tbody>
+</table>
+<h2 id="生成顺序">生成顺序</h2>
+<p>此初始化器没有任何属性。它只是为从此发射器生成的每个粒子设置一个递增的数字，从 0 开始。生成顺序可用于排序或某些自定义计算。</p>
+<h2 id="位置弧形">位置（弧形）</h2>
+<p>弧形位置初始化器把粒子放置在两点之间的一条弧线上（如果弧高为 0，则是一条直线），这两点是发射器的位置和一个目标变换组件。通过随机位置偏移，你可以让粒子稍微偏离它们在弧线上的原始位置。</p>
+<p><img src="media/particles-reference-initializers-9.png" alt="media/particles-reference-initializers-5.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>种子偏移</td>
+<td>用于随机数。把它设为相同的值，可以强制位置与其他具有三个属性（X、Y、Z）的粒子字段（例如速度）耦合。把它们设为不同值，可以强制位置唯一且独立于其他字段。</td>
+</tr>
+<tr>
+<td>最小位置</td>
+<td>盒体的左后下角</td>
+</tr>
+<tr>
+<td>最大位置</td>
+<td>盒体的右前上角</td>
+</tr>
+<tr>
+<td>目标</td>
+<td>允许你为弧线末端选取一个实体。如果未设置实体，将使用后备目标，即相对于发射器位置的一个偏移。</td>
+</tr>
+<tr>
+<td>后备目标</td>
+<td>未设置目标时，用作终点的相对发射器位置的偏移量</td>
+</tr>
+<tr>
+<td>弧高</td>
+<td>弧线最高点（两点之间距离的中点）的高度。默认情况下是 Y 轴向上向量，但可以通过旋转偏移和旋转继承来旋转</td>
+</tr>
+<tr>
+<td>有序</td>
+<td>如果勾选，新粒子会按从发射器到目标的顺序出现。如果不勾选，新粒子会随机出现在发射器和目标之间弧线上的任意位置。如果你打算将粒子可视化为带状粒子或拖尾，应勾选此框。</td>
+</tr>
+<tr>
+<td>固定数量</td>
+<td>默认情况下，粒子在弧线上的出现距离应足以让最大粒子数恰好排列在直线上。如果要控制生成速率和距离，可以设置弧线上有多少个固定的“位置”。例如，固定数量为 10 且按顺序生成时，前 10 个粒子会按顺序出现，然后第 11 个粒子会从起点重新出现，与第一个粒子位置相同，依此类推。</td>
+</tr>
+<tr>
+<td>种子偏移</td>
+<td>用于随机数。把它设为相同的值，可以强制位置与其他具有三个属性（X、Y、Z）的粒子字段（例如速度）耦合。把它们设为不同值，可以强制位置唯一且独立于其他字段。</td>
+</tr>
+<tr>
+<td>最小位置</td>
+<td>盒体的左后下角。这是除弧形位置之外的偏移量。</td>
+</tr>
+<tr>
+<td>最大位置</td>
+<td>盒体的右前上角。这是除弧形位置之外的偏移量。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="位置父级">位置（父级）</h2>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>种子偏移</td>
+<td>用于随机数。把它设为相同的值，可以强制位置与其他具有三个属性（X、Y、Z）的粒子字段（例如速度）耦合。把它们设为不同值，可以强制位置唯一且独立于其他字段。</td>
+</tr>
+<tr>
+<td>最小位置</td>
+<td>盒体的左后下角</td>
+</tr>
+<tr>
+<td>最大位置</td>
+<td>盒体的右前上角</td>
+</tr>
+<tr>
+<td>父发射器</td>
+<td>你必须输入父发射器的名称。子粒子的位置将与父发射器粒子的位置一致。</td>
+</tr>
+<tr>
+<td>父偏移</td>
+<td>用于耦合或解耦父粒子选择方式的随机种子。例如，如果你想从看似随机的粒子中同时选取位置<em>和</em>颜色，可以使用相同的偏移。如果想避免这种关联，可以为位置初始化器和颜色初始化器使用不同的偏移。</td>
+</tr>
+<tr>
+<td>生成控制组</td>
+<td>为“无”时，会随机选择父级。设置为四个组之一时，只会初始化来自特定父级的粒子。它需要与<strong>从父级生成</strong>生成器的控制组匹配才能正常工作。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="速度父级">速度（父级）</h2>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>种子偏移</td>
+<td>用于随机数。把它设为相同的值，可以强制速度与其他具有三个属性（X、Y、Z）的粒子字段（例如位置）耦合。把它们设为不同值，可以强制速度唯一且独立于其他字段。</td>
+</tr>
+<tr>
+<td>最小速度</td>
+<td>盒体的左后下角</td>
+</tr>
+<tr>
+<td>最大速度</td>
+<td>盒体的右前上角</td>
+</tr>
+<tr>
+<td>父发射器</td>
+<td>你必须输入父发射器的名称。子粒子的位置将与父发射器粒子的位置一致。</td>
+</tr>
+<tr>
+<td>父偏移</td>
+<td>用于耦合或解耦父粒子选择方式的随机种子。例如，如果你想从看似随机的粒子中同时选取位置<em>和</em>颜色，可以使用相同的偏移。如果想避免这种关联，可以为位置初始化器和颜色初始化器使用不同的偏移。</td>
+</tr>
+<tr>
+<td>生成控制组</td>
+<td>为“无”时，会随机选择父级。设置为四个组之一时，只会初始化来自特定父级的粒子。它需要与<em>从父级生成</em>生成器的控制组匹配才能正常工作。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="尺寸父级">尺寸（父级）</h2>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>种子偏移</td>
+<td>用于随机数。把它设为相同的值，可以强制尺寸与其他只有一个属性的粒子字段（例如颜色）耦合。把它们设为不同值，可以强制尺寸唯一且独立于其他字段。</td>
+</tr>
+<tr>
+<td>随机尺寸</td>
+<td>显示粒子在生成时可以具有的最小和最大尺寸</td>
+</tr>
+<tr>
+<td>父发射器</td>
+<td>你必须输入父发射器的名称。子粒子的位置将与父发射器粒子的位置一致。</td>
+</tr>
+<tr>
+<td>父偏移</td>
+<td>用于耦合或解耦父粒子选择方式的随机种子。例如，如果你想从看似随机的粒子中同时选取位置<em>和</em>颜色，可以使用相同的偏移。如果想避免这种关联，可以为位置初始化器和颜色初始化器使用不同的偏移。</td>
+</tr>
+<tr>
+<td>生成控制组</td>
+<td>为“无”时，会随机选择父级。设置为四个组之一时，只会初始化来自特定父级的粒子。它需要与<em>从父级生成</em>生成器的控制组匹配才能正常工作。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="颜色父级">颜色（父级）</h2>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>种子偏移</td>
+<td>用于随机数。把它设为相同的值，可以强制颜色与其他只有一个属性的粒子字段（例如尺寸）耦合。把它们设为不同值，可以强制颜色唯一且独立于其他字段。</td>
+</tr>
+<tr>
+<td>颜色 A</td>
+<td>第一个值，用十六进制代码表示。颜色将是在此颜色和第二个颜色之间的随机色调。</td>
+</tr>
+<tr>
+<td>颜色 B</td>
+<td>第二个值，用十六进制代码表示。颜色将是在此颜色和第一个颜色之间的随机色调。</td>
+</tr>
+<tr>
+<td>父发射器</td>
+<td>你必须输入父发射器的名称。子粒子的位置将与父发射器粒子的位置一致。</td>
+</tr>
+<tr>
+<td>父偏移</td>
+<td>用于耦合或解耦父粒子选择方式的随机种子。例如，如果你想从看似随机的粒子中同时选取位置<em>和</em>颜色，可以使用相同的偏移。如果想避免这种关联，可以为位置初始化器和颜色初始化器使用不同的偏移。</td>
+</tr>
+<tr>
+<td>生成控制组</td>
+<td>为“无”时，会随机选择父级。设置为四个组之一时，只会初始化来自特定父级的粒子。它需要与<em>从父级生成</em>生成器的控制组匹配才能正常工作。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="生成顺序父级">生成顺序（父级）</h2>
+<p>此初始化器要求父发射器也具有生成顺序初始化器。它会把父级的生成编号与自己的编号组合起来，实际上在子粒子中创建出粒子组。要正确排序和渲染子带状粒子，必须使用此初始化器。</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>父发射器</td>
+<td>你必须输入父发射器的名称。子粒子的位置将与父发射器粒子的位置一致。</td>
+</tr>
+<tr>
+<td>父偏移</td>
+<td>用于耦合或解耦父粒子选择方式的随机种子。例如，如果你想从看似随机的粒子中同时选取位置<em>和</em>颜色，可以使用相同的偏移。如果想避免这种关联，可以为位置初始化器和颜色初始化器使用不同的偏移。</td>
+</tr>
+<tr>
+<td>生成控制组</td>
+<td>为“无”时，会随机选择父级。设置为四个组之一时，只会初始化来自特定父级的粒子。它需要与<em>从父级生成</em>生成器的控制组匹配才能正常工作。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="create-particles.html">创建粒子</a></li>
+<li><a href="emitters.html">发射器</a></li>
+<li><a href="shapes.html">形状</a></li>
+<li><a href="materials.html">材质</a></li>
+<li><a href="spawners.html">生成器</a></li>
+<li><a href="updaters.html">更新器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

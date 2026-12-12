@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>注册与发现 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="注册与发现 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="注册与发现">注册与发现</h1>
+
+<h2 id="作用">作用</h2>
+<p>所有资产类型、编译器和编辑器 ViewModel 在启动时通过由程序集注册触发的特性扫描链自动发现。新增资产类型时无需编辑任何中央注册表文件——只要程序集已注册，用正确的特性修饰类就足够了。</p>
+<h2 id="发现链">发现链</h2>
+<p>从模块加载到资产类型注册的完整链：</p>
+<ol>
+<li><strong><code>[ModuleInitializer]</code></strong> —— 当程序集首次加载时，Stride 的源生成器调用 <code>Module.cs</code> 中的 <code>Initialize()</code> 方法。</li>
+<li><strong><code>AssemblyRegistry.Register(..., AssemblyCommonCategories.Assets)</code></strong> —— 注册程序集。<code>AssetRegistry</code> 订阅 <code>AssemblyRegistry.AssemblyRegistered</code> 事件。</li>
+<li><strong><code>AssetRegistry.RegisterAssetAssembly(assembly)</code></strong> —— 由该事件自动触发。扫描程序集中继承 <code>Asset</code> 的类型（通过 <code>Asset</code> 基类上的 <code>[AssemblyScan]</code>），读取它们的 <code>[AssetDescription]</code>、<code>[AssetContentType]</code>、<code>[AssetFormatVersion]</code> 和 <code>[AssetUpgrader]</code> 特性，并填充内部注册表字典。编译器注册是独立的——<code>AssetCompilerRegistry</code> 扫描已注册程序集中实现 <code>IAssetCompiler</code> 的类型，并从这些类型读取 <code>[AssetCompiler]</code>。</li>
+<li><strong>编辑器发现</strong> —— <code>Stride.GameStudio</code> 在启动时通过 <code>AssetsPlugin.RegisterPlugin()</code> 注册 <code>StrideDefaultAssetsWpfPlugin</code>（及其他插件）。每个插件扫描自己的程序集，或它在 <code>AssetsPlugin.ScannedAssemblies</code> 中命名的程序集，查找 <code>[AssetViewModel&lt;T&gt;]</code>、<code>[AssetEditorViewModel&lt;T&gt;]</code> 和 <code>[AssetEditorView&lt;T&gt;]</code> 特性，为每种资产类型接好编辑器层。对于引擎资产，资产视图模型位于 <code>Stride.Assets.Presentation</code> 中，该程序集不含插件（它不引用编辑器层）：在跨平台编辑器中，<code>Stride.Assets.Editor</code> 中的 <code>StrideDefaultAssetsPlugin</code> 覆盖它；WPF 的 <code>StrideDefaultAssetsWpfPlugin</code> 从一个列表中注册它共享的那些。</li>
+</ol>
+<h2 id="模块初始化器模式">模块初始化器模式</h2>
+<p>每个包含引擎资产类型的程序集都必须有一个 <code>Module.cs</code>（按约定——文件名无关紧要，但 <code>Module.cs</code> 在整个代码库中是通用的）：</p>
+<pre><code>// sources/engine/Your.Assembly/Module.cs
+using Stride.Core;
+using Stride.Core.Reflection;
+
+namespace Your.Assembly;
+
+internal class Module
+{
+    [ModuleInitializer]
+    public static void Initialize()
+    {
+        AssemblyRegistry.Register(typeof(Module).Assembly, AssemblyCommonCategories.Assets);
+        // 如果程序集还包含序列化器需要的运行时类型：
+        // AssemblyRegistry.Register(typeof(SomeRuntimeType).Assembly, AssemblyCommonCategories.Assets);
+    }
+}
+</code></pre>
+<p>这里的 <code>[ModuleInitializer]</code> 是 <code>Stride.Core.ModuleInitializerAttribute</code>（命名空间 <code>Stride.Core</code>），<strong>不是</strong> .NET BCL 的 <code>System.Runtime.CompilerServices.ModuleInitializerAttribute</code>。在构建时，<code>Stride.Core.CompilerServices</code>（一个 Roslyn 源生成器）收集所有用此特性标记的方法，并生成一个单一的 BCL <code>[ModuleInitializer]</code> 入口点，按正确顺序调用它们。直接使用 BCL 特性会绕过这一调度。</p>
+<p>如果程序集还在单独的程序集中包含运行时类型（例如 <code>Stride.Assets</code> 注册来自 <code>Stride.Rendering</code>、<code>Stride.Graphics</code>、<code>Stride.Shaders</code> 的类型），也在这里注册那些程序集，如 <code>sources/engine/Stride.Assets/Module.cs</code> 所示。</p>
+<h2 id="assemblyregistry-与-assetregistry-对比"><code>AssemblyRegistry</code> 与 <code>AssetRegistry</code> 对比</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>AssemblyRegistry</code></th>
+<th><code>AssetRegistry</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跟踪什么</td>
+<td>哪些程序集已加载、以何种类别加载</td>
+<td>资产类型、文件扩展名、升级器、序列化器工厂、内容类型映射</td>
+</tr>
+<tr>
+<td>由谁填充</td>
+<td><code>Module.cs</code> 中的 <code>AssemblyRegistry.Register(...)</code> 调用</td>
+<td>自动地，响应 <code>AssemblyRegistry.AssemblyRegistered</code> 事件（针对 <code>Assets</code> 类别）</td>
+</tr>
+<tr>
+<td>直接使用</td>
+<td>仅在 <code>Module.cs</code> 中</td>
+<td>很少需要直接使用；主要由构建管线和 GameStudio 查询</td>
+</tr>
+</tbody>
+</table>
+<p><code>AssetRegistry.RegisterAssetAssembly</code> 是 <code>private static</code> ——它只能通过 <code>AssemblyRegistry.Register</code> 触发。</p>
+<h2 id="yaml-序列化器工厂">YAML 序列化器工厂</h2>
+<p>大多数资产类型不需要自定义 YAML 序列化器工厂——默认工厂处理所有 <code>[DataContract]</code> 类型。只有当资产类使用默认序列化器无法解析的抽象或接口成员类型时（例如 Stride 的 YAML 系统不认识的自定义多态类型层次结构），才需要自定义 <code>IYamlSerializableFactory</code>。</p>
+<p>要注册工厂，创建一个实现 <code>IYamlSerializableFactory</code> 的类并用 <code>[YamlSerializerFactory(&quot;Default&quot;)]</code> 修饰它。当程序集注册时，<code>AssetRegistry</code> 会自动发现并实例化它——无需手动注册调用。这种情况很少见——在编写之前先检查现有工厂作为示例。</p>
+<h2 id="sdtpl-模板文件新建资产菜单"><code>.sdtpl</code> 模板文件（新建资产菜单）</h2>
+<p>一个 <code>.sdtpl</code> 文件会在 GameStudio 的<strong>添加资产</strong>菜单中添加一个条目。它是一个 YAML 文件：</p>
+<pre><code>!TemplateAssetFactory
+Id: 00000000-0000-0000-0000-000000000000   # 替换为一个新的唯一 GUID
+AssetTypeName: %%AssetName%%Asset          # 必须与 C# 类名匹配（命名空间可选）
+Name: %%Display Name%%
+Scope: Asset
+Description: %%Short description%%
+Group: %%Category in Add Asset menu%%
+Order: 0                                   # 数字越小，在组内显示越靠前
+DefaultOutputName: %%DefaultFileName%%
+</code></pre>
+<p>字段参考：</p>
+<ul>
+<li><strong><code>Id</code></strong> —— 必须全局唯一。用 Visual Studio（<strong>工具 &gt; 创建 GUID</strong>）或任何在线 GUID 生成器生成。</li>
+<li><strong><code>AssetTypeName</code></strong> —— <code>Asset</code> 子类的简单类名。不需要命名空间，且会被忽略。</li>
+<li><strong><code>Scope</code></strong> —— 对标准资产模板始终是 <code>Asset</code>。</li>
+<li><strong><code>Group</code></strong> —— GameStudio 添加资产对话框中的菜单组。现有组（精确字符串）：<code>Animation</code>、<code>Font</code>、<code>Material</code>、<code>Media</code>、<code>Miscellaneous</code>、<code>Model</code>、<code>Physics</code>、<code>Physics-Bepu</code>、<code>Scene</code>、<code>Script</code>、<code>Sprite</code>、<code>Texture</code>、<code>UI</code>。使用现有组或引入新组。</li>
+<li><strong><code>Order</code></strong> —— 控制组内的排序位置。查看 <code>sources/editor/Stride.Assets.Templates/Templates/Assets/</code> 中的现有 <code>.sdtpl</code> 文件以获取参考值。</li>
+</ul>
+<p>把 <code>.sdtpl</code> 文件放在：</p>
+<pre><code>sources/editor/Stride.Assets.Templates/Templates/Assets/%%Group%%/%%AssetName%%.sdtpl
+</code></pre>
+<p><code>Assets/</code> 下的目录名不必与 <code>Group</code> 字符串完全匹配——目录仅用于组织。文件会通过 <code>Stride.Assets.Templates.csproj</code> 中已有的通配符包含自动打包——引擎资产无需手动编辑 <code>.csproj</code>。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<h5 id="注意">注意</h5>
+<p>**对于游戏项目的自定义资产：** 把 <code>.sdtpl</code> 文件放在项目的 <code>Templates/</code> 文件夹下的任意位置，然后在 <code>.sdpkg</code> 文件中注册它：</p>
+<pre><code>TemplateFolders:
+- Path: !dir Templates
+Group: Assets
+Files:
+- !file Templates/%%AssetName%%.sdtpl
+</code></pre>
+<p>游戏项目资产不需要 <code>Module.cs</code> 或 <code>AssemblyRegistry.Register</code> 调用。编译器发现由 <code>Stride.AssetCompiler</code> 插件机制处理——只要游戏项目把 <code>Stride.AssetCompiler</code> 作为仅构建依赖项引用，编译器类就会被自动找到。</p>
+</div>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

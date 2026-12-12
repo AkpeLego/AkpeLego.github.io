@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>变形目标 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="变形目标 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="变形目标">变形目标</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p><strong>变形目标（morph target）</strong>（在 FBX 中称为 <strong>混合形状 / blend shape</strong>，在 Blender 中称为 <strong>形态键 / shape key</strong>）是你在建模工具中制作的网格备选形状。每个目标都有一个 <strong>权重</strong>：权重为 0 时网格是基础形状，为 1 时是完全的目标形状。多个目标可以同时混合，例如一张脸上的微笑与闭眼。</p>
+<p>变形目标常用于<a href="index.html#%E8%92%99%E7%9A%AE%E6%A8%A1%E5%9E%8B">蒙皮模型</a>上的面部表情、口型同步、肌肉和修正形状。它们对没有骨架的模型同样有效。</p>
+<p><img src="media/morph-targets.webp" alt="变形目标"></p>
+<h2 id="导入变形目标">导入变形目标</h2>
+<p>Stride 默认会随模型一起从 FBX 和 glTF 文件导入变形目标。你可以在 <strong>资产视图</strong> 中选中该资产，并在 <strong>属性面板</strong> 中更改以下内容，进一步自定义导入选项：</p>
+<p><img src="media/morph-targets-model-asset-properties.webp" alt="模型资产属性"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>导入变形目标</td>
+<td>取消勾选时，导入模型时不包含变形目标。</td>
+</tr>
+<tr>
+<td>变形法线</td>
+<td>每个目标的法线变化来自哪里。见下文。</td>
+</tr>
+<tr>
+<td>变形切线</td>
+<td>每个目标的切线变化来自哪里。见下文。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>变形法线</strong> 与 <strong>变形切线</strong> 的选项有：</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ImportOrGenerate</td>
+<td>使用源文件中的法线（或切线），并为没有法线的目标生成。这是默认值。</td>
+</tr>
+<tr>
+<td>Import</td>
+<td>只使用源文件中的法线（或切线）。</td>
+</tr>
+<tr>
+<td>Generate</td>
+<td>始终从目标形状生成。</td>
+</tr>
+<tr>
+<td>Zero</td>
+<td>不改变法线（或切线）：目标只移动位置。</td>
+</tr>
+</tbody>
+</table>
+<div class="NOTE">
+<h5>注意</h5>
+<p>带变形目标的网格不会与其他网格合并，即使勾选了 <strong>合并网格</strong>。不带变形目标的网格仍会被合并。</p>
+</div>
+<h2 id="在-game-studio-中设置权重">在 Game Studio 中设置权重</h2>
+<p>当模型有变形目标时，它的 <strong>模型</strong> 组件会显示一个 <strong>变形</strong> 区域，其中每个目标都有一个滑块和一个文本框。移动滑块时视口会实时更新。</p>
+<p><img src="media/morph-targets-model-component.webp" alt="模型组件的变形区域"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>启用</td>
+<td>应用变形目标的权重。取消勾选时，模型显示基础形状并保留其权重。</td>
+</tr>
+<tr>
+<td>权重</td>
+<td>每个目标的权重：0 是基础形状，1 是完全的目标形状。</td>
+</tr>
+</tbody>
+</table>
+<p>滑块覆盖 -1 到 1 的范围。要设置超出该范围的权重，请在文本框中输入。要一次设置所有权重，请点击 <strong>全部最小</strong>（-1）、<strong>全部重置</strong>（0）或 <strong>全部最大</strong>（1）。</p>
+<p>这些权重会随场景一起保存，也是运行时的起始权重。</p>
+<h2 id="为权重做动画">为权重做动画</h2>
+<p>变形权重动画随模型的动画一起导入。把该动画添加到<a href="set-up-animations.html">动画组件</a>上，然后像其他剪辑一样播放它。</p>
+<p>动画曲线通过路径 <code>[ModelComponent.Key].MorphWeights[TargetName]</code> 驱动权重。指定的目标会在模型的每个拥有该目标的网格上做动画。没有该目标的模型会忽略这条曲线，这意味着同一个动画可以在多种类型的模型上复用。</p>
+<h2 id="在脚本中设置权重">在脚本中设置权重</h2>
+<p><a href="xref:Stride.Engine.ModelComponent">模型组件</a>提供了读取和设置权重的方法。下面这个脚本让模型反复微笑、停止微笑：</p>
+<pre><code class="lang-cs">public class Smile : SyncScript
+{
+    public ModelComponent Model { get; set; }
+
+    public override void Update()
+    {
+        float time = (float)Game.UpdateTime.Total.TotalSeconds;
+        // 让权重在 0 和 1 之间循环。
+        float weight = 0.5f + 0.5f * MathF.Sin(time);
+
+        Model.SetMorphWeight(&quot;Smile&quot;, weight);
+    }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>成员</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="xref:Stride.Engine.ModelComponent.MorphTargetNames"><code>MorphTargetNames</code></a></td>
+<td>模型的目标名称。某个名称的索引就是它的槽位。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Engine.ModelComponent.FindMorphTarget*"><code>FindMorphTarget(name)</code></a></td>
+<td>某个目标的槽位；如果模型没有该名称的目标则返回 -1。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Engine.ModelComponent.GetMorphWeight*"><code>GetMorphWeight(slot)</code></a></td>
+<td>获取给定目标当前渲染所用的权重。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Engine.ModelComponent.SetMorphWeight(System.Int32,System.Single)"><code>SetMorphWeight(slot, value)</code></a></td>
+<td>按槽位 id 设置权重。这是每帧更改权重最快的方式。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Engine.ModelComponent.SetMorphWeight(System.String,System.Single)"><code>SetMorphWeight(name, value)</code></a></td>
+<td>按名称设置权重。每次调用都会查找该名称。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Engine.ModelComponent.SetAllMorphWeights*"><code>SetAllMorphWeights(value)</code></a></td>
+<td>设置所有权重，例如设为 0 以回到基础形状。</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Engine.ModelComponent.Morphs"><code>Morphs</code></a></td>
+<td>在 Game Studio 中设置的权重，以及是否启用了变形。</td>
+</tr>
+</tbody>
+</table>
+<p>由脚本和动画设置的权重不会改变保存在 <code>Morphs</code> 中的权重。如果脚本更改了 <code>Morphs.Weights</code>，这些权重会在下一帧替换运行时权重。</p>
+<p>在 Game Studio 或脚本中，权重都不会被钳制：任何有限值都是允许的。小于 0 或大于 1 的值可用于反转或夸张某个形状。</p>
+<h2 id="性能">性能</h2>
+<p>Stride 在何处对网格进行形变取决于网格和设备：</p>
+<table>
+<thead>
+<tr>
+<th>网格</th>
+<th>支持计算着色器的设备</th>
+<th>不支持计算着色器的设备</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>带或不带蒙皮的变形目标</td>
+<td>计算着色器（变形目标与蒙皮一起处理）</td>
+<td>顶点着色器</td>
+</tr>
+<tr>
+<td>仅蒙皮</td>
+<td>顶点着色器</td>
+<td>顶点着色器</td>
+</tr>
+</tbody>
+</table>
+<p>Stride 只对相机或阴影能看到到的模型进行形变，所以视野之外的模型在 GPU 上几乎不产生开销。</p>
+<h2 id="限制">限制</h2>
+<ul>
+<li><strong>包围盒不会随形状更新。</strong> 模型的包围盒是根据其基础形状计算的，变形权重不会改变它。如果某个目标把顶点移出了基础形状之外，模型可能在还有一部分仍在屏幕上时就被剔除，其阴影也可能消失。这对把顶点移得远离基础形状的目标影响最大。</li>
+<li><strong>混合多个目标时法线和切线是近似的。</strong> 每个目标把自己的法线、切线变化叠加到基础上，而不会根据最终形状重新计算。单个目标在权重 1 时能给出它自己的法线和切线，但同一批顶点上重叠的目标越多、权重超出 1 越多，光照就越不准确。</li>
+</ul>
+<h2 id="示例">示例</h2>
+<p>要了解 Stride 中变形目标如何工作的示例，请加载 <strong>示例：变形目标</strong> 示例工程。它通过脚本、滑块和动画来驱动 glTF 与 FBX 模型的变形目标，并与骨骼动画组合。更多信息请参阅<a href="../get-started/create-a-project.html">创建工程</a>。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="import-animations.html">导入动画</a></li>
+<li><a href="set-up-animations.html">设置动画</a></li>
+<li><a href="animation-scripts.html">动画脚本</a></li>
+<li><a href="procedural-animation.html">程序化动画</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

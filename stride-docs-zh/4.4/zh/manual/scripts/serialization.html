@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>序列化 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="序列化 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="序列化">序列化</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>编辑器和序列化系统使用四个特性来决定哪些内容会被序列化以及在编辑器中可见。</p>
+<h3 id="datacontractattribute">DataContractAttribute</h3>
+<p>把 <a href="xref:Stride.Core.DataContractAttribute"><code>DataContractAttribute</code></a> 添加到 <code>class</code> 或 <code>struct</code> 上，会通知序列化器应该序列化它所包含的数据，并通知编辑器应该显示该类型的字段和属性，以及可能包含它的场景或资产。</p>
+<pre><code class="lang-cs">[Stride.Core.DataContract(Inherited = true)]
+public class MySerializedClass
+{
+    public float MyValue;
+}
+
+// 'DataContract' 在上面是可继承的。派生类不需要再指定它。
+public class MyDerivedSerializedClass : MySerializedClass
+{
+    public string MyName;
+}
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>添加 <code>DataContract</code> 时，IDE 可能会错误地把 <code>System.Runtime.Serialization</code> 加到 <code>using</code> 列表中。
+它们不能互换使用。
+请确保你的 <code>DataContract</code> 来自 <code>Stride.Core</code>，必要时像上面那样显式指定命名空间。</p>
+</div>
+<h3 id="datamemberattribute">DataMemberAttribute</h3>
+<p><a href="xref:Stride.Core.DataMemberAttribute"><code>DataMemberAttribute</code></a> 通知编辑器和序列化器：这个带有 <a href="#datacontractattribute"><code>DataContract</code></a> 的 <code>class</code> 或 <code>struct</code> 上的属性或字段应该被序列化。注意，大多数公共字段和属性可以省略此特性，因为它们默认会被包含。具体请参阅<a href="#%E5%AD%97%E6%AE%B5">字段</a>和<a href="#%E5%B1%9E%E6%80%A7">属性</a>。</p>
+<pre><code class="lang-cs">[Stride.Core.DataContract]
+public class MySerializedClass
+{
+    [Stride.Core.DataMember]
+    internal float MyValue;
+}
+</code></pre>
+<h3 id="dataaliasattribute">DataAliasAttribute</h3>
+<p><a href="xref:Stride.Core.DataAliasAttribute"><code>DataAliasAttribute</code></a> 可用于确保当你必须更改源码中某个成员的名称时，不会破坏之前序列化的数据。</p>
+<pre><code class="lang-cs">[Stride.Core.DataAlias(&quot;PreviousNameOfProp&quot;)]
+public string MyRenamedProp { get; set; }
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>别名只在编辑器中重映射值；此功能特定于 YAML 序列化系统。别名在构建时和运行时会被忽略。</p>
+</div>
+<h3 id="datamemberignoreattribute">DataMemberIgnoreAttribute</h3>
+<p><a href="xref:Stride.Core.DataMemberIgnoreAttribute"><code>DataMemberIgnoreAttribute</code></a> 通知编辑器和序列化器：这个带有 <a href="#datacontractattribute"><code>DataContract</code></a> 的 <code>class</code> 或 <code>struct</code> 上的属性或字段<em><strong>不应</strong></em>被序列化。</p>
+<pre><code class="lang-cs">[Stride.Core.DataContract]
+public class MySerializedClass
+{
+    [Stride.Core.DataMemberIgnore]
+    public float MyValue { get; set; } // 这个公共属性不会出现在编辑器中
+}
+</code></pre>
+<h4 id="待办">待办</h4>
+<ul>
+<li><a href="xref:Stride.Core.DataMemberCustomSerializerAttribute">DataMemberCustomSerializerAttribute</a></li>
+<li><a href="xref:Stride.Updater.DataMemberUpdatableAttribute">DataMemberUpdatableAttribute</a></li>
+</ul>
+<h2 id="经验法则">经验法则</h2>
+<p>序列化和编辑器对你属性的访问与查看，与 C# 中访问修饰符的工作方式一致。</p>
+<p>可以把序列化器/编辑器看作代码库外部的一个类；如果想让序列化器读写你的属性，必须确保 getter 和 setter 的访问修饰符允许序列化器访问它们。</p>
+<p>如果你用 <code>internal</code> 访问修饰符隐藏了该属性，就必须用特性标注它，以确保它对序列化器可见。</p>
+<h2 id="字段">字段</h2>
+<pre><code class="lang-cs">// 在编辑器中默认可读可写
+public object obj;
+
+// 通过特性在编辑器中可读可写
+[DataMember] public internal object obj;
+
+// 只读字段不能修改为指向另一个对象，但当前设置的对象可以被修改
+public readonly object obj;
+[DataMember] internal readonly object obj;
+
+// 从不
+private protected/private/protected object obj;
+</code></pre>
+<h2 id="属性">属性</h2>
+<pre><code class="lang-cs">// 在编辑器中可读可写 ...
+
+// 默认情况下
+public object obj { get; set; }
+public object obj { get =&gt; x; set =&gt; x = value; }
+
+// 对 'internal' 修饰符通过特性强制
+[DataMember] public object obj { internal get; public/internal set; }
+[DataMember] public object obj { internal get =&gt; x; public/internal set =&gt; x; }
+
+// 只读
+public object obj { get; }
+
+// 对任何非公共访问修饰符都是只读
+public object obj { get; internal/private protected/private/protected set; }
+public object obj { get =&gt; x; internal/private protected/private/protected set =&gt; x = value; }
+
+// internal 属性的只读必须通过特性强制
+[DataMember] internal object obj { get; }
+[DataMember] internal object obj { get =&gt; x; }
+
+// 只读，没有后备字段的纯 get 公共属性的特殊情况，
+// 它们必须使用特性才能被反序列化，见下面的注释
+[DataMember] public object obj { get =&gt; x; }
+
+// 对比 internal 更严格的访问修饰符是只读的，即使有特性也一样
+[DataMember] public object obj { internal get; private protected/private/protected set; }
+[DataMember] public object obj { internal get =&gt; x; private protected/private/protected set =&gt; x; }
+
+// 从不
+private protected/private/protected object obj { get; set; }
+private protected/private/protected object obj { get =&gt; x; set =&gt; x; }
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>没有后备字段的纯 get 公共属性（<code>public object obj { get =&gt; x; }</code>）默认不会被序列化，因为
+它们通常是另一个对象值的快捷方式，或者纯粹当作函数使用。
+如果想序列化它，改成 <code>{ get; } = new MyObject();</code> 或 <code>{ get; init; }</code> 可能更合理；
+如果这样不适合你，也可以随意添加特性来强制序列化。</p>
+</div>
+<h3 id="init-呢"><a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/init">init</a> 呢？</h3>
+<p><code>init</code> 访问修饰符被编辑器和序列化视为 <code>public set</code>，它可以在编辑器中设置。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="public-properties-and-fields.html">公共属性与字段</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

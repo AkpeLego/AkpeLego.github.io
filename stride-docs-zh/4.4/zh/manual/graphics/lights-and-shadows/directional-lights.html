@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>平行光 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="平行光 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="平行光">平行光</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">设计</span>
+<span class="badge text-bg-success">美术</span></p>
+<p><strong>平行光</strong>从某个方向均匀照射。它们常用于模拟太阳这类巨大而遥远的光源，并且会投射阴影。默认情况下，你在 Stride 中新建的场景都包含一个平行光。</p>
+<p><img src="media/DirectionalLightOverview.png" alt="media/DirectionalLightOverview.png"></p>
+<p>场景编辑器用以下图标显示平行光的位置：</p>
+<p><img src="media/DirectionalLight.png" alt="media/DirectionalLight.png"></p>
+<p>当你选中平行光时，辅助图会显示该光照的主方向：</p>
+<p><img src="media/DirectionalLightSelected.png" alt="media/DirectionalLightSelected.png"></p>
+<h2 id="属性">属性</h2>
+<p><img src="media/DirectionalLightProperties.png" alt="media/DirectionalLightProperties.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>颜色</td>
+<td>光照的颜色（RGB）</td>
+</tr>
+<tr>
+<td>阴影</td>
+<td>见下方<strong>阴影属性</strong></td>
+</tr>
+<tr>
+<td>强度</td>
+<td>光照的强度。颜色在送入着色器之前会先与该值相乘。注意：负值会产生黑暗效果，且行为不可预测</td>
+</tr>
+<tr>
+<td>剔除遮罩</td>
+<td>定义哪些实体组受该光照影响。默认所有组都受影响</td>
+</tr>
+</tbody>
+</table>
+<h2 id="平行光投射的阴影">平行光投射的阴影</h2>
+<p>与<a href="point-lights.html">点光源</a>和<a href="spot-lights.html">聚光灯</a>一样，平行光也会投射阴影。不过，平行光投射的阴影可能覆盖很大的视野范围，因此需要特殊处理以提升其真实感。</p>
+<p>平行光使用一项额外的技术：<strong>级联阴影贴图</strong>。它由两部分组成：从光源视角把遮挡物的深度渲染到一张纹理，然后在渲染场景时考虑这些遮挡物信息。</p>
+<p>该方法把相机视角的深度范围切分为不同区段（&quot;级联&quot;），各段分辨率不同。每个级联离相机越近，其分辨率越高，阴影分辨率也越高。</p>
+<p><img src="media/ShadowMappingCascades.png" alt="media/ShadowMappingCascades.png"></p>
+<p>简单来说，阴影离相机越近，质量就越好。这意味着你可以把更多内存花在相机附近你能看到的阴影上，而把更少内存花在远处的阴影上。</p>
+<p>你可以使用 1 个、2 个或 4 个级联。使用的级联越多，节省的内存越多，但随距离增加阴影分辨率会下降。</p>
+<p>下面是一个由平行光生成的阴影贴图示例，使用了四个级联：</p>
+<p><img src="media/shadow-atlas-2x.png" alt="FPS 场景阴影贴图"></p>
+<h3 id="在编辑器中查看阴影级联">在编辑器中查看阴影级联</h3>
+<p>在<strong>属性面板</strong>中，在<strong>阴影</strong>属性下启用 <strong>Debug</strong> 选项。</p>
+<table>
+<thead>
+<tr>
+<th>关闭级联调试</th>
+<th>开启级联调试</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/directional-lights-8.png" alt="media/directional-lights-8.png"></td>
+<td><img src="media/directional-lights-9.png" alt="media/directional-lights-9.png"></td>
+</tr>
+</tbody>
+</table>
+<p>不同颜色表示各距离范围对应的级联（绿色：0，蓝色：1，紫色：2，红色：3）。</p>
+<h3 id="平行光阴影属性">平行光阴影属性</h3>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>过滤</td>
+<td>过滤会产生<strong>柔和阴影</strong>而非<strong>硬阴影</strong>。目前实现的技术是 PCF（百分比靠近过滤）</td>
+</tr>
+<tr>
+<td>尺寸</td>
+<td>阴影贴图纹理的尺寸。对于平行光，该值默认为 <strong>x1</strong>，因为平行光的视觉影响大于范围更短的光照</td>
+</tr>
+<tr>
+<td>级联数量</td>
+<td>用于切分该光照覆盖深度范围的级联数量。取值为 1、2 或 4 个级联；典型场景使用 4 个级联</td>
+</tr>
+<tr>
+<td>稳定模式</td>
+<td><p><br>用于减少阴影贴图闪烁的技术。闪烁是由阴影贴图可能引入的走样造成的：从光源视角看的一个纹素覆盖的空间大于从相机视角看的一个纹素。</p><br> <p><br> <strong>Projection snapping</strong> 尝试把光源的投影矩阵对齐到取决于阴影贴图纹理分辨率的纹素</p><br> <p><br><strong>View snapping</strong> 尝试对齐光源视图矩阵的目标（相机视图级联视锥的中心）</p><br> <p><br>投影对齐和视图对齐都会迫使阴影矩阵覆盖更大的区域，从而增加阴影贴图纹理的走样。注意，当深度范围相机设为自动时，稳定模式会被忽略</p><br></td>
+</tr>
+<tr>
+<td>深度范围</td>
+<td>相机视角的可见深度范围如何计算。这直接影响级联分割出现的近处和远处位置</td>
+</tr>
+<tr>
+<td>混合级联</td>
+<td>平滑级联之间的过渡</td>
+</tr>
+<tr>
+<td>分割模式</td>
+<td><p><br>级联分割距离如何确定。</p><br> <p><br> <strong>Manual</strong>：为每个级联手动定义分割位置，以可见深度范围的百分比表示。某个级联的值 0.1 表示该级联渲染在距离 0.1 * (VisibleDepthMax - VisibleDepthMin) 处<p><br> <p><br> <strong>Logarithmic</strong>：使用对数刻度自动计算分割位置 <p><br> PSSM 因子让你可以在纯对数刻度（0.0f）与纯均匀刻度（1.0f）之间混合<p><br></p></td>
+</tr>
+<tr>
+<td>深度偏移</td>
+<td>加到采样深度上的深度量，用于避免阴影失真（shadow acne）现象</td>
+</tr>
+<tr>
+<td>法线偏移缩放</td>
+<td>沿法线方向与深度偏移相乘的因子</td>
+</tr>
+<tr>
+<td>调试</td>
+<td>在场景编辑器中显示阴影贴图级联</td>
+</tr>
+</tbody>
+</table>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="add-a-light.html">添加光照</a></li>
+<li><a href="point-lights.html">点光源</a></li>
+<li><a href="ambient-lights.html">环境光</a></li>
+<li><a href="skybox-lights.html">天空盒光照</a></li>
+<li><a href="spot-lights.html">聚光灯</a></li>
+<li><a href="light-probes.html">光照探针</a></li>
+<li><a href="light-shafts.html">光柱</a></li>
+<li><a href="shadows.html">阴影</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

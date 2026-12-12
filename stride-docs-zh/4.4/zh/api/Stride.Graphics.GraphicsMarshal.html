@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 GraphicsMarshal | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 GraphicsMarshal | Stride API " name="title"/>
+<meta content="An unsafe class that provides a set of methods to access the underlying native DXGI and Direct3D devices and resources from its Stride counterparts." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Graphics_GraphicsMarshal.md&amp;value=---%0Auid%3A%20Stride.Graphics.GraphicsMarshal%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Graphics.GraphicsMarshal">
+<h1 class="text-break" data-uid="Stride.Graphics.GraphicsMarshal" id="Stride_Graphics_GraphicsMarshal">
+类   GraphicsMarshal  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsMarshal.cs/#L22" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Graphics.html">Graphics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Graphics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>一个不安全的类别，它提供了一套方法来从Stride对应方获取基本的本地DXGI和Direct3D设备和资源。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static class GraphicsMarshal</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">GraphicsMarshal</span></div>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Graphics.GraphicsMarshal.CreateTextureFromNative*" id="Stride_Graphics_GraphicsMarshal_CreateTextureFromNative_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsMarshal.CreateTextureFromNative(Stride.Graphics.GraphicsDevice,Silk.NET.Direct3D11.ID3D11Texture2D*,System.Boolean,System.Boolean)" id="Stride_Graphics_GraphicsMarshal_CreateTextureFromNative_Stride_Graphics_GraphicsDevice_Silk_NET_Direct3D11_ID3D11Texture2D__System_Boolean_System_Boolean_">
+  CreateTextureFromNative(GraphicsDevice, ID3D11Texture2D*, bool, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsMarshal.cs/#L97" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建一个<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>从直立3D 11纹理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Texture CreateTextureFromNative(GraphicsDevice device, ID3D11Texture2D* dxTexture2D, bool takeOwnership, bool isSRgb = false)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>正在使用中。</p>
+</dd>
+<dt><code>dxTexture2D</code> <span class="xref">ID3D11Texture2D</span>*</dt>
+<dd><p>Direct3D 11纹理。</p>
+</dd>
+<dt><code>takeOwnership</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>要调用<span class="xref">Silk.NET.Direct3D11.ID3D11Resource.AddRef()</span>在纹理上；<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>不再称呼它，有效地拥有纹理。</p>
+</dd>
+<dt><code>isSRgb</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>表示是否将纹理格式设置为 SRGB 的值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>弦乐<a class="xref" href="Stride.Graphics.Texture.html">纹理</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsMarshal.GetNativeDevice*" id="Stride_Graphics_GraphicsMarshal_GetNativeDevice_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsMarshal.GetNativeDevice(Stride.Graphics.GraphicsDevice)" id="Stride_Graphics_GraphicsMarshal_GetNativeDevice_Stride_Graphics_GraphicsDevice_">
+  GetNativeDevice(GraphicsDevice)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsMarshal.cs/#L47" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取基本的 Direct3D 11 本地设备。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ComPtr&lt;ID3D11Device&gt; GetNativeDevice(GraphicsDevice device)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>Stride 图形设备。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">ComPtr</span>&lt;<span class="xref">ID3D11Device</span>&gt;</dt>
+<dd><p>一个COM指向 a<span class="xref">Silk.NET.Direct3D11.ID3D11Device</span>代表本地 Direct3D 11 设备的示例。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsMarshal.GetNativeDeviceContext*" id="Stride_Graphics_GraphicsMarshal_GetNativeDeviceContext_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsMarshal.GetNativeDeviceContext(Stride.Graphics.GraphicsDevice)" id="Stride_Graphics_GraphicsMarshal_GetNativeDeviceContext_Stride_Graphics_GraphicsDevice_">
+  GetNativeDeviceContext(GraphicsDevice)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsMarshal.cs/#L56" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取基本的 Direct3D 11 本地设备上下文。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ComPtr&lt;ID3D11DeviceContext&gt; GetNativeDeviceContext(GraphicsDevice device)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>Stride 图形设备。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">ComPtr</span>&lt;<span class="xref">ID3D11DeviceContext</span>&gt;</dt>
+<dd><p>一个COM指向 a<span class="xref">Silk.NET.Direct3D11.ID3D11DeviceContext</span>实例代表本地 Direct3D 11 命令队列。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsMarshal.GetNativeRenderTargetView*" id="Stride_Graphics_GraphicsMarshal_GetNativeRenderTargetView_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsMarshal.GetNativeRenderTargetView(Stride.Graphics.Texture)" id="Stride_Graphics_GraphicsMarshal_GetNativeRenderTargetView_Stride_Graphics_Texture_">
+  GetNativeRenderTargetView(Texture)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsMarshal.cs/#L85" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取基本的 Direct3D 11 本地渲染目标视图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ComPtr&lt;ID3D11RenderTargetView&gt; GetNativeRenderTargetView(Texture texture)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>texture</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">ComPtr</span>&lt;<span class="xref">ID3D11RenderTargetView</span>&gt;</dt>
+<dd><p>一个COM指向 a<span class="xref">Silk.NET.Direct3D11.ID3D11RenderTargetView</span>代表原生的 Direct3D 11 的实例，在纹理上显示目标视图。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsMarshal.GetNativeResource*" id="Stride_Graphics_GraphicsMarshal_GetNativeResource_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsMarshal.GetNativeResource(Stride.Graphics.GraphicsResource)" id="Stride_Graphics_GraphicsMarshal_GetNativeResource_Stride_Graphics_GraphicsResource_">
+  GetNativeResource(GraphicsResource)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsMarshal.cs/#L65" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得基础的Direct3D 11本土资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ComPtr&lt;ID3D11Resource&gt; GetNativeResource(GraphicsResource resource)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>resource</code> <a class="xref" href="Stride.Graphics.GraphicsResource.html">GraphicsResource</a></dt>
+<dd><p>Stride图形资源。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">ComPtr</span>&lt;<span class="xref">ID3D11Resource</span>&gt;</dt>
+<dd><p>一个COM指向 a<span class="xref">Silk.NET.Direct3D11.ID3D11Resource</span>实例代表本地 Direct3D 11 资源。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsMarshal.GetNativeShaderResourceView*" id="Stride_Graphics_GraphicsMarshal_GetNativeShaderResourceView_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsMarshal.GetNativeShaderResourceView(Stride.Graphics.GraphicsResource)" id="Stride_Graphics_GraphicsMarshal_GetNativeShaderResourceView_Stride_Graphics_GraphicsResource_">
+  GetNativeShaderResourceView(GraphicsResource)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsMarshal.cs/#L75" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取基本的 Direct3D 11 本地阴影资源视图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ComPtr&lt;ID3D11ShaderResourceView&gt; GetNativeShaderResourceView(GraphicsResource resource)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>resource</code> <a class="xref" href="Stride.Graphics.GraphicsResource.html">GraphicsResource</a></dt>
+<dd><p>Stride图形资源。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">ComPtr</span>&lt;<span class="xref">ID3D11ShaderResourceView</span>&gt;</dt>
+<dd><p>一个COM指向 a<span class="xref">Silk.NET.Direct3D11.ID3D11ShaderResourceView</span>实例代表资源上的本地 Direct3D 11 阴影资源视图。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.GraphicsMarshal.GetNativeSwapChain*" id="Stride_Graphics_GraphicsMarshal_GetNativeSwapChain_"></a>
+<h3 data-uid="Stride.Graphics.GraphicsMarshal.GetNativeSwapChain(Stride.Graphics.GraphicsPresenter)" id="Stride_Graphics_GraphicsMarshal_GetNativeSwapChain_Stride_Graphics_GraphicsPresenter_">
+  GetNativeSwapChain(GraphicsPresenter)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsMarshal.cs/#L33" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得基本的 DXGI 互换链。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static ComPtr&lt;IDXGISwapChain1&gt;? GetNativeSwapChain(GraphicsPresenter presenter)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>presenter</code> <a class="xref" href="Stride.Graphics.GraphicsPresenter.html">GraphicsPresenter</a></dt>
+<dd><p>弦乐图形展出者。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">ComPtr</span>&lt;<span class="xref">IDXGISwapChain1</span>&gt;?</dt>
+<dd><p>一个COM指向 a<span class="xref">Silk.NET.DXGI.IDXGISwapChain</span>代表本地 DirectX 互换链的实例，或<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>如果<code class="paramref">presenter</code>不封装 DXGI 互换链。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/GraphicsMarshal.cs/#L22">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

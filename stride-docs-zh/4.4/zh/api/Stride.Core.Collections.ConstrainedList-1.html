@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 ConstrainedList&lt;T&gt; | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 ConstrainedList&lt;T&gt; | Stride API " name="title"/>
+<meta content="Represent a collection associated with a constraint. When an item is added to this collection, it is tested against the constraint. If the test fails, the item can either be discarded, or an exception can be thrown. The desired behavior can be defined with ." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Collections_ConstrainedList_1.md&amp;value=---%0Auid%3A%20Stride.Core.Collections.ConstrainedList%601%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Collections.ConstrainedList`1">
+<h1 class="text-break" data-uid="Stride.Core.Collections.ConstrainedList`1" id="Stride_Core_Collections_ConstrainedList_1">
+类   ConstrainedList&lt;T&gt;  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L14" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Collections.html">Collections</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>代表与制约有关的收藏。 当一个项被添加到此集合中时，会根据制约进行测试。 如果测试失败，可以丢弃项目，也可以丢弃例外。 想要的行为可以用<a class="xref" href="Stride.Core.Collections.ConstrainedList-1.html#Stride_Core_Collections_ConstrainedList_1_ThrowException">ThrowException</a>。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataSerializer(typeof(ListAllSerializer&lt;,&gt;), Mode = DataSerializerGenericMode.TypeAndGenericArguments)]
+public class ConstrainedList&lt;T&gt; : IList&lt;T&gt;, ICollection&lt;T&gt;, IReadOnlyList&lt;T&gt;, IReadOnlyCollection&lt;T&gt;, IEnumerable&lt;T&gt;, IEnumerable</code></pre>
+</div>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd></dd>
+</dl>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">ConstrainedList&lt;T&gt;</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;T&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;T&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;T&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlycollection-1">IReadOnlyCollection</a>&lt;T&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerable">IEnumerable</a></div>
+</dd>
+</dl>
+<dl class="typelist derived">
+<dt>派生</dt>
+<dd>
+<div><a class="xref" href="Stride.Core.Collections.SafeList-1.html">SafeList&lt;T&gt;</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.Extensions.ArrayExtensions.html#Stride_Core_Extensions_ArrayExtensions_ComputeHash__1_System_Collections_Generic_ICollection___0__System_Collections_Generic_IEqualityComparer___0__">ArrayExtensions.ComputeHash&lt;T&gt;(ICollection&lt;T&gt;, IEqualityComparer&lt;T&gt;?)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_ForEach__1_System_Collections_Generic_IEnumerable___0__System_Action___0__">EnumerableExtensions.ForEach&lt;T&gt;(IEnumerable&lt;T&gt;, Action&lt;T&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_IndexOf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__">EnumerableExtensions.IndexOf&lt;T&gt;(IEnumerable&lt;T&gt;, Func&lt;T, bool&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_LastIndexOf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__">EnumerableExtensions.LastIndexOf&lt;T&gt;(IEnumerable&lt;T&gt;, Func&lt;T, bool&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.CollectionExtensions.html#Stride_Core_Extensions_CollectionExtensions_SwapRemoveAt__1_System_Collections_Generic_IList___0__System_Int32_">CollectionExtensions.SwapRemoveAt&lt;T&gt;(IList&lt;T&gt;, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.CollectionExtensions.html#Stride_Core_Extensions_CollectionExtensions_SwapRemove__1_System_Collections_Generic_IList___0____0_">CollectionExtensions.SwapRemove&lt;T&gt;(IList&lt;T&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.CollectionExtensions.html#Stride_Core_Extensions_CollectionExtensions_IndexOf__1_System_Collections_Generic_IReadOnlyList___0____0_">CollectionExtensions.IndexOf&lt;T&gt;(IReadOnlyList&lt;T&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_ForEach__1_System_Collections_IEnumerable_System_Action___0__">EnumerableExtensions.ForEach&lt;T&gt;(IEnumerable, Action&lt;T&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_IsNullOrEmpty_System_Collections_IEnumerable_">EnumerableExtensions.IsNullOrEmpty(IEnumerable?)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Collections.ConstrainedList`1.#ctor*" id="Stride_Core_Collections_ConstrainedList_1__ctor_"></a>
+<h3 data-uid="Stride.Core.Collections.ConstrainedList`1.#ctor" id="Stride_Core_Collections_ConstrainedList_1__ctor">
+  ConstrainedList()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L28" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ConstrainedList()</code></pre>
+</div>
+<a data-uid="Stride.Core.Collections.ConstrainedList`1.#ctor*" id="Stride_Core_Collections_ConstrainedList_1__ctor_"></a>
+<h3 data-uid="Stride.Core.Collections.ConstrainedList`1.#ctor(System.Func{Stride.Core.Collections.ConstrainedList{`0},`0,System.Boolean},System.Boolean,System.String)" id="Stride_Core_Collections_ConstrainedList_1__ctor_System_Func_Stride_Core_Collections_ConstrainedList__0___0_System_Boolean__System_Boolean_System_String_">
+  ConstrainedList(Func&lt;ConstrainedList&lt;T&gt;, T, bool&gt;?, bool, string?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L21" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ConstrainedList(Func&lt;ConstrainedList&lt;T&gt;, T, bool&gt;? constraint = null, bool throwException = true, string? errorMessage = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>constraint</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-3">Func</a>&lt;<a class="xref" href="Stride.Core.Collections.ConstrainedList-1.html">ConstrainedList</a>&lt;T&gt;, T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+<dd></dd>
+<dt><code>throwException</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+<dt><code>errorMessage</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Collections.ConstrainedList`1.Constraint*" id="Stride_Core_Collections_ConstrainedList_1_Constraint_"></a>
+<h3 data-uid="Stride.Core.Collections.ConstrainedList`1.Constraint" id="Stride_Core_Collections_ConstrainedList_1_Constraint">
+  Constraint
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L42" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置对添加到收藏中的项目的制约。 若为<code>null</code>，这个收藏行为像<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Func&lt;ConstrainedList&lt;T&gt;, T, bool&gt;? Constraint { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-3">Func</a>&lt;<a class="xref" href="Stride.Core.Collections.ConstrainedList-1.html">ConstrainedList</a>&lt;T&gt;, T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Collections.ConstrainedList`1.Count*" id="Stride_Core_Collections_ConstrainedList_1_Count_"></a>
+<h3 data-uid="Stride.Core.Collections.ConstrainedList`1.Count" id="Stride_Core_Collections_ConstrainedList_1_Count">
+  Count
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L94" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取该<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int Count { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>《公约》所载要素的数目<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.ConstrainedList`1.IsReadOnly*" id="Stride_Core_Collections_ConstrainedList_1_IsReadOnly_"></a>
+<h3 data-uid="Stride.Core.Collections.ConstrainedList`1.IsReadOnly" id="Stride_Core_Collections_ConstrainedList_1_IsReadOnly">
+  IsReadOnly
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L97" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个表示是否为<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>仅读。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsReadOnly { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.ConstrainedList`1.Item*" id="Stride_Core_Collections_ConstrainedList_1_Item_"></a>
+<h3 data-uid="Stride.Core.Collections.ConstrainedList`1.Item(System.Int32)" id="Stride_Core_Collections_ConstrainedList_1_Item_System_Int32_">
+  this[int]
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L119" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在指定的索引中获取或设置元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public T this[int index] { get; set; }</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要获取或设定的元素的零基索引。</p>
+</dd>
+</dl>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>指定索引中的元素。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">index</code>在<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList &lt;T&gt; 列表</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>财产设定和<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList &lt;T&gt; 列表</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.ConstrainedList`1.ThrowException*" id="Stride_Core_Collections_ConstrainedList_1_ThrowException_"></a>
+<h3 data-uid="Stride.Core.Collections.ConstrainedList`1.ThrowException" id="Stride_Core_Collections_ConstrainedList_1_ThrowException">
+  ThrowException
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L36" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设定收藏是否应当投掷<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a>当要添加或插入的项目没有通过约束时。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool ThrowException { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Collections.ConstrainedList`1.Add*" id="Stride_Core_Collections_ConstrainedList_1_Add_"></a>
+<h3 data-uid="Stride.Core.Collections.ConstrainedList`1.Add(`0)" id="Stride_Core_Collections_ConstrainedList_1_Add__0_">
+  Add(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L63" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将项目添加到<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Add(T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd><p>要添加的对象<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.ConstrainedList`1.Clear*" id="Stride_Core_Collections_ConstrainedList_1_Clear_"></a>
+<h3 data-uid="Stride.Core.Collections.ConstrainedList`1.Clear" id="Stride_Core_Collections_ConstrainedList_1_Clear">
+  Clear()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L70" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除全部项目<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Clear()</code></pre>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.ConstrainedList`1.Contains*" id="Stride_Core_Collections_ConstrainedList_1_Contains_"></a>
+<h3 data-uid="Stride.Core.Collections.ConstrainedList`1.Contains(`0)" id="Stride_Core_Collections_ConstrainedList_1_Contains__0_">
+  Contains(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L76" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>包含特定值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Contains(T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd><p>位于<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>若为<code class="paramref">item</code>可见于<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>否则<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.ConstrainedList`1.CopyTo*" id="Stride_Core_Collections_ConstrainedList_1_CopyTo_"></a>
+<h3 data-uid="Stride.Core.Collections.ConstrainedList`1.CopyTo(`0[],System.Int32)" id="Stride_Core_Collections_ConstrainedList_1_CopyTo__0___System_Int32_">
+  CopyTo(T[], int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L82" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>复制本摘要的要点<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>改为：<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.array">Array</a>,从特定的开始<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.array">Array</a>索引。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void CopyTo(T[] array, int arrayIndex)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>array</code> T[]</dt>
+<dd><p>一维<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.array">阵列</a>是从<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>编辑<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.array">阵列</a>必须有基于零的索引。</p>
+</dd>
+<dt><code>arrayIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>零基指数<code class="paramref">array</code>复制开始。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">array</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">arrayIndex</code>低于 0。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>来源中的元素数量<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>大于可用空间<code class="paramref">arrayIndex</code>目的地<code class="paramref">array</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.ConstrainedList`1.GetEnumerator*" id="Stride_Core_Collections_ConstrainedList_1_GetEnumerator_"></a>
+<h3 data-uid="Stride.Core.Collections.ConstrainedList`1.GetEnumerator" id="Stride_Core_Collections_ConstrainedList_1_GetEnumerator">
+  GetEnumerator()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L45" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public List&lt;T&gt;.Enumerator GetEnumerator()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;T&gt;.<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1.enumerator">Enumerator</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Collections.ConstrainedList`1.IndexOf*" id="Stride_Core_Collections_ConstrainedList_1_IndexOf_"></a>
+<h3 data-uid="Stride.Core.Collections.ConstrainedList`1.IndexOf(`0)" id="Stride_Core_Collections_ConstrainedList_1_IndexOf__0_">
+  IndexOf(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L100" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int IndexOf(T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd><p>位于<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList &lt;T&gt; 列表</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>指数<code class="paramref">item</code>； 否则，-1。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.ConstrainedList`1.Insert*" id="Stride_Core_Collections_ConstrainedList_1_Insert_"></a>
+<h3 data-uid="Stride.Core.Collections.ConstrainedList`1.Insert(System.Int32,`0)" id="Stride_Core_Collections_ConstrainedList_1_Insert_System_Int32__0_">
+  Insert(int, T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L106" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>插入项目到<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList&lt;T&gt;</a>在指定的索引中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Insert(int index, T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>零基指数，其中<code class="paramref">item</code>应插入。</p>
+</dd>
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd><p>插入到<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList &lt;T&gt; 列表</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">index</code>在<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList &lt;T&gt; 列表</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList &lt;T&gt; 列表</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.ConstrainedList`1.Remove*" id="Stride_Core_Collections_ConstrainedList_1_Remove_"></a>
+<h3 data-uid="Stride.Core.Collections.ConstrainedList`1.Remove(`0)" id="Stride_Core_Collections_ConstrainedList_1_Remove__0_">
+  Remove(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L88" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除特定对象的首次发生<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Remove(T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd><p>删除对象<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>若为<code class="paramref">item</code>已成功删除<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>否则<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。这种方法也返回<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>若为<code class="paramref">item</code>在原始文件中找不到<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.ConstrainedList`1.RemoveAt*" id="Stride_Core_Collections_ConstrainedList_1_RemoveAt_"></a>
+<h3 data-uid="Stride.Core.Collections.ConstrainedList`1.RemoveAt(System.Int32)" id="Stride_Core_Collections_ConstrainedList_1_RemoveAt_System_Int32_">
+  RemoveAt(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L113" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList&lt;T&gt;</a>条目。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void RemoveAt(int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要删除的项目的零基索引。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">index</code>在<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList &lt;T&gt; 列表</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList &lt;T&gt; 列表</a>仅读。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/ConstrainedList.cs/#L14">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

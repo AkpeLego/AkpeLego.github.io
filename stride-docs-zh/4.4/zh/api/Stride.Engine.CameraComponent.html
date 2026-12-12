@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 CameraComponent | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 CameraComponent | Stride API " name="title"/>
+<meta content="Describes the camera projection and view." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Engine_CameraComponent.md&amp;value=---%0Auid%3A%20Stride.Engine.CameraComponent%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Engine.CameraComponent">
+<h1 class="text-break" data-uid="Stride.Engine.CameraComponent" id="Stride_Engine_CameraComponent">
+类   CameraComponent  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L20" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Engine.html">Engine</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Engine.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>描述相机投影和视图。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataContract("CameraComponent")]
+[Display("Camera", null, Expand = ExpandRule.Once)]
+[DefaultEntityComponentProcessor(typeof(CameraProcessor))]
+[ComponentOrder(13000)]
+[ObjectFactory(typeof(CameraComponent.Factory))]
+public sealed class CameraComponent : ActivableEntityComponent, IIdentifiable</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Engine.EntityComponent.html">EntityComponent</a></div>
+<div><a class="xref" href="Stride.Engine.ActivableEntityComponent.html">ActivableEntityComponent</a></div>
+<div><span class="xref">CameraComponent</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="Stride.Core.IIdentifiable.html">IIdentifiable</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Engine.ActivableEntityComponent.html#Stride_Engine_ActivableEntityComponent_Enabled">ActivableEntityComponent.Enabled</a>
+</div>
+<div>
+<a class="xref" href="Stride.Engine.EntityComponent.html#Stride_Engine_EntityComponent_Entity">EntityComponent.Entity</a>
+</div>
+<div>
+<a class="xref" href="Stride.Engine.EntityComponent.html#Stride_Engine_EntityComponent_Id">EntityComponent.Id</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Engine.CameraComponent.#ctor*" id="Stride_Engine_CameraComponent__ctor_"></a>
+<h3 data-uid="Stride.Engine.CameraComponent.#ctor" id="Stride_Engine_CameraComponent__ctor">
+  CameraComponent()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L41" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Engine.CameraComponent.html">CameraComponent</a>举个例子。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public CameraComponent()</code></pre>
+</div>
+<a data-uid="Stride.Engine.CameraComponent.#ctor*" id="Stride_Engine_CameraComponent__ctor_"></a>
+<h3 data-uid="Stride.Engine.CameraComponent.#ctor(System.Single,System.Single)" id="Stride_Engine_CameraComponent__ctor_System_Single_System_Single_">
+  CameraComponent(float, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L51" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建新<a class="xref" href="Stride.Engine.CameraComponent.html">CameraComponent</a>与提供的目标， 近飞机和远飞机。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public CameraComponent(float nearClipPlane, float farClipPlane)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>nearClipPlane</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>接近的平面值</p>
+</dd>
+<dt><code>farClipPlane</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>远方平面值</p>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Engine.CameraComponent.DefaultAspectRatio" id="Stride_Engine_CameraComponent_DefaultAspectRatio">
+  DefaultAspectRatio
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L28" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public const float DefaultAspectRatio = 1.7777778</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Engine.CameraComponent.DefaultFarClipPlane" id="Stride_Engine_CameraComponent_DefaultFarClipPlane">
+  DefaultFarClipPlane
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L36" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public const float DefaultFarClipPlane = 1000</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Engine.CameraComponent.DefaultNearClipPlane" id="Stride_Engine_CameraComponent_DefaultNearClipPlane">
+  DefaultNearClipPlane
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L34" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public const float DefaultNearClipPlane = 0.1</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Engine.CameraComponent.DefaultOrthographicSize" id="Stride_Engine_CameraComponent_DefaultOrthographicSize">
+  DefaultOrthographicSize
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L30" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public const float DefaultOrthographicSize = 10</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Engine.CameraComponent.DefaultVerticalFieldOfView" id="Stride_Engine_CameraComponent_DefaultVerticalFieldOfView">
+  DefaultVerticalFieldOfView
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L32" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public const float DefaultVerticalFieldOfView = 45</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Engine.CameraComponent.Frustum" id="Stride_Engine_CameraComponent_Frustum">
+  Frustum
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L200" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>调用后自动计算的视图预测矩阵中提取的frustum<a class="xref" href="Stride.Engine.CameraComponent.html#Stride_Engine_CameraComponent_Update">Update()</a>方法。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public BoundingFrustum Frustum</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.BoundingFrustum.html">BoundingFrustum</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Engine.CameraComponent.ProjectionMatrix" id="Stride_Engine_CameraComponent_ProjectionMatrix">
+  ProjectionMatrix
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L188" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置本地投影矩阵。 见评论。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Matrix ProjectionMatrix</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>本地投影矩阵。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Engine_CameraComponent_ProjectionMatrix_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>调用时更新此值<a class="xref" href="Stride.Engine.CameraComponent.html#Stride_Engine_CameraComponent_Update">Update()</a>或直接用于<a class="xref" href="Stride.Engine.CameraComponent.html#Stride_Engine_CameraComponent_UseCustomViewMatrix">UseCustomViewMatrix</a>这是<code>true</code>。</p>
+</div>
+<h3 data-uid="Stride.Engine.CameraComponent.Slot" id="Stride_Engine_CameraComponent_Slot">
+  Slot
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L154" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(50)]
+public SceneCameraSlotId Slot</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Compositing.SceneCameraSlotId.html">SceneCameraSlotId</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Engine.CameraComponent.ViewMatrix" id="Stride_Engine_CameraComponent_ViewMatrix">
+  ViewMatrix
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L171" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置本地视图矩阵。 见评论。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Matrix ViewMatrix</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>本地视图矩阵。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Engine_CameraComponent_ViewMatrix_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>调用时更新此值<a class="xref" href="Stride.Engine.CameraComponent.html#Stride_Engine_CameraComponent_Update">Update()</a>或直接用于<a class="xref" href="Stride.Engine.CameraComponent.html#Stride_Engine_CameraComponent_UseCustomViewMatrix">UseCustomViewMatrix</a>这是<code>true</code>。</p>
+</div>
+<h3 data-uid="Stride.Engine.CameraComponent.ViewProjectionMatrix" id="Stride_Engine_CameraComponent_ViewProjectionMatrix">
+  ViewProjectionMatrix
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L194" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>调用后自动计算的视图预测矩阵<a class="xref" href="Stride.Engine.CameraComponent.html#Stride_Engine_CameraComponent_Update">Update()</a>方法。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Matrix ViewProjectionMatrix</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Engine.CameraComponent.ActuallyUsedAspectRatio*" id="Stride_Engine_CameraComponent_ActuallyUsedAspectRatio_"></a>
+<h3 data-uid="Stride.Engine.CameraComponent.ActuallyUsedAspectRatio" id="Stride_Engine_CameraComponent_ActuallyUsedAspectRatio">
+  ActuallyUsedAspectRatio
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L149" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得最后使用的宽度比。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public float ActuallyUsedAspectRatio { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Engine_CameraComponent_ActuallyUsedAspectRatio_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>调用时更新此值<a class="xref" href="Stride.Engine.CameraComponent.html#Stride_Engine_CameraComponent_Update">Update()</a>。它要么持有名为“更新”的窗口的宽比，要么手动设定的宽比<a class="xref" href="Stride.Engine.CameraComponent.html#Stride_Engine_CameraComponent_AspectRatio">AspectRatio</a>若为<a class="xref" href="Stride.Engine.CameraComponent.html#Stride_Engine_CameraComponent_UseCustomAspectRatio">UseCustomAspectRatio</a>这是<code>true</code>。</p>
+</div>
+<a data-uid="Stride.Engine.CameraComponent.AspectRatio*" id="Stride_Engine_CameraComponent_AspectRatio_"></a>
+<h3 data-uid="Stride.Engine.CameraComponent.AspectRatio" id="Stride_Engine_CameraComponent_AspectRatio">
+  AspectRatio
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L138" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置自定义宽度比。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(40)]
+public float AspectRatio { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>自定义宽度比。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.CameraComponent.FarClipPlane*" id="Stride_Engine_CameraComponent_FarClipPlane_"></a>
+<h3 data-uid="Stride.Engine.CameraComponent.FarClipPlane" id="Stride_Engine_CameraComponent_FarClipPlane">
+  FarClipPlane
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L117" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置远平面距离。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(30)]
+public float FarClipPlane { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>很远的飞机距离</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.CameraComponent.Name*" id="Stride_Engine_CameraComponent_Name_"></a>
+<h3 data-uid="Stride.Engine.CameraComponent.Name" id="Stride_Engine_CameraComponent_Name">
+  Name
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L61" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(-5)]
+[Obsolete("This property is no longer used.")]
+public string Name { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Engine.CameraComponent.NearClipPlane*" id="Stride_Engine_CameraComponent_NearClipPlane_"></a>
+<h3 data-uid="Stride.Engine.CameraComponent.NearClipPlane" id="Stride_Engine_CameraComponent_NearClipPlane">
+  NearClipPlane
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L106" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置近飞机距离。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(20)]
+public float NearClipPlane { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>接近飞机的距离。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.CameraComponent.OrthographicSize*" id="Stride_Engine_CameraComponent_OrthographicSize_"></a>
+<h3 data-uid="Stride.Engine.CameraComponent.OrthographicSize" id="Stride_Engine_CameraComponent_OrthographicSize">
+  OrthographicSize
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L94" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设定正交投影的高度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(10)]
+[Display("Orthographic size", null)]
+public float OrthographicSize { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>整形投影的高度。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.CameraComponent.Projection*" id="Stride_Engine_CameraComponent_Projection_"></a>
+<h3 data-uid="Stride.Engine.CameraComponent.Projection" id="Stride_Engine_CameraComponent_Projection">
+  Projection
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L70" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设定投影。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(0)]
+public CameraProjectionMode Projection { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Engine.Processors.CameraProjectionMode.html">CameraProjectionMode</a></dt>
+<dd><p>投影图。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.CameraComponent.UseCustomAspectRatio*" id="Stride_Engine_CameraComponent_UseCustomAspectRatio_"></a>
+<h3 data-uid="Stride.Engine.CameraComponent.UseCustomAspectRatio" id="Stride_Engine_CameraComponent_UseCustomAspectRatio">
+  UseCustomAspectRatio
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L126" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置一个表示是否使用自定义的值<a class="xref" href="Stride.Engine.CameraComponent.html#Stride_Engine_CameraComponent_AspectRatio">AspectRatio</a>默认为<code>false</code>，表示在渲染时从当前视图的比值中计算出宽比。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(35)]
+[Display("Custom aspect ratio", null)]
+public bool UseCustomAspectRatio { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>使用自定义宽度比。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.CameraComponent.UseCustomProjectionMatrix*" id="Stride_Engine_CameraComponent_UseCustomProjectionMatrix_"></a>
+<h3 data-uid="Stride.Engine.CameraComponent.UseCustomProjectionMatrix" id="Stride_Engine_CameraComponent_UseCustomProjectionMatrix">
+  UseCustomProjectionMatrix
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L177" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置表示是否使用自定义的值<a class="xref" href="Stride.Engine.CameraComponent.html#Stride_Engine_CameraComponent_ProjectionMatrix">ProjectionMatrix</a>默认为<code>false</code></p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool UseCustomProjectionMatrix { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果使用自定义<a class="xref" href="Stride.Engine.CameraComponent.html#Stride_Engine_CameraComponent_ProjectionMatrix">投影磁盘</a>否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.CameraComponent.UseCustomViewMatrix*" id="Stride_Engine_CameraComponent_UseCustomViewMatrix_"></a>
+<h3 data-uid="Stride.Engine.CameraComponent.UseCustomViewMatrix" id="Stride_Engine_CameraComponent_UseCustomViewMatrix">
+  UseCustomViewMatrix
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L160" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置表示是否使用自定义的值<a class="xref" href="Stride.Engine.CameraComponent.html#Stride_Engine_CameraComponent_ViewMatrix">ViewMatrix</a>默认为<code>false</code></p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool UseCustomViewMatrix { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果使用自定义<a class="xref" href="Stride.Engine.CameraComponent.html#Stride_Engine_CameraComponent_ViewMatrix">视图Matrix</a>否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Engine.CameraComponent.VerticalFieldOfView*" id="Stride_Engine_CameraComponent_VerticalFieldOfView_"></a>
+<h3 data-uid="Stride.Engine.CameraComponent.VerticalFieldOfView" id="Stride_Engine_CameraComponent_VerticalFieldOfView">
+  VerticalFieldOfView
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L81" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置以度表示的垂直视域。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(5)]
+[Display("Field of view", null)]
+[DataMemberRange(1, 179, 1, 10, 0)]
+public float VerticalFieldOfView { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>垂直视域。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Engine.CameraComponent.Update*" id="Stride_Engine_CameraComponent_Update_"></a>
+<h3 data-uid="Stride.Engine.CameraComponent.Update" id="Stride_Engine_CameraComponent_Update">
+  Update()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L205" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算投影矩阵和视图矩阵。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Update()</code></pre>
+</div>
+<a data-uid="Stride.Engine.CameraComponent.Update*" id="Stride_Engine_CameraComponent_Update_"></a>
+<h3 data-uid="Stride.Engine.CameraComponent.Update(System.Nullable{System.Single})" id="Stride_Engine_CameraComponent_Update_System_Nullable_System_Single__">
+  Update(float?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L214" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算投影矩阵和视图矩阵。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Update(float? screenAspectRatio)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>screenAspectRatio</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>?</dt>
+<dd><p>当前屏幕宽度比。 如果无效，请使用<a class="xref" href="Stride.Engine.CameraComponent.html#Stride_Engine_CameraComponent_AspectRatio">光谱Ratio</a>纵然<a class="xref" href="Stride.Engine.CameraComponent.html#Stride_Engine_CameraComponent_UseCustomAspectRatio">使用 Custom 光谱Ratio</a>错的</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Engine/Engine/CameraComponent.cs/#L20">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

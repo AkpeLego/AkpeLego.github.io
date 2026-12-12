@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>相机 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="相机 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="相机">相机</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">设计</span></p>
+<p><strong>相机</strong>捕获场景并显示给玩家。没有相机，你在游戏中就什么都看不到。</p>
+<p>场景中的相机数量没有限制。</p>
+<h2 id="在-game-studio-中创建相机">在 Game Studio 中创建相机</h2>
+<p>在场景编辑器中右键单击并选择<strong>相机</strong>，然后选择要创建的相机类型（<strong>透视</strong>或<strong>正交</strong>）。</p>
+<p><img src="media/add-camera.png" alt="添加相机"></p>
+<p>Game Studio 会创建一个附加了相机组件的实体。</p>
+<p>或者，选择要设为相机的实体，在<strong>属性面板</strong>中点击<strong>添加组件</strong>并选择<strong>相机</strong>。</p>
+<p><img src="media/add-camera-component.png" alt="添加相机组件"></p>
+<h2 id="相机属性">相机属性</h2>
+<p><img src="media/camera-properties.png" alt="相机属性"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>投影</td>
+<td>相机使用的投影类型（透视或正交）</td>
+</tr>
+<tr>
+<td>视野（度）</td>
+<td>透视投影使用的垂直视野</td>
+</tr>
+<tr>
+<td>正交尺寸</td>
+<td>正交投影的高度（正交宽度会根据目标比例自动计算）。这会产生放大和缩小的效果</td>
+</tr>
+<tr>
+<td>近裁剪面</td>
+<td>相机能看到的最近点</td>
+</tr>
+<tr>
+<td>远裁剪面</td>
+<td>相机能看到的最远点</td>
+</tr>
+<tr>
+<td>自定义宽高比</td>
+<td>使用你指定的自定义宽高比。否则会自动调整宽高比以匹配渲染目标比例</td>
+</tr>
+<tr>
+<td>自定义宽高比</td>
+<td>相机的宽高比（选中<strong>自定义宽高比</strong>选项时）</td>
+</tr>
+<tr>
+<td>槽</td>
+<td>图形合成器中使用的相机槽。有关更多信息，请参阅<a href="camera-slots.html">相机槽</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="透视相机与正交相机">透视相机与正交相机</h2>
+<p><strong>透视相机</strong>提供场景中对象的“真实世界”透视。在这种视图中，靠近相机的对象看起来更大，相同长度的线条由于透视缩短会显得不同，就像现实中一样。透视相机最常用于需要逼真透视的游戏，例如第三人称和第一人称游戏。</p>
+<p>使用<strong>正交相机</strong>时，无论与相机距离多远，对象的大小始终相同。平行线永不相交，也没有消失点。正交相机最常用于等距透视的游戏，例如某些策略、4X 或角色扮演游戏。</p>
+<p><img src="../../game-studio/media/perspective-orthographic-diagram.png" alt="透视与正交示意图"></p>
+<table>
+<thead>
+<tr>
+<th>透视</th>
+<th>正交</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/perspective-screenshot.png" alt="透视图"></td>
+<td><img src="media/orthographic-screenshot.png" alt="正交视图"></td>
+</tr>
+</tbody>
+</table>
+<h3 id="视野仅透视模式">视野（仅透视模式）</h3>
+<p>相机设置为<strong>透视</strong>模式时，<strong>视野</strong>会改变相机视锥体，并产生放大和缩小场景的效果。设置值较高（90 及以上）时，视野会产生拉伸的“鱼眼镜头”效果。默认设置为 45。</p>
+<table>
+<thead>
+<tr>
+<th>视野：45（默认）</th>
+<th>视野：90</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/perspective-screenshot.png" alt="默认视野"></td>
+<td><img src="media/90-degree-fov.png" alt="高视野"></td>
+</tr>
+</tbody>
+</table>
+<h3 id="正交尺寸仅正交模式">正交尺寸（仅正交模式）</h3>
+<p>相机设置为<strong>正交</strong>模式时，<strong>正交尺寸</strong>会产生放大和缩小的效果。</p>
+<table>
+<thead>
+<tr>
+<th>正交尺寸：10（默认）</th>
+<th>正交尺寸：50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/orthographic-size-10.png" alt="默认视野"></td>
+<td><img src="media/orthographic-size-50.png" alt="高视野"></td>
+</tr>
+</tbody>
+</table>
+<h2 id="近平面与远平面">近平面与远平面</h2>
+<p>近平面和远平面决定相机视图从哪里开始、到哪里结束。</p>
+<ul>
+<li><p><strong>近平面</strong>是相机能看到的最近点。默认设置为 0.1。此点之前的对象不会被绘制。</p>
+</li>
+<li><p><strong>远平面</strong>也称为绘制距离，是相机能看到的最远点。此点之外的对象不会被绘制。默认设置为 1000。</p>
+</li>
+</ul>
+<p>Stride 会渲染近平面和远平面之间的区域。</p>
+<p><img src="../../game-studio/media/camera-position.png" alt="相机位置"></p>
+<table>
+<thead>
+<tr>
+<th>近平面 0.1（默认）；远平面：50</th>
+<th>近平面：7；远平面 1000（默认）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/far-clip-50.png" alt="远平面：50"></td>
+<td><img src="media/near-clip-7.png" alt="近平面：7"></td>
+</tr>
+<tr>
+<td><strong>远平面</strong>值较低时，近处的对象不会被绘制。</td>
+<td><strong>近平面</strong>值较高时，靠近相机的对象不会被绘制。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="相机脚本">相机脚本</h2>
+<p>你可以使用<strong>相机脚本</strong>控制相机。Stride 包含三个相机脚本模板：FPS 相机脚本、横版卷轴相机脚本和基础相机控制器脚本。</p>
+<h3 id="在-game-studio-中添加相机脚本">在 Game Studio 中添加相机脚本</h3>
+<ol>
+<li><p>在<strong>资产视图</strong>（默认位于底部）中，点击<strong>添加资产 &gt; 脚本</strong>，然后选择要添加的相机脚本。</p>
+<p><img src="media/add-camera-script.png" alt="添加相机脚本"></p>
+</li>
+<li><p>在<strong>场景编辑器</strong>中，选择带有要控制相机的实体。</p>
+</li>
+<li><p>在<strong>属性面板</strong>（默认位于右侧）中，点击<strong>添加组件</strong>并选择要使用的相机脚本。</p>
+<p><img src="media/add-camera-script-component.png" alt="添加脚本组件"></p>
+<p>Game Studio 会把相机脚本添加到实体上。</p>
+</li>
+</ol>
+<p>有关如何创建和使用脚本的更多信息，请参阅<a href="../../scripts/index.html">脚本</a>。</p>
+<h2 id="相机槽">相机槽</h2>
+<p><strong>相机槽</strong>把<a href="index.html">图形合成器</a>与场景中的相机关联起来。你把每个相机绑定到一个槽，然后定义合成器使用哪个槽。这意味着你可以更换<a href="../../game-studio/manage-scenes.html">根场景</a>或图形合成器，而不必每次都重新指定相机。</p>
+<p>有关更多信息，请参阅<a href="camera-slots.html">相机槽</a>。</p>
+<h2 id="将相机渲染到纹理">将相机渲染到纹理</h2>
+<p>你可以把相机的视图输出到纹理，并在场景中的对象上使用该纹理。例如，可以用它在同一场景中的电视屏幕上显示场景的一部分，例如监控摄像头画面。有关更多信息，请参阅<a href="../graphics-compositor/render-textures.html">渲染纹理</a>。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="camera-slots.html">相机槽</a></li>
+<li><a href="animate-a-camera-with-a-model-file.html">为相机制作动画</a></li>
+<li><a href="../graphics-compositor/index.html">图形合成器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>选择历史（前进/后退导航） | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="选择历史（前进/后退导航） | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="选择历史前进后退导航">选择历史（前进/后退导航）</h1>
+
+<h2 id="作用">作用</h2>
+<p><code>SelectionService</code> 把每一次选择变更都记录为它自己的 <code>ITransactionStack</code> 上的一条 <code>SelectionOperation</code>，与撤销/重做完全分离。回滚该栈会恢复上一次选择；前进则恢复下一次。该栈容量无限，且从不出现在撤销/重做历史中。从用户角度看，这就是 GameStudio 中的前进/后退导航。</p>
+<h2 id="关键类型">关键类型</h2>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>程序集</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SelectionService</code></td>
+<td><code>Stride.Core.Assets.Editor.Wpf</code> <code>sources/editor/Stride.Core.Assets.Editor.Wpf/Services/</code></td>
+<td>拥有导航栈；公开 <code>NavigateBackward</code> / <code>NextSelection</code>；注册可观察集合以进行跟踪</td>
+</tr>
+<tr>
+<td><code>SelectionState</code></td>
+<td>同上</td>
+<td>某一时刻所有已注册集合状态的快照；<code>HasValidSelection()</code> 检查所引用的对象是否仍然存在</td>
+</tr>
+<tr>
+<td><code>SelectionScope</code></td>
+<td>同上</td>
+<td>一组作为一个单元一起跟踪的 <code>INotifyCollectionChanged</code> 集合；始终从 <code>RegisterSelectionScope()</code> 获取，从不直接构造</td>
+</tr>
+<tr>
+<td><code>SelectionOperation</code></td>
+<td><code>sources/editor/Stride.Core.Assets.Editor.Wpf/Services/SelectionOperation.cs</code></td>
+<td><code>Operation</code> 子类，配对前一个和后一个 <code>SelectionState</code>；<code>Rollback</code> 恢复前者，<code>Rollforward</code> 恢复后者</td>
+</tr>
+</tbody>
+</table>
+<h2 id="工作原理">工作原理</h2>
+<p><code>RegisterSelectionScope()</code> 让服务订阅一个或多个可观察集合。每当其中任一集合发生变化，服务就捕获一份 <code>SelectionState</code> 快照（记录所有已注册集合的当前内容），并压入一个包装了新旧状态的 <code>SelectionOperation</code>。</p>
+<p><code>NavigateBackward()</code> 会持续回滚，只要得到的状态要么仍等于起始状态（回滚对选择没有可观察的影响），要么没有有效选择（<code>HasValidSelection()</code> 返回 <code>false</code>）。这意味着无操作条目和对象已被删除的条目都会被透明地跳过。</p>
+<p><code>NextSelection()</code> 在前进方向上做同样的事。</p>
+<h2 id="selectionservice-成员"><code>SelectionService</code> 成员</h2>
+<table>
+<thead>
+<tr>
+<th>成员</th>
+<th>类型</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CanGoBack</code></td>
+<td><code>bool</code></td>
+<td>导航栈是否可以回滚</td>
+</tr>
+<tr>
+<td><code>CanGoForward</code></td>
+<td><code>bool</code></td>
+<td>导航栈是否可以前进</td>
+</tr>
+<tr>
+<td><code>NavigateBackward()</code></td>
+<td><code>void</code></td>
+<td>回滚到上一个有效的选择状态</td>
+</tr>
+<tr>
+<td><code>NextSelection()</code></td>
+<td><code>void</code></td>
+<td>前进到下一个有效的选择状态</td>
+</tr>
+<tr>
+<td><code>RegisterSelectionScope(idToObject, objectToId, collections)</code></td>
+<td><code>SelectionScope</code></td>
+<td>把服务挂接到可观察集合；<code>idToObject</code>/<code>objectToId</code> 映射让状态可以用 <code>AbsoluteId</code> 序列化而不持有对对象的强引用</td>
+</tr>
+</tbody>
+</table>
+<p>通过 <code>ServiceProvider.Get&lt;SelectionService&gt;()</code> 访问。这就是具体类——没有 <code>ISelectionService</code> 接口。</p>
+<p>注意 <code>NextSelection()</code> 没有沿用其对应方法 <code>NavigateBackward()</code> 的 <code>Navigate</code> 前缀——这种不对称来自源码 API 本身，不是文档错误。</p>
+<p><code>RegisterSelectionScope</code> 通常由编辑器框架在设置编辑器面板或会话时调用，而不是由各个贡献者的代码调用。<code>idToObject</code> 和 <code>objectToId</code> 参数是 <code>Func&lt;AbsoluteId, object&gt;</code> 和 <code>Func&lt;object, AbsoluteId?&gt;</code>——它们在运行时对象引用与稳定的 <code>AbsoluteId</code> 值（定义在 <code>Stride.Core.Assets</code> 中）之间映射，使选择状态能够在对象重新加载后保留下来。</p>
+<h2 id="与撤销重做的关系">与撤销/重做的关系</h2>
+<p>两个系统共享 <code>Stride.Core.Transactions</code> 中的 <code>ITransactionStack</code> 和 <code>Operation</code>，但使用<strong>完全独立的实例</strong>：</p>
+<ul>
+<li>撤销一次变更不会移动导航游标。</li>
+<li>后退导航不会撤销任何变更。</li>
+<li>导航栈不涉及 <code>DirtyingOperation</code> 或 <code>IDirtiable</code> —— 选择不是脏标记动作。</li>
+</ul>
+<p><code>SelectionService</code> 使用原始的 <code>ITransactionStack</code>（不是 <code>IUndoRedoService</code>），容量为 <code>int.MaxValue</code>。它不使用 <code>DirtyingOperation</code> 或 <code>AnonymousDirtyingOperation</code>。</p>
+<h2 id="程序集位置">程序集位置</h2>
+<p><code>SelectionService</code>、<code>SelectionState</code>、<code>SelectionScope</code> 和 <code>SelectionOperation</code> 都位于 <code>Stride.Core.Assets.Editor.Wpf</code> 的 <code>sources/editor/Stride.Core.Assets.Editor.Wpf/Services/</code> 中。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

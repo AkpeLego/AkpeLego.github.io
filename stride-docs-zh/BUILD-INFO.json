@@ -1,0 +1,50 @@
+{
+  "product": "Stride 文档站（简体中文 · GitHub Pages 单语言版）",
+  "build_id": "4.4-20261212-gh-pages-zh",
+  "version": "4.4",
+  "built_at": "2026-12-12T01:27:19+08:00",
+  "release_status": "production",
+  "locales": {
+    "zh": {
+      "code": "zh-CN",
+      "pages": 2911,
+      "primary": true,
+      "source": "本地翻译构建（en/* 为底本 + zh/ 覆盖）"
+    }
+  },
+  "toolchain": {
+    "docfx": "2.82.0+313077c44426d596596696a799f0d672bf347920",
+    "generator": "DocFX",
+    "build_script": "build_zh_test.py（复刻 BuildDocs.ps1 的 Build-NonEnglishDoc）"
+  },
+  "upstream": {
+    "stride-docs": {
+      "repo": "https://github.com/stride3d/stride-docs",
+      "commit": "b0f5feb157cf163aac23afa003ebd5143d8d3e43"
+    },
+    "stride": {
+      "repo": "https://github.com/stride3d/stride",
+      "commit": "678eb10de1683ba25fa2e34e162afbcae6d30c57"
+    }
+  },
+  "totals": {
+    "files": 5068,
+    "bytes": 424411135,
+    "html_pages": 2913
+  },
+  "notes": [
+    "站点全部使用相对路径，可部署到任意子目录。",
+    "sitemap.xml 中的 URL 为相对路径，如需绝对地址请运行 tools/set-base-url.py。",
+    "API 页由 docfx metadata 生成，本地无引擎源码，xref 未解析项保留为占位文本。",
+    "仅含简体中文：未打包英文站，中文目录自包含（favicon / public / media 均在 zh/ 下）。"
+  ],
+  "deployment": {
+    "target": "GitHub Pages",
+    "site_url_pattern": "https://<user>.github.io/<repo>/",
+    "entry": "index.html（直接进入中文文档）",
+    "requires_nojekyll": true,
+    "locales": [
+      "zh"
+    ]
+  }
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>缓存文件 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="缓存文件 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="缓存文件">缓存文件</h1>
+
+<p><span class="badge text-bg-primary">中级</span></p>
+<p>Stride 会把资产和代码缓存在工程内的以下文件夹中：</p>
+<ul>
+<li><strong>~/Bin</strong> — 包含构建好的游戏可执行文件，包括从 Game Studio 启动游戏时使用的那个。</li>
+<li><strong>资产缓存</strong> — 包含编译后的资产。它位于构建可执行文件旁边的 <strong>data</strong> 文件夹中。</li>
+<li><strong>~/PackageName/bin</strong> — 包含工程包的构建文件。</li>
+<li><strong>~/PackageName/obj</strong> — 包含工程包的缓存数据。</li>
+</ul>
+<p>此外，Stride 还会使用这些文件：</p>
+<ul>
+<li><strong>.sdpkg.user</strong> — 包含编辑器使用的用户专属信息（例如相机位置和旋转）。</li>
+<li><strong>设置缓存</strong> — 包含 Game Studio 的设置。它位于 <strong>%AppData%/Stride</strong> 中。</li>
+</ul>
+<p>在以下情况下，你可能需要清理缓存：</p>
+<ul>
+<li>缓存占用了太多磁盘空间</li>
+<li>编辑或删除资产后，游戏中的资产没有更新</li>
+</ul>
+<div class="NOTE">
+<h5>注意</h5>
+<p>清理缓存<strong>不会影响你的工程</strong>！</p>
+</div>
+<h2 id="清理工程缓存">清理工程缓存</h2>
+<p>在你的 IDE 中寻找清理解决方案的方法。</p>
+<div class="tabGroup" id="tabgroup_1">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_1_clean-solution-visual-studio" role="tab" aria-controls="tabpanel_1_clean-solution-visual-studio" data-tab="clean-solution-visual-studio" tabindex="0" aria-selected="true">Visual Studio</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_clean-solution-command-line" role="tab" aria-controls="tabpanel_1_clean-solution-command-line" data-tab="clean-solution-command-line" tabindex="-1">命令行</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_clean-solution-manual" role="tab" aria-controls="tabpanel_1_clean-solution-manual" data-tab="clean-solution-manual" tabindex="-1">手动</a>
+</li>
+</ul>
+<section id="tabpanel_1_clean-solution-visual-studio" role="tabpanel" data-tab="clean-solution-visual-studio">
+
+<ol>
+<li>要清理缓存，请选择<strong>生成 &gt; 清理解决方案</strong>。</li>
+<li>如果你安装了<a href="../get-started/visual-studio-extension.html">适用于 Visual Studio 的 Stride 扩展</a>，只想清理资产缓存时，请选择<strong>扩展 &gt; Stride &gt; 清理解决方案的中间资产</strong>。</li>
+</ol>
+</section>
+<section id="tabpanel_1_clean-solution-command-line" role="tabpanel" data-tab="clean-solution-command-line" aria-hidden="true" hidden="hidden">
+
+<p>可以使用 <code>dotnet</code> 命令清理缓存。</p>
+<pre><code class="lang-bash">dotnet clean
+</code></pre>
+</section>
+<section id="tabpanel_1_clean-solution-manual" role="tabpanel" data-tab="clean-solution-manual" aria-hidden="true" hidden="hidden">
+
+<p>要清理缓存：</p>
+<ol>
+<li>删除所有包中的 <code>bin</code> 和 <code>obj</code> 目录。</li>
+<li>删除工程根目录中的 <code>Bin</code> 目录。</li>
+</ol>
+</section>
+</div>
+<h2 id="清理资产缓存">清理资产缓存</h2>
+<p>为了加快构建速度，<strong>Stride 会复用之前编译过的资产</strong>，除非需要重新编译它们。这在替换资产时有时会导致问题。</p>
+<p>要删除资产缓存，请<strong>进入 <code>Bin</code> 中包含可执行文件的输出目录</strong>，然后<strong>删除 <code>data</code> 文件夹</strong>。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="project-structure.html">工程结构</a></li>
+<li><a href="version-control.html">版本控制</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

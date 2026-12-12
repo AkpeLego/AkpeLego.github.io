@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 DictionaryStore&lt;TKey, TValue&gt; | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 DictionaryStore&lt;TKey, TValue&gt; | Stride API " name="title"/>
+<meta content="A Key-&amp;gt;Value store that will be incrementally saved on the HDD. Thread-safe and process-safe." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_IO_DictionaryStore_2.md&amp;value=---%0Auid%3A%20Stride.Core.IO.DictionaryStore%602%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.IO.DictionaryStore`2">
+<h1 class="text-break" data-uid="Stride.Core.IO.DictionaryStore`2" id="Stride_Core_IO_DictionaryStore_2">
+类   DictionaryStore&lt;TKey, TValue&gt;  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/IO/DictionaryStore.cs/#L14" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.IO.html">IO</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.Serialization.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>密钥 - &gt; 将在HDD上逐步保存的价值商店。 线条安全 过程安全</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class DictionaryStore&lt;TKey, TValue&gt; : Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;, IDisposable where TKey : notnull</code></pre>
+</div>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TKey</code></dt>
+<dd><p>键的类型。</p>
+</dd>
+<dt><code>TValue</code></dt>
+<dd><p>值的类型。</p>
+</dd>
+</dl>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.IO.Store-1.html">Store</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;TKey, TValue&gt;&gt;</div>
+<div><span class="xref">DictionaryStore&lt;TKey, TValue&gt;</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+</dd>
+</dl>
+<dl class="typelist derived">
+<dt>派生</dt>
+<dd>
+<div><a class="xref" href="Stride.Core.Serialization.Contents.ContentIndexMap.html">ContentIndexMap</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_stream">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.stream</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_transaction">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.transaction</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_lockObject">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.lockObject</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_UseTransaction">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.UseTransaction</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_AutoLoadNewValues">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.AutoLoadNewValues</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_Dispose">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_Dispose_System_Boolean_">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.Dispose(bool)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_AddValues_System_Collections_Generic_IEnumerable__0__">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.AddValues(IEnumerable&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_AddValue__0_">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.AddValue(KeyValuePair&lt;TKey, TValue&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_Save">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.Save()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_Reset">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.Reset()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_ResetInternal">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.ResetInternal()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_LoadNewValues">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.LoadNewValues()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_AddUnsaved__0_System_Int32_">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.AddUnsaved(KeyValuePair&lt;TKey, TValue&gt;, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_RemoveUnsaved__0_System_Int32_">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.RemoveUnsaved(KeyValuePair&lt;TKey, TValue&gt;, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_RemoveUnsaved_System_Collections_Generic_IEnumerable__0__System_Int32_">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.RemoveUnsaved(IEnumerable&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_AddLoaded__0_">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.AddLoaded(KeyValuePair&lt;TKey, TValue&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_GetPendingItems_System_Int32_">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.GetPendingItems(int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_BuildContext_System_IO_Stream_">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.BuildContext(Stream)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_ReadEntries_System_IO_Stream_">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.ReadEntries(Stream)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.IO.Store-1.html#Stride_Core_IO_Store_1_WriteEntry_System_IO_Stream__0_">Store&lt;KeyValuePair&lt;TKey, TValue&gt;&gt;.WriteEntry(Stream, KeyValuePair&lt;TKey, TValue&gt;)</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.IO.DictionaryStore`2.#ctor*" id="Stride_Core_IO_DictionaryStore_2__ctor_"></a>
+<h3 data-uid="Stride.Core.IO.DictionaryStore`2.#ctor(System.IO.Stream)" id="Stride_Core_IO_DictionaryStore_2__ctor_System_IO_Stream_">
+  DictionaryStore(Stream)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/IO/DictionaryStore.cs/#L20" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public DictionaryStore(Stream stream)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.IO.DictionaryStore`2.loadedIdMap" id="Stride_Core_IO_DictionaryStore_2_loadedIdMap">
+  loadedIdMap
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/IO/DictionaryStore.cs/#L17" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected readonly Dictionary&lt;TKey, TValue&gt; loadedIdMap</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;TKey, TValue&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.IO.DictionaryStore`2.unsavedIdMap" id="Stride_Core_IO_DictionaryStore_2_unsavedIdMap">
+  unsavedIdMap
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/IO/DictionaryStore.cs/#L18" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected readonly Dictionary&lt;TKey, DictionaryStore&lt;TKey, TValue&gt;.UnsavedIdMapEntry&gt; unsavedIdMap</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;TKey, <a class="xref" href="Stride.Core.IO.DictionaryStore-2.html">DictionaryStore</a>&lt;TKey, TValue&gt;.<a class="xref" href="Stride.Core.IO.DictionaryStore-2.UnsavedIdMapEntry.html">UnsavedIdMapEntry</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.IO.DictionaryStore`2.Item*" id="Stride_Core_IO_DictionaryStore_2_Item_"></a>
+<h3 data-uid="Stride.Core.IO.DictionaryStore`2.Item(`0)" id="Stride_Core_IO_DictionaryStore_2_Item__0_">
+  this[TKey]
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/IO/DictionaryStore.cs/#L70" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>用指定的密钥获取或设置项目。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public TValue this[TKey key] { get; set; }</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <span class="xref">TKey</span></dt>
+<dd><p>要获取或设定的项目密钥。</p>
+</dd>
+</dl>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">TValue</span></dt>
+<dd><p>要得到或设置的项目。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keynotfoundexception">KeyNotFoundException</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.IO.DictionaryStore`2.AddLoaded*" id="Stride_Core_IO_DictionaryStore_2_AddLoaded_"></a>
+<h3 data-uid="Stride.Core.IO.DictionaryStore`2.AddLoaded(System.Collections.Generic.KeyValuePair{`0,`1})" id="Stride_Core_IO_DictionaryStore_2_AddLoaded_System_Collections_Generic_KeyValuePair__0__1__">
+  AddLoaded(KeyValuePair&lt;TKey, TValue&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/IO/DictionaryStore.cs/#L146" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加存储中已经保存的值(保存状态)。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void AddLoaded(KeyValuePair&lt;TKey, TValue&gt; item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;TKey, TValue&gt;</dt>
+<dd><p>此项。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.DictionaryStore`2.AddUnsaved*" id="Stride_Core_IO_DictionaryStore_2_AddUnsaved_"></a>
+<h3 data-uid="Stride.Core.IO.DictionaryStore`2.AddUnsaved(System.Collections.Generic.KeyValuePair{`0,`1},System.Int32)" id="Stride_Core_IO_DictionaryStore_2_AddUnsaved_System_Collections_Generic_KeyValuePair__0__1__System_Int32_">
+  AddUnsaved(KeyValuePair&lt;TKey, TValue&gt;, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/IO/DictionaryStore.cs/#L130" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加商店中尚未保存的值( 待决状态)。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void AddUnsaved(KeyValuePair&lt;TKey, TValue&gt; item, int currentTransaction)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;TKey, TValue&gt;</dt>
+<dd><p>此项。</p>
+</dd>
+<dt><code>currentTransaction</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.IO.DictionaryStore`2.Contains*" id="Stride_Core_IO_DictionaryStore_2_Contains_"></a>
+<h3 data-uid="Stride.Core.IO.DictionaryStore`2.Contains(`0)" id="Stride_Core_IO_DictionaryStore_2_Contains__0_">
+  Contains(TKey)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/IO/DictionaryStore.cs/#L56" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>用指定的密钥获取或设置项目。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Contains(TKey key)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <span class="xref">TKey</span></dt>
+<dd><p>要获取或设定的项目密钥。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>要得到或设置的项目。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keynotfoundexception">KeyNotFoundException</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.IO.DictionaryStore`2.GetPendingItems*" id="Stride_Core_IO_DictionaryStore_2_GetPendingItems_"></a>
+<h3 data-uid="Stride.Core.IO.DictionaryStore`2.GetPendingItems(System.Int32)" id="Stride_Core_IO_DictionaryStore_2_GetPendingItems_System_Int32_">
+  GetPendingItems(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/IO/DictionaryStore.cs/#L151" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取特定交易索引的未决项目列表。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override IEnumerable&lt;KeyValuePair&lt;TKey, TValue&gt;&gt; GetPendingItems(int currentTransaction)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>currentTransaction</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;TKey, TValue&gt;&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.IO.DictionaryStore`2.GetValues*" id="Stride_Core_IO_DictionaryStore_2_GetValues_"></a>
+<h3 data-uid="Stride.Core.IO.DictionaryStore`2.GetValues" id="Stride_Core_IO_DictionaryStore_2_GetValues">
+  GetValues()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/IO/DictionaryStore.cs/#L28" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取包含未保存的存储值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public KeyValuePair&lt;TKey, TValue&gt;[] GetValues()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;TKey, TValue&gt;[]</dt>
+<dd><p>存储的数值包括未保存的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.IO.DictionaryStore`2.RemoveUnsaved*" id="Stride_Core_IO_DictionaryStore_2_RemoveUnsaved_"></a>
+<h3 data-uid="Stride.Core.IO.DictionaryStore`2.RemoveUnsaved(System.Collections.Generic.KeyValuePair{`0,`1},System.Int32)" id="Stride_Core_IO_DictionaryStore_2_RemoveUnsaved_System_Collections_Generic_KeyValuePair__0__1__System_Int32_">
+  RemoveUnsaved(KeyValuePair&lt;TKey, TValue&gt;, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/IO/DictionaryStore.cs/#L135" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除尚未保存的值(待决状态)。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void RemoveUnsaved(KeyValuePair&lt;TKey, TValue&gt; item, int currentTransaction)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;TKey, TValue&gt;</dt>
+<dd><p>此项。</p>
+</dd>
+<dt><code>currentTransaction</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.IO.DictionaryStore`2.ResetInternal*" id="Stride_Core_IO_DictionaryStore_2_ResetInternal_"></a>
+<h3 data-uid="Stride.Core.IO.DictionaryStore`2.ResetInternal" id="Stride_Core_IO_DictionaryStore_2_ResetInternal">
+  ResetInternal()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/IO/DictionaryStore.cs/#L163" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将商店重新设置为空状态， 必要时由子类执行。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void ResetInternal()</code></pre>
+</div>
+<a data-uid="Stride.Core.IO.DictionaryStore`2.SearchValues*" id="Stride_Core_IO_DictionaryStore_2_SearchValues_"></a>
+<h3 data-uid="Stride.Core.IO.DictionaryStore`2.SearchValues(System.Func{System.Collections.Generic.KeyValuePair{`0,`1},System.Boolean})" id="Stride_Core_IO_DictionaryStore_2_SearchValues_System_Func_System_Collections_Generic_KeyValuePair__0__1__System_Boolean__">
+  SearchValues(Func&lt;KeyValuePair&lt;TKey, TValue&gt;, bool&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/IO/DictionaryStore.cs/#L104" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IEnumerable&lt;KeyValuePair&lt;TKey, TValue&gt;&gt; SearchValues(Func&lt;KeyValuePair&lt;TKey, TValue&gt;, bool&gt; predicate)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>predicate</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;TKey, TValue&gt;, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;TKey, TValue&gt;&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.IO.DictionaryStore`2.TryGetValue*" id="Stride_Core_IO_DictionaryStore_2_TryGetValue_"></a>
+<h3 data-uid="Stride.Core.IO.DictionaryStore`2.TryGetValue(`0,`1@)" id="Stride_Core_IO_DictionaryStore_2_TryGetValue__0__1__">
+  TryGetValue(TKey, out TValue)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/IO/DictionaryStore.cs/#L90" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>尝试从它的密钥中获取值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool TryGetValue(TKey key, out TValue value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <span class="xref">TKey</span></dt>
+<dd><p>钥匙</p>
+</dd>
+<dt><code>value</code> <span class="xref">TValue</span></dt>
+<dd><p>其价值。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Serialization/IO/DictionaryStore.cs/#L14">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

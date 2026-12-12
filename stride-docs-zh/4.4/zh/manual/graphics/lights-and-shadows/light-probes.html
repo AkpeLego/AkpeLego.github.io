@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>光照探针 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="光照探针 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="光照探针">光照探针</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">设计</span>
+<span class="badge text-bg-success">美术</span></p>
+<p><strong>光照探针</strong>会捕获你放置它们的位置处的光照。它们模拟<strong>间接光</strong>，即光线从表面反弹并照亮其他表面的效果。它们能大幅改变场景的氛围和外观。</p>
+<p>
+<video autoplay loop class="responsive-video" poster="media/light_probes_640.jpg">
+   <source src="media/light_probes_640.mp4" type="video/mp4">
+</video>
+</p>
+<p>下方截图展示了场景编辑器中一个被光照探针包围的<a href="point-lights.html">点光源</a>。这些探针构成 3D 区域（在场景编辑器中由连接探针的黄色线框显示）。</p>
+<p><img src="media/light-probes-cornell.png" alt="康奈尔盒"></p>
+<p>Stride 会为光照探针区域内的像素着色，以模拟光线从附近表面反弹的效果。为了求出给定像素的颜色，Stride 会从周围四个光照探针捕获的光照进行插值。</p>
+<p>例如，在下方截图中，注意墙面的红色如何被反射到其他物体上。在场景编辑器中，这在光照探针自身的表面上也能看到。</p>
+<p><img src="media/light-probes-illumination.png" alt="光照探针 — 更多反射"></p>
+<p>光照探针会影响其覆盖区域内的所有对象，包括静态对象和动态对象。你不需要在受光照探针影响的实体上启用任何额外选项。</p>
+<h2 id="1-在图形合成器中启用光照探针">1. 在图形合成器中启用光照探针</h2>
+<p>Stride 在新工程中默认启用光照探针。要确认光照探针已启用：</p>
+<ol>
+<li><p>在<strong>资产视图</strong>中（默认位于底部窗格），双击<strong>图形合成器</strong>资产。</p>
+<p><img src="../graphics-compositor/media/graphics-compositor-asset.png" alt="图形合成器资产"></p>
+<p>图形合成器编辑器随即打开。</p>
+<p><img src="../graphics-compositor/media/graphics-compositor-editor.png" alt="图形合成器编辑器"></p>
+</li>
+<li><p>选择<strong>前向渲染器</strong>节点。</p>
+</li>
+<li><p>在<strong>属性面板</strong>中（默认位于右侧），确保<strong>光照探针</strong>复选框已被选中。</p>
+<p><img src="media/enable-light-probes.png" alt="启用光照探针"></p>
+</li>
+</ol>
+<p>关于图形合成器的更多信息，参见<a href="../graphics-compositor/index.html">图形合成器</a>页面。</p>
+<h2 id="2-创建光照探针">2. 创建光照探针</h2>
+<p>右键单击场景或实体树，选择<strong>光照 &gt; 光照探针</strong>。</p>
+<p><img src="media/add-light-probe.png" alt="添加光照探针"></p>
+<p>或者，创建一个空实体，并在属性面板中添加<strong>光照探针组件</strong>。</p>
+<p><img src="media/add-light-probe-component.png" alt="添加光照探针组件"></p>
+<p>光照探针在场景编辑器中显示为球体。在你第一次捕获光反弹之前，它们的表面完全是黑色的。</p>
+<p><img src="media/light-probes-black.jpg" alt="光照"></p>
+<h2 id="3-放置光照探针">3. 放置光照探针</h2>
+<p>光照探针的放置必须能构成一个 <strong>3D 体积</strong>。这意味着：</p>
+<ul>
+<li><p>场景中需要<strong>至少四个光照探针</strong>——足以构成四面体的四个顶点，如下所示：</p>
+<p><img src="media/light-probes-tetrahedron.png" alt="四面体"></p>
+</li>
+<li><p>至少有一个光照探针必须与其他探针不在同一平面上。例如，下方截图中的探针不起作用，因为它们都在一个平面上，没有构成体积：</p>
+<p><img src="media/bad-light-probe-arrangement.png" alt="平面探针"></p>
+</li>
+</ul>
+<p>一种典型做法是把光照探针按网格布置在场景中，覆盖一片大致区域，如下方截图所示：</p>
+<p><img src="media/light-probes-grid-layout.jpg" alt="网格布局"></p>
+<p><img src="media/light-probes-in-editor.jpg" alt="编辑器中的光照探针"></p>
+<div class="TIP">
+<h5>提示</h5>
+<p>你可以像其他实体一样快速复制光照探针。做法是：选中一个光照探针，按住 <strong>Ctrl</strong>，然后用鼠标移动它。</p>
+</div>
+<h2 id="4-捕获光照">4. 捕获光照</h2>
+<ol>
+<li><p>在场景编辑器工具栏中，单击<strong>光照选项</strong>按钮以打开光照选项菜单。</p>
+<p><img src="media/lighting-options-menu.png" alt="光照选项"></p>
+</li>
+<li><p>在<strong>反弹</strong>旁边，设置你想要捕获的光反弹次数。</p>
+<p>多次反弹模拟光线在表面之间多次反弹的效果。这通常会让光照变亮。三到四次反弹就足够了；超过之后变化几乎察觉不到。反弹次数不影响运行时性能。</p>
+</li>
+<li><p>要捕获光照，请单击<strong>计算</strong>。</p>
+<p>你可以在场景编辑器中看到光照探针表面上的光照。</p>
+<p><img src="media/light-probes-illumination-on-surface.png" alt="光照探针表面"></p>
+</li>
+</ol>
+<h2 id="重置光照探针">重置光照探针</h2>
+<p>要重置光照探针，请在<strong>光照选项</strong>菜单中单击<strong>重置</strong>。这在你更改场景中的光照、需要从头重新捕获光照时很有用。</p>
+<p><img src="media/reset-light-probes.png" alt="重置光照探针"></p>
+<h2 id="在场景编辑器中显示和隐藏光照探针">在场景编辑器中显示和隐藏光照探针</h2>
+<p>在场景编辑器工具栏的<strong>辅助图选项</strong>下，使用<strong>光照探针</strong>复选框。</p>
+<p><img src="media/light-probes-checkbox.png" alt="隐藏光照探针"></p>
+<h2 id="在场景编辑器中显示和隐藏光照探针体积">在场景编辑器中显示和隐藏光照探针体积</h2>
+<p>在场景编辑器工具栏的<strong>辅助图选项</strong>下，使用<strong>光照探针体积</strong>复选框。</p>
+<p><img src="media/light-probe-volumes-checkbox.png" alt="隐藏光照探针体积"></p>
+<p><img src="media/light-probe-wireframe-on.jpg" alt="光照探针体积开与关"></p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="add-a-light.html">添加光照</a></li>
+<li><a href="point-lights.html">点光源</a></li>
+<li><a href="ambient-lights.html">环境光</a></li>
+<li><a href="directional-lights.html">平行光</a></li>
+<li><a href="skybox-lights.html">天空盒光照</a></li>
+<li><a href="spot-lights.html">聚光灯</a></li>
+<li><a href="shadows.html">阴影</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

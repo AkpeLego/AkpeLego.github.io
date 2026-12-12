@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 UIBatch | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 UIBatch | Stride API " name="title"/>
+<meta content="A utility class to batch and draw UI images." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Graphics_UIBatch.md&amp;value=---%0Auid%3A%20Stride.Graphics.UIBatch%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Graphics.UIBatch">
+<h1 class="text-break" data-uid="Stride.Graphics.UIBatch" id="Stride_Graphics_UIBatch">
+类   UIBatch  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/UIBatch.cs/#L15" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Graphics.html">Graphics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Graphics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>一个用于批量和绘制UI图像的工具类。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class UIBatch : BatchBase&lt;UIBatch.UIImageDrawInfo&gt;, IDisposable, IComponent, IReferencable, ICollectorHolder</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><a class="xref" href="Stride.Graphics.BatchBase-1.html">BatchBase</a>&lt;<a class="xref" href="Stride.Graphics.UIBatch.html">UIBatch</a>.<a class="xref" href="Stride.Graphics.UIBatch.UIImageDrawInfo.html">UIImageDrawInfo</a>&gt;</div>
+<div><span class="xref">UIBatch</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_ResourceContextPool">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.ResourceContextPool</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_ResourceContext">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.ResourceContext</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_mutablePipeline">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.mutablePipeline</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_graphicsDevice">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.graphicsDevice</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_blendState">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.blendState</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_rasterizerState">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.rasterizerState</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_samplerState">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.samplerState</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_depthStencilState">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.depthStencilState</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_stencilReferenceValue">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.stencilReferenceValue</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_sortMode">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.sortMode</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_Effect">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.Effect</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_GraphicsContext">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.GraphicsContext</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_DefaultEffect">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.DefaultEffect</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_DefaultEffectSRgb">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.DefaultEffectSRgb</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_TextureComparer">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.TextureComparer</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_BackToFrontComparer">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.BackToFrontComparer</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_FrontToBackComparer">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.FrontToBackComparer</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_Destroy">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.Destroy()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_Parameters">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.Parameters</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_Begin_Stride_Graphics_GraphicsContext_Stride_Rendering_EffectInstance_Stride_Graphics_SpriteSortMode_System_Nullable_Stride_Graphics_BlendStateDescription__Stride_Graphics_SamplerState_System_Nullable_Stride_Graphics_DepthStencilStateDescription__System_Nullable_Stride_Graphics_RasterizerStateDescription__System_Int32_">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.Begin(GraphicsContext, EffectInstance, SpriteSortMode, BlendStateDescription?, SamplerState, DepthStencilStateDescription?, RasterizerStateDescription?, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_PrepareForRendering">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.PrepareForRendering()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_CheckBeginHasBeenCalled_System_String_">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.CheckBeginHasBeenCalled(string)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_CheckEndHasBeenCalled_System_String_">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.CheckEndHasBeenCalled(string)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_End">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.End()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Graphics.BatchBase-1.html#Stride_Graphics_BatchBase_1_Draw_Stride_Graphics_Texture_Stride_Graphics_BatchBase__0__ElementInfo__">BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.Draw(Texture, in BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.ElementInfo)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_OnNameChanged">ComponentBase.OnNameChanged()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_ToString">ComponentBase.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Graphics.UIBatch.#ctor*" id="Stride_Graphics_UIBatch__ctor_"></a>
+<h3 data-uid="Stride.Graphics.UIBatch.#ctor(Stride.Graphics.GraphicsDevice)" id="Stride_Graphics_UIBatch__ctor_Stride_Graphics_GraphicsDevice_">
+  UIBatch(GraphicsDevice)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/UIBatch.cs/#L145" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Graphics.UIBatch.html">UIBatch</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public UIBatch(GraphicsDevice device)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>device</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd><p>有效实例<a class="xref" href="Stride.Graphics.GraphicsDevice.html">图形设备</a>。</p>
+</dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Graphics.UIBatch.SDFSpriteFontEffect*" id="Stride_Graphics_UIBatch_SDFSpriteFontEffect_"></a>
+<h3 data-uid="Stride.Graphics.UIBatch.SDFSpriteFontEffect" id="Stride_Graphics_UIBatch_SDFSpriteFontEffect">
+  SDFSpriteFontEffect
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/UIBatch.cs/#L48" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public EffectInstance SDFSpriteFontEffect { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.EffectInstance.html">EffectInstance</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Graphics.UIBatch.Begin*" id="Stride_Graphics_UIBatch_Begin_"></a>
+<h3 data-uid="Stride.Graphics.UIBatch.Begin(Stride.Graphics.GraphicsContext,Stride.Core.Mathematics.Matrix@,System.Nullable{Stride.Graphics.BlendStateDescription},Stride.Graphics.SamplerState,System.Nullable{Stride.Graphics.RasterizerStateDescription},System.Nullable{Stride.Graphics.DepthStencilStateDescription},System.Int32)" id="Stride_Graphics_UIBatch_Begin_Stride_Graphics_GraphicsContext_Stride_Core_Mathematics_Matrix__System_Nullable_Stride_Graphics_BlendStateDescription__Stride_Graphics_SamplerState_System_Nullable_Stride_Graphics_RasterizerStateDescription__System_Nullable_Stride_Graphics_DepthStencilStateDescription__System_Int32_">
+  Begin(GraphicsContext, ref Matrix, BlendStateDescription?, SamplerState, RasterizerStateDescription?, DepthStencilStateDescription?, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/UIBatch.cs/#L187" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>开始使用指定的混合状态，采样器，深度速率，光栅态对象，以及视图-投影转换矩阵进行图像批次渲染。 对任何状态对象通过无效选择默认默认状态对象(Blend State). AlphaBlend, DepthStencil State. None, Rasterizer State. CullCounter Clockwise, Sampmer State.LinearClamp) 互联网档案馆的存檔，存档日期2013-09-02.</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Begin(GraphicsContext graphicsContext, ref Matrix viewProjection, BlendStateDescription? blendState, SamplerState samplerState, RasterizerStateDescription? rasterizerState, DepthStencilStateDescription? depthStencilState, int stencilValue)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>graphicsContext</code> <a class="xref" href="Stride.Graphics.GraphicsContext.html">GraphicsContext</a></dt>
+<dd><p>要使用的图形上下文。</p>
+</dd>
+<dt><code>viewProjection</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>此系列绘图调用所用的视图预测矩阵</p>
+</dd>
+<dt><code>blendState</code> <a class="xref" href="Stride.Graphics.BlendStateDescription.html">BlendStateDescription</a>?</dt>
+<dd><p>混合选项。</p>
+</dd>
+<dt><code>samplerState</code> <a class="xref" href="Stride.Graphics.SamplerState.html">SamplerState</a></dt>
+<dd><p>纹理取样方案。</p>
+</dd>
+<dt><code>rasterizerState</code> <a class="xref" href="Stride.Graphics.RasterizerStateDescription.html">RasterizerStateDescription</a>?</dt>
+<dd><p>牧场化方案。</p>
+</dd>
+<dt><code>depthStencilState</code> <a class="xref" href="Stride.Graphics.DepthStencilStateDescription.html">DepthStencilStateDescription</a>?</dt>
+<dd><p>深度和速率选项。</p>
+</dd>
+<dt><code>stencilValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要引用的天线缓冲值</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.UIBatch.Begin*" id="Stride_Graphics_UIBatch_Begin_"></a>
+<h3 data-uid="Stride.Graphics.UIBatch.Begin(Stride.Graphics.GraphicsContext,Stride.Core.Mathematics.Matrix@,System.Nullable{Stride.Graphics.BlendStateDescription},System.Nullable{Stride.Graphics.DepthStencilStateDescription},System.Int32)" id="Stride_Graphics_UIBatch_Begin_Stride_Graphics_GraphicsContext_Stride_Core_Mathematics_Matrix__System_Nullable_Stride_Graphics_BlendStateDescription__System_Nullable_Stride_Graphics_DepthStencilStateDescription__System_Int32_">
+  Begin(GraphicsContext, ref Matrix, BlendStateDescription?, DepthStencilStateDescription?, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/UIBatch.cs/#L171" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>开始使用指定的混合状态、深度速率和视图投影转换矩阵进行图像批量渲染。 对任何状态对象通过无效选择默认默认状态对象(Blend State). AlphaBlend)，深度StencilState(英语：DephStencil State))的美国海军陆战队舰长。 无)。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Begin(GraphicsContext graphicsContext, ref Matrix viewProjection, BlendStateDescription? blendState, DepthStencilStateDescription? depthStencilState, int stencilValue)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>graphicsContext</code> <a class="xref" href="Stride.Graphics.GraphicsContext.html">GraphicsContext</a></dt>
+<dd><p>要使用的图形上下文。</p>
+</dd>
+<dt><code>viewProjection</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>此系列绘图调用所用的视图预测矩阵</p>
+</dd>
+<dt><code>blendState</code> <a class="xref" href="Stride.Graphics.BlendStateDescription.html">BlendStateDescription</a>?</dt>
+<dd><p>混合选项。</p>
+</dd>
+<dt><code>depthStencilState</code> <a class="xref" href="Stride.Graphics.DepthStencilStateDescription.html">DepthStencilStateDescription</a>?</dt>
+<dd><p>深度和速率选项。</p>
+</dd>
+<dt><code>stencilValue</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要引用的天线缓冲值</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.UIBatch.BeginCustom*" id="Stride_Graphics_UIBatch_BeginCustom_"></a>
+<h3 data-uid="Stride.Graphics.UIBatch.BeginCustom(Stride.Graphics.GraphicsContext,System.Int32)" id="Stride_Graphics_UIBatch_BeginCustom_Stride_Graphics_GraphicsContext_System_Int32_">
+  BeginCustom(GraphicsContext, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/UIBatch.cs/#L200" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void BeginCustom(GraphicsContext graphicsContext, int overrideEffect)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>graphicsContext</code> <a class="xref" href="Stride.Graphics.GraphicsContext.html">GraphicsContext</a></dt>
+<dd></dd>
+<dt><code>overrideEffect</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Graphics.UIBatch.DrawBackground*" id="Stride_Graphics_UIBatch_DrawBackground_"></a>
+<h3 data-uid="Stride.Graphics.UIBatch.DrawBackground(Stride.Core.Mathematics.Matrix@,Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Color@,System.Int32)" id="Stride_Graphics_UIBatch_DrawBackground_Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Color__System_Int32_">
+  DrawBackground(ref Matrix, ref Vector3, ref Color, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/UIBatch.cs/#L272" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>绘制颜色背景， 并在世界矩阵指定的位置提供大小。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void DrawBackground(ref Matrix worldMatrix, ref Vector3 elementSize, ref Color color, int depthBias)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>worldMatrix</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>具体说明该要素在世界中的地位的世界矩阵</p>
+</dd>
+<dt><code>elementSize</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>元素的大小</p>
+</dd>
+<dt><code>color</code> <a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a></dt>
+<dd><p>元素的颜色</p>
+</dd>
+<dt><code>depthBias</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>绘制元素时使用的深度偏差</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.UIBatch.DrawCube*" id="Stride_Graphics_UIBatch_DrawCube_"></a>
+<h3 data-uid="Stride.Graphics.UIBatch.DrawCube(Stride.Core.Mathematics.Matrix@,Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Color@,System.Int32)" id="Stride_Graphics_UIBatch_DrawCube_Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Color__System_Int32_">
+  DrawCube(ref Matrix, ref Vector3, ref Color, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/UIBatch.cs/#L260" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在带有所提供颜色的世界矩阵指定的位置绘制所提供大小的立方体。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void DrawCube(ref Matrix worldMatrix, ref Vector3 elementSize, ref Color color, int depthBias)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>worldMatrix</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>指定立方体在世界中的地位的世界矩阵</p>
+</dd>
+<dt><code>elementSize</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>立方体的大小</p>
+</dd>
+<dt><code>color</code> <a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a></dt>
+<dd><p>立方体的颜色</p>
+</dd>
+<dt><code>depthBias</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>绘制元素时使用的深度偏差</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.UIBatch.DrawImage*" id="Stride_Graphics_UIBatch_DrawImage_"></a>
+<h3 data-uid="Stride.Graphics.UIBatch.DrawImage(Stride.Graphics.Texture,Stride.Core.Mathematics.Matrix@,Stride.Core.Mathematics.RectangleF@,Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Vector4@,Stride.Core.Mathematics.Color@,System.Int32,Stride.Graphics.ImageOrientation,Stride.Graphics.SwizzleMode,System.Boolean)" id="Stride_Graphics_UIBatch_DrawImage_Stride_Graphics_Texture_Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_RectangleF__Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Vector4__Stride_Core_Mathematics_Color__System_Int32_Stride_Graphics_ImageOrientation_Stride_Graphics_SwizzleMode_System_Boolean_">
+  DrawImage(Texture, ref Matrix, ref RectangleF, ref Vector3, ref Vector4, ref Color, int, ImageOrientation, SwizzleMode, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/UIBatch.cs/#L328" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将新边框图像绘制到绘图列表中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void DrawImage(Texture texture, ref Matrix worldMatrix, ref RectangleF sourceRectangle, ref Vector3 elementSize, ref Vector4 borderSize, ref Color color, int depthBias, ImageOrientation imageOrientation = ImageOrientation.AsIs, SwizzleMode swizzle = SwizzleMode.None, bool snapImage = false)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>texture</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>绘图时使用的纹理</p>
+</dd>
+<dt><code>worldMatrix</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>元素的世界矩阵</p>
+</dd>
+<dt><code>sourceRectangle</code> <a class="xref" href="Stride.Core.Mathematics.RectangleF.html">RectangleF</a></dt>
+<dd><p>表示要使用的纹理源区域的矩形</p>
+</dd>
+<dt><code>elementSize</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>ui 元素的大小</p>
+</dd>
+<dt><code>borderSize</code> <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a></dt>
+<dd><p>像素纹理中的边框大小( 左/ 上/ 右/ 下)</p>
+</dd>
+<dt><code>color</code> <a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a></dt>
+<dd><p>适用于纹理图像的颜色。</p>
+</dd>
+<dt><code>depthBias</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>ui元素的深度偏差</p>
+</dd>
+<dt><code>imageOrientation</code> <a class="xref" href="Stride.Graphics.ImageOrientation.html">ImageOrientation</a></dt>
+<dd><p>图像 uv 上的旋转</p>
+</dd>
+<dt><code>swizzle</code> <a class="xref" href="Stride.Graphics.SwizzleMode.html">SwizzleMode</a></dt>
+<dd><p>在阴影中取样纹理时， 显示所使用纹理的 Swizzle 模式</p>
+</dd>
+<dt><code>snapImage</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>显示图像是否需要断开</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.UIBatch.DrawRectangle*" id="Stride_Graphics_UIBatch_DrawRectangle_"></a>
+<h3 data-uid="Stride.Graphics.UIBatch.DrawRectangle(Stride.Core.Mathematics.Matrix@,Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Color@,System.Int32)" id="Stride_Graphics_UIBatch_DrawRectangle_Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Color__System_Int32_">
+  DrawRectangle(ref Matrix, ref Vector3, ref Color, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/UIBatch.cs/#L215" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在带有所提供颜色的世界矩阵指定的位置绘制所提供大小的矩形。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void DrawRectangle(ref Matrix worldMatrix, ref Vector3 elementSize, ref Color color, int depthBias)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>worldMatrix</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>说明矩形在世界位置的世界矩阵</p>
+</dd>
+<dt><code>elementSize</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>矩形的大小</p>
+</dd>
+<dt><code>color</code> <a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a></dt>
+<dd><p>矩形的颜色</p>
+</dd>
+<dt><code>depthBias</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>绘制元素时使用的深度偏差</p>
+</dd>
+</dl>
+<a data-uid="Stride.Graphics.UIBatch.UpdateBufferValuesFromElementInfo*" id="Stride_Graphics_UIBatch_UpdateBufferValuesFromElementInfo_"></a>
+<h3 data-uid="Stride.Graphics.UIBatch.UpdateBufferValuesFromElementInfo(Stride.Graphics.BatchBase{Stride.Graphics.UIBatch.UIImageDrawInfo}.ElementInfo@,System.IntPtr,System.IntPtr,System.Int32)" id="Stride_Graphics_UIBatch_UpdateBufferValuesFromElementInfo_Stride_Graphics_BatchBase_Stride_Graphics_UIBatch_UIImageDrawInfo__ElementInfo__System_IntPtr_System_IntPtr_System_Int32_">
+  UpdateBufferValuesFromElementInfo(ref ElementInfo, nint, nint, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/UIBatch.cs/#L466" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>使用提供的元素信息更新映射的顶点和索引缓冲值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void UpdateBufferValuesFromElementInfo(ref BatchBase&lt;UIBatch.UIImageDrawInfo&gt;.ElementInfo elementInfo, nint vertexPtr, nint indexPtr, int vertexOffset)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>elementInfo</code> <a class="xref" href="Stride.Graphics.BatchBase-1.html">BatchBase</a>&lt;<a class="xref" href="Stride.Graphics.UIBatch.html">UIBatch</a>.<a class="xref" href="Stride.Graphics.UIBatch.UIImageDrawInfo.html">UIImageDrawInfo</a>&gt;.<a class="xref" href="Stride.Graphics.BatchBase-1.ElementInfo.html">ElementInfo</a></dt>
+<dd><p>包含要绘制元素信息的结构。</p>
+</dd>
+<dt><code>vertexPtr</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+<dd></dd>
+<dt><code>indexPtr</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.intptr">nint</a></dt>
+<dd></dd>
+<dt><code>vertexOffset</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Graphics/UIBatch.cs/#L15">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

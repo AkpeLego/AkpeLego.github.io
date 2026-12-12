@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>结构体 Ray | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="结构体 Ray | Stride API " name="title"/>
+<meta content="Represents a three dimensional line based on a point in space and a direction." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Mathematics_Ray.md&amp;value=---%0Auid%3A%20Stride.Core.Mathematics.Ray%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Mathematics.Ray">
+<h1 class="text-break" data-uid="Stride.Core.Mathematics.Ray" id="Stride_Core_Mathematics_Ray">
+结构体   Ray  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L39" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Mathematics.html">Mathematics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.Mathematics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>代表基于空间点和方向的三维线。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataContract]
+public struct Ray : IEquatable&lt;Ray&gt;, ISpanFormattable, IFormattable</code></pre>
+</div>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a>&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.ispanformattable">ISpanFormattable</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iformattable">IFormattable</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsPointer__1___0__">UnsafeUtilities.AsPointer&lt;T&gt;(ref T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__System_Int32_">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__System_Int32_">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__2___0__">UnsafeUtilities.As&lt;TFrom, TTo&gt;(ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_BitCast__2___0_">UnsafeUtilities.BitCast&lt;TFrom, TTo&gt;(TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Mathematics.Ray.#ctor*" id="Stride_Core_Mathematics_Ray__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.#ctor(Stride.Core.Mathematics.Vector3,Stride.Core.Mathematics.Vector3)" id="Stride_Core_Mathematics_Ray__ctor_Stride_Core_Mathematics_Vector3_Stride_Core_Mathematics_Vector3_">
+  Ray(Vector3, Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L58" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Ray(Vector3 position, Vector3 direction)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>position</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>射线起源三维空间中的位置。</p>
+</dd>
+<dt><code>direction</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>射线的正常方向</p>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Direction" id="Stride_Core_Mathematics_Ray_Direction">
+  Direction
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L51" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>射线指向的正态方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Vector3 Direction</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Position" id="Stride_Core_Mathematics_Ray_Position">
+  Position
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L46" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>射线开始处三维空间的位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Vector3 Position</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Mathematics.Ray.Equals*" id="Stride_Core_Mathematics_Ray_Equals_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Equals(Stride.Core.Mathematics.Ray)" id="Stride_Core_Mathematics_Ray_Equals_Stride_Core_Mathematics_Ray_">
+  Equals(Ray)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L320" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否指定<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>与此实例相同。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool Equals(Ray value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Mathematics.Vector4.html">向量4</a>比较一下此实例。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定<a class="xref" href="Stride.Core.Mathematics.Vector4.html">向量4</a>与此实例相同；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.Equals*" id="Stride_Core_Mathematics_Ray_Equals_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Equals(System.Object)" id="Stride_Core_Mathematics_Ray_Equals_System_Object_">
+  Equals(object?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L332" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否指定<span class="xref">object</span>与此实例相同。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly bool Equals(object? value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <span class="xref">object</span></dt>
+<dd><p>那个<span class="xref">object</span>比较一下此实例。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定<span class="xref">object</span>与此实例相同；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.GetHashCode*" id="Stride_Core_Mathematics_Ray_GetHashCode_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.GetHashCode" id="Stride_Core_Mathematics_Ray_GetHashCode">
+  GetHashCode()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L308" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回此实例的散列代码。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly int GetHashCode()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>适合用于散列算法的散列代码和像散列表这样的数据结构。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.Intersects*" id="Stride_Core_Mathematics_Ray_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Intersects(Stride.Core.Mathematics.BoundingBox@)" id="Stride_Core_Mathematics_Ray_Intersects_Stride_Core_Mathematics_BoundingBox__">
+  Intersects(ref readonly BoundingBox)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L178" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.BoundingBox.html">BoundingBox</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly BoundingBox box)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>box</code> <a class="xref" href="Stride.Core.Mathematics.BoundingBox.html">BoundingBox</a></dt>
+<dd><p>盒子来测试。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.Intersects*" id="Stride_Core_Mathematics_Ray_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Intersects(Stride.Core.Mathematics.BoundingBox@,Stride.Core.Mathematics.Vector3@)" id="Stride_Core_Mathematics_Ray_Intersects_Stride_Core_Mathematics_BoundingBox__Stride_Core_Mathematics_Vector3__">
+  Intersects(ref readonly BoundingBox, out Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L203" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.BoundingBox.html">BoundingBox</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly BoundingBox box, out Vector3 point)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>box</code> <a class="xref" href="Stride.Core.Mathematics.BoundingBox.html">BoundingBox</a></dt>
+<dd><p>盒子来测试。</p>
+</dd>
+<dt><code>point</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>当方法完成时，包含交叉点，或者<a class="xref" href="Stride.Core.Mathematics.Vector3.html#Stride_Core_Mathematics_Vector3_Zero">无</a>如果没有十字路口。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.Intersects*" id="Stride_Core_Mathematics_Ray_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Intersects(Stride.Core.Mathematics.BoundingBox@,System.Single@)" id="Stride_Core_Mathematics_Ray_Intersects_Stride_Core_Mathematics_BoundingBox__System_Single__">
+  Intersects(ref readonly BoundingBox, out float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L191" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.BoundingBox.html">BoundingBox</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly BoundingBox box, out float distance)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>box</code> <a class="xref" href="Stride.Core.Mathematics.BoundingBox.html">BoundingBox</a></dt>
+<dd><p>盒子来测试。</p>
+</dd>
+<dt><code>distance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>当方法完成时，包含交叉点的距离，如果没有交叉点则包含0.</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.Intersects*" id="Stride_Core_Mathematics_Ray_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Intersects(Stride.Core.Mathematics.BoundingSphere@)" id="Stride_Core_Mathematics_Ray_Intersects_Stride_Core_Mathematics_BoundingSphere__">
+  Intersects(ref readonly BoundingSphere)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L213" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.BoundingSphere.html">BoundingSphere</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly BoundingSphere sphere)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>sphere</code> <a class="xref" href="Stride.Core.Mathematics.BoundingSphere.html">BoundingSphere</a></dt>
+<dd><p>测试的球体。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.Intersects*" id="Stride_Core_Mathematics_Ray_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Intersects(Stride.Core.Mathematics.BoundingSphere@,Stride.Core.Mathematics.Vector3@)" id="Stride_Core_Mathematics_Ray_Intersects_Stride_Core_Mathematics_BoundingSphere__Stride_Core_Mathematics_Vector3__">
+  Intersects(ref readonly BoundingSphere, out Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L238" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.BoundingSphere.html">BoundingSphere</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly BoundingSphere sphere, out Vector3 point)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>sphere</code> <a class="xref" href="Stride.Core.Mathematics.BoundingSphere.html">BoundingSphere</a></dt>
+<dd><p>测试的球体。</p>
+</dd>
+<dt><code>point</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>当方法完成时，包含交叉点，或者<a class="xref" href="Stride.Core.Mathematics.Vector3.html#Stride_Core_Mathematics_Vector3_Zero">无</a>如果没有十字路口。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.Intersects*" id="Stride_Core_Mathematics_Ray_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Intersects(Stride.Core.Mathematics.BoundingSphere@,System.Single@)" id="Stride_Core_Mathematics_Ray_Intersects_Stride_Core_Mathematics_BoundingSphere__System_Single__">
+  Intersects(ref readonly BoundingSphere, out float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L226" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.BoundingSphere.html">BoundingSphere</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly BoundingSphere sphere, out float distance)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>sphere</code> <a class="xref" href="Stride.Core.Mathematics.BoundingSphere.html">BoundingSphere</a></dt>
+<dd><p>测试的球体。</p>
+</dd>
+<dt><code>distance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>当方法完成时，包含交叉点的距离，如果没有交叉点则包含0.</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.Intersects*" id="Stride_Core_Mathematics_Ray_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Intersects(Stride.Core.Mathematics.Plane@)" id="Stride_Core_Mathematics_Ray_Intersects_Stride_Core_Mathematics_Plane__">
+  Intersects(ref readonly Plane)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L102" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly Plane plane)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>要测试的飞机</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.Intersects*" id="Stride_Core_Mathematics_Ray_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Intersects(Stride.Core.Mathematics.Plane@,Stride.Core.Mathematics.Vector3@)" id="Stride_Core_Mathematics_Ray_Intersects_Stride_Core_Mathematics_Plane__Stride_Core_Mathematics_Vector3__">
+  Intersects(ref readonly Plane, out Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L127" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly Plane plane, out Vector3 point)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>测试的飞机。</p>
+</dd>
+<dt><code>point</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>当方法完成时，包含交叉点，或者<a class="xref" href="Stride.Core.Mathematics.Vector3.html#Stride_Core_Mathematics_Vector3_Zero">无</a>如果没有十字路口。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.Intersects*" id="Stride_Core_Mathematics_Ray_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Intersects(Stride.Core.Mathematics.Plane@,System.Single@)" id="Stride_Core_Mathematics_Ray_Intersects_Stride_Core_Mathematics_Plane__System_Single__">
+  Intersects(ref readonly Plane, out float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L115" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly Plane plane, out float distance)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>测试的飞机。</p>
+</dd>
+<dt><code>distance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>当方法完成时，包含交叉点的距离，如果没有交叉点则包含0.</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.Intersects*" id="Stride_Core_Mathematics_Ray_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Intersects(Stride.Core.Mathematics.Ray@)" id="Stride_Core_Mathematics_Ray_Intersects_Stride_Core_Mathematics_Ray__">
+  Intersects(ref readonly Ray)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L79" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly Ray ray)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>ray</code> <a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a></dt>
+<dd><p>射线测试。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.Intersects*" id="Stride_Core_Mathematics_Ray_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Intersects(Stride.Core.Mathematics.Ray@,Stride.Core.Mathematics.Vector3@)" id="Stride_Core_Mathematics_Ray_Intersects_Stride_Core_Mathematics_Ray__Stride_Core_Mathematics_Vector3__">
+  Intersects(ref readonly Ray, out Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L92" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly Ray ray, out Vector3 point)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>ray</code> <a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a></dt>
+<dd><p>射线测试。</p>
+</dd>
+<dt><code>point</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>当方法完成时，包含交叉点，或者<a class="xref" href="Stride.Core.Mathematics.Vector3.html#Stride_Core_Mathematics_Vector3_Zero">无</a>如果没有十字路口。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.Intersects*" id="Stride_Core_Mathematics_Ray_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Intersects(Stride.Core.Mathematics.Vector3@)" id="Stride_Core_Mathematics_Ray_Intersects_Stride_Core_Mathematics_Vector3__">
+  Intersects(ref readonly Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L69" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象和点之间是否有交叉点。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly Vector3 point)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>point</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>测试的要点。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.Intersects*" id="Stride_Core_Mathematics_Ray_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Intersects(Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Vector3@)" id="Stride_Core_Mathematics_Ray_Intersects_Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Vector3__">
+  Intersects(ref readonly Vector3, ref readonly Vector3, ref readonly Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L139" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与三角形之间是否有交叉点。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly Vector3 vertex1, ref readonly Vector3 vertex2, ref readonly Vector3 vertex3)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vertex1</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>三角形的第一个顶点测试。</p>
+</dd>
+<dt><code>vertex2</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>三角形的第二个顶点来测试。</p>
+</dd>
+<dt><code>vertex3</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>三角形的第三个顶点进行测试。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.Intersects*" id="Stride_Core_Mathematics_Ray_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Intersects(Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Vector3@)" id="Stride_Core_Mathematics_Ray_Intersects_Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Vector3__">
+  Intersects(ref readonly Vector3, ref readonly Vector3, ref readonly Vector3, out Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L168" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与三角形之间是否有交叉点。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly Vector3 vertex1, ref readonly Vector3 vertex2, ref readonly Vector3 vertex3, out Vector3 point)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vertex1</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>三角形的第一个顶点测试。</p>
+</dd>
+<dt><code>vertex2</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>三角形的第二个顶点来测试。</p>
+</dd>
+<dt><code>vertex3</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>三角形的第三个顶点进行测试。</p>
+</dd>
+<dt><code>point</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>当方法完成时，包含交叉点，或者<a class="xref" href="Stride.Core.Mathematics.Vector3.html#Stride_Core_Mathematics_Vector3_Zero">无</a>如果没有十字路口。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.Intersects*" id="Stride_Core_Mathematics_Ray_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.Intersects(Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Vector3@,System.Single@)" id="Stride_Core_Mathematics_Ray_Intersects_Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Vector3__System_Single__">
+  Intersects(ref readonly Vector3, ref readonly Vector3, ref readonly Vector3, out float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L154" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与三角形之间是否有交叉点。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly Vector3 vertex1, ref readonly Vector3 vertex2, ref readonly Vector3 vertex3, out float distance)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vertex1</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>三角形的第一个顶点测试。</p>
+</dd>
+<dt><code>vertex2</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>三角形的第二个顶点来测试。</p>
+</dd>
+<dt><code>vertex3</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>三角形的第三个顶点进行测试。</p>
+</dd>
+<dt><code>distance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>当方法完成时，包含交叉点的距离，如果没有交叉点则包含0.</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.ToString*" id="Stride_Core_Mathematics_Ray_ToString_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.ToString" id="Stride_Core_Mathematics_Ray_ToString">
+  ToString()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L271" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>代表此实例。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly string ToString()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">字符串</a>代表此实例。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.ToString*" id="Stride_Core_Mathematics_Ray_ToString_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.ToString(System.String,System.IFormatProvider)" id="Stride_Core_Mathematics_Ray_ToString_System_String_System_IFormatProvider_">
+  ToString(string?, IFormatProvider?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L281" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>代表此实例。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly string ToString(string? format, IFormatProvider? formatProvider)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>format</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>这个格式</p>
+</dd>
+<dt><code>formatProvider</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iformatprovider">IFormatProvider</a></dt>
+<dd><p>格式提供者。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">字符串</a>代表此实例。</p>
+</dd>
+</dl>
+<h2 class="section" id="operators">运算符</h2>
+<a data-uid="Stride.Core.Mathematics.Ray.op_Equality*" id="Stride_Core_Mathematics_Ray_op_Equality_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.op_Equality(Stride.Core.Mathematics.Ray,Stride.Core.Mathematics.Ray)" id="Stride_Core_Mathematics_Ray_op_Equality_Stride_Core_Mathematics_Ray_Stride_Core_Mathematics_Ray_">
+  operator ==(Ray, Ray)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L249" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>二物平等之验。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator ==(Ray left, Ray right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a></dt>
+<dd><p>比较的第一个值。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a></dt>
+<dd><p>第二值相比较。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<code class="paramref">left</code>具有与<code class="paramref">right</code>否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Ray.op_Inequality*" id="Stride_Core_Mathematics_Ray_op_Inequality_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Ray.op_Inequality(Stride.Core.Mathematics.Ray,Stride.Core.Mathematics.Ray)" id="Stride_Core_Mathematics_Ray_op_Inequality_Stride_Core_Mathematics_Ray_Stride_Core_Mathematics_Ray_">
+  operator !=(Ray, Ray)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L260" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>测试两个对象之间的不平等。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator !=(Ray left, Ray right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a></dt>
+<dd><p>比较的第一个值。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a></dt>
+<dd><p>第二值相比较。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<code class="paramref">left</code>具有与<code class="paramref">right</code>否则<code>false</code>。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Ray.cs/#L39">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

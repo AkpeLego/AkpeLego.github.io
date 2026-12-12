@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>结构体 Plane | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="结构体 Plane | Stride API " name="title"/>
+<meta content="Represents a plane in three dimensional space." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Mathematics_Plane.md&amp;value=---%0Auid%3A%20Stride.Core.Mathematics.Plane%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Mathematics.Plane">
+<h1 class="text-break" data-uid="Stride.Core.Mathematics.Plane" id="Stride_Core_Mathematics_Plane">
+结构体   Plane  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L39" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Mathematics.html">Mathematics</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.Mathematics.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>代表一个三维空间的平面。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataContract]
+public struct Plane : IEquatable&lt;Plane&gt;, ISpanFormattable, IFormattable, IIntersectableWithRay</code></pre>
+</div>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a>&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.ispanformattable">ISpanFormattable</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iformattable">IFormattable</a></div>
+<div><a class="xref" href="Stride.Core.Mathematics.IIntersectableWithRay.html">IIntersectableWithRay</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsPointer__1___0__">UnsafeUtilities.AsPointer&lt;T&gt;(ref T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsReadOnlySpan__2___0__System_Int32_">UnsafeUtilities.AsReadOnlySpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_AsSpan__2___0__System_Int32_">UnsafeUtilities.AsSpan&lt;TFrom, TTo&gt;(scoped ref TFrom, int)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__2___0__">UnsafeUtilities.As&lt;TFrom, TTo&gt;(ref TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_BitCast__2___0_">UnsafeUtilities.BitCast&lt;TFrom, TTo&gt;(TFrom)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Mathematics.Plane.#ctor*" id="Stride_Core_Mathematics_Plane__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.#ctor(Stride.Core.Mathematics.Vector3,Stride.Core.Mathematics.Vector3)" id="Stride_Core_Mathematics_Plane__ctor_Stride_Core_Mathematics_Vector3_Stride_Core_Mathematics_Vector3_">
+  Plane(Vector3, Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L82" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Plane(Vector3 point, Vector3 normal)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>point</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>飞机上的任何一点</p>
+</dd>
+<dt><code>normal</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>飞机的正常载体。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.#ctor*" id="Stride_Core_Mathematics_Plane__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.#ctor(Stride.Core.Mathematics.Vector3,Stride.Core.Mathematics.Vector3,Stride.Core.Mathematics.Vector3)" id="Stride_Core_Mathematics_Plane__ctor_Stride_Core_Mathematics_Vector3_Stride_Core_Mathematics_Vector3_Stride_Core_Mathematics_Vector3_">
+  Plane(Vector3, Vector3, Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L105" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Plane(Vector3 point1, Vector3 point2, Vector3 point3)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>point1</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>三角形定义平面的第一点。</p>
+</dd>
+<dt><code>point2</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>三角形定义平面的第二点。</p>
+</dd>
+<dt><code>point3</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>三角形定义平面的第三点。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.#ctor*" id="Stride_Core_Mathematics_Plane__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.#ctor(Stride.Core.Mathematics.Vector3,System.Single)" id="Stride_Core_Mathematics_Plane__ctor_Stride_Core_Mathematics_Vector3_System_Single_">
+  Plane(Vector3, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L93" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Plane(Vector3 value, float d)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>飞机的正常情况</p>
+</dd>
+<dt><code>d</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>飞机沿正常距离与原产地的距离</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.#ctor*" id="Stride_Core_Mathematics_Plane__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.#ctor(System.Single)" id="Stride_Core_Mathematics_Plane__ctor_System_Single_">
+  Plane(float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L57" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Plane(float value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>为所有组件分配的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.#ctor*" id="Stride_Core_Mathematics_Plane__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.#ctor(System.Single,System.Single,System.Single,System.Single)" id="Stride_Core_Mathematics_Plane__ctor_System_Single_System_Single_System_Single_System_Single_">
+  Plane(float, float, float, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L69" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Plane(float a, float b, float c, float d)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>a</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>正常的X组件。</p>
+</dd>
+<dt><code>b</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>正常的Y组件。</p>
+</dd>
+<dt><code>c</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>正常的Z组件。</p>
+</dd>
+<dt><code>d</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>平面沿平面沿原产地的距离。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.#ctor*" id="Stride_Core_Mathematics_Plane__ctor_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.#ctor(System.Single[])" id="Stride_Core_Mathematics_Plane__ctor_System_Single___">
+  Plane(float[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L130" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a>坚固。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Plane(float[] values)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>[]</dt>
+<dd><p>为平面的A,B,C,和D组件指定值。 这必须是一个包含四个元素的阵列。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">values</code>这是<code>null</code>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>丢弃时<code class="paramref">values</code>包含多或少四个元素。</p>
+</dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.Mathematics.Plane.D" id="Stride_Core_Mathematics_Plane_D">
+  D
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L51" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>平面沿平面沿原产地的距离。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public float D</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Normal" id="Stride_Core_Mathematics_Plane_Normal">
+  Normal
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L46" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>平面的正常载体。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Vector3 Normal</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Mathematics.Plane.Item*" id="Stride_Core_Mathematics_Plane_Item_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Item(System.Int32)" id="Stride_Core_Mathematics_Plane_Item_System_Int32_">
+  this[int]
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L150" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在指定的索引中获取或设置组件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public float this[int index] { get; set; }</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>访问组件的索引。 0用于A部分，1用于B部分，2用于C部分，3用于D部分。</p>
+</dd>
+</dl>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>视指数而定，A,B,C,或D部分的值。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>扔的时候<code class="paramref">index</code>范围 [0, 3]。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Mathematics.Plane.Dot*" id="Stride_Core_Mathematics_Plane_Dot_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Dot(Stride.Core.Mathematics.Plane,Stride.Core.Mathematics.Vector4)" id="Stride_Core_Mathematics_Plane_Dot_Stride_Core_Mathematics_Plane_Stride_Core_Mathematics_Vector4_">
+  Dot(Plane, Vector4)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L352" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算指定的矢量和平面的点产品。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float Dot(Plane left, Vector4 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>源头飞机。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a></dt>
+<dd><p>源向量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>指定平面和矢量的点产物。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Dot*" id="Stride_Core_Mathematics_Plane_Dot_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Dot(Stride.Core.Mathematics.Plane@,Stride.Core.Mathematics.Vector4@,System.Single@)" id="Stride_Core_Mathematics_Plane_Dot_Stride_Core_Mathematics_Plane__Stride_Core_Mathematics_Vector4__System_Single__">
+  Dot(ref readonly Plane, ref readonly Vector4, out float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L341" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算指定的矢量和平面的点产品。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Dot(ref readonly Plane left, ref readonly Vector4 right, out float result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>源头飞机。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a></dt>
+<dd><p>源向量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>当方法完成时，包含指定的平面和矢量的点产物。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.DotCoordinate*" id="Stride_Core_Mathematics_Plane_DotCoordinate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.DotCoordinate(Stride.Core.Mathematics.Plane,Stride.Core.Mathematics.Vector3)" id="Stride_Core_Mathematics_Plane_DotCoordinate_Stride_Core_Mathematics_Plane_Stride_Core_Mathematics_Vector3_">
+  DotCoordinate(Plane, Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L374" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算指定的向量的点产品和平面的正常值加平面的距离值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float DotCoordinate(Plane left, Vector3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>源头飞机。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>源向量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>指定向量的点产物和平面的正常加上平面的距离值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.DotCoordinate*" id="Stride_Core_Mathematics_Plane_DotCoordinate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.DotCoordinate(Stride.Core.Mathematics.Plane@,Stride.Core.Mathematics.Vector3@,System.Single@)" id="Stride_Core_Mathematics_Plane_DotCoordinate_Stride_Core_Mathematics_Plane__Stride_Core_Mathematics_Vector3__System_Single__">
+  DotCoordinate(ref readonly Plane, ref readonly Vector3, out float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L363" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算指定的向量的点产品和平面的正常值加平面的距离值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void DotCoordinate(ref readonly Plane left, ref readonly Vector3 right, out float result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>源头飞机。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>源向量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>方法完成后，包含指定矢量的点产物和平面的正常值加上平面的距离值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.DotNormal*" id="Stride_Core_Mathematics_Plane_DotNormal_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.DotNormal(Stride.Core.Mathematics.Plane,Stride.Core.Mathematics.Vector3)" id="Stride_Core_Mathematics_Plane_DotNormal_Stride_Core_Mathematics_Plane_Stride_Core_Mathematics_Vector3_">
+  DotNormal(Plane, Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L396" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算指定向量和平面正常值的点产物。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static float DotNormal(Plane left, Vector3 right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>源头飞机。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>源向量。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>指定向量的点产物和平面的正常。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.DotNormal*" id="Stride_Core_Mathematics_Plane_DotNormal_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.DotNormal(Stride.Core.Mathematics.Plane@,Stride.Core.Mathematics.Vector3@,System.Single@)" id="Stride_Core_Mathematics_Plane_DotNormal_Stride_Core_Mathematics_Plane__Stride_Core_Mathematics_Vector3__System_Single__">
+  DotNormal(ref readonly Plane, ref readonly Vector3, out float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L385" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>计算指定向量和平面正常值的点产物。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void DotNormal(ref readonly Plane left, ref readonly Vector3 right, out float result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>源头飞机。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>源向量。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>当方法完成时，包含指定矢量的点产品和平面的正常。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Equals*" id="Stride_Core_Mathematics_Plane_Equals_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Equals(Stride.Core.Mathematics.Plane)" id="Stride_Core_Mathematics_Plane_Equals_Stride_Core_Mathematics_Plane_">
+  Equals(Plane)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L780" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否指定<a class="xref" href="Stride.Core.Mathematics.Vector4.html">Vector4</a>与此实例相同。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly bool Equals(Plane value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Mathematics.Vector4.html">向量4</a>比较一下此实例。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定<a class="xref" href="Stride.Core.Mathematics.Vector4.html">向量4</a>与此实例相同；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Equals*" id="Stride_Core_Mathematics_Plane_Equals_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Equals(System.Object)" id="Stride_Core_Mathematics_Plane_Equals_System_Object_">
+  Equals(object?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L792" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否指定<span class="xref">object</span>与此实例相同。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly bool Equals(object? value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <span class="xref">object</span></dt>
+<dd><p>那个<span class="xref">object</span>比较一下此实例。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果指定<span class="xref">object</span>与此实例相同；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.GetHashCode*" id="Stride_Core_Mathematics_Plane_GetHashCode_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.GetHashCode" id="Stride_Core_Mathematics_Plane_GetHashCode">
+  GetHashCode()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L768" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回此实例的散列代码。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly int GetHashCode()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>适合用于散列算法的散列代码和像散列表这样的数据结构。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Intersects*" id="Stride_Core_Mathematics_Plane_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Intersects(Stride.Core.Mathematics.BoundingBox@)" id="Stride_Core_Mathematics_Plane_Intersects_Stride_Core_Mathematics_BoundingBox__">
+  Intersects(ref readonly BoundingBox)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L295" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.BoundingBox.html">BoundingBox</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PlaneIntersectionType Intersects(ref readonly BoundingBox box)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>box</code> <a class="xref" href="Stride.Core.Mathematics.BoundingBox.html">BoundingBox</a></dt>
+<dd><p>盒子来测试。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.PlaneIntersectionType.html">PlaneIntersectionType</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Intersects*" id="Stride_Core_Mathematics_Plane_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Intersects(Stride.Core.Mathematics.BoundingSphere@)" id="Stride_Core_Mathematics_Plane_Intersects_Stride_Core_Mathematics_BoundingSphere__">
+  Intersects(ref readonly BoundingSphere)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L305" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.BoundingSphere.html">BoundingSphere</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PlaneIntersectionType Intersects(ref readonly BoundingSphere sphere)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>sphere</code> <a class="xref" href="Stride.Core.Mathematics.BoundingSphere.html">BoundingSphere</a></dt>
+<dd><p>测试的球体。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.PlaneIntersectionType.html">PlaneIntersectionType</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Intersects*" id="Stride_Core_Mathematics_Plane_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Intersects(Stride.Core.Mathematics.Plane@)" id="Stride_Core_Mathematics_Plane_Intersects_Stride_Core_Mathematics_Plane__">
+  Intersects(ref readonly Plane)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L261" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly Plane plane)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>测试的飞机。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Intersects*" id="Stride_Core_Mathematics_Plane_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Intersects(Stride.Core.Mathematics.Plane@,Stride.Core.Mathematics.Ray@)" id="Stride_Core_Mathematics_Plane_Intersects_Stride_Core_Mathematics_Plane__Stride_Core_Mathematics_Ray__">
+  Intersects(ref readonly Plane, out Ray)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L273" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly Plane plane, out Ray line)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>测试的飞机。</p>
+</dd>
+<dt><code>line</code> <a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a></dt>
+<dd><p>当该方法完成时，包含作为<a class="xref" href="Stride.Core.Mathematics.Ray.html">筽</a>，或者没有交叉点的零射线。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Intersects*" id="Stride_Core_Mathematics_Plane_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Intersects(Stride.Core.Mathematics.Ray@)" id="Stride_Core_Mathematics_Plane_Intersects_Stride_Core_Mathematics_Ray__">
+  Intersects(ref readonly Ray)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L226" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly Ray ray)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>ray</code> <a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a></dt>
+<dd><p>射线测试。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Intersects*" id="Stride_Core_Mathematics_Plane_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Intersects(Stride.Core.Mathematics.Ray@,Stride.Core.Mathematics.Vector3@)" id="Stride_Core_Mathematics_Plane_Intersects_Stride_Core_Mathematics_Ray__Stride_Core_Mathematics_Vector3__">
+  Intersects(ref readonly Ray, out Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L251" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly Ray ray, out Vector3 point)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>ray</code> <a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a></dt>
+<dd><p>射线测试。</p>
+</dd>
+<dt><code>point</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>当方法完成时，包含交叉点，或者<a class="xref" href="Stride.Core.Mathematics.Vector3.html#Stride_Core_Mathematics_Vector3_Zero">无</a>如果没有十字路口。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Intersects*" id="Stride_Core_Mathematics_Plane_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Intersects(Stride.Core.Mathematics.Ray@,System.Single@)" id="Stride_Core_Mathematics_Plane_Intersects_Stride_Core_Mathematics_Ray__System_Single__">
+  Intersects(ref readonly Ray, out float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L239" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与 a 之间是否有交叉点<a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Intersects(ref readonly Ray ray, out float distance)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>ray</code> <a class="xref" href="Stride.Core.Mathematics.Ray.html">Ray</a></dt>
+<dd><p>射线测试。</p>
+</dd>
+<dt><code>distance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>当方法完成时，包含交叉点的距离，如果没有交叉点则包含0.</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Intersects*" id="Stride_Core_Mathematics_Plane_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Intersects(Stride.Core.Mathematics.Vector3@)" id="Stride_Core_Mathematics_Plane_Intersects_Stride_Core_Mathematics_Vector3__">
+  Intersects(ref readonly Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L216" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象和点之间是否有交叉点。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PlaneIntersectionType Intersects(ref readonly Vector3 point)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>point</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>测试的要点。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.PlaneIntersectionType.html">PlaneIntersectionType</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Intersects*" id="Stride_Core_Mathematics_Plane_Intersects_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Intersects(Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Vector3@)" id="Stride_Core_Mathematics_Plane_Intersects_Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Vector3__">
+  Intersects(ref readonly Vector3, ref readonly Vector3, ref readonly Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L285" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定当前对象与三角形之间是否有交叉点。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PlaneIntersectionType Intersects(ref readonly Vector3 vertex1, ref readonly Vector3 vertex2, ref readonly Vector3 vertex3)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>vertex1</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>三角形的第一个顶点测试。</p>
+</dd>
+<dt><code>vertex2</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>三焦之第二顶为试。</p>
+</dd>
+<dt><code>vertex3</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>三角形的第三个顶点进行测试。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.PlaneIntersectionType.html">PlaneIntersectionType</a></dt>
+<dd><p>两个物体是否交叉。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Multiply*" id="Stride_Core_Mathematics_Plane_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Multiply(Stride.Core.Mathematics.Plane,System.Single)" id="Stride_Core_Mathematics_Plane_Multiply_Stride_Core_Mathematics_Plane_System_Single_">
+  Multiply(Plane, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L330" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>按给定的缩放因子缩放平面。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Plane Multiply(Plane value, float scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>飞机到规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>飞机的缩放量</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>缩放的飞机。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Multiply*" id="Stride_Core_Mathematics_Plane_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Multiply(Stride.Core.Mathematics.Plane@,System.Single,Stride.Core.Mathematics.Plane@)" id="Stride_Core_Mathematics_Plane_Multiply_Stride_Core_Mathematics_Plane__System_Single_Stride_Core_Mathematics_Plane__">
+  Multiply(ref readonly Plane, float, out Plane)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L316" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>按给定的缩放因子缩放平面。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Multiply(ref readonly Plane value, float scale, out Plane result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>飞机到规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>飞机的缩放量</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>当方法完成时，包含缩放平面。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Negate*" id="Stride_Core_Mathematics_Plane_Negate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Negate" id="Stride_Core_Mathematics_Plane_Negate">
+  Negate()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L181" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过否定一个平面的所有系数来抵消一个平面，这导致一个平面朝着相反的方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Negate()</code></pre>
+</div>
+<a data-uid="Stride.Core.Mathematics.Plane.Negate*" id="Stride_Core_Mathematics_Plane_Negate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Negate(Stride.Core.Mathematics.Plane)" id="Stride_Core_Mathematics_Plane_Negate_Stride_Core_Mathematics_Plane_">
+  Negate(Plane)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L490" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过否定一个平面的所有系数来抵消一个平面，这导致一个平面朝着相反的方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Plane Negate(Plane plane)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>源头飞机。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>翻转的飞机。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Negate*" id="Stride_Core_Mathematics_Plane_Negate_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Negate(Stride.Core.Mathematics.Plane@,Stride.Core.Mathematics.Plane@)" id="Stride_Core_Mathematics_Plane_Negate_Stride_Core_Mathematics_Plane__Stride_Core_Mathematics_Plane__">
+  Negate(ref readonly Plane, out Plane)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L477" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过否定一个平面的所有系数来抵消一个平面，这导致一个平面朝着相反的方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Negate(ref readonly Plane plane, out Plane result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>源头飞机。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>当方法完成时，包含翻转的平面。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Normalize*" id="Stride_Core_Mathematics_Plane_Normalize_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Normalize" id="Stride_Core_Mathematics_Plane_Normalize">
+  Normalize()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L192" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>改变平面正常矢量的系数，使其为单位长度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Normalize()</code></pre>
+</div>
+<a data-uid="Stride.Core.Mathematics.Plane.Normalize*" id="Stride_Core_Mathematics_Plane_Normalize_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Normalize(Stride.Core.Mathematics.Plane)" id="Stride_Core_Mathematics_Plane_Normalize_Stride_Core_Mathematics_Plane_">
+  Normalize(Plane)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L466" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>改变平面正常矢量的系数，使其为单位长度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Plane Normalize(Plane plane)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>源头飞机。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>正常的飞机。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Normalize*" id="Stride_Core_Mathematics_Plane_Normalize_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Normalize(Stride.Core.Mathematics.Plane@,Stride.Core.Mathematics.Plane@)" id="Stride_Core_Mathematics_Plane_Normalize_Stride_Core_Mathematics_Plane__Stride_Core_Mathematics_Plane__">
+  Normalize(ref readonly Plane, out Plane)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L451" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>改变平面正常矢量的系数，使其为单位长度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Normalize(ref readonly Plane plane, out Plane result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>源头飞机。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>当方法完成后，包含正版平面。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Normalize*" id="Stride_Core_Mathematics_Plane_Normalize_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Normalize(System.Single,System.Single,System.Single,System.Single,Stride.Core.Mathematics.Plane@)" id="Stride_Core_Mathematics_Plane_Normalize_System_Single_System_Single_System_Single_System_Single_Stride_Core_Mathematics_Plane__">
+  Normalize(float, float, float, float, out Plane)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L436" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建单位长度的平面。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Normalize(float normalX, float normalY, float normalZ, float planeD, out Plane result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>normalX</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>正常的X组件。</p>
+</dd>
+<dt><code>normalY</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>正常的Y组件。</p>
+</dd>
+<dt><code>normalZ</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>正常的Z组件。</p>
+</dd>
+<dt><code>planeD</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>平面沿平面沿原产地的距离。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>当方法完成后，包含正版平面。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Project*" id="Stride_Core_Mathematics_Plane_Project_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Project(Stride.Core.Mathematics.Plane,Stride.Core.Mathematics.Vector3)" id="Stride_Core_Mathematics_Plane_Project_Stride_Core_Mathematics_Plane_Stride_Core_Mathematics_Vector3_">
+  Project(Plane, Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L422" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在飞机上投射一个点。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Vector3 Project(Plane plane, Vector3 point)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>飞机投射点。</p>
+</dd>
+<dt><code>point</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>投影点。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>预测点。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Project*" id="Stride_Core_Mathematics_Plane_Project_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Project(Stride.Core.Mathematics.Plane@,Stride.Core.Mathematics.Vector3@,Stride.Core.Mathematics.Vector3@)" id="Stride_Core_Mathematics_Plane_Project_Stride_Core_Mathematics_Plane__Stride_Core_Mathematics_Vector3__Stride_Core_Mathematics_Vector3__">
+  Project(ref readonly Plane, ref readonly Vector3, out Vector3)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L407" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在飞机上投射一个点。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Project(ref readonly Plane plane, ref readonly Vector3 point, out Vector3 result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>飞机投射点。</p>
+</dd>
+<dt><code>point</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>投影点。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Vector3.html">Vector3</a></dt>
+<dd><p>预测点。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.ToArray*" id="Stride_Core_Mathematics_Plane_ToArray_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.ToArray" id="Stride_Core_Mathematics_Plane_ToArray">
+  ToArray()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L206" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>创建包含平面元素的阵列。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public float[] ToArray()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a>[]</dt>
+<dd><p>包含平面组件的四元素阵列。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.ToString*" id="Stride_Core_Mathematics_Plane_ToString_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.ToString" id="Stride_Core_Mathematics_Plane_ToString">
+  ToString()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L723" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>代表此实例。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override readonly string ToString()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">字符串</a>代表此实例。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.ToString*" id="Stride_Core_Mathematics_Plane_ToString_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.ToString(System.String,System.IFormatProvider)" id="Stride_Core_Mathematics_Plane_ToString_System_String_System_IFormatProvider_">
+  ToString(string?, IFormatProvider?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L733" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>回返a<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>代表此实例。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public readonly string ToString(string? format, IFormatProvider? formatProvider)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>format</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>这个格式</p>
+</dd>
+<dt><code>formatProvider</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iformatprovider">IFormatProvider</a></dt>
+<dd><p>格式提供者。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>A <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">字符串</a>代表此实例。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Transform*" id="Stride_Core_Mathematics_Plane_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Transform(Stride.Core.Mathematics.Plane,Stride.Core.Mathematics.Matrix)" id="Stride_Core_Mathematics_Plane_Transform_Stride_Core_Mathematics_Plane_Stride_Core_Mathematics_Matrix_">
+  Transform(Plane, Matrix)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L627" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过矩阵转换一个正态平面。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Plane Transform(Plane plane, Matrix transformation)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>正常的源代码平面。</p>
+</dd>
+<dt><code>transformation</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>变形矩阵。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>当方法完成后，包含变换的平面。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Transform*" id="Stride_Core_Mathematics_Plane_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Transform(Stride.Core.Mathematics.Plane,Stride.Core.Mathematics.Quaternion)" id="Stride_Core_Mathematics_Plane_Transform_Stride_Core_Mathematics_Plane_Stride_Core_Mathematics_Quaternion_">
+  Transform(Plane, Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L532" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过四角旋转来改变一个正态平面。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Plane Transform(Plane plane, Quaternion rotation)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>正常的源代码平面。</p>
+</dd>
+<dt><code>rotation</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>四角旋转。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>变形飞机。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Transform*" id="Stride_Core_Mathematics_Plane_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Transform(Stride.Core.Mathematics.Plane@,Stride.Core.Mathematics.Matrix@,Stride.Core.Mathematics.Plane@)" id="Stride_Core_Mathematics_Plane_Transform_Stride_Core_Mathematics_Plane__Stride_Core_Mathematics_Matrix__Stride_Core_Mathematics_Plane__">
+  Transform(ref readonly Plane, ref readonly Matrix, out Plane)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L606" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过矩阵转换一个正态平面。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Transform(ref readonly Plane plane, ref readonly Matrix transformation, out Plane result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>正常的源代码平面。</p>
+</dd>
+<dt><code>transformation</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>变形矩阵。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>当方法完成后，包含变换的平面。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Transform*" id="Stride_Core_Mathematics_Plane_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Transform(Stride.Core.Mathematics.Plane@,Stride.Core.Mathematics.Quaternion@,Stride.Core.Mathematics.Plane@)" id="Stride_Core_Mathematics_Plane_Transform_Stride_Core_Mathematics_Plane__Stride_Core_Mathematics_Quaternion__Stride_Core_Mathematics_Plane__">
+  Transform(ref readonly Plane, ref readonly Quaternion, out Plane)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L501" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过四角旋转来改变一个正态平面。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Transform(ref readonly Plane plane, ref readonly Quaternion rotation, out Plane result)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>正常的源代码平面。</p>
+</dd>
+<dt><code>rotation</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>四角旋转。</p>
+</dd>
+<dt><code>result</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>当方法完成后，包含变换的平面。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Transform*" id="Stride_Core_Mathematics_Plane_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Transform(Stride.Core.Mathematics.Plane[],Stride.Core.Mathematics.Matrix@)" id="Stride_Core_Mathematics_Plane_Transform_Stride_Core_Mathematics_Plane___Stride_Core_Mathematics_Matrix__">
+  Transform(Plane[], ref readonly Matrix)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L650" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过矩阵来转换一系列的平面。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Transform(Plane[] planes, ref readonly Matrix transformation)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>planes</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a>[]</dt>
+<dd><p>变形的平面阵列</p>
+</dd>
+<dt><code>transformation</code> <a class="xref" href="Stride.Core.Mathematics.Matrix.html">Matrix</a></dt>
+<dd><p>变形矩阵。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">planes</code>这是<code>null</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.Transform*" id="Stride_Core_Mathematics_Plane_Transform_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.Transform(Stride.Core.Mathematics.Plane[],Stride.Core.Mathematics.Quaternion@)" id="Stride_Core_Mathematics_Plane_Transform_Stride_Core_Mathematics_Plane___Stride_Core_Mathematics_Quaternion__">
+  Transform(Plane[], ref readonly Quaternion)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L566" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过四角旋转来改变一系列的平面。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Transform(Plane[] planes, ref readonly Quaternion rotation)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>planes</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a>[]</dt>
+<dd><p>变形的平面阵列</p>
+</dd>
+<dt><code>rotation</code> <a class="xref" href="Stride.Core.Mathematics.Quaternion.html">Quaternion</a></dt>
+<dd><p>四角旋转。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>丢弃时<code class="paramref">planes</code>这是<code>null</code>。</p>
+</dd>
+</dl>
+<h2 class="section" id="operators">运算符</h2>
+<a data-uid="Stride.Core.Mathematics.Plane.op_Equality*" id="Stride_Core_Mathematics_Plane_op_Equality_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.op_Equality(Stride.Core.Mathematics.Plane,Stride.Core.Mathematics.Plane)" id="Stride_Core_Mathematics_Plane_op_Equality_Stride_Core_Mathematics_Plane_Stride_Core_Mathematics_Plane_">
+  operator ==(Plane, Plane)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L701" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>二物平等之验。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator ==(Plane left, Plane right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>比较的第一个值。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>第二值相比较。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<code class="paramref">left</code>具有与<code class="paramref">right</code>否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.op_Inequality*" id="Stride_Core_Mathematics_Plane_op_Inequality_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.op_Inequality(Stride.Core.Mathematics.Plane,Stride.Core.Mathematics.Plane)" id="Stride_Core_Mathematics_Plane_op_Inequality_Stride_Core_Mathematics_Plane_Stride_Core_Mathematics_Plane_">
+  operator !=(Plane, Plane)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L712" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>测试两个对象之间的不平等。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool operator !=(Plane left, Plane right)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>left</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>比较的第一个值。</p>
+</dd>
+<dt><code>right</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>第二值相比较。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>若为<code class="paramref">left</code>具有与<code class="paramref">right</code>否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.op_Multiply*" id="Stride_Core_Mathematics_Plane_op_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.op_Multiply(Stride.Core.Mathematics.Plane,System.Single)" id="Stride_Core_Mathematics_Plane_op_Multiply_Stride_Core_Mathematics_Plane_System_Single_">
+  operator *(Plane, float)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L681" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>按给定的数值缩放平面。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Plane operator *(Plane plane, float scale)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>飞机到规模。</p>
+</dd>
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>飞机的缩放量</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>缩放的飞机。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.op_Multiply*" id="Stride_Core_Mathematics_Plane_op_Multiply_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.op_Multiply(System.Single,Stride.Core.Mathematics.Plane)" id="Stride_Core_Mathematics_Plane_op_Multiply_System_Single_Stride_Core_Mathematics_Plane_">
+  operator *(float, Plane)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L670" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>按给定的数值缩放平面。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Plane operator *(float scale, Plane plane)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd><p>飞机的缩放量</p>
+</dd>
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>飞机到规模。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>缩放的飞机。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Mathematics.Plane.op_UnaryNegation*" id="Stride_Core_Mathematics_Plane_op_UnaryNegation_"></a>
+<h3 data-uid="Stride.Core.Mathematics.Plane.op_UnaryNegation(Stride.Core.Mathematics.Plane)" id="Stride_Core_Mathematics_Plane_op_UnaryNegation_Stride_Core_Mathematics_Plane_">
+  operator -(Plane)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L690" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过否定一个平面的所有系数来抵消一个平面，这导致一个平面朝着相反的方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Plane operator -(Plane plane)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>plane</code> <a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Plane.html">Plane</a></dt>
+<dd><p>被否定的飞机。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.Mathematics/Plane.cs/#L39">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

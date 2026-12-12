@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>文件系统 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="文件系统 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="文件系统">文件系统</h1>
+
+<div class="WARNING">
+<h5>警告</h5>
+<p>本文档仍在编写中。</p>
+</div>
+
+<p>建议使用静态类 @'Stride.Core.IO.VirtualFileSystem' 跨平台访问文件。它提供读取、写入、复制、检查存在性和删除文件等所有基本操作。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>路径分隔符是 /（Unix/Linux 约定）。</p>
+</div>
+<h2 id="代码示例">代码示例</h2>
+<pre><code class="lang-cs">// 通过 VirtualFileSystem 打开文件
+var gamesave1 = VirtualFileSystem.OpenStream(&quot;/roaming/gamesave001.dat&quot;, VirtualFileMode.Open, VirtualFileAccess.Read);
+ 
+// 或者，通过其文件系统提供程序（挂载点）直接访问同一文件
+var gamesave2 = VirtualFileSystem.ApplicationRoaming.OpenStream(&quot;gamesave001.dat&quot;, VirtualFileMode.Open, VirtualFileAccess.Read);
+</code></pre>
+<h2 id="默认挂载点">默认挂载点</h2>
+<table>
+<thead>
+<tr>
+<th>挂载点</th>
+<th>说明</th>
+<th>可写</th>
+<th>云同步</th>
+<th>备注</th>
+<th>PC</th>
+<th>Android</th>
+<th>iOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>data</td>
+<td>应用数据，由包部署</td>
+<td>✗</td>
+<td>✗</td>
+<td></td>
+<td>输出目录/data</td>
+<td>APK 本身</td>
+<td>部署包目录</td>
+</tr>
+<tr>
+<td>binary</td>
+<td>应用二进制文件，由包部署</td>
+<td>✗</td>
+<td>✗</td>
+<td>通常与 <em>app_data</em> 相同（Android 除外）</td>
+<td>程序集目录</td>
+<td>程序集目录</td>
+<td>程序集目录</td>
+</tr>
+<tr>
+<td>roaming</td>
+<td>用户特定数据（漫游）</td>
+<td>✓</td>
+<td>✓</td>
+<td>备份</td>
+<td>输出目录/roaming，<em>%APPDATA%</em></td>
+<td><em>$(Context.getFilesDir)/roaming</em></td>
+<td>Library/roaming</td>
+</tr>
+<tr>
+<td>local</td>
+<td>用户应用数据</td>
+<td>✓</td>
+<td>✓</td>
+<td>备份</td>
+<td>输出目录/local</td>
+<td>$(Context.getFilesDir)local</td>
+<td>Library/local</td>
+</tr>
+<tr>
+<td>cache</td>
+<td>应用缓存</td>
+<td>✓</td>
+<td>✗</td>
+<td>DLC 等。可能被用户手动删除（恢复、清除数据等）</td>
+<td>输出目录/cache，带不备份标记</td>
+<td><em>$(Context.getFilesDir)/cache</em></td>
+<td>Library/caches</td>
+</tr>
+<tr>
+<td>tmp</td>
+<td>应用临时数据</td>
+<td>✓</td>
+<td>✗</td>
+<td>可能被操作系统无提示删除</td>
+<td>输出目录/temp，<em>%TEMP%/%APPNAME%</em></td>
+<td><em>$(Context.getCacheDir)</em></td>
+<td>tmp</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

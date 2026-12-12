@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>XML 注释与文档 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="XML 注释与文档 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="xml-注释与文档">XML 注释与文档</h1>
+
+<p>为 Stride 做贡献不仅涉及代码改动，还要求保持<a href="https://doc.stride3d.net/latest/en/index.html">文档</a>（包括 <a href="https://doc.stride3d.net/latest/en/api/index.html">API 文档</a>和<a href="https://doc.stride3d.net/latest/en/manual/index.html">手册</a>）的最新和完整。</p>
+<h2 id="强制要求文档更新">强制要求文档更新</h2>
+<p>Stride 团队在 PR 审核流程中优先考虑文档，以维持信息的准确性和完整性。确保每次改动都附带文档更新，有助于用户和贡献者都能理解并有效利用 Stride 的功能。</p>
+<h2 id="api-文档">API 文档</h2>
+<p>为了照顾 IDE 用户以及使用生成的 API 文档的用户，C# 中的任何 <code>public</code> 接口、类、方法、属性都必须使用 <a href="https://dotnet.github.io/docfx/docs/basic-concepts.html">XML 注释</a>进行完整记录。这种做法让用户能在 IDE 中获得上下文信息，并有助于生成全面的 API 文档。</p>
+<p><strong>API 文档要点：</strong></p>
+<ul>
+<li><strong>XML 注释：</strong> 所有打算供使用的 <code>public</code> 成员都应包含描述性的 XML 注释。这些注释是生成有用 API 文档的基础，并直接在 IDE 中提供必要的指导。</li>
+<li><strong>描述性信息：</strong> 注释应清楚描述用途、参数、返回值以及方法或属性抛出的任何异常。对于将这些功能集成到自己工程中的开发者来说，这些信息非常宝贵。</li>
+<li><strong>使用 <code>&lt;remarks&gt;&lt;/remarks&gt;</code>：</strong> 要提供额外的上下文或用法示例，可以在 XML 注释中使用 <code>&lt;remarks&gt;</code> 标签补充信息。这能增进理解，并展示 API 元素的实际应用。</li>
+</ul>
+<h2 id="更新手册">更新手册</h2>
+<p>重大改动，例如引入新功能或修改现有功能，都需要更新 Stride 用户手册。这些更新必须准确反映改动内容，为用户提供有关使用 Stride 功能的最新信息。</p>
+<p>确保任何新贡献都附带手册更新，是 Stride 团队和我们出色的贡献者共同的责任。贡献者与我们审核团队之间的这种协作，有助于让我们的文档保持丰富，成为社区中每个人的宝贵资源。</p>
+<h2 id="发布说明">发布说明</h2>
+<p>正在开发中的版本的发布说明，即 <a href="https://github.com/stride3d/stride-docs">stride-docs</a> 仓库中的 <code>en/release-notes/&lt;version&gt;.md</code>（例如 4.5 开发期间为 <code>4.5.md</code>），应持续更新，汇总已合并且对社区值得关注的重要/重大 PR，例如新功能。发布说明以<strong>施工中</strong>提示开头，在准备好之前，<code>/en/release-notes/</code> 会打开上一版本的发布说明（见 <code>index.md</code>）。</p>
+<p>它们是所有计划纳入下一版本的重要变更的持续记录。保持其最新状态对于确保发布说明准确且详尽至关重要，从而<strong>简化发布流程</strong>。</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>几何属性 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="几何属性 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="几何属性">几何属性</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>材质的<strong>几何</strong>属性定义材质的形状。</p>
+<p><img src="media/geometry-properties.png" alt="几何属性"></p>
+<h2 id="细分">细分</h2>
+<p>实时细分利用 GPU 的硬件特性对三角形进行大规模细分。这会提升表面几何的真实感以及变形的潜力。</p>
+<p>你可以选择<strong>无</strong>、<strong>平面细分</strong>或<strong>点法线细分</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>无细分</th>
+<th>平面细分</th>
+<th>点法线细分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/material-attributes-2.png" alt="media/material-attributes-2.png"></td>
+<td><img src="media/material-attributes-3.png" alt="media/material-attributes-3.png"></td>
+<td><img src="media/material-attributes-4.png" alt="media/material-attributes-4.png"></td>
+</tr>
+</tbody>
+</table>
+<h3 id="平面细分">平面细分</h3>
+<p>该选项对网格进行均匀细分。</p>
+<p><img src="media/material-attributes-5.png" alt="media/material-attributes-5.png"></p>
+<p>在下面的图像中，注意平面细分如何添加了额外的三角形，但没有考虑曲率：</p>
+<table>
+<thead>
+<tr>
+<th>无细分</th>
+<th>平面细分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/material-attributes-6.png" alt="media/material-attributes-6.png"></td>
+<td><img src="media/material-attributes-7.png" alt="media/material-attributes-7.png"></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三角形大小</td>
+<td>细分后三角形在屏幕空间单位中的大小</td>
+</tr>
+<tr>
+<td>相邻边平均</td>
+<td>用相邻边值的平均值来调整三角形大小值</td>
+</tr>
+</tbody>
+</table>
+<h3 id="点法线细分">点法线细分</h3>
+<p>该选项使用网格法线提供的曲率对网格进行细分。</p>
+<p><img src="media/material-attributes-8.png" alt="media/material-attributes-8.png"></p>
+<p>下面的图像展示了点法线细分如何在考虑网格曲率的同时添加额外的三角形：</p>
+<table>
+<thead>
+<tr>
+<th>无细分</th>
+<th>点法线细分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/material-attributes-6.png" alt="media/material-attributes-6.png"></td>
+<td><img src="media/material-attributes-9.png" alt="media/material-attributes-9.png"></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三角形大小</td>
+<td>细分后三角形在屏幕空间单位中的大小</td>
+</tr>
+<tr>
+<td>相邻边平均</td>
+<td>用相邻边值的平均值来调整<strong>三角形大小</strong>和<strong>法线曲率</strong>值</td>
+</tr>
+</tbody>
+</table>
+<h2 id="位移">位移</h2>
+<p>在<strong>位移</strong>属性下，你可以指定<strong>位移贴图</strong>。它会改变网格的几何形状。</p>
+<p><img src="media/material-attributes-10.png" alt="media/material-attributes-10.png"></p>
+<p>根据应用位移的阶段不同，结果可能差别很大：</p>
+<table>
+<thead>
+<tr>
+<th>用顶点着色器做位移</th>
+<th>细分加位移</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/material-attributes-11.png" alt="media/material-attributes-11.png"></td>
+<td><img src="media/material-attributes-12.png" alt="media/material-attributes-12.png"></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>位移贴图</td>
+<td>作为<a href="material-maps.html">材质颜色提供器</a>的位移纹理</td>
+</tr>
+<tr>
+<td>强度</td>
+<td>位移的量</td>
+</tr>
+<tr>
+<td>缩放与偏移</td>
+<td>启用后，来自纹理的值被视为介于 <code>0.0</code> 到 <code>1.0</code> 的正值，着色器会应用缩放以得到 -1.0 到 <code>1.0</code> 的范围</td>
+</tr>
+<tr>
+<td>着色器阶段</td>
+<td>指定位移贴图应应用到哪个着色器阶段：顶点着色器或域着色器（配合细分使用）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="表面">表面</h2>
+<p><img src="media/material-attributes-14.png" alt="media/material-attributes-14.png"></p>
+<p>在<strong>表面</strong>属性下，你可以定义<a href="../textures/normal-maps.html">法线贴图</a>来定义<strong>宏观</strong>表面法线。<strong>法线贴图</strong>提供网格法线的逐像素扰动。法线贴图会营造出网格上的凹凸和凹陷外观：</p>
+<table>
+<thead>
+<tr>
+<th>平面</th>
+<th>使用法线贴图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/material-attributes-15.png" alt="media/material-attributes-15.png"></td>
+<td><img src="media/material-attributes-16.png" alt="media/material-attributes-16.png"></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>法线贴图</td>
+<td>法线贴图的颜色提供器</td>
+</tr>
+<tr>
+<td>缩放与偏移</td>
+<td>把来自纹理的值解释为介于 <code>0.0</code> 到 <code>1.0</code> 的正值。着色器会应用缩放以得到 <code>-1.0</code> 到 <code>1.0</code> 的范围。</td>
+</tr>
+<tr>
+<td>重建 Z</td>
+<td>如果纹理中没有 Z 分量，则由 X 和 Y 分量重建它。这里假定 X<sup>2</sup> + Y<sup>2</sup> + Z<sup>2</sup> = 1，且 Z 始终为正，因此没有法线向量能指向表面的背面。建议启用该选项，因为 Stride 在压缩法线贴图时可能会移除 Z 分量。</td>
+</tr>
+</tbody>
+</table>
+<p>关于法线贴图的更多信息，参见<a href="../textures/normal-maps.html">法线贴图</a>页面。</p>
+<h2 id="微表面">微表面</h2>
+<p>在<strong>微表面</strong>设置下，你可以提供<strong>光泽贴图</strong>来提供逐像素的光泽信息。</p>
+<p><img src="media/material-attributes-17.png" alt="media/material-attributes-17.png"></p>
+<p>如果你选择 <strong>Float</strong>：</p>
+<ul>
+<li>值 <code>1.0</code> 表示表面非常光滑（粗糙法线不被扰动）</li>
+<li>值 <code>0.0</code> 表示表面非常粗糙（粗糙法线在多个方向上被大幅扰动）</li>
+</ul>
+<p>下面的截图展示了材质上不同等级的光泽：</p>
+<ul>
+<li>漫反射 = #848484，Lambert</li>
+<li>高光金属度 = 1.0，GGX</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>光泽 = 0.0</th>
+<th>0.25</th>
+<th>0.5</th>
+<th>0.8</th>
+<th>1.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/material-attributes-18.png" alt="media/material-attributes-18.png"></td>
+<td><img src="media/material-attributes-19.png" alt="media/material-attributes-19.png"></td>
+<td><img src="media/material-attributes-20.png" alt="media/material-attributes-20.png"></td>
+<td><img src="media/material-attributes-21.png" alt="media/material-attributes-21.png"></td>
+<td><img src="media/material-attributes-22.png" alt="media/material-attributes-22.png"></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>光泽贴图</td>
+<td>光泽贴图的颜色提供器</td>
+</tr>
+<tr>
+<td>反转</td>
+<td>反转光泽值（例如值 <code>1.0</code> 会产生零光泽而非最大光泽）。这实际上把光泽值变成了<strong>粗糙度</strong>值，与其他游戏引擎中的用法一致</td>
+</tr>
+</tbody>
+</table>
+<p>如果你启用了局部反射，光泽贴图值高于你在局部反射属性中指定阈值的材质会反射场景。更多信息，参见 <a href="../post-effects/local-reflections.html">局部反射</a>。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="material-maps.html">材质贴图</a></li>
+<li><a href="material-attributes.html">材质属性</a>
+<ul>
+<li><a href="shading-attributes.html">着色属性</a></li>
+<li><a href="misc-attributes.html">其他属性</a></li>
+<li><a href="clear-coat-shading.html">清漆着色</a></li>
+</ul>
+</li>
+<li><a href="clear-coat-shading.html">清漆着色</a></li>
+<li><a href="material-layers.html">材质层</a></li>
+<li><a href="material-slots.html">材质槽位</a></li>
+<li><a href="materials-for-developers.html">面向开发者的材质</a></li>
+<li><a href="../effects-and-shaders/custom-shaders.html">自定义着色器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

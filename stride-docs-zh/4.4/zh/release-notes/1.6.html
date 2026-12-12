@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Xenko 1.6 发行说明 | Stride 发行说明 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Xenko 1.6 发行说明 | Stride 发行说明 ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="xenko-16-发行说明">Xenko 1.6 发行说明</h1>
+
+<h2 id="亮点">亮点</h2>
+<h3 id="预制体">预制体</h3>
+<p>预制体让你可以把实体组装成构件，并在任何场景中轻松复用。对预制体的更改会反映到所有实例上（只要属性没有被覆盖）。</p>
+<p>我们甚至把这个概念更进一步，为用户赋能：预制体中可以嵌套预制体，实例化时也可以只使用预制体的一部分。当然，删除或重新排列几个实体也不会破坏预制体的同步！</p>
+<img src="media/1.6/prefabs.gif" align="center">
+<h3 id="原型">原型</h3>
+<p>现在你可以把任何资产作为另一个资产的原型。当你更改原型的某个属性时，新值会自动传播到所有派生资产，除非你特意覆盖它们。原型可用于大多数资产类型。</p>
+<img src="media/1.6/assset-templating.gif" align="center">
+<h3 id="粒子">粒子</h3>
+<p>现在你可以直接在 Xenko Game Studio 中创建和编辑粒子系统。粒子深度集成在游戏引擎中，并利用强大的特效系统及其高度可定制性。</p>
+<p>虽然路线图上还有若干特性，但当前的实现已足以满足大多数游戏。几乎可以自定义粒子引擎的方方面面，这让你能够添加针对游戏特定需求量身打造的功能。</p>
+<img src="media/1.6/particle1.gif" align="center">
+<p>欢迎访问我们的<a href="../manual/particles/index.html">粒子文档</a>。</p>
+<h4 id="特性">特性</h4>
+<p>粒子引擎开箱即用支持许多特性：</p>
+<ul>
+<li>将粒子渲染为不同形状，如广告牌、3D 朝向四边形或你自己的自定义实现</li>
+<li>强大的力场，比简单的吸引器和排斥器提供更强控制</li>
+<li>碰撞</li>
+<li>动画属性，如大小、颜色、旋转</li>
+<li>逐帧动画、UV 动画以及对 Xenko 着色语言的支持</li>
+<li>引擎中新增了带状和轨迹渲染器。详情请查看我们的<a href="../manual/particles/ribbons-and-trails.html">教程</a></li>
+</ul>
+<h4 id="模块化系统">模块化系统</h4>
+<p>粒子系统的所有方面都被拆分为独立模块，如生成器、初始化器和更新器，每个模块都易于调整与定制。请查看示例和 Xenko 文档以获取详细演练。</p>
+<h4 id="曲线编辑器">曲线编辑器</h4>
+<p>Game Studio 现在还内置了曲线编辑器。目前只有粒子引擎使用曲线动画。未来，它也将驱动我们的属性动画系统和故事板系统。</p>
+<img src="media/1.6/particle2.gif" align="center">
+<h3 id="新图形引擎">新图形引擎</h3>
+<p>我们的图形管线，无论是底层、中层还是高层，大部分都已几乎完全重写，应该已经为未来做好准备。</p>
+<p>底层 API 已更改，更接近 DirectX 12 和 Vulkan。破坏性变更列表请见下文。</p>
+<p>高层管线已彻底改造，以实现以下目标，其中大部分我们将在接下来的版本中解决：</p>
+<ul>
+<li>引入干净、可扩展的架构，便于构建新的图形特性（希望很快加入 Forward+ 渲染器、IBL 光照探针、RLR 等）</li>
+<li>新的中层：轻量的 RenderFeature、RenderStage、RenderObject 等</li>
+<li>便于用户编写小型自定义改动（通过实现 RenderFeatures）</li>
+<li>允许管线所有部分多线程化</li>
+<li>充分利用下一代图形 API</li>
+<li>减少特效系统完成的“魔法”操作，以提升性能</li>
+<li>通过更好利用不同更新频率（PerView、PerMaterial、PerLighting 等）来减少工作量</li>
+<li>利用新 API（对 Pipeline State Objects、Descriptor Sets 等的一流支持）</li>
+</ul>
+<p>敬请关注近期的技术细节和性能评估！</p>
+<h3 id="direct3d-12">Direct3D 12</h3>
+<p>Direct3D 12 已作为新的构建目标加入。虽然仍处于实验阶段，但它已经支持渲染管线的所有部分。</p>
+<p>你可以通过更改“游戏设置”资产“渲染设置”中的“首选图形平台”来试用。</p>
+<h3 id="更好的-opengl-支持">更好的 OpenGL 支持</h3>
+<p>我们的 OpenGL 渲染器已得到改进，应该表现得更好（阴影、PBR 等）。此外，我们现在也在 Windows 上提供 OpenGL 和 OpenGL ES 作为构建目标。</p>
+<p>你也可以通过更改“游戏设置”资产“渲染设置”中的“首选图形平台”来试用。</p>
+<h3 id="脚本现在是组件">脚本现在是组件</h3>
+<p>到目前为止，每种类型在一个实体上只能有一个组件。这相当麻烦，尤其是脚本，它们必须存储在 <code>ScriptComponent.Scripts</code> 列表中。这也导致了许多特殊情况，以让它们在编辑器中工作（例如脚本之间的引用、程序集重载等）。</p>
+<p>现在允许同一类型有多个组件。这影响脚本和物理组件，也可用于那些有多个实例才合理的自定义组件。</p>
+<p>我们希望这能让你的生活更轻松！</p>
+<h3 id="事件系统">事件系统</h3>
+<p>我们添加了一个简单的事件系统，让你的脚本可以轻松相互通信。
+查看 <code>EventKey&lt;&gt;</code> 和 <code>EventReceiver&lt;&gt;</code> 类。
+你可以从发送方脚本创建 EventKey，并在其他脚本中使用 <code>EventReceiver</code> 消费事件。</p>
+<h3 id="游戏设置覆盖">游戏设置覆盖</h3>
+<p>游戏设置资产已得到改进：现在你可以根据平台或 GPU 使用不同设置。</p>
+<p>例如，你可能希望游戏中针对 Android 上不同 GPU 型号设置不同的离屏分辨率。或者你可以在 Windows 上使用我们新的 Direct3D12、OpenGL 或 OpenGL ES 渲染器之一。</p>
+<h2 id="版本-167-beta">版本 1.6.7-beta</h2>
+<p>发布日期：2016/06/09</p>
+<h3 id="增强">增强</h3>
+<h4 id="game-studio">Game Studio</h4>
+<ul>
+<li>在编辑器初始化前不再等待，直接显示编辑器窗口。这应该能防止编辑器布局突然无提示切换，尤其是在打开大型场景时。</li>
+<li>更频繁地保存已打开编辑器的列表（每次打开新编辑器时）。以前只有在正常退出 Game Studio 时才保存，因此崩溃时列表不会被保存。</li>
+</ul>
+<h3 id="已修复的问题">已修复的问题</h3>
+<h4 id="图形">图形</h4>
+<ul>
+<li>D3D12：静态采样器未正确设置比较函数和边框，导致阴影贴图损坏</li>
+<li>OpenGL ES：根据 OpenGL ES 版本和扩展存在情况改进纹理格式支持（尤其是 ES2 上的浮点纹理）</li>
+<li>OpenGL ES：EXT_sRGB 在 Adreno 4xx 上似乎无法正常工作，但由于它通常可通过 ES3 上下文使用，我们优先使用它</li>
+<li>OpenGL：AMD GPU 驱动不喜欢 Copy GLSL 着色器中没有 #version</li>
+<li>OpenGL：即使我们使用 SDL，图像加载现在也使用与 WinForms/WPF 相同的代码（因为 SDL_image 加载代码尚未实现）</li>
+</ul>
+<h4 id="资产">资产</h4>
+<ul>
+<li>AssetCompiler 曾缓存程序集，以便它们可以在运行时被修改。此功能仅在开发中有用，而且既降低速度又导致路径过长问题，因此已针对最终用户安装禁用（<a href="https://github.com/SiliconStudio/xenko/issues/410">#410</a>）</li>
+</ul>
+<h4 id="引擎">引擎</h4>
+<ul>
+<li>在默认包中添加了缺失的 XenkoDefaultFont 根资产，使性能分析系统重新开箱即用。</li>
+</ul>
+<h4 id="game-studio-1">Game Studio</h4>
+<ul>
+<li>修复加载包含资源文件损坏路径的工程时可能发生的崩溃</li>
+<li>防止加载期间发生致命问题时 Game Studio 进程继续运行</li>
+</ul>
+<h4 id="粒子-1">粒子</h4>
+<ul>
+<li>修复两个或更多子实体同时尝试更新其父实体变换矩阵的错误。</li>
+</ul>
+<h2 id="版本-166-beta">版本 1.6.6-beta</h2>
+<p>发布日期：2016/05/27</p>
+<h3 id="增强-1">增强</h3>
+<h4 id="game-studio-2">Game Studio</h4>
+<ul>
+<li>每次启动 Game Studio 时不再强制打开默认场景（新工程除外）。只有上次会话中打开过默认场景时才会打开（与其他任何编辑器行为一致）。</li>
+</ul>
+<h3 id="已修复的问题-1">已修复的问题</h3>
+<h4 id="game-studio-3">Game Studio</h4>
+<ul>
+<li>修复工程历史达到最大大小（当前为 20 个工程）时无法保存编辑器布局的问题。</li>
+<li>材质选择模式（允许你直接点击网格区域选择材质）已损坏。</li>
+</ul>
+<h4 id="引擎-1">引擎</h4>
+<ul>
+<li>更改了 OpenGL ES 期望版本与实际版本的处理方式；这应该能修复与 Android 上下文创建相关的各种问题，同时面向旧 OpenGL 的代码在不同设备间应更一致。</li>
+<li>GPU 资源释放存在一些问题，可能导致状态不正确（可能修复在编辑器中关闭场景时的一些问题）。</li>
+<li>跨多个 RenderView 的阴影贴图工作不正常（同一阴影贴图纹理本可复用，但实际上没有）。</li>
+<li>改进了引擎在移动应用需要处理多个方向时的行为。</li>
+</ul>
+<h4 id="粒子-2">粒子</h4>
+<ul>
+<li>修复实体上的非均匀缩放和旋转导致粒子系统旋转错误的问题。目前仅支持均匀缩放。</li>
+</ul>
+<h2 id="版本-165-beta">版本 1.6.5-beta</h2>
+<p>发布日期：2016/05/17</p>
+<h3 id="增强-2">增强</h3>
+<h4 id="game-studio-4">Game Studio</h4>
+<ul>
+<li>将图像添加到精灵图时，纹理区域现在默认大小为整个图像。</li>
+<li>请求程序集重载的对话框仅在 Game Studio 具有焦点时弹出。</li>
+<li>请求保存脚本的对话框仅对从 Game Studio 内部创建的脚本弹出。</li>
+</ul>
+<h3 id="已修复的问题-2">已修复的问题</h3>
+<h4 id="引擎-2">引擎</h4>
+<ul>
+<li>修复 <code>SpriteFromSheet.GetSprite</code> 的负索引参数抛出异常的问题。负索引现在会在 Sprite 集合内循环（例如 -1 返回最后一个 Sprite）。</li>
+<li>背景组件启用后再禁用，仍会渲染。</li>
+<li>MSAA 光栅化状态即使不需要也被启用（级别为 0 所以影响不大，除了在曲面细分测试中有细微差异）。</li>
+<li>移除了 OnSoundControllerListChanged 中的 ThrowNotImplementedException，重新实现了缺失部分。</li>
+<li>让非泛型 EventKey 和 EventReceiver 使用 bool 而不是 byte</li>
+<li>修复 PhysicsColliderShape Compose 中可能的崩溃</li>
+<li>修复没有阴影接收者时对阴影投射者的剔除</li>
+</ul>
+<h4 id="game-studio-5">Game Studio</h4>
+<ul>
+<li>修复精灵编辑器缓存在源文件更改后保留旧版本图像的问题。</li>
+<li>修复精灵编辑器工具错误调整纹理区域、边框或中心大小的问题。</li>
+<li>关闭编辑器时，Gizmo 系统中出现 NullReferenceException。</li>
+<li>修复使用音频和声音资产时的崩溃。</li>
+<li>修复尝试复制崩溃报告本身时发生的崩溃。</li>
+<li>修复向实体添加脚本时发生的崩溃。</li>
+</ul>
+<h2 id="版本-164-beta">版本 1.6.4-beta</h2>
+<p>发布日期：2016/04/28</p>
+<h3 id="已修复的问题-3">已修复的问题</h3>
+<ul>
+<li>修复旋转编辑器中将旋转矩阵分解欧拉角时的问题。</li>
+<li>新的 GPU 崩溃报告中缺少一些信息。</li>
+</ul>
+<h2 id="版本-163-beta">版本 1.6.3-beta</h2>
+<p>发布日期：2016/04/27</p>
+<h3 id="增强-3">增强</h3>
+<h4 id="game-studio-6">Game Studio</h4>
+<ul>
+<li>对多选实体的某些操作现在更快。</li>
+<li>改进预制体缩略图</li>
+<li>曲线为空时，在曲线编辑器中显示如何添加关键帧的帮助消息</li>
+<li>改进崩溃报告，以便在 GPU 失败时获得更多关于之前异常的信息</li>
+</ul>
+<h4 id="android">Android</h4>
+<ul>
+<li>允许动态切换设备方向（所需方向必须从 Visual Studio 中选择）</li>
+</ul>
+<h4 id="ios">iOS</h4>
+<ul>
+<li>允许动态切换设备方向（所需方向必须从 Visual Studio 中选择）</li>
+<li>将最低 iOS 版本要求从 6.0 提升到 7.0</li>
+<li>将一些内部类设为 public，以允许通过覆盖它们精细控制游戏启动（实验性）</li>
+</ul>
+<h3 id="已修复的问题-4">已修复的问题</h3>
+<h4 id="game-studio-7">Game Studio</h4>
+<ul>
+<li>修复精灵编辑器中无法正确编辑新添加帧的问题</li>
+<li>修复精灵编辑器缓存问题，使其无法在外部修改源图像后正常使用魔棒（<a href="https://github.com/SiliconStudio/xenko/issues/389">#389</a>）</li>
+<li>修复在场景编辑器中操作模型组件的材质时可能发生的崩溃</li>
+<li>修复加载带有音频相关组件/资产的工程时发生的崩溃</li>
+<li>修复关闭编辑器时可能发生的崩溃</li>
+<li>修复资产编译器失败但未正确返回错误的问题。结果就是很容易遇到这种情况：运行一次游戏并让它留在后台（锁定文件），编辑，再次运行时仍使用旧的已编译资产。</li>
+<li>灯光和相机 Gizmo 缩放不正确</li>
+</ul>
+<h4 id="渲染">渲染</h4>
+<ul>
+<li>相机在计算视图矩阵时现在忽略缩放</li>
+<li>将各种类型从 internal 改为 public，便于用户自行扩展渲染管线</li>
+<li>EffectValidator 在没有排列值的特效上失败（<a href="https://github.com/SiliconStudio/xenko/issues/378">#378</a>）</li>
+<li>为新的 ParameterCollection 添加了调试器代理</li>
+<li>MSAA 参数现在正确转发到主交换链。注意，在 MSAA 目标正确解析之前，它仍无法在 RenderFrame 中使用。</li>
+</ul>
+<h4 id="粒子-3">粒子</h4>
+<ul>
+<li>修复粒子渲染时忽略相机组的问题（<a href="https://github.com/SiliconStudio/xenko/issues/380">#380</a>）。</li>
+<li>修复生成器的 duration 和 delay 都为 0 时的崩溃（<a href="https://github.com/SiliconStudio/xenko/issues/384">#384</a>）。</li>
+</ul>
+<h4 id="android-1">Android</h4>
+<ul>
+<li>更改设备方向时不再销毁 Activity</li>
+</ul>
+<h4 id="ios-1">iOS</h4>
+<ul>
+<li>修复阻止 Xamarin 增量构建正常工作的原生库依赖问题（Xamarin 方面仍可能存在 bug 阻止此功能正常工作）</li>
+<li>动画引擎自定义 IL 代码无法与最新 Xamarin AOT 一起工作，现已修复</li>
+</ul>
+<h4 id="内置脚本">内置脚本</h4>
+<ul>
+<li>修复 PlayerController 脚本以反映物理组件变更</li>
+</ul>
+<h2 id="版本-162-beta">版本 1.6.2-beta</h2>
+<p>发布日期：2016/04/04</p>
+<h3 id="已修复的问题-5">已修复的问题</h3>
+<h4 id="game-studio-8">Game Studio</h4>
+<ul>
+<li>由于 1.6.1-beta 中的回归，Sprite 编辑器无法正常工作</li>
+<li>在自身脚本中引用实体会让 Game Studio 崩溃</li>
+<li>修复偶尔导致 Game Studio 崩溃的并发问题</li>
+<li>某些属性上方显示了没有文本的 Tooltip</li>
+</ul>
+<h4 id="图形-1">图形</h4>
+<ul>
+<li>修复光照代码中可能存在的问题</li>
+</ul>
+<h2 id="版本-161-beta">版本 1.6.1-beta</h2>
+<p>发布日期：2016/03/30</p>
+<h3 id="增强-4">增强</h3>
+<h4 id="粒子-4">粒子</h4>
+<ul>
+<li>引擎中新增了带状和轨迹渲染器。详情请查看我们的<a href="../manual/particles/tutorials/create-a-trail.html">教程</a>。</li>
+</ul>
+<h4 id="game-studio-9">Game Studio</h4>
+<ul>
+<li>在引用面板中添加资产使用统计。</li>
+<li>字符串键（例如动画键名）可以内联编辑。</li>
+<li>提升曲线编辑器性能。</li>
+<li>为便于在曲线编辑器中编辑向量计算曲线，也会显示其他分量。</li>
+<li>属性面板中的文本框在 Tooltip 中显示其内容。</li>
+<li>允许在资产于其编辑器中打开时查看其属性</li>
+<li>示例和新游戏现在将资源文件放在 &quot;Resources&quot; 文件夹，而不是 &quot;RawAssets&quot;</li>
+</ul>
+<h4 id="物理">物理</h4>
+<ul>
+<li>在 CharacterComponent Teleport 中添加正确的实体偏移。</li>
+<li>在 Collision 中添加实用方法 Ended，避免编写 do/while 结构。</li>
+</ul>
+<h3 id="已修复的问题-6">已修复的问题</h3>
+<h4 id="game-studio-10">Game Studio</h4>
+<ul>
+<li>修复反复打开和关闭场景编辑器时发生的内存泄漏</li>
+<li>修复 GameStudio 启动时因设置文件系统时的线程竞争导致的频繁崩溃</li>
+<li>修复树视图有时多次选中同一项，导致属性面板显示错误的问题。</li>
+<li>修复多显示器系统上最大化窗口大小的问题（<a href="https://github.com/SiliconStudio/xenko/issues/361">#361</a>）</li>
+<li>修复在属性面板中重置旋转值的问题。</li>
+<li>修复窗口处于浮动模式时曲线编辑器的保存、撤销和重做不起作用的问题（停靠时已正常工作）。</li>
+<li>修复曲线编辑器中的缩放问题。</li>
+<li>修复粒子未在缩略图和资产预览中渲染的问题。</li>
+<li>修复保存着色器代码文件时着色器未动态重载的问题。</li>
+<li>修复物理 Gizmo 消失的问题</li>
+<li>修复 NewGame 中缺失的设置</li>
+<li>恢复调试渲染器中触发碰撞体形状的不同颜色。</li>
+<li>修复关闭场景或预制体编辑器，或关闭 GameStudio 本身时发生的崩溃</li>
+<li>修复在属性面板中修改结构体成员时的问题</li>
+<li>防止从选择资产切换到选择实体时属性面板被清空</li>
+</ul>
+<h4 id="图形-2">图形</h4>
+<ul>
+<li>结构体现在可在着色器中使用。已将光照着色器切换为使用它们</li>
+<li>改进 <code>EffectReflection</code> API</li>
+<li>修复许多与全屏切换相关的问题，现在完全支持 alt-enter。</li>
+<li>修复数组纹理类型的反射（<a href="https://github.com/SiliconStudio/xenko/issues/369">#369</a>）</li>
+<li>添加缺失的 CommandList.SetBlendFactor() 方法</li>
+</ul>
+<h4 id="引擎-3">引擎</h4>
+<ul>
+<li>修复各种内存泄漏</li>
+<li>当使用与游戏构建所在的另一台计算机进行特效远程编译时，该功能被破坏</li>
+<li>当着色器使用自定义排列键时，使用中的特效通知失败</li>
+<li>修复 Entity.EnableAll 忽略参数的问题，现在可以正确使用该方法。</li>
+</ul>
+<h4 id="物理-1">物理</h4>
+<ul>
+<li>修复 CylinderColliderShape 的缩放问题。</li>
+</ul>
+<h2 id="版本-160-beta">版本 1.6.0-beta</h2>
+<p>发布日期：2016/03/15</p>
+<h3 id="如何升级">如何升级</h3>
+<p>只需用新版 GameStudio 打开旧工程。由于 API 略有变化，程序集可能无法编译，但你仍可以继续。</p>
+<p>然后，在 GameStudio 中保存工程。现在你可以用 Visual Studio 打开工程，并尝试根据最新 API 变更修复游戏代码。</p>
+<h3 id="增强-5">增强</h3>
+<h4 id="资产-1">资产</h4>
+<h4 id="引擎-4">引擎</h4>
+<ul>
+<li>KeyedSortedList 现在实现 ICollection<t> 而不是 IList<t>，并与 CollectionDescriptor 更一致。</t></t></li>
+</ul>
+<h4 id="game-studio-11">Game Studio</h4>
+<ul>
+<li>支持预制体，并添加预制体编辑器</li>
+<li>创建派生资产并支持属性继承</li>
+<li>添加了用于编辑动画曲线的曲线编辑器</li>
+<li>布局按解决方案保存。重新加载工程时，Game Studio 会尝试呈现相同布局并重新打开所有曾编辑过的资产（包括场景、预制体和精灵图）。</li>
+<li>添加确认对话框，以启用自动保存新创建的脚本。</li>
+<li>添加确认对话框，以启用自动重新加载已修改的程序集。这是脚本出现在可添加到实体的组件列表中所必需的。</li>
+<li>默认显示物理 Gizmo。</li>
+<li>即使资产正在其编辑器中被编辑，也可以显示其预览。</li>
+<li>可在启动器中右键单击工程文件夹，在 Windows 资源管理器中打开。</li>
+<li>派生资产的属性显示为灰色，除非它们被覆盖。在这种情况下，它们以粗体显示。</li>
+<li>重做场景编辑器中的场景初始化：场景几乎立即可用，内容（模型等）会在（异步）加载后立即流式载入。</li>
+<li>实体修复向导已移除。现在删除实体时，所有对它的引用或对其中一个组件的引用都会重置为 null。</li>
+<li>Gizmo 和相机菜单现在显示在右上角。</li>
+<li>实体层级与场景中选中的实体同步（自动展开）。</li>
+</ul>
+<h4 id="图形-3">图形</h4>
+<ul>
+<li>新的 D3D12 渲染器（实验性）</li>
+<li>新的 Windows OpenGL 和 OpenGL ES 渲染器（实验性）</li>
+<li>重写了大部分底层和高层图形代码，以获得更好性能并更好利用新图形 API</li>
+<li>将渲染正确划分为 4 个阶段：Collect（收集与剔除）、Extract（从场景复制数据到渲染器）、Prepare（准备 cbuffer 数据和繁重的计算）、Draw（发出绘制调用）</li>
+<li>引入 RenderFeature（扩展渲染的入口点）、RenderStage（特效选择）、RenderView 和 RenderObject 等概念</li>
+<li>渲染排序逻辑现在可以自定义（剔除很快也可以）</li>
+<li>底层 API 已重写以更好匹配新 API：CommandList、DescriptorSet、DescriptorHeap、PipelineState 等</li>
+<li>引入 RendererProcessor 概念，负责把组件数据推送到渲染</li>
+<li>许多其他改动，很快将在文档中介绍</li>
+</ul>
+<h4 id="输入">输入</h4>
+<ul>
+<li>改进了 GamePad 事件管理，使其类似键盘 API。</li>
+</ul>
+<h3 id="已修复的问题-7">已修复的问题</h3>
+<h4 id="game-studio-12">Game Studio</h4>
+<ul>
+<li>修复工程启动时脚本缩略图生成问题。</li>
+<li>修复设置窗口与属性面板共享列布局的问题（<a href="https://github.com/SiliconStudio/xenko/issues/341">#341</a>）。</li>
+<li>修复默认 IDE 设置被错误重置为 null 的问题。</li>
+<li>修复选中对象后立即快速复制时发生的崩溃。</li>
+<li>修复消息框错误调整大小的问题。</li>
+<li>即使控件（菜单、按钮等）被禁用，Tooltip 也始终可见。</li>
+<li>修复若干撤销/重做问题。</li>
+<li>修复将组件拖放到属性中</li>
+<li>有时工程有改动时关闭 Game Studio 没有询问保存。</li>
+<li>修复场景编辑器中与文件夹相关的一些问题。</li>
+<li>重做不再重新打开资产选择器。</li>
+</ul>
+<h4 id="图形-4">图形</h4>
+<ul>
+<li>切线生成无效，可能导致各种交换问题</li>
+</ul>
+<h4 id="物理-2">物理</h4>
+<ul>
+<li>提高碰撞检测可靠性</li>
+<li>修复碰撞过滤组</li>
+<li>修复组件启用/禁用行为</li>
+</ul>
+<h3 id="破坏性变更">破坏性变更</h3>
+<h4 id="图形-5">图形</h4>
+<ul>
+<li>扩展渲染与以前大不相同。在我们准备文档期间，请查看 SpaceEscape 和其他示例以获得更好的理解。</li>
+<li>GraphicsDevice 的许多方法被拆分到第二个类中：CommandList</li>
+<li>添加了 PipelineState、DescriptorSet 和 DescriptorHeap 等对象，以更好匹配新图形 API</li>
+<li>游戏现在包含一个 GraphicsContext，可访问当前的 CommandList</li>
+<li>GraphicsDevice.BackBuffer 和 GraphicsDevice.DepthStencilBuffer 已移除。请使用 GraphicsDevice.Presenter.BackBuffer 访问实际后台缓冲区。</li>
+<li>除了 RenderContext，现在还有 RenderDrawContext。某些方法已更改，需要后者。</li>
+<li>ParameterCollection 已重写，内存和性能效率更高（数据现在直接存储在缓冲区中）。</li>
+<li>将值从应用程序传输到着色器以及计算特效排列过去是通过各种低效的 ParameterCollection 覆盖完成的。现在应使用 RenderFeatures 来完成。</li>
+</ul>
+<h4 id="物理-3">物理</h4>
+<ul>
+<li>PhysicsComponents 现在拆分为 3 种不同类型（Rigidbody、Character、StaticCollider），并且可以在一个实体中多次添加。</li>
+<li>PhysicsElements 现已移除，包括 Collider、Rigidbody 和 Character 类。它们现在合并到新组件中。</li>
+</ul>
+<h2 id="已知问题">已知问题</h2>
+<ul>
+<li>物理引擎有时会检测到重复接触。</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

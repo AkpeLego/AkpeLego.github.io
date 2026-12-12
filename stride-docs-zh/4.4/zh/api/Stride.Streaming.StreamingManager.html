@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 StreamingManager | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 StreamingManager | Stride API " name="title"/>
+<meta content="Performs content streaming." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Streaming_StreamingManager.md&amp;value=---%0Auid%3A%20Stride.Streaming.StreamingManager%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Streaming.StreamingManager">
+<h1 class="text-break" data-uid="Stride.Streaming.StreamingManager" id="Stride_Streaming_StreamingManager">
+类   StreamingManager  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L29" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Streaming.html">Streaming</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Rendering.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>进行内容流化。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class StreamingManager : GameSystemBase, IDisposable, ICollectorHolder, IGameSystemBase, IComponent, IReferencable, IUpdateable, IDrawable, IContentable, IStreamingManager, ITexturesStreamingProvider</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><a class="xref" href="Stride.Games.GameSystemBase.html">GameSystemBase</a></div>
+<div><span class="xref">StreamingManager</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+<div><a class="xref" href="Stride.Games.IGameSystemBase.html">IGameSystemBase</a></div>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Games.IUpdateable.html">IUpdateable</a></div>
+<div><a class="xref" href="Stride.Games.IDrawable.html">IDrawable</a></div>
+<div><a class="xref" href="Stride.Games.IContentable.html">IContentable</a></div>
+<div><a class="xref" href="Stride.Core.Streaming.IStreamingManager.html">IStreamingManager</a></div>
+<div><a class="xref" href="Stride.Graphics.Data.ITexturesStreamingProvider.html">ITexturesStreamingProvider</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_Game">GameSystemBase.Game</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_Services">GameSystemBase.Services</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_Content">GameSystemBase.Content</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_GraphicsDevice">GameSystemBase.GraphicsDevice</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_DrawOrderChanged">GameSystemBase.DrawOrderChanged</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_VisibleChanged">GameSystemBase.VisibleChanged</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_BeginDraw">GameSystemBase.BeginDraw()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_Draw_Stride_Games_GameTime_">GameSystemBase.Draw(GameTime)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_EndDraw">GameSystemBase.EndDraw()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_Visible">GameSystemBase.Visible</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_DrawOrder">GameSystemBase.DrawOrder</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_Initialize">GameSystemBase.Initialize()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_InitializeGraphicsDeviceService">GameSystemBase.InitializeGraphicsDeviceService()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_EnabledChanged">GameSystemBase.EnabledChanged</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_UpdateOrderChanged">GameSystemBase.UpdateOrderChanged</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_Enabled">GameSystemBase.Enabled</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_UpdateOrder">GameSystemBase.UpdateOrder</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_OnDrawOrderChanged_System_Object_System_EventArgs_">GameSystemBase.OnDrawOrderChanged(object, EventArgs)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_OnUpdateOrderChanged_System_Object_System_EventArgs_">GameSystemBase.OnUpdateOrderChanged(object, EventArgs)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_LoadContent">GameSystemBase.LoadContent()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Games.GameSystemBase.html#Stride_Games_GameSystemBase_UnloadContent">GameSystemBase.UnloadContent()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_OnNameChanged">ComponentBase.OnNameChanged()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_ToString">ComponentBase.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Streaming.StreamingManager.#ctor*" id="Stride_Streaming_StreamingManager__ctor_"></a>
+<h3 data-uid="Stride.Streaming.StreamingManager.#ctor(Stride.Core.IServiceRegistry)" id="Stride_Streaming_StreamingManager__ctor_Stride_Core_IServiceRegistry_">
+  StreamingManager(IServiceRegistry)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L92" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Streaming.StreamingManager.html">StreamingManager</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public StreamingManager(IServiceRegistry services)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>services</code> <a class="xref" href="Stride.Core.IServiceRegistry.html">IServiceRegistry</a></dt>
+<dd><p>服务注册。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Streaming_StreamingManager__ctor_Stride_Core_IServiceRegistry__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>GameSystem 预计将注册以下服务：<a class="xref" href="Stride.Games.IGame.html">IGame</a>和<a class="xref" href="Stride.Core.Serialization.Contents.IContentManager.html">IContentManager</a>。</p>
+</div>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Streaming.StreamingManager.ManagerUpdatesInterval" id="Stride_Streaming_StreamingManager_ManagerUpdatesInterval">
+  ManagerUpdatesInterval
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L48" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>间隔<a class="xref" href="Stride.Streaming.StreamingManager.html">StreamingManager</a>更新。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public TimeSpan ManagerUpdatesInterval</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Streaming.StreamingManager.MaxResourcesPerUpdate" id="Stride_Streaming_StreamingManager_MaxResourcesPerUpdate">
+  MaxResourcesPerUpdate
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L58" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>每条流管理器勾选更新的最大资源数量。 用于平衡性能/流速。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int MaxResourcesPerUpdate</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Streaming.StreamingManager.ResourceLiveTimeout" id="Stride_Streaming_StreamingManager_ResourceLiveTimeout">
+  ResourceLiveTimeout
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L53" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>那个<a class="xref" href="Stride.Streaming.StreamableResource.html">StreamableResource</a>现场暂停。 暂时没有使用的资源在质量上被缩减。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public TimeSpan ResourceLiveTimeout</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Streaming.StreamingManager.TargetedMemoryBudget" id="Stride_Streaming_StreamingManager_TargetedMemoryBudget">
+  TargetedMemoryBudget
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L63" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>MB内流系统的定向内存预算。 如果流线系统分配的内存属于本预算，它不会试图卸下不可见的资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int TargetedMemoryBudget</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Streaming.StreamingManager.AllocatedMemory*" id="Stride_Streaming_StreamingManager_AllocatedMemory_"></a>
+<h3 data-uid="Stride.Streaming.StreamingManager.AllocatedMemory" id="Stride_Streaming_StreamingManager_AllocatedMemory">
+  AllocatedMemory
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L68" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取 MB 中当前由可流资源分配的内存。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public float AllocatedMemory { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingManager.AllocatedMemoryBytes*" id="Stride_Streaming_StreamingManager_AllocatedMemoryBytes_"></a>
+<h3 data-uid="Stride.Streaming.StreamingManager.AllocatedMemoryBytes" id="Stride_Streaming_StreamingManager_AllocatedMemoryBytes">
+  AllocatedMemoryBytes
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L73" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得可流资源以字节方式分配的外部内存量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public long AllocatedMemoryBytes { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingManager.ContentStreaming*" id="Stride_Streaming_StreamingManager_ContentStreaming_"></a>
+<h3 data-uid="Stride.Streaming.StreamingManager.ContentStreaming" id="Stride_Streaming_StreamingManager_ContentStreaming">
+  ContentStreaming
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L78" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得内容流服务。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ContentStreamingService ContentStreaming { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Streaming.ContentStreamingService.html">ContentStreamingService</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingManager.Resources*" id="Stride_Streaming_StreamingManager_Resources_"></a>
+<h3 data-uid="Stride.Streaming.StreamingManager.Resources" id="Stride_Streaming_StreamingManager_Resources">
+  Resources
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L83" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>列出所有已注册的可流资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ICollection&lt;StreamableResource&gt; Resources { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;<a class="xref" href="Stride.Streaming.StreamableResource.html">StreamableResource</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Streaming.StreamingManager.Destroy*" id="Stride_Streaming_StreamingManager_Destroy_"></a>
+<h3 data-uid="Stride.Streaming.StreamingManager.Destroy" id="Stride_Streaming_StreamingManager_Destroy">
+  Destroy()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L116" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>处置对象的资源。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void Destroy()</code></pre>
+</div>
+<h4 class="section" id="Stride_Streaming_StreamingManager_Destroy_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>覆盖到一个衍生类别中，以实施它特有的处置逻辑。</p>
+<p>此方法在每次呼叫时自动调用<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">Dispose()</a>(或改为)<a class="xref" href="Stride.Core.IReferencable.html#Stride_Core_IReferencable_Release">Release()</a>)将内部引用数降低到零，这意味着没有其它对象(希望)持有这个引用，其资源可以安全释放。</p>
+</div>
+<a data-uid="Stride.Streaming.StreamingManager.Get*" id="Stride_Streaming_StreamingManager_Get_"></a>
+<h3 data-uid="Stride.Streaming.StreamingManager.Get(Stride.Graphics.Texture)" id="Stride_Streaming_StreamingManager_Get_Stride_Graphics_Texture_">
+  Get(Texture)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L167" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得<a class="xref" href="Stride.Streaming.StreamingTexture.html">StreamingTexture</a>对应给定的纹理对象。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public StreamingTexture Get(Texture obj)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>obj</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>纹理对象。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Streaming.StreamingTexture.html">StreamingTexture</a></dt>
+<dd><p>流体纹理，如找不到则无效。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingManager.Get*" id="Stride_Streaming_StreamingManager_Get_"></a>
+<h3 data-uid="Stride.Streaming.StreamingManager.Get``1(System.Object)" id="Stride_Streaming_StreamingManager_Get__1_System_Object_">
+  Get&lt;T&gt;(object)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L153" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得<a class="xref" href="Stride.Streaming.StreamableResource.html">StreamableResource</a>对应给定的资源对象。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public T Get&lt;T&gt;(object obj) where T : StreamableResource</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>obj</code> <span class="xref">object</span></dt>
+<dd><p>物体。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd><p>可流资源，或无法找到则无效。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>可流资源的类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingManager.RegisterMemoryUsage*" id="Stride_Streaming_StreamingManager_RegisterMemoryUsage_"></a>
+<h3 data-uid="Stride.Streaming.StreamingManager.RegisterMemoryUsage(System.Int64)" id="Stride_Streaming_StreamingManager_RegisterMemoryUsage_System_Int64_">
+  RegisterMemoryUsage(long)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L277" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通知资源使用的更改内存的流化管理器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void RegisterMemoryUsage(long memoryUsedChange)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>memoryUsedChange</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd><p>字节中使用的内存变化。 这个值可以是负值的正值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingManager.SetResourceStreamingOptions*" id="Stride_Streaming_StreamingManager_SetResourceStreamingOptions_"></a>
+<h3 data-uid="Stride.Streaming.StreamingManager.SetResourceStreamingOptions(Stride.Graphics.Texture,System.Nullable{Stride.Streaming.StreamingOptions})" id="Stride_Streaming_StreamingManager_SetResourceStreamingOptions_Stride_Graphics_Texture_System_Nullable_Stride_Streaming_StreamingOptions__">
+  SetResourceStreamingOptions(Texture, StreamingOptions?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L260" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设置资源流选项</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetResourceStreamingOptions(Texture texture, StreamingOptions? options = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>texture</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>纹理。</p>
+</dd>
+<dt><code>options</code> <a class="xref" href="Stride.Streaming.StreamingOptions.html">StreamingOptions</a>?</dt>
+<dd><p>流出这些资源时的流出选项</p>
+</dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingManager.SetResourceStreamingOptions*" id="Stride_Streaming_StreamingManager_SetResourceStreamingOptions_"></a>
+<h3 data-uid="Stride.Streaming.StreamingManager.SetResourceStreamingOptions(Stride.Rendering.ParameterCollection,System.Nullable{Stride.Streaming.StreamingOptions})" id="Stride_Streaming_StreamingManager_SetResourceStreamingOptions_Stride_Rendering_ParameterCollection_System_Nullable_Stride_Streaming_StreamingOptions__">
+  SetResourceStreamingOptions(ParameterCollection, StreamingOptions?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L242" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设置资源流选项</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetResourceStreamingOptions(ParameterCollection parameters, StreamingOptions? options = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>parameters</code> <span class="xref">ParameterCollection</span></dt>
+<dd><p>物质参数。</p>
+</dd>
+<dt><code>options</code> <a class="xref" href="Stride.Streaming.StreamingOptions.html">StreamingOptions</a>?</dt>
+<dd><p>流出这些资源时的流出选项</p>
+</dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingManager.SetResourceStreamingOptions*" id="Stride_Streaming_StreamingManager_SetResourceStreamingOptions_"></a>
+<h3 data-uid="Stride.Streaming.StreamingManager.SetResourceStreamingOptions(Stride.Rendering.RenderMesh,System.Nullable{Stride.Streaming.StreamingOptions})" id="Stride_Streaming_StreamingManager_SetResourceStreamingOptions_Stride_Rendering_RenderMesh_System_Nullable_Stride_Streaming_StreamingOptions__">
+  SetResourceStreamingOptions(RenderMesh, StreamingOptions?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L229" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设置资源流选项</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetResourceStreamingOptions(RenderMesh renderMesh, StreamingOptions? options = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>renderMesh</code> <a class="xref" href="Stride.Rendering.RenderMesh.html">RenderMesh</a></dt>
+<dd><p>成网点</p>
+</dd>
+<dt><code>options</code> <a class="xref" href="Stride.Streaming.StreamingOptions.html">StreamingOptions</a>?</dt>
+<dd><p>流出这些资源时的流出选项</p>
+</dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingManager.SetStreamingSettings*" id="Stride_Streaming_StreamingManager_SetStreamingSettings_"></a>
+<h3 data-uid="Stride.Streaming.StreamingManager.SetStreamingSettings(Stride.Streaming.StreamingSettings)" id="Stride_Streaming_StreamingManager_SetStreamingSettings_Stride_Streaming_StreamingSettings_">
+  SetStreamingSettings(StreamingSettings)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L106" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetStreamingSettings(StreamingSettings streamingSettings)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>streamingSettings</code> <a class="xref" href="Stride.Streaming.StreamingSettings.html">StreamingSettings</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingManager.StreamResources*" id="Stride_Streaming_StreamingManager_StreamResources_"></a>
+<h3 data-uid="Stride.Streaming.StreamingManager.StreamResources(Stride.Graphics.Texture,System.Nullable{Stride.Streaming.StreamingOptions})" id="Stride_Streaming_StreamingManager_StreamResources_Stride_Graphics_Texture_System_Nullable_Stride_Streaming_StreamingOptions__">
+  StreamResources(Texture, StreamingOptions?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L210" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>纹理提交渲染时调用。 登记册引用资源来进行流派。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void StreamResources(Texture texture, StreamingOptions? options = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>texture</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>纹理。</p>
+</dd>
+<dt><code>options</code> <a class="xref" href="Stride.Streaming.StreamingOptions.html">StreamingOptions</a>?</dt>
+<dd><p>流出这些资源时的流出选项</p>
+</dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingManager.StreamResources*" id="Stride_Streaming_StreamingManager_StreamResources_"></a>
+<h3 data-uid="Stride.Streaming.StreamingManager.StreamResources(Stride.Rendering.ParameterCollection,System.Nullable{Stride.Streaming.StreamingOptions})" id="Stride_Streaming_StreamingManager_StreamResources_Stride_Rendering_ParameterCollection_System_Nullable_Stride_Streaming_StreamingOptions__">
+  StreamResources(ParameterCollection, StreamingOptions?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L192" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当物质参数提交渲染时调用。 登记册引用资源来进行流派。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void StreamResources(ParameterCollection parameters, StreamingOptions? options = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>parameters</code> <span class="xref">ParameterCollection</span></dt>
+<dd><p>物质参数。</p>
+</dd>
+<dt><code>options</code> <a class="xref" href="Stride.Streaming.StreamingOptions.html">StreamingOptions</a>?</dt>
+<dd><p>流出这些资源时的流出选项</p>
+</dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingManager.StreamResources*" id="Stride_Streaming_StreamingManager_StreamResources_"></a>
+<h3 data-uid="Stride.Streaming.StreamingManager.StreamResources(Stride.Rendering.RenderMesh,System.Nullable{Stride.Streaming.StreamingOptions})" id="Stride_Streaming_StreamingManager_StreamResources_Stride_Rendering_RenderMesh_System_Nullable_Stride_Streaming_StreamingOptions__">
+  StreamResources(RenderMesh, StreamingOptions?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L179" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在制作网格时调用。 登记册引用资源来进行流派。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void StreamResources(RenderMesh renderMesh, StreamingOptions? options = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>renderMesh</code> <a class="xref" href="Stride.Rendering.RenderMesh.html">RenderMesh</a></dt>
+<dd><p>成网点</p>
+</dd>
+<dt><code>options</code> <a class="xref" href="Stride.Streaming.StreamingOptions.html">StreamingOptions</a>?</dt>
+<dd><p>流出这些资源时的流出选项</p>
+</dd>
+</dl>
+<a data-uid="Stride.Streaming.StreamingManager.Update*" id="Stride_Streaming_StreamingManager_Update_"></a>
+<h3 data-uid="Stride.Streaming.StreamingManager.Update(Stride.Games.GameTime)" id="Stride_Streaming_StreamingManager_Update_Stride_Games_GameTime_">
+  Update(GameTime)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L431" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>此方法在更新此游戏组件时称为。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override void Update(GameTime gameTime)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>gameTime</code> <a class="xref" href="Stride.Games.GameTime.html">GameTime</a></dt>
+<dd><p>目前时间</p>
+</dd>
+</dl>
+<h2 id="seealso">另请参阅</h2>
+<div class="seealso">
+<div><a class="xref" href="Stride.Games.GameSystemBase.html">GameSystemBase</a></div>
+<div><a class="xref" href="Stride.Graphics.Data.ITexturesStreamingProvider.html">ITexturesStreamingProvider</a></div>
+</div>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Streaming/StreamingManager.cs/#L29">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

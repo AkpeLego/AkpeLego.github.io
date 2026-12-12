@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>天空盒与背景 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="天空盒与背景 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="天空盒与背景">天空盒与背景</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">设计</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p><strong>天空盒</strong>是营造空间感和距离感的背景。典型的天空盒背景包括天空、云、山脉和其他景物。由于天空盒是预渲染的，它们占用的 GPU 和 CPU 很少。</p>
+<p>你可以使用 <strong>cubemap</strong>（立方体贴图）或 <strong>360° 全景纹理</strong>作为天空盒。你也可以 <a href="../lights-and-shadows/skybox-lights.html">用它们照亮场景</a>。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>目前 Stride 不支持天空穹顶（skydome）或局部天空盒。</p>
+</div>
+<p>另一种方式是显示 <strong>2D 背景</strong>，这在 2D 游戏中通常很有用。</p>
+<h2 id="cubemap">Cubemap</h2>
+<p><strong>Cubemap</strong> 是一张有六个面的纹理。当这些纹理在场景周围组成一个立方体时，cubemap 就模拟出了开阔的 3D 环境。</p>
+<p><img src="media/cubemap-cross.jpg" alt="远景星球天空盒"></p>
+<p><img src="media/skybox-assembled.jpg" alt="合并后的天空盒"></p>
+<p>目前 Game Studio 无法把图像文件转换为 cubemap（<code>.dds</code> 文件）。请使用其他应用程序把单独的图像文件组合成 cubemap，例如：</p>
+<ul>
+<li><a href="https://developer.nvidia.com/nvidia-texture-tools-adobe-photoshop">Nvidia 转换工具</a></li>
+<li><a href="http://developer.amd.com/tools-and-sdks/archive/games-cgi/cubemapgen">ATI 转换工具</a></li>
+</ul>
+<h3 id="在-game-studio-中创建-cubemap">在 Game Studio 中创建 cubemap</h3>
+<p>你可以从场景中的某个位置捕获 cubemap。</p>
+<ol>
+<li><p>在<strong>场景编辑器</strong>中，把相机放到你想要捕获 cubemap 的位置。相机朝向无关紧要，只有位置重要。</p>
+<p>通常，你应该在场景的中心捕获 cubemap，以获得最佳的环视效果。</p>
+</li>
+<li><p>在场景编辑器工具栏中，打开<strong>光照选项</strong>菜单。</p>
+<p><img src="../lights-and-shadows/media/lighting-options-menu.png" alt="光照选项"></p>
+</li>
+<li><p>在 <strong>Cubemap</strong> 下，单击<strong>生成</strong>。</p>
+</li>
+<li><p>浏览到磁盘上你想要保存 cubemap 的位置，指定名称，然后单击<strong>保存</strong>。</p>
+</li>
+</ol>
+<div class="TIP">
+<h5>提示</h5>
+<p>建议把 cubemap 保存到工程的 <strong>Resources</strong> 文件夹中。更多信息，参见 <a href="../../files-and-folders/version-control.html">在版本控制中组织你的文件</a>。</p>
+</div>
+<p>Game Studio 会在你指定的位置创建一个 <code>.dds</code> 格式的 cubemap 文件。</p>
+<h2 id="360-全景纹理">360° 全景纹理</h2>
+<p>除了使用 cubemap，你也可以把 <strong>360° 全景纹理</strong>用作 3D 背景。</p>
+<table>
+<thead>
+<tr>
+<th>360° 全景图</th>
+<th>游戏中的外观</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/MyPanorama.jpg" alt="全景纹理"></td>
+<td><img src="media/panorama-in-game.jpg" alt="游戏中的全景"></td>
+</tr>
+</tbody>
+</table>
+<p><em>图片由 <a href="http://texturify.com">Texturify</a> 提供</em></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>请记住，<a href="../post-effects/index.html">后期效果</a> 会影响天空盒的外观。如果它看起来与你预期的不一样，请尝试更改后期效果设置。</p>
+</div>
+<h2 id="把-cubemap-或-360-全景纹理添加到工程">把 cubemap 或 360° 全景纹理添加到工程</h2>
+<p>你可以像添加其他颜色纹理一样添加它们。</p>
+<ul>
+<li><p>在<strong>资产视图</strong>中，单击 <img src="../lights-and-shadows/media/engine-skybox-add-new-asset-button.png" alt="添加资产">，选择<strong>纹理</strong> &gt; <strong>颜色纹理</strong>，然后浏览到该文件。</p>
+<p><img src="media/engine-skybox-select-asset-type.png" alt="选择纹理作为资产类型"></p>
+</li>
+<li><p>或者，把文件从 <strong>Windows 资源管理器</strong>拖放到<strong>资产视图</strong>中，然后选择<strong>颜色纹理</strong>。</p>
+<p><img src="media/drag-texture.gif" alt="拖放背景纹理"></p>
+</li>
+</ul>
+<h3 id="创建天空盒">创建天空盒</h3>
+<p>要创建天空盒，请把 cubemap 或 360° 全景纹理添加到一个<strong>背景组件</strong>上。</p>
+<p>Stride 默认在工程中包含一个带有背景组件的实体。一个场景中同一时间只能有一个背景处于活动状态。如果有多个背景，Stride 只会加载第一个。</p>
+<p>你可以按需要向任意多个实体添加背景组件。例如，如果你想在运行时切换天空盒，就可能需要包含多个背景。</p>
+<h4 id="添加背景实体">添加背景实体</h4>
+<ol>
+<li><p>在<strong>场景编辑器</strong>中，选择你要添加组件的实体。</p>
+<p>这可以是一个空实体。它在场景中的位置无关紧要。</p>
+</li>
+<li><p>在<strong>属性面板</strong>中（默认位于右侧），单击<strong>添加组件</strong>并选择<strong>背景</strong>。</p>
+<p><img src="media/engine-skybox-add-background-component.png" alt="添加背景组件"></p>
+</li>
+<li><p>在<strong>纹理</strong>下，选择你要在天空盒中使用的 cubemap 或 360° 全景纹理。</p>
+<p><img src="media/engine-skybox-background-component-properties.png" alt="背景组件属性"></p>
+</li>
+</ol>
+<h2 id="把天空盒用作光源">把天空盒用作光源</h2>
+<p>你可以用天空盒照亮场景。Stride 会分析天空盒纹理，并使用 <a href="https://en.wikipedia.org/wiki/Image-based_lighting">基于图像的照明（Wikipedia）</a> 生成光照。更多信息，参见 <a href="../lights-and-shadows/skybox-lights.html">天空盒光照</a>。</p>
+<h2 id="在运行时更改天空盒">在运行时更改天空盒</h2>
+<p>以下代码会更改背景中的 cubemap：</p>
+<pre><code class="lang-cs">public Texture cubemapTexture;
+public void ChangeBackgroundParameters()
+{
+    // 从实体获取背景组件
+    var background = directionalLight.Get&lt;BackgroundComponent&gt;();
+
+    // 替换现有的背景
+    background.Texture = cubemapTexture;
+
+    // 更改背景强度
+    background.Intensity = 1.5f;
+}
+</code></pre>
+<h3 id="在全景图与-cubemap-之间相互转换">在全景图与 cubemap 之间相互转换</h3>
+<p>有多种工具可以在全景图与 cubemap 之间相互转换，包括：</p>
+<ul>
+<li><a href="http://gonchar.me/blog/goncharposts/2150">Panorama Converter</a></li>
+<li><a href="https://jaxry.github.io/panorama-to-cubemap/">Panorama to Cubemap</a></li>
+<li><a href="https://www.360toolkit.co/convert-cubemap-to-spherical-equirectangular.html">Convert Cubemap to Equirectangular</a></li>
+</ul>
+<h2 id="设置-2d-背景">设置 2D 背景</h2>
+<p>除了使用 3D 天空盒，你也可以把纹理显示为静态背景。这样纹理会以平面图像的形式显示，无论你如何移动相机它都保持不变。这在 2D 游戏中通常很有用。</p>
+<p>要做到这一点，请在<strong>背景</strong>组件属性中选择 <strong>2D 背景</strong>。</p>
+<p><img src="media/is-2d.png" alt="背景组件属性"></p>
+<p>如果你对 cubemap 启用该选项，Stride 会把 cubemap 的第一个面用作背景。</p>
+<h2 id="把视频用作天空盒">把视频用作天空盒</h2>
+<p>详情参见 <a href="../../video/use-a-video-as-a-skybox.html">视频 - 把视频用作天空盒</a>。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="../lights-and-shadows/skybox-lights.html">天空盒光照</a></li>
+<li><a href="../lights-and-shadows/index.html">光照与阴影</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

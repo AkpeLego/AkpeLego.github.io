@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Stride 版本 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Stride 版本 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="stride-版本">Stride 版本</h1>
+
+<p>管理 Stride 版本是启动器的核心职责。本文件描述版本如何被发现、安装/更新/卸载流程如何接线，以及在哪里挂接新行为。</p>
+<h2 id="版本种类">版本种类</h2>
+<pre><code>flowchart TD
+    SVM[&quot;StrideVersionViewModel&lt;br/&gt;（抽象）&quot;]
+    SSV[&quot;StrideStoreVersionViewModel&lt;br/&gt;来自 NuGet 源的 Major.Minor&quot;]
+    SSA[&quot;StrideStoreAlternateVersionViewModel&lt;br/&gt;同一 Major.Minor 下的备用补丁版本&quot;]
+    SDV[&quot;StrideDevVersionViewModel&lt;br/&gt;本地构建或 DevRedirect 包&quot;]
+
+    SVM --&gt; SSV
+    SVM --&gt; SDV
+    SSV --&gt; SSA
+</code></pre>
+<p><code>MainViewModel.StrideVersions</code> 中的每个条目都是版本列表的一行。一个 <code>Major.Minor</code> 有一行用于其正式版和预发布版，一行用于其每夜构建（<code>IsNightly</code>，&quot;Stride 4.5 Nightly&quot;），以及每个自定义构建标签各一行；在一个 <code>Major.Minor</code> 内，标签行按标签排在最前，然后是每夜行（因为它的构建更新），再然后是正式版行（<code>StrideVersionViewModel.Compare</code>）。这些行以 <code>(Major, Minor, Channel)</code> 为键（<code>StrideVersionViewModel.ChannelOf</code>：正式版和预发布版为空通道、<code>nightly</code>，或标签）。引擎的一次检出有自己的一行（见下文）。一个 <code>StrideStoreVersionViewModel</code> 同时持有最新安装的 <code>NugetLocalPackage</code> 和来自源的最新 <code>NugetServerPackage</code> —— UI 就是这样知道某个版本是已安装、已过时还是仅可下载的。</p>
+<p>每夜构建（<code>PackageVersion.IsNightly</code>，<code>X.Y.Z-nightly.YYYYMMDD.N</code>，参见 <a href="https://github.com/stride3d/stride/tree/master/build/versioning.md#nightly-builds">versioning.md</a>）保存在自己的行中，使正式版行的默认构建、&quot;安装最新版&quot;、首次安装和默认活动版本永远不会跳到每夜版。一个使用每夜版的最近项目用每夜行打开，使用正式版或预发布版的用正式版行打开；每夜版列在它的&quot;打开方式&quot;构建中，但升级箭头只向已经在每夜版上的项目推荐它们。这些行来自每夜源：启动器设置中的&quot;显示每夜构建&quot;把它加入或移出用户的 NuGet.config（<code>NugetStore.SetPackageSource</code>）并刷新列表（<code>MainViewModel.ShowNightlyBuilds</code>）；开启它会先询问（未签名的构建，项目升级未完全测试）；关闭它时已安装的每夜版仍保留在列表中。</p>
+<p>预发布版本（<code>PackageVersion.IsPrerelease</code>：以 alpha、beta、preview 或 rc 开头的标签，如 <code>4.5.0-beta06</code>、<code>4.5.3-beta</code> 或 <code>4.5.0-rc.1</code>）位于正式版行中，带一个 BETA 徽章。该行提供最新的正式版（<code>StrideStoreVersionViewModel.ChooseOfferedVersion</code>）：正式版永远不会被提供更新的 beta 作为更新，处于 beta 版的人会被提供最新的构建（无论是不是 beta），只有 beta 的线则提供其最新的。与 CLI 中一样，正式版是没有标签的版本（<code>StrideVersionViewModel.IsReleaseVersion</code>）：一个打包到 dev 源的本地构建（<code>4.5.4-dev4</code>，<code>StrideDevPackages=false</code>）会落在正式版行中，但从不会作为正式版提供。其他情况下，beta 通过在备用版本弹出窗口中选择它来访问。</p>
+<p>任何其他标签都是自定义构建，例如某个工作室自己构建的引擎。它的标签（<code>PackageVersion.CustomTag</code>）是标签开头那个词，小写，不带其后的数字：<code>4.5.3-mystudio.32</code> 和 <code>4.5.3-mystudio32</code> 的标签都是 <code>mystudio</code>。在一个标签内，构建按 SemVer 标签排序，其中数字排在词之前：<code>4.5.3-mystudio.beta</code> 排在 <code>4.5.3-mystudio.99</code> 之上。工作室应把构建编号为 <code>mystudio.N</code>，并给 beta 通道一个自己的标签，例如 <code>4.5.3-mystudio-beta.2</code>（标签 <code>mystudio-beta</code>）。每个标签在每个 <code>Major.Minor</code> 中都有自己的一行，以标签作为徽章（超过 12 个字符后截断），其构建永远不会在其他行中提供。一个按每夜版格式编号的自定义构建（<code>4.5.3-mystudio.20261114.3</code>）在&quot;启动&quot;和&quot;安装&quot;上显示其日期，但不带 NIGHTLY 徽章。CLI 遵循同样的规则：<code>stride sdk install</code>、<code>update</code> 和 <code>available</code> 只通过版本或 <code>--tag mystudio</code> 接受自定义构建，绝不单独用 <code>--prerelease</code>，而 <code>update</code> 按其标签跟踪自定义构建的线。<code>--prerelease</code> 只接受 alpha、beta、preview 和 rc 版本（<code>PackageVersion.IsPrerelease</code>），绝不接受本地构建（<code>IsLocalBuild</code>、<code>-devN</code>），本地构建只通过版本或其检出的标签 <code>--tag dev8</code> 来接受（<code>PackageVersion.LocalBuildTag</code>、<code>VersionRules.IsEligible</code>）。使用已安装版本的命令（<code>stride studio</code>、<code>asset</code>、<code>new</code>、<code>upgrade</code>）像 <code>install</code> 一样读取它们的 <code>--version</code> 和这些选项，在已安装版本中查找（<code>VersionRules.Resolve</code>、<code>CliVersion.Options</code>）：<code>stride studio --version 4.5 --nightly</code> 打开最新安装的 4.5，包括每夜版。与启动器中一样，尚无正式版的线无需 <code>--prerelease</code> 就采用其最新的预发布版：<code>stride sdk install 4.5</code> 在 4.5.0 发布之前安装最新的 4.5 beta，而在此之前 <code>update</code> 跟随该线的 beta（<code>VersionRules.ChooseNewest</code>）。就像有一行安装了 beta 一样，<code>update</code> 也会跟随这样一条线的 beta：其最新安装的正式版或预发布版是 beta（<code>4.5.1-beta01</code> 在 <code>4.5.0</code> 之后，通过 <code>--prerelease</code> 或其版本安装），直到它的下一个正式版（<code>VersionRules.FollowsPrereleases</code>）。</p>
+<p>每夜行没有发行说明：它的说明按钮是&quot;有什么新变化&quot;（<code>StrideStoreVersionViewModel.WhatsNewCommand</code>），即一个 GitHub 比较页，比较到最新的每夜版——如果有较旧的已安装每夜版则从它开始，否则从它之前最新的正式版或预发布版开始（任何线，绝不是本地构建：例如 4.5.0 的每夜版在第一个 4.5 预发布版之前用 4.4.0），再否则从上一个每夜版开始（<code>ChooseWhatsNewRange</code>）。提交信息从包的 nuspec 中读取（<code>&lt;repository commit&gt;</code>）：已安装包自己的，或从包的源基地址下载一次其 nuspec（<code>NugetStore.GetRepositoryCommitAsync</code>）。工具提示命名两个构建，在每次列出后刷新。</p>
+<p>&quot;切换/更新版本&quot;前的图标再次列出版本（<code>MainViewModel.RefreshCommand</code>），包括在源上已安装的版本，使启动后发布的版本无需重启即可显示。它跳过启动的其余部分：没有启动器更新检查、新闻、首次安装或未使用包的清理。</p>
+<h2 id="版本发现">版本发现</h2>
+<p><code>MainViewModel.FetchOnlineData</code> 编排三个阶段：</p>
+<ol>
+<li><strong>本地。</strong> <code>RetrieveLocalStrideVersions</code> 调用 <code>NugetStore.GetPackagesInstalled(MainPackageIds)</code> 并用 <code>FilterStrideMainPackages()</code> 过滤（<a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/PackageFilterExtensions.cs">PackageFilterExtensions.cs</a>）。包按 <code>{Major}.{Minor}</code> 和通道分组。</li>
+<li><strong>服务器。</strong> <code>RetrieveServerStrideVersions</code> 调用 <code>NugetStore.FindSourcePackages(MainPackageIds, …)</code>。如果调用未返回任何内容，<code>IsOffline</code> 打开，UI 显示带累积日志的错误。</li>
+<li><strong>开发。</strong> 开发重定向包（通过 <code>NugetStore.IsDevRedirectPackage</code> 检测）作为 <code>StrideDevVersionViewModel</code> 加入，其真实磁盘路径来自 <code>NugetStore.GetRealPath</code>：每次检出一行（其 <code>-devN</code> 后缀），按检出顺序，带它的 WPF 和 Avalonia Game Studio。一次检出一个时间只构建一个版本，其较旧版本的存根只指向它的项目，因此它的行显示它构建的版本（<code>StrideDevVersionViewModel.ChooseCheckoutVersion</code>）；其他存根被隐藏，并随该行一起移除。此外，<code>LauncherSettings.DeveloperVersions</code> 中的每个条目都被预先加入。</li>
+</ol>
+<p>用相同的 <code>(Major, Minor, Channel)</code> 键通过 <code>SortedObservableCollection.BinarySearch</code> 查找，把本地和服务器状态合并成一个视图模型。服务器列表只添加和更新行：关闭每夜版会先移除未安装的每夜行。</p>
+<h2 id="nuget-存储">NuGet 存储</h2>
+<p><a href="https://github.com/stride3d/stride/tree/master/../sources/assets/Stride.Core.Packages/NugetStore.cs">Stride.Core.Packages.NugetStore</a> 是 NuGet v3 API 之上的一层薄门面。启动器不直接调用 NuGet——每个操作都经由 <code>NugetStore</code>：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>使用者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetPackagesInstalled(ids)</code></td>
+<td><code>RetrieveLocalStrideVersions</code></td>
+</tr>
+<tr>
+<td><code>FindSourcePackages(ids, ct)</code></td>
+<td><code>RetrieveServerStrideVersions</code>、<code>VsixVersionViewModel.UpdateFromStore</code></td>
+</tr>
+<tr>
+<td><code>InstallPackage(id, version, frameworks, progress)</code></td>
+<td><code>PackageVersionViewModel</code> 下载流程、<code>SelfUpdater</code></td>
+</tr>
+<tr>
+<td><code>UninstallPackage(package, progress)</code></td>
+<td><code>PackageVersionViewModel</code> 删除流程、<code>MainViewModel.RemoveUnusedPackages</code>、<code>Launcher.UninstallAsync</code></td>
+</tr>
+<tr>
+<td><code>GetUpdates(identity, …)</code></td>
+<td><code>SelfUpdater</code></td>
+</tr>
+<tr>
+<td><code>PurgeCache()</code></td>
+<td><code>SelfUpdater</code> 在文件替换后</td>
+</tr>
+</tbody>
+</table>
+<p>每个调用都通过 <code>MainViewModel.RunLockTask</code> 序列化，它获取 <code>objectLock</code> 并在后台线程上运行。</p>
+<p>进度通过 <code>IPackagesLogger</code> 报告——<code>MainViewModel</code> 实现它并把每一行日志存储在内存中，使崩溃报告和&quot;离线&quot;对话框可以附上它。</p>
+<h2 id="安装--更新流程">安装 / 更新流程</h2>
+<ol>
+<li>用户点击某个 <code>StrideVersionViewModel</code> 上的<strong>安装</strong>或<strong>更新</strong>。</li>
+<li><code>PackageVersionViewModel.Download(true)</code> 运行：设置 <code>IsProcessing</code>，调用 <code>NugetStore.InstallPackage</code>，并通过 <code>OnDownloadProgress</code> 更新进度。</li>
+<li>完成时，<code>UpdateStatus</code> 重新计算 <code>CanBeDownloaded</code> / <code>CanDelete</code>，UI 重新绑定。</li>
+<li>重新运行 <code>MainViewModel.RetrieveLocalStrideVersions</code> 以刷新版本列表，并通过 <code>RemoveUnusedPackages</code> 清理任何新近未使用的传递包（从 Stride 主包开始遍历 <code>Dependencies</code>，卸载任何不再被引用的东西）。</li>
+<li><code>UpdateAvailableEditors()</code> 重新扫描 <code>tools/</code> 和 <code>lib/</code> 中含 Game Studio 可执行文件的 TFM 子文件夹（Windows 上为 <code>Stride.GameStudio.Avalonia.Desktop.exe</code>，Linux 上为 <code>.dll</code>）。如果 <code>LauncherSettings.PreferredEditor</code> 存在则从它恢复 <code>SelectedEditor</code>，否则使用找到的第一个编辑器，并为活动版本刷新运行时下拉框。</li>
+</ol>
+<h2 id="卸载流程">卸载流程</h2>
+<p>两个入口：</p>
+<ul>
+<li><p><strong>按版本</strong>，从 UI：<code>PackageVersionViewModel.Delete(removeFromUi: true, confirmPrompt: true)</code> 提示用户，调用 <code>NugetStore.UninstallPackage</code>，并更新状态。</p>
+</li>
+<li><p><strong>启动器卸载</strong>，从 <code>Stride.Launcher.exe /uninstall</code>，当启动器被卸载时安装程序运行它（升级时不运行）。<a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/Launcher.cs">Launcher.cs</a> 的 <code>UninstallAsync</code>：</p>
+<ol>
+<li>对从启动器目录启动的进程调用 <code>UninstallHelper.CloseProcessesInPathsAsync</code>：用户关闭它们（可以再试）或取消。</li>
+<li>删除 <code>.lock</code> 文件和上次自更新的 <code>.old</code> 文件（被锁定的跳过）。</li>
+<li>询问是否同时移除已安装的 Stride 版本及其大小。<strong>保留</strong>是默认值：重新安装启动器的人想要它们回来。<strong>移除</strong>会卸载这些版本和只被它们使用的 Stride 包（<code>StridePackageReferences.FindRemovable</code>，与 UI 中卸载后清理相同的 <code>Dependencies</code> 遍历）。本地构建及其所用内容永远不会被移除。通过 <code>NugetStore.UninstallGuard</code> 先检查从那些包运行的进程（Game Studio）。</li>
+<li>取消应用的 <code>CancellationTokenSource</code>，使主循环退出。</li>
+</ol>
+<p>带 <code>/quiet</code>（当 MSI 不显示对话框时安装程序传入：<code>msiexec /x … /qn</code>，或像 <code>winget uninstall</code> 那样的 <code>/qr</code>），或进程没有桌面时（<code>Environment.UserInteractive</code> 为 false：SYSTEM 或会话 0，例如 Intune），不显示任何东西，甚至不显示应用：只运行第 2 步，版本被保留。那里的对话框不可见，或会阻塞安装程序。在脚本中移除版本应交给 CLI（<code>stride sdk uninstall &lt;version&gt;</code>）。</p>
+</li>
+</ul>
+<p><code>UninstallHelper</code> 还订阅 <code>NugetStore.NugetPackageUninstalling</code>，在每次移除包之前关闭残留进程——这就是它作为 <code>MainViewModel</code> 上的可释放成员（<code>uninstallHelper</code>）存在的原因。</p>
+<h2 id="编辑器发现">编辑器发现</h2>
+<p><code>StrideVersionViewModel.AvailableEditors</code> 是一个 <code>ObservableList&lt;string&gt;</code>，通过扫描包安装路径的每个框架文件夹来填充（<code>PackageLayout.FrameworkDirectories</code>；开发重定向版本则扫描树内项目的 <code>bin/&lt;Configuration&gt;/</code>）。启动器查找：</p>
+<pre><code>{InstallPath}/tools/{framework}/Stride.GameStudio.Avalonia.Desktop.{exe|dll}
+{InstallPath}/lib/{framework}/Stride.GameStudio.Avalonia.Desktop.{exe|dll}
+</code></pre>
+<p>在 Windows 上，也会考虑 <code>Stride.GameStudio.exe</code>。第一个含编辑器的文件夹胜出；每个编辑器的文件夹被记住供 <code>LocateMainExecutable</code> 使用。Stride 4.0 同时发布了 <code>net472</code> 和 <code>net5.0-windows</code> 编辑器，这就是遗留的 <code>lib/net472/Stride.GameStudio.exe</code> 回退仍然存在的原因；自 4.1 起每个版本每个编辑器只发布一个框架文件夹。</p>
+<h2 id="运行时选择">运行时选择</h2>
+<p><code>MainViewModel.AvailableRuntimes</code> 为活动版本编辑器自身的 runtimeconfig 主版本列出&quot;.NET N 或更高版本（默认）&quot;，然后为它之上的每个 .NET 主版本列出&quot;.NET M 或更高版本&quot;，限制为同时安装了运行时和 SDK 的主版本（<code>DotNetInstall.Detect</code>）。一个选择是一个下限：需要更新主版本的项目仍然会得到它，而 <code>global.json</code> 的 SDK 固定优先于该选择。该列表只在编辑器接受选择时显示（<code>DotNetHostSelector.SupportsHostSelection</code>，对编辑器程序集的类型引用扫描），因此较旧的编辑器永远不会收到 <code>--framework</code>。显式选择通过 <code>dotnet exec --runtimeconfig &lt;生成的&gt;</code> 启动编辑器；默认条目不传选择，启动 apphost，让编辑器在项目需要更新主版本时自行重新执行。</p>
+<h2 id="vsix">VSIX</h2>
+<p><code>VsixVersionViewModel</code> 把 VSIX 当作另一个 NuGet 包处理，但重写安装步骤，对检测到的、匹配支持范围的 <code>VisualStudioVersions.AvailableInstances</code> 调用 <code>VSIXInstaller.exe</code>（主版本 16 为 <code>VS2019</code>，主版本 ≥ 17 为 <code>VS2022AndNext</code>）。<code>MainViewModel</code> 上有两个实例：<code>VsixPackage2019</code> 和 <code>VsixPackage2022</code>。</p>
+<h2 id="新增版本种类">新增版本种类</h2>
+<ol>
+<li>创建 <code>StrideVersionViewModel</code> 的子类（或对于&quot;看起来像商店版本但来自不同来源&quot;的情况，创建 <code>StrideStoreVersionViewModel</code> 的子类）。</li>
+<li>重写 <code>UpdateStatus</code> 描述该条目何时可下载、何时已安装。</li>
+<li>从 <code>MainViewModel</code> 填充它——从设置源（如 <code>LauncherSettings.DeveloperVersions</code>）或从新的 NuGet 查询。</li>
+<li>如果 UI 需要区分它，在 <code>MainView.axaml</code> 中添加一个以具体类型为键的 DataTemplate。</li>
+</ol>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

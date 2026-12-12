@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>纹理与渲染纹理 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="纹理与渲染纹理 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="纹理与渲染纹理">纹理与渲染纹理</h1>
+
+<p><span class="badge text-bg-primary">高级</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>Stride 使用 @'Stride.Graphics.Texture' 类在代码中操作纹理对象。</p>
+<p>关于渲染到纹理的更多信息，参见<a href="../graphics-compositor/render-textures.html">渲染纹理</a>。</p>
+<h2 id="加载纹理">加载纹理</h2>
+<p>要从 Stride 中的资产加载纹理，请调用这个函数：</p>
+<pre><code class="lang-cs">// 加载名为 duck.dds 的纹理（或 .png 等）
+var myTexture = Content.Load&lt;Texture&gt;(&quot;duck&quot;);
+</code></pre>
+<p>这会自动生成一个纹理对象，其所有字段都已正确填充。</p>
+<h2 id="创建纹理">创建纹理</h2>
+<p>你也可以创建不带任何资产的纹理（例如用作渲染目标）。做法是调用 @'Stride.Graphics.Texture' 类的构造函数。可用选项和参数的完整列表参见 @'Stride.Graphics.Texture' 类参考。某些纹理格式可能并非在所有平台上都可用。</p>
+<h3 id="代码创建纹理">代码：创建纹理</h3>
+<pre><code class="lang-cs">var myTexture = Texture.New2D(GraphicsDevice, 512, 512, false, PixelFormat.R8G8B8A8_UNorm, TextureFlags.ShaderResource);
+</code></pre>
+<h2 id="渲染纹理">渲染纹理</h2>
+<h3 id="创建渲染目标">创建渲染目标</h3>
+<p>@'Stride.Graphics.GraphicsPresenter' 类始终提供一个默认渲染目标和一个深度缓冲区。它们可以通过 @'Stride.Graphics.GraphicsPresenter.BackBuffer' 和 @'Stride.Graphics.GraphicsPresenter.DepthStencilBuffer' 属性访问。呈现器由 @'Stride.Graphics.GraphicsDevice' 的 @'Stride.Graphics.GraphicsDevice.Presenter' 属性公开。不过，你可能想用自己的缓冲区执行离屏渲染或后期处理。因此，Stride 提供了一种简便的方式来创建可充当渲染纹理和深度缓冲区的纹理。</p>
+<h3 id="代码创建自定义渲染目标和深度缓冲区">代码：创建自定义渲染目标和深度缓冲区</h3>
+<pre><code class="lang-cs">// 渲染目标
+var myRenderTarget = Texture.New2D(GraphicsDevice, 512, 512, false, PixelFormat.R8G8B8A8_UNorm, TextureFlags.ShaderResource | TextureFlags.RenderTarget);
+ 
+// 可写深度缓冲区
+var myDepthBuffer = Texture.New2D(GraphicsDevice, 512, 512, false, PixelFormat.D16_UNorm, TextureFlags.DepthStencil);
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>不要忘记 @'Stride.Graphics.TextureFlags.RenderTarget' 标志，它用于启用渲染目标行为。</p>
+<p>请确保 PixelFormat 正确，尤其是深度缓冲区的格式。注意目标平台上可用的格式。</p>
+</div>
+<h3 id="使用渲染目标">使用渲染目标</h3>
+<p>这些缓冲区创建后，你可以很方便地把它们设置为当前的渲染纹理。</p>
+<h3 id="代码使用渲染目标">代码：使用渲染目标</h3>
+<pre><code class="lang-cs">// 设置渲染纹理
+CommandList.SetRenderTargetAndViewport(myDepthBuffer, myRenderTarget);
+ 
+// 设置默认渲染目标
+CommandList.SetRenderTargetAndViewport(GraphicsDevice.Presenter.DepthStencilBuffer, GraphicsDevice.Presenter.BackBuffer);
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>请确保渲染目标和深度缓冲区尺寸相同。否则深度缓冲区不会被使用。</p>
+</div>
+<p>你可以同时设置多个渲染纹理。参见 @'Stride.Graphics.CommandList.SetRenderTargets(Stride.Graphics.Texture,Stride.Graphics.Texture[])' 和 @'Stride.Graphics.CommandList.SetRenderTargetsAndViewport(Stride.Graphics.Texture,Stride.Graphics.Texture[])' 方法的重载。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>只有 @'Stride.Graphics.GraphicsPresenter.BackBuffer' 会显示在屏幕上，因此你需要渲染它才能显示出内容。</p>
+</div>
+<h3 id="清除渲染目标">清除渲染目标</h3>
+<p>要清除渲染纹理，请调用 @'Stride.Graphics.CommandList.Clear(Stride.Graphics.Texture,Stride.Core.Mathematics.Color4)' 和 @'Stride.Graphics.CommandList.Clear(Stride.Graphics.Texture,Stride.Graphics.DepthStencilClearOptions,System.Single,System.Byte)' 方法。</p>
+<h3 id="代码清除目标">代码：清除目标</h3>
+<pre><code class="lang-cs">CommandList.Clear(GraphicsDevice.Presenter.BackBuffer, Color.Black);
+CommandList.Clear(GraphicsDevice.Presenter.DepthStencilBuffer, DepthStencilClearOptions.DepthBuffer); // 只清除深度缓冲区
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>不要忘记每帧清除 @'Stride.Graphics.GraphicsPresenter.BackBuffer' 和 @'Stride.Graphics.GraphicsPresenter.DepthStencilBuffer'。如果不这样做，你可能因设备不同而遇到意外行为。如果你想保留某一帧的内容，请使用中间渲染目标。</p>
+</div>
+<h2 id="视口">视口</h2>
+<p>@'Stride.Graphics.CommandList.SetRenderTargetAndViewport(Stride.Graphics.Texture,Stride.Graphics.Texture)' 会把当前 @'Stride.Graphics.Viewport' 调整为渲染目标的完整尺寸。</p>
+<p>如果你只想渲染到纹理的一部分，请分别使用 @'Stride.Graphics.CommandList.SetRenderTarget(Stride.Graphics.Texture,Stride.Graphics.Texture)' 和 @'Stride.Graphics.CommandList.SetViewport(Stride.Graphics.Viewport)' 设置渲染目标和视口。</p>
+<p>你可以使用 @'Stride.Graphics.CommandList.SetViewports(Stride.Graphics.Viewport[])' 和 @'Stride.Graphics.CommandList.SetViewports(System.Int32,Stride.Graphics.Viewport[])' 重载绑定多个视口，以供几何着色器使用。</p>
+<h3 id="代码设置视口">代码：设置视口</h3>
+<pre><code class="lang-cs">// 全高清缓冲区的示例
+CommandList.SetRenderTarget(GraphicsDevice.Presenter.DepthStencilBuffer, GraphicsDevice.Presenter.BackBuffer); // 未设置视口
+ 
+// 示例：在全高清缓冲区（1920x1080）中把视口设置为图像四周留 10 像素边框
+var viewport = new Viewport(10, 10, 1900, 1060);
+CommandList.SetViewport(viewport);
+</code></pre>
+<h2 id="剪刀矩形">剪刀矩形</h2>
+<p>@'Stride.Graphics.CommandList.SetScissorRectangle(Stride.Core.Mathematics.Rectangle)' 和 @'Stride.Graphics.CommandList.SetScissorRectangles(Stride.Core.Mathematics.Rectangle[])' 方法用于设置剪刀矩形。与视口不同，你需要提供定义剪刀矩形顶点的位置坐标，而不是它的尺寸。</p>
+<h3 id="代码设置剪刀矩形">代码：设置剪刀矩形</h3>
+<pre><code class="lang-cs">// 示例：在全高清缓冲区（1920x1080）中把剪刀矩形设置为在图像四周裁掉 10 像素
+var rectangle = new Rectangle(10, 10, 1910, 1070);
+CommandList.SetScissorRectangles(rectangle);
+ 
+var rectangles = new[] { new Rectangle(10, 10, 1900, 1060), new Rectangle(0, 0, 256, 256) };
+CommandList.SetScissorRectangles(rectangles);
+</code></pre>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="../graphics-compositor/render-textures.html">渲染纹理</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

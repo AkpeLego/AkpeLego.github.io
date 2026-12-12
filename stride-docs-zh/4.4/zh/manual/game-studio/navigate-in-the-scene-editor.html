@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>在场景编辑器中导航 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="在场景编辑器中导航 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="在场景编辑器中导航">在场景编辑器中导航</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">关卡设计</span></p>
+<p>你可以在场景中移动，并改变编辑器相机的视角。左下角的 XYZ 轴显示你在 3D 空间中的朝向。</p>
+<p><img src="media/navigate-in-a-scene-scene-orientation-gizmo.png" alt="场景朝向 gizmo"></p>
+<h2 id="在场景中移动">在场景中移动</h2>
+<p>有几种方法可以在场景编辑器中移动编辑器相机。</p>
+<div class="TIP">
+<h5>提示</h5>
+<p>按住 <strong>Shift</strong> 键可以加速移动。</p>
+</div>
+<h3 id="飞行">飞行</h3>
+<video controls autoplay loop height="240" width="320">
+                <source src="media/navigate-in-scene-fly-in-the-scene.mp4" type="video/mp4">
+</video>
+<p>按住<strong>鼠标右键</strong>并<strong>移动鼠标</strong>来改变相机方向。按住<strong>鼠标右键</strong>并使用 <strong>WASD 键</strong>移动。这类似于许多动作游戏的操作方式。</p>
+<h3 id="平移">平移</h3>
+<p>按住<strong>鼠标右键</strong>和<strong>鼠标中键</strong>并移动鼠标。</p>
+<h3 id="推拉">推拉</h3>
+<video controls autoplay loop height="240" width="320">
+                <source src="media/dolly-camera.mp4" type="video/mp4">
+</video>
+<p>要推拉（让相机前后移动），请使用<strong>鼠标滚轮</strong>。</p>
+<h3 id="环绕">环绕</h3>
+<p>按住 <strong>Alt</strong> 和<strong>鼠标左键</strong>并移动<strong>鼠标</strong>。</p>
+<p>旋转中心始终是屏幕中心。要调整到中心的距离，请使用<strong>鼠标滚轮</strong>。</p>
+<p><img src="media/navigate-in-scene-orbital-rotation-schema.png" alt="旋转"></p>
+<video controls autoplay loop height="240" width="320">
+                <source src="media/navigate-in-scene-orbital-rotation.mp4" type="video/mp4">
+</video>
+<h3 id="聚焦到实体">聚焦到实体</h3>
+<video controls autoplay loop height="240" width="320">
+                <source src="media/navigate-in-scene-focus-on-entity-using-f-key.mp4" type="video/mp4">
+</video>
+<p>选中实体后，按 <strong>F</strong> 键。这会放大该实体，并把它居中显示在相机编辑器中。</p>
+<p>你也可以点击实体树中实体旁边的<strong>放大镜图标</strong>来聚焦。</p>
+<p><img src="media/focus-icon.png" alt="聚焦图标"></p>
+<div class="TIP">
+<h5>提示</h5>
+<p>先聚焦，再用 <strong>Alt + 鼠标左键</strong>环绕，是检查实体的好方法。</p>
+</div>
+<h3 id="操作">操作</h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>控制方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>移动</td>
+<td>方向键 + 鼠标右键 <p><br>WASDQE 键 + 鼠标右键 </p><br><p></p></td>
+</tr>
+<tr>
+<td>环顾</td>
+<td>按住鼠标右键 + 移动鼠标</td>
+</tr>
+<tr>
+<td>推拉</td>
+<td>鼠标中键 + 鼠标右键 + 移动鼠标</td>
+</tr>
+<tr>
+<td>环绕</td>
+<td>Alt 键 + 鼠标左键</td>
+</tr>
+<tr>
+<td>缩放</td>
+<td>鼠标滚轮 <p><br>Alt + 鼠标右键 + 移动鼠标</p><br></td>
+</tr>
+<tr>
+<td>平移</td>
+<td>鼠标中键 + 移动鼠标</td>
+</tr>
+<tr>
+<td>聚焦</td>
+<td>F（选中实体时）</td>
+</tr>
+</tbody>
+</table>
+<div class="TIP">
+<h5>提示</h5>
+<p>你可以在<strong>编辑 &gt; 设置</strong>的<strong>场景编辑器 &gt; 按键绑定</strong>中更改场景导航操作。
+<img src="media/settings-key-bindings.png" alt="按键绑定"></p>
+</div>
+<h2 id="更改相机编辑器视角">更改相机编辑器视角</h2>
+<p>你可以使用场景编辑器右上角的<strong>视图相机 gizmo</strong> 来更改相机编辑器视角。</p>
+<p><img src="media/navigate-in-a-scene-view-camera-gizmo.png" alt="视图相机 gizmo"></p>
+<h3 id="将相机吸附到位置">将相机吸附到位置</h3>
+<p>要改变编辑器相机的角度，请点击<strong>视图相机 gizmo</strong> 相应的面、边或角。</p>
+<table>
+<thead>
+<tr>
+<th>点击</th>
+<th>相机位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>面</td>
+<td>面向所选的面</td>
+</tr>
+<tr>
+<td>边</td>
+<td>以 45° 角面向两个相邻面</td>
+</tr>
+<tr>
+<td>角</td>
+<td>以 45° 角面向三个相邻面</td>
+</tr>
+</tbody>
+</table>
+<video controls autoplay loop height="240" width="320">
+                <source src="media/navigate-in-scene-change-view-angle.mp4" type="video/mp4">
+</video>
+<h2 id="相机选项">相机选项</h2>
+<div class="NOTE">
+<h5>注意</h5>
+<p>本页介绍如何使用场景编辑器相机。有关如何在游戏中使用相机的信息，请参阅<a href="../graphics/cameras/index.html">图形 — 相机</a>。</p>
+</div>
+<p>要显示场景编辑器相机选项，请点击场景编辑器右上角的<strong>相机图标</strong>。</p>
+<p><img src="media/switch-to-orthographic.png" alt="切换到正交"></p>
+<h3 id="透视与正交视图">透视与正交视图</h3>
+<p><strong>透视视图</strong>是场景中对象的“真实世界”透视。在这种视图中，靠近相机的对象看起来更大，相同长度的线条由于透视缩短会显得不同，就像现实中一样。</p>
+<p>在<strong>正交视图</strong>中，无论与相机距离多远，对象的大小始终相同。平行线永不相交，也没有消失点。在正交视图中很容易判断对象是否精确对齐。</p>
+<p><img src="media/perspective-orthographic-diagram.png" alt="透视与正交示意图"></p>
+<p><img src="media/perspective-and-orthographic-views.png" alt="透视与正交视图"></p>
+<p>你也可以在<strong>视图相机 gizmo</strong> 正对你时点击它，在透视和正交视图之间切换。</p>
+<video controls autoplay loop height="240" width="320">
+              <source src="media/navigate-in-scene-switch-projection-mode.mp4" type="video/mp4">
+</video>
+<h4 id="视野">视野</h4>
+<p>你可以更改相机视野。这会改变相机视锥体，并产生放大和缩小场景的效果。设置值较高（90 及以上）时，视野会产生拉伸的“鱼眼镜头”效果。默认设置为 45。</p>
+<h4 id="近平面与远平面">近平面与远平面</h4>
+<p>近平面和远平面决定相机视图从哪里开始、到哪里结束。</p>
+<ul>
+<li><p><strong>近平面</strong>是相机能看到的最近点。默认设置为 0.1。此点之前的对象不会被绘制。</p>
+</li>
+<li><p><strong>远平面</strong>也称为绘制距离，是相机能看到的最远点。此点之外的对象不会被绘制。默认设置为 1000。</p>
+</li>
+</ul>
+<p>Game Studio 会渲染近平面和远平面之间的区域。</p>
+<p><img src="media/camera-position.png" alt="相机位置"></p>
+<h4 id="相机速度">相机速度</h4>
+<p><strong>相机速度</strong>设置改变相机在编辑器中移动的快慢。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="create-a-scene.html">创建并打开场景</a></li>
+<li><a href="load-scenes.html">加载场景</a></li>
+<li><a href="add-entities.html">添加实体</a></li>
+<li><a href="manage-entities.html">管理实体</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

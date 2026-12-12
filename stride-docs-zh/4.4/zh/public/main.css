@@ -1,0 +1,131 @@
+/* Copyright (c) Microsoft Corporation. All Rights Reserved. Licensed under the MIT License. See License.txt in the project root for license information. */
+
+/* Checkout https://getbootstrap.com/docs/5.3/customize/color/ for more customization options */
+:root {
+    --stride-red: #FC365B;
+    --stride-red-web: #da0830;
+    --bs-link-color-rgb: 218, 8, 48 !important;
+    --bs-link-hover-color-rgb: 174, 6, 38 !important;
+}
+/* Tempory fix, stopped working from docfx 2.78.5 */
+/*@media (min-width: 1400px) {
+    .container-xxl, .container-xl, .container-lg, .container-md, .container-sm, .container {
+        max-width: 1768px;
+    }
+}*/
+
+.navbar-brand #logo {
+    width: 124px;
+    height: 37px;
+}
+
+#navbar ul.navbar-nav {
+    margin-top: -3px;
+}
+
+.filter input, .search input {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    font-size: .875rem;
+    border-radius: var(--bs-border-radius-sm);
+}
+
+[data-bs-theme=light] body {
+    background-image: url(../media/bg_light.svg);
+}
+
+/* ToDo: JavaScipt needs to be hooked to theme selector to switch logo */
+
+[data-bs-theme=dark] {
+    --logo: url(../media/stride-logo-dark-theme.svg) no-repeat;
+    --bs-link-color-rgb: 245, 122, 122 !important;
+    --bs-link-hover-color-rgb: 247, 149, 149 !important;
+}
+
+.link-secondary {
+    padding-left: 10px;
+    display: block;
+}
+
+footer .link-danger {
+    color: var(--stride-red-web);
+}
+
+/* Blockquote and alert style */
+blockquote {
+    border-width: 0 0 0 4px;
+    border-color: var(--stride-red-web);
+    background: #f4f4f4;
+    padding: 9px .8em 1px 0.8em;
+}
+
+/* Images for one theme: GitHub reads the #gh-*-mode-only fragment, DocFX drops it from src, so the file name also says the theme */
+[data-bs-theme=dark] img[src*=".light."],
+[data-bs-theme=dark] img[src$="#gh-light-mode-only"],
+[data-bs-theme=light] img[src*=".dark."],
+[data-bs-theme=light] img[src$="#gh-dark-mode-only"] {
+    display: none;
+}
+
+[data-bs-theme=dark] blockquote {
+    border-color: var(--stride-red-web);
+    background: #33383c;
+}
+
+.alert.TIP {
+    --bs-alert-color: var(--bs-success-text-emphasis);
+    --bs-alert-bg: var(--bs-success-bg-subtle);
+    --bs-alert-border-color: var(--bs-success-border-subtle);
+    --bs-alert-link-color: var(--bs-success-text-emphasis);
+}
+
+/* Adjust content font-size and margins */
+.content > article {
+    > *:not(.row) {
+        margin-left: 0.4rem;
+    }
+
+    > h1, > h2, > p:has(span.badge) {
+        margin-left: 0rem !important;
+    }
+
+    > h1 {
+        font-size: 2.7rem;
+    }
+
+    > h2 {
+        font-size: 2.2rem;
+    }
+
+    > h3 {
+        font-size: 1.7rem;
+    }
+}
+
+/* The ID of an upgrade step (see conceptual.extension.js): first in its heading, so that "In this article" shows it, and drawn under the title */
+h3:has(> .step-id) {
+    position: relative;
+    padding-bottom: 1.6rem;
+}
+
+.step-id {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    font-family: var(--bs-font-monospace);
+    font-size: 1.1rem;
+    font-weight: normal;
+    color: var(--bs-secondary-color);
+}
+
+/* +/- bullet points */
+li:has(.positive)::marker {
+    content: '＋ ';
+    font-weight: bold;
+    color: var(--bs-success);
+}
+
+li:has(.negative)::marker {
+    content: '－ ';
+    color: var(--bs-danger);
+}

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>指针 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="指针 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="指针">指针</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p><strong>指针</strong>是设备屏幕上与<strong>手指触摸</strong>对应的点。支持多点触控的设备可以同时支持多个指针。</p>
+<p>在桌面平台上，可以使用鼠标左键模拟指针。有关鼠标输入的更多信息，请参阅<a href="mouse.html">鼠标</a>。</p>
+<h2 id="stride-如何处理指针输入">Stride 如何处理指针输入</h2>
+<ol>
+<li><p>用户触摸屏幕或点击鼠标左键。</p>
+</li>
+<li><p>Stride 创建一个指针。</p>
+</li>
+<li><p>Stride 为该指针对应某个手指分配<strong>指针 ID</strong>。</p>
+</li>
+<li><p>每次指针被修改时，Stride 都会用该指针创建一个新的<strong>指针事件</strong>。</p>
+</li>
+<li><p>对于每个新手指，Stride 都会用新的指针 ID 创建一个新指针。</p>
+</li>
+</ol>
+<div class="NOTE">
+<h5>注意</h5>
+<p>每个指针事件只包含一个指针的信息。如果同一次更新中有多个指针被修改，Stride 会为每个指针创建单独的事件。</p>
+</div>
+<div class="WARNING">
+<h5>警告</h5>
+<p>每个操作系统处理指针修改的方式不同。这意味着相同的手指手势在不同平台上可能生成略有不同的指针事件序列。例如，当手指触摸屏幕但没有移动时，Android 不会创建新的指针事件。更多信息请查看操作系统文档。</p>
+</div>
+<p>你可以启用手势识别来检测长按和点击等手势。更多信息请参阅<a href="gestures.html">手势</a>。</p>
+<h2 id="pointerevent-类">PointerEvent 类</h2>
+<p><a href="xref:Stride.Input.PointerEvent">PointerEvent</a> 报告指针事件。它包含当前<strong>指针状态</strong>和时间信息。每次<strong>指针</strong>被修改时都会抛出。</p>
+<p>你可以使用 <a href="xref:Stride.Input.InputManager.PointerEvents">InputManager.PointerEvents</a> 访问自上次更新以来的<strong>指针事件</strong>列表。Stride 按时间顺序列出指针事件。列表在每次更新时清空，因此无需手动清除。</p>
+<h3 id="获取指针信息">获取指针信息</h3>
+<p>你可以使用以下属性获取触发事件的指针信息：</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="xref:Stride.Input.PointerEvent.PointerId">PointerEvent.PointerId</a></td>
+<td>指示触发事件的指针 ID。</td>
+</tr>
+</tbody>
+</table>
+<div class="WARNING">
+<h5>警告</h5>
+<p>指针 ID 仅在单次 <em>按下-&gt;移动-&gt;释放</em> 指针事件序列中有效。
+手指每次触摸屏幕时可能具有不同的 ID（即使触摸发生得很快）。</p>
+</div>
+<div class="WARNING">
+<h5>警告</h5>
+<p>每个操作系统都有自己的指针 ID 分配方式。
+指针 ID 值与对应手指之间没有关系。</p>
+</div>
+<p>要检查指针事件是由鼠标还是触摸触发，请使用：</p>
+<pre><code class="lang-cs">bool isTriggeredByMouse = event.Pointer is IMouseDevice
+</code></pre>
+<h3 id="获取指针位置">获取指针位置</h3>
+<p>你可以用归一化坐标或绝对坐标获取指针位置。</p>
+<h4 id="归一化坐标">归一化坐标</h4>
+<p>@'Stride.Input.PointerEvent.Position' 以<strong>归一化</strong> X 和 Y 坐标返回指针位置，而不是以像素为单位的实际屏幕尺寸。这意味着指针位置会适应任何分辨率，你不必为不同分辨率编写单独代码。</p>
+<ul>
+<li>(0,0)：指针位于屏幕左上角</li>
+<li>(1,1)：指针位于屏幕右下角</li>
+</ul>
+<h4 id="绝对坐标">绝对坐标</h4>
+<p><a href="xref:Stride.Input.PointerEvent.AbsolutePosition">PointerEvent.AbsolutePosition</a> 以绝对 X 和 Y 坐标（实际屏幕像素尺寸）返回指针位置。例如，如果指针位于屏幕左上角，值为 (0,0)。如果指针位于右下角，值取决于屏幕分辨率（例如 1280, 720）。</p>
+<div class="TIP">
+<h5>提示</h5>
+<p>要获取屏幕的实际大小，请访问 <a href="xref:Stride.Input.IPointerDevice.SurfaceSize">IPointerDevice.SurfaceSize</a>。例如：</p>
+<pre><code class="lang-cs">var surfaceSize = Input.Pointer.SurfaceSize;
+</code></pre>
+</div>
+<h3 id="获取指针事件">获取指针事件</h3>
+<p>使用 <a href="xref:Stride.Input.PointerEvent.EventType">PointerEvent.EventType</a> 检查指针事件。</p>
+<p>指针事件有五种类型：</p>
+<ul>
+<li><strong>Pressed</strong>：手指触摸屏幕。</li>
+<li><strong>Moved</strong>：手指在屏幕上移动。</li>
+<li><strong>Released</strong>：手指离开屏幕。</li>
+<li><strong>Canceled</strong>：指针序列被取消。这可能发生在应用被中断时；例如，手机应用可能被来电中断。</li>
+</ul>
+<div class="NOTE">
+<h5>注意</h5>
+<p>一个指针的指针事件序列总是以 <strong>Pressed</strong> 事件开始。之后可能有一个或多个 <strong>Moved</strong> 事件，并且总是以 <strong>Released</strong> 或 <strong>Canceled</strong> 事件结束。</p>
+</div>
+<h3 id="获取增量值">获取增量值</h3>
+<p><a href="xref:Stride.Input.PointerEvent.DeltaTime">PointerEvent.DeltaTime</a> 获取自上一个 @'Stride.Input.PointerEvent' 以来经过的时间。</p>
+<p>你可以用归一化坐标或绝对坐标获取增量位置。</p>
+<h3 id="归一化增量值">归一化增量值</h3>
+<p><a href="xref:Stride.Input.PointerEvent.DeltaPosition">PointerEvent.DeltaPosition</a> 以<strong>归一化</strong> X、Y 坐标获取自上一个 @'Stride.Input.PointerEvent' 以来的位置变化。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>在指针事件序列开始时（即<strong>指针状态</strong>为<strong>按下</strong>时），增量值始终为 null。</p>
+</div>
+<h3 id="绝对增量值">绝对增量值</h3>
+<p><a href="xref:Stride.Input.PointerEvent.AbsoluteDeltaPosition">PointerEvent.DeltaPosition</a> 以<strong>绝对</strong> (X,Y) 坐标获取自上一个 @'Stride.Input.PointerEvent' 以来的位置变化。</p>
+<h2 id="示例代码">示例代码</h2>
+<p>这个脚本跟踪指针移动并打印其位置：</p>
+<pre><code class="lang-cs">using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Stride.Core.Mathematics;
+using Stride.Engine;
+
+namespace Stride.Input.Tests
+{
+    public class PointerTestScript : AsyncScript
+    {
+        public override async Task Execute()
+        {
+            var pointerPositions = new Dictionary&lt;int, Vector2&gt;();
+            while (true)
+            {
+                await Script.NextFrame();
+                foreach (var pointerEvent in Input.PointerEvents)
+                {
+                    switch (pointerEvent.EventType)
+                    {
+                    case PointerEventType.Pressed:
+                        pointerPositions[pointerEvent.PointerId] = pointerEvent.Position;
+                        break;
+                    case PointerEventType.Moved:
+                        pointerPositions[pointerEvent.PointerId] = pointerEvent.Position;
+                        break;
+                    case PointerEventType.Released:
+                    case PointerEventType.Canceled:
+                        pointerPositions.Remove(pointerEvent.PointerId);
+                        break;
+                    default:
+                        throw new ArgumentOutOfRangeException();
+                    }
+                }
+                var positionsStr = pointerPositions.Values.Aggregate(&quot;&quot;, (current, pointer) =&gt; current + (pointer.ToString() + &quot;, &quot;));
+                Log.Info(&quot;当前屏幕上有 {0} 个指针，位置分别为 {1}&quot;, pointerPositions.Count, positionsStr);
+            }
+        }
+    }
+}
+</code></pre>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="gestures.html">手势</a></li>
+<li><a href="mouse.html">鼠标</a></li>
+<li><a href="virtual-buttons.html">虚拟按钮</a></li>
+<li><a href="index.html">输入概述</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

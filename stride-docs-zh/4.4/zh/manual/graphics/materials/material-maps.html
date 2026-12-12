@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>材质贴图 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="材质贴图 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="材质贴图">材质贴图</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p><strong>材质贴图</strong>计算材质的渲染方式。它们可以使用两类值：颜色（RGB）值或标量（单个浮点数）值。</p>
+<p>材质贴图有多种用途，包括光泽贴图、漫反射贴图，或（用于组合<a href="material-layers.html">材质层</a>的）混合贴图</p>
+<p>材质贴图可以通过以下几种提供器之一来获取数值：</p>
+<ul>
+<li><strong>顶点流</strong>：取自网格属性的值</li>
+<li><strong>二元运算符</strong>：任意另外两个提供器的组合</li>
+<li><strong>Float4 / Float</strong>：常量值</li>
+<li><strong>Color</strong>：十六进制颜色值</li>
+<li><strong>着色器</strong>：由 ComputeColor 着色器提供的值。这让你可以使用程序化生成的数值</li>
+<li><strong>纹理</strong>：从<a href="../textures/index.html">纹理</a>中采样的值</li>
+</ul>
+<p>要选择提供器，请单击 <img src="../../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>）并从下拉菜单中选择：</p>
+<p><img src="media/material-colors-1.png" alt="media/material-colors-1.png"></p>
+<h2 id="顶点流">顶点流</h2>
+<p>该提供器从你应用材质的模型的网格属性中取值。</p>
+<p>它有两种模式：<strong>颜色顶点流</strong>和<strong>自定义顶点流</strong>。要在两者之间切换，请在选中<strong>顶点流</strong>作为提供器的情况下，单击 <img src="../../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>）并选择你要使用的模式。</p>
+<p><img src="media/vertex-stream-mode.png" alt="顶点流模式"></p>
+<h3 id="颜色顶点流">颜色顶点流</h3>
+<p>从网格中获取颜色值。</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>索引</td>
+<td>命名流中的索引</td>
+</tr>
+<tr>
+<td>通道</td>
+<td>要从流中采样的通道（RGBA）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="自定义顶点流">自定义顶点流</h3>
+<p>从你指定的网格通道中获取值。</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>名称</td>
+<td>要读取数据的通道的语义名称</td>
+</tr>
+<tr>
+<td>通道</td>
+<td>要从流中采样的通道（RGBA）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="二元运算符">二元运算符</h2>
+<p>对两个颜色/标量值提供器执行二元运算。你可以在二元运算符中嵌套任意多个材质贴图（包括更多二元运算符）。</p>
+<p>要选择运算方式，请单击 <img src="../../game-studio/media/blue-arrow-icon.png" alt="蓝色箭头按钮">（<strong>替换</strong>）并从下拉菜单中选择。这些运算类似于 Photoshop 中混合图层时的选项。</p>
+<p><img src="media/operation-mode.png" alt="运算模式"></p>
+<p><code>Result = LeftColor  &lt;operator&gt; RightColor</code></p>
+<p><img src="media/material-colors-4.png" alt="media/material-colors-4.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>运算符</td>
+<td>二元运算符（例如加、乘等）</td>
+</tr>
+<tr>
+<td>左侧</td>
+<td>运算中使用的左侧颜色/标量</td>
+</tr>
+<tr>
+<td>右侧</td>
+<td>运算中使用的右侧颜色/标量</td>
+</tr>
+</tbody>
+</table>
+<h2 id="float4--float">Float4 / Float</h2>
+<p>直接作为常量值应用于整个材质。</p>
+<p>对于 RGB 值，你用 X、Y、Z 和 W 值来控制 RGBA 值（<em>Float4</em>）。</p>
+<p><img src="media/material-colors-xyzw.png" alt="xyzw"></p>
+<p>对于标量值，你用一个滑块来控制该值（<em>Float</em>）。</p>
+<p><img src="media/blend-map-slider.png" alt="混合贴图滑块"></p>
+<h2 id="color">Color</h2>
+<p>由十六进制颜色值提供的值。这仅对使用 RGB 值的材质贴图可用。</p>
+<p><img src="media/material-colors-3.png" alt="media/material-colors-3.png"></p>
+<h2 id="着色器">着色器</h2>
+<p>由 ComputeColor 着色器提供的值。这让你可以使用程序化生成的数值。</p>
+<p>关于 ComputeColor 着色器的示例，参见 <a href="../../particles/tutorials/particle-materials.html">粒子材质教程</a>。</p>
+<h2 id="纹理">纹理</h2>
+<p>从<a href="../textures/index.html">纹理</a>中采样颜色/标量。</p>
+<p>例如，下面的图像展示了纹理如何改变 Stride 混合材质的方式。</p>
+<p><img src="media/blend-map-diagram.png" alt="混合贴图示意"></p>
+<p><img src="media/blend-map-diagram2.png" alt="混合贴图示意"></p>
+<p><img src="media/material-colors-2.png" alt="media/material-colors-2.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>纹理</td>
+<td>对某个纹理的引用</td>
+</tr>
+<tr>
+<td>通道</td>
+<td>用于提取标量值的通道（R、G、B、A）。仅对标量纹理有效</td>
+</tr>
+<tr>
+<td>纹理坐标索引</td>
+<td>使用该纹理时从网格中获取的纹理坐标 (u,v)</td>
+</tr>
+<tr>
+<td>过滤</td>
+<td>采样方法（例如 Linear、Point、Anisotropic 等）</td>
+</tr>
+<tr>
+<td>寻址模式 U / V</td>
+<td><p><br>定义 (u,v) 坐标的寻址方式</p><br> <p><br> <strong>Wrap</strong>：在整数交界处平铺 (u,v)。例如，如果 u 的范围是 0.0 到 3.0，纹理会在 U 轴上重复三次</p><br> <p><br><strong>Mirror</strong>：在整数交界处翻转 (u,v)。例如，如果 u 的范围是 0.0 到 1.0，纹理会按预期显示；但从 1.0 到 2.0 时，纹理会镜像</p><br> <p><br> <strong>Clamp</strong>：把 (u,v) 限制在 (0.0, 1.0) 范围内</p><br></td>
+</tr>
+<tr>
+<td>缩放</td>
+<td>应用于 (u,v) 的缩放</td>
+</tr>
+<tr>
+<td>偏移</td>
+<td>应用于 (u,v) 的偏移</td>
+</tr>
+</tbody>
+</table>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="material-attributes.html">材质属性</a></li>
+<li><a href="material-layers.html">材质层</a></li>
+</ul>
+<ul>
+<li><a href="material-slots.html">材质槽位</a></li>
+<li><a href="materials-for-developers.html">面向开发者的材质</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

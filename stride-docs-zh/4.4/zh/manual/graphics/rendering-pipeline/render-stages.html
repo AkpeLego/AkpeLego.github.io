@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>渲染阶段 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="渲染阶段 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="渲染阶段">渲染阶段</h1>
+
+<p><strong>渲染阶段</strong>定义给定对象如何被渲染（通常使用与之关联的 <a href="../effects-and-shaders/index.html">效果/着色器</a>）。它们还让你可以控制诸如对象排序和筛选之类的高级属性。</p>
+<p>对象可以订阅多个渲染阶段。例如，一个网格通常同时订阅 <code>Opaque</code> 和 <code>ShadowCaster</code> 阶段，或者订阅 <code>Transparent</code> 阶段。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>渲染阶段并不定义渲染顺序。渲染顺序由 <a href="../graphics-compositor/index.html">图形合成器</a> 控制。</p>
+</div>
+<h2 id="效果槽位">效果槽位</h2>
+<p><strong>效果槽位</strong>决定渲染阶段使用哪个 <a href="../effects-and-shaders/index.html">效果/着色器</a>。你可以通过 @'Stride.Rendering.RenderStage.EffectSlotName' 选择效果槽位。</p>
+<p>如果多个渲染阶段分别只渲染不同的对象，它们可以共用同一个效果槽位。例如，不透明阶段只渲染不透明对象，透明阶段只渲染透明对象，因此这两个阶段都可以使用主效果槽位。</p>
+<p>如果它们渲染了任何相同的对象，就不能共用效果槽位。这也是为什么我们通常先用主效果槽位渲染不透明网格，再用阴影投射效果槽位把这些不透明网格再渲染一遍以生成阴影。</p>
+<p>一个典型的渲染阶段设置：</p>
+<table>
+<thead>
+<tr>
+<th>渲染阶段</th>
+<th>效果槽位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不透明</td>
+<td>主</td>
+</tr>
+<tr>
+<td>透明</td>
+<td>主</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>主</td>
+</tr>
+<tr>
+<td>阴影投射</td>
+<td>阴影投射</td>
+</tr>
+</tbody>
+</table>
+<h2 id="在渲染阶段中排序对象">在渲染阶段中排序对象</h2>
+<p>@'Stride.Rendering.RenderStage.SortMode' 定义 Stride 在该渲染阶段中如何对对象排序。Stride 内置了若干 @'Stride.Rendering.SortMode' 实现，例如：</p>
+<ul>
+<li>@'Stride.Rendering.FrontToBackSortMode'，它以有限的精度从前到后渲染对象，并尽量避免在相同深度范围的对象之间切换状态（适用于不透明对象和阴影）</li>
+<li>@'Stride.Rendering.BackToFrontSortMode'，它严格从后到前渲染对象（适用于透明对象）</li>
+<li>@'Stride.Rendering.StateChangeSortMode'，它尽量减少状态切换</li>
+</ul>
+<p>当然，你也可以自由实现自己的排序模式。</p>
+<h2 id="在渲染阶段中筛选对象">在渲染阶段中筛选对象</h2>
+<p>要为渲染阶段中的对象创建自定义筛选器，请继承 @'Stride.Rendering.RenderStageFilter'。</p>
+<h3 id="渲染阶段选择器">渲染阶段选择器</h3>
+<p><strong>渲染阶段选择器</strong>定义场景中哪些对象被送往哪个渲染阶段，并为给定对象选择渲染时使用的 <a href="../effects-and-shaders/effect-language.html">效果</a>。</p>
+<p>例如，以下是网格的典型设置：</p>
+<ul>
+<li>@'Stride.Rendering.MeshTransparentRenderStageSelector' 根据材质属性选择 <code>Main</code> 或 <code>Transparent</code> 渲染阶段。默认效果是 Stride 定义的 <code>StrideForwardShadingEffect</code>（你也可以创建自己的效果）。</li>
+<li>@'Stride.Rendering.Shadows.ShadowMapRenderStageSelector' 选择投射阴影的不透明网格，并把它们加入 <code>ShadowMapCaster</code> 渲染阶段。默认效果是 Stride 定义的 <code>StrideForwardShadingEffect.ShadowMapCaster</code>。</li>
+</ul>
+<p>两者都可以按 <a href="../graphics-compositor/render-groups-and-masks.html">渲染组</a> 进行筛选。</p>
+<p>你可以自定义一切，因此可以添加其他预定义的渲染阶段选择器（例如把 UI 加入后续的全屏通道），或创建专门针对你游戏的选择器。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="index.html">渲染管线</a></li>
+<li><a href="render-features.html">渲染功能</a></li>
+<li><a href="../effects-and-shaders/index.html">效果与着色器</a></li>
+<li><a href="../graphics-compositor/index.html">图形合成器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

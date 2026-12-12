@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>使用 Visual Studio Code 进行着色器开发 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="使用 Visual Studio Code 进行着色器开发 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="使用-visual-studio-code-进行着色器开发">使用 Visual Studio Code 进行着色器开发</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>Visual Studio Code 的 <strong>Stride Shader Tools</strong> 扩展为 SDSL 着色器开发提供语言服务器功能，包括智能代码补全和导航。</p>
+<p>关于 SDSL 语言本身的信息，参见<a href="shading-language/index.html">着色语言</a>。关于在材质中使用着色器，参见<a href="custom-shaders.html">自定义着色器</a>。</p>
+<h2 id="功能">功能</h2>
+<p>该 VS Code 扩展提供：</p>
+<ul>
+<li>SDSL（<code>.sdsl</code> 文件）的<strong>语法高亮</strong></li>
+<li><strong>IntelliSense</strong>，提供上下文感知补全</li>
+<li>专用侧边栏面板中的<strong>继承树可视化</strong></li>
+<li><strong>成员浏览器</strong>，显示所有可用的方法和变量</li>
+<li>在继承层次结构中<strong>跳转到定义</strong></li>
+<li>类型、方法和语义的<strong>悬停文档</strong></li>
+<li>针对解析错误和类型问题的<strong>实时诊断</strong></li>
+<li>集成 RenderDoc 的<strong>着色器调试</strong> <em>（开发中）</em></li>
+</ul>
+<h2 id="安装与设置">安装与设置</h2>
+<h3 id="前提条件">前提条件</h3>
+<ul>
+<li><a href="https://code.visualstudio.com/">Visual Studio Code</a> 或 <a href="https://vscodium.com/">VSCodium</a></li>
+<li>.NET 8 SDK（如果未安装，扩展会提示你安装）</li>
+</ul>
+<h3 id="安装">安装</h3>
+<ol>
+<li>打开 Visual Studio Code</li>
+<li>安装 <strong>Stride Shader Tools</strong> 扩展：
+<ul>
+<li>打开扩展视图（Ctrl+Shift+X）并搜索 <strong>&quot;Stride Shader Tools&quot;</strong></li>
+<li>或直接从 <a href="https://marketplace.visualstudio.com/items?itemName=stride.sdsl">VS Code Marketplace</a> 或 <a href="https://open-vsx.org/extension/tebjan/sdsl">OpenVSX</a>（用于 VSCodium 及其他替代品）安装</li>
+</ul>
+</li>
+</ol>
+<h3 id="配置">配置</h3>
+<p>该扩展会自动从以下位置发现着色器：</p>
+<ul>
+<li>你的工作区文件夹</li>
+<li><code>%NUGET_PACKAGES%</code> 或 <code>~/.nuget/packages</code> 中的 Stride NuGet 包</li>
+<li>vvvv gamma 安装目录（供 vvvv 用户使用）</li>
+</ul>
+<p>你可以在 VS Code 设置中添加自定义着色器目录：</p>
+<ol>
+<li>打开设置（Ctrl+,）</li>
+<li>搜索 &quot;Stride Shader Tools&quot;</li>
+<li>在 <strong>Additional Shader Paths</strong> 中添加路径</li>
+</ol>
+<h2 id="intellisense-功能">IntelliSense 功能</h2>
+<h3 id="上下文感知补全">上下文感知补全</h3>
+<p>该扩展会根据你当前的上下文提供智能补全：</p>
+<h4 id="继承成员">继承成员</h4>
+<p>当你继承某个着色器类时，所有继承的方法和成员都会出现在补全中：</p>
+<pre><code class="lang-cs">shader MyShader : ComputeColor
+{
+    override float4 Compute()
+    {
+        // 输入 'base.' 可查看所有基类方法
+        return base.Compute();
+    }
+}
+</code></pre>
+<p>输入 <code>override </code> 可查看你可以从继承层次结构中重写的所有方法。</p>
+<h4 id="流">流</h4>
+<p>该扩展会根据以下内容显示可用的流：</p>
+<ul>
+<li>当前着色器阶段（vertex、pixel、compute）</li>
+<li>继承链中声明的流</li>
+<li>Stride 内置流</li>
+</ul>
+<pre><code class="lang-cs">shader MyVertexShader : ShaderBase, Transformation
+{
+    stage void VSMain()
+    {
+        // 输入 'streams.' 可查看所有可用的流
+        streams.Position = mul(streams.Position, World);
+    }
+}
+</code></pre>
+<h4 id="语义绑定">语义绑定</h4>
+<p>在着色器输入/输出声明中输入 <code>:</code> 之后，该扩展会为有效的语义提供补全：</p>
+<pre><code class="lang-cs">shader MyShader : ShaderBase
+{
+    stage stream float4 Position : SV_Position;
+    //                              ^ 获取所有有效语义的补全
+
+    stage stream float2 TexCoord : TEXCOORD0;
+    //                              ^ 悬停查看文档
+}
+</code></pre>
+<p>将鼠标悬停在任意语义上可以看到：</p>
+<ul>
+<li>该语义代表什么</li>
+<li>它在哪些着色器阶段有效</li>
+<li>用法示例</li>
+</ul>
+<h4 id="组合">组合</h4>
+<p>声明组合时，该扩展会显示所有实现所需接口的着色器：</p>
+<pre><code class="lang-cs">shader MyMaterial : MaterialPixelStream
+{
+    compose ComputeColor diffuseMap;
+    //                    ^ 获取所有 ComputeColor 实现的建议
+}
+</code></pre>
+<p>这有助于你发现兼容的着色器，而不必手动浏览文件。</p>
+<h3 id="跳转到定义">跳转到定义</h3>
+<p>对任意着色器类、方法或成员使用 <strong>Ctrl+单击</strong>（或 F12）即可跳转到其定义。这在继承层次结构中同样有效：</p>
+<ul>
+<li>单击基类名称 → 跳转到基类着色器文件</li>
+<li>单击继承的方法 → 跳转到基类中的实现</li>
+<li>单击某个流 → 跳转到它被声明的位置</li>
+</ul>
+<p>使用 <strong>Alt+左方向键</strong>返回。</p>
+<h3 id="悬停信息">悬停信息</h3>
+<p>将鼠标悬停在任意标识符上可以看到：</p>
+<ul>
+<li>类型信息</li>
+<li>方法签名</li>
+<li>来自基类的文档</li>
+<li>语义绑定说明</li>
+<li>该符号的定义位置</li>
+</ul>
+<h2 id="侧边栏面板">侧边栏面板</h2>
+<h3 id="继承树">继承树</h3>
+<p><strong>继承树</strong>面板显示你正在编辑的着色器的完整层次结构。这在理解 Stride 着色器系统中复杂的继承链时特别有用。</p>
+<p>例如，编辑材质着色器时，你可能会看到：</p>
+<pre><code>MyCustomMaterial
+├─ MaterialPixelShadingStream
+│  ├─ MaterialPixelStream
+│  │  └─ ShaderBase
+│  └─ ShadingBase
+└─ NormalMapTexture
+   └─ ComputeColor
+</code></pre>
+<p>单击树中的任意着色器即可打开其源文件。</p>
+<h3 id="成员浏览器">成员浏览器</h3>
+<p><strong>成员浏览器</strong>面板列出着色器中所有可用的方法和变量，包括继承的成员。成员按以下方式分组：</p>
+<ul>
+<li><strong>方法</strong> - 所有可调用的方法（包括重写的方法和继承的方法）</li>
+<li><strong>变量</strong> - 阶段变量和流变量</li>
+<li><strong>组合</strong> - 组合声明</li>
+</ul>
+<p>每个条目显示：</p>
+<ul>
+<li>成员名称</li>
+<li>它的类型</li>
+<li>它定义在哪个着色器类中（对于继承成员）</li>
+<li>它是否可重写</li>
+</ul>
+<p>单击任意成员即可跳转到其定义。</p>
+<h2 id="处理继承">处理继承</h2>
+<p>SDSL 使用多继承，并有特定的解析规则。该扩展帮助你应对这种复杂性。</p>
+<h3 id="理解方法解析">理解方法解析</h3>
+<p>当多个基类定义同一个方法时，最右侧的基类胜出。继承树会清晰地展示这一点。</p>
+<pre><code class="lang-cs">shader ShaderA : BaseA, BaseB, BaseC
+{
+    // 如果 BaseA、BaseB 和 BaseC 都定义了 Compute()，
+    // 则使用 BaseC 的实现，除非在这里重写
+}
+</code></pre>
+<p>使用继承树查看完整的链条，理解最终应用的是哪个实现。</p>
+<h3 id="重写方法">重写方法</h3>
+<p>要重写方法：</p>
+<ol>
+<li>在你的着色器类中输入 <code>override </code></li>
+<li>从补全列表中选择你要重写的方法</li>
+<li>方法签名会被自动插入</li>
+</ol>
+<p>该扩展会显示哪些方法可以被重写，以及它们在层次结构中的定义位置。</p>
+<h3 id="调用基类实现">调用基类实现</h3>
+<p>要调用方法的基类实现：</p>
+<pre><code class="lang-cs">shader MyShader : ComputeColor
+{
+    override float4 Compute()
+    {
+        float4 baseColor = base.Compute();
+        return saturate(baseColor * 2.0);
+    }
+}
+</code></pre>
+<p>输入 <code>base.</code> 可查看所有可用的基类方法。</p>
+<h2 id="最佳实践">最佳实践</h2>
+<h3 id="先探索再实现">先探索再实现</h3>
+<p>在编写着色器之前：</p>
+<ol>
+<li>使用<strong>跳转到定义</strong>探索基类</li>
+<li>查看<strong>继承树</strong>理解层次结构</li>
+<li>浏览<strong>成员浏览器</strong>看已有可用的内容</li>
+<li>决定哪些需要重写、哪些可以复用</li>
+</ol>
+<p>这可以避免重复劳动，并帮助你利用现有功能。</p>
+<h3 id="用静态调用代替-include">用静态调用代替 include</h3>
+<p>SDSL 允许在不使用 <code>#include</code> 的情况下调用其他着色器中的静态函数：</p>
+<pre><code class="lang-cs">shader Utils
+{
+    static float4 Invert(float4 color)
+    {
+        return float4(1.0 - color.rgb, color.a);
+    }
+}
+
+shader MyShader : ComputeColor
+{
+    override float4 Compute()
+    {
+        return Utils.Invert(base.Compute());
+    }
+}
+</code></pre>
+<p>该扩展会为作用域内所有着色器的静态函数提供补全。</p>
+<h3 id="善用悬停文档">善用悬停文档</h3>
+<p>当不确定某个方法、语义或类型时：</p>
+<ul>
+<li>悬停查看文档</li>
+<li>检查签名和返回类型</li>
+<li>使用<strong>跳转到定义</strong>查看实现</li>
+</ul>
+<p>这能减少切换到外部文档的次数。</p>
+<h2 id="与-visual-studio-的对比">与 Visual Studio 的对比</h2>
+<p>Visual Studio 和 VS Code 都是 Stride 着色器开发的可行选择：</p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>VS Code + 扩展</th>
+<th>Visual Studio + Stride 扩展</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语法高亮</td>
+<td>✅ SDSL</td>
+<td>✅ SDSL</td>
+</tr>
+<tr>
+<td>错误报告</td>
+<td>✅ 实时</td>
+<td>✅ 保存时</td>
+</tr>
+<tr>
+<td>代码补全</td>
+<td>✅ 上下文感知</td>
+<td>⚠️ 基础</td>
+</tr>
+<tr>
+<td>继承树</td>
+<td>✅ 实时面板</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>成员浏览器</td>
+<td>✅ 带继承上下文</td>
+<td>⚠️ 基础</td>
+</tr>
+<tr>
+<td>跳转到定义</td>
+<td>✅ 贯穿层次结构</td>
+<td>⚠️ 有限</td>
+</tr>
+<tr>
+<td>悬停文档</td>
+<td>✅ 完整</td>
+<td>⚠️ 有限</td>
+</tr>
+<tr>
+<td>语义文档</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Game Studio 集成</td>
+<td>⚠️ 外部</td>
+<td>✅ 内置</td>
+</tr>
+<tr>
+<td>资产重新加载</td>
+<td>⚠️ 手动</td>
+<td>✅ 自动</td>
+</tr>
+<tr>
+<td>着色器调试</td>
+<td>🔜 RenderDoc 集成</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Visual Studio</strong> 最适合主要使用 Game Studio、并希望与资产工作流紧密集成的情况。</p>
+<p><strong>VS Code</strong> 最适合以着色器为中心的开发，此时理解继承关系和使用上下文感知辅助至关重要。</p>
+<p>许多开发者两者都用：用 Game Studio 加 Visual Studio 处理资产，用 VS Code 进行密集的着色器开发。</p>
+<h2 id="疑难解答">疑难解答</h2>
+<h3 id="扩展未激活">扩展未激活</h3>
+<p>该扩展在你打开 <code>.sdsl</code> 文件时激活。如果它没有激活：</p>
+<ol>
+<li>查看输出面板（视图 → 输出），并在下拉列表中选择 &quot;Stride Shader Tools&quot;</li>
+<li>确认语言服务器正在运行</li>
+<li>检查输出面板中是否有错误</li>
+</ol>
+<h3 id="补全不工作">补全不工作</h3>
+<p>如果 IntelliSense 不工作：</p>
+<ol>
+<li>确保着色器文件位于有效的工作区文件夹中</li>
+<li>检查文件格式是否正确（没有语法错误）</li>
+<li>确认扩展已发现着色器路径（查看输出面板）</li>
+<li>尝试重新加载窗口（Ctrl+Shift+P → &quot;Reload Window&quot;）</li>
+</ol>
+<h3 id="继承树不显示">继承树不显示</h3>
+<p>继承树需要：</p>
+<ul>
+<li>有效的 SDSL 语法</li>
+<li>至少声明一个基类</li>
+<li>该文件属于工作区</li>
+</ul>
+<p>如果树为空，请检查文件中是否有语法错误。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="custom-shaders.html">自定义着色器</a> - 在材质中创建和使用着色器</li>
+<li><a href="shading-language/index.html">着色语言</a> - SDSL 语言参考</li>
+<li><a href="shading-language/shader-classes-mixins-and-inheritance.html">着色器类、混入与继承</a> - 继承概念</li>
+<li><a href="shading-language/composition.html">组合</a> - 使用着色器组合</li>
+<li><a href="https://github.com/tebjan/Stride.ShaderExplorer">Stride Shader Explorer</a> - 用于浏览着色器层次结构的独立工具</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>编译器 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="编译器 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="编译器">编译器</h1>
+
+<h2 id="作用">作用</h2>
+<p>编译器把设计时的 <code>Asset</code> 实例转换为存储在内容数据库中的编译后运行时内容。它在游戏构建期间被调用，也由编辑器调用以进行实时预览。编译器通过用 <code>[AssetCompiler]</code> 修饰编译器类来注册。编译器在后台线程上运行，不得访问任何编辑器 UI 状态。</p>
+<h2 id="注册编译器">注册编译器</h2>
+<pre><code>[AssetCompiler(typeof(%%AssetName%%Asset), typeof(AssetCompilationContext))]
+public class %%AssetName%%Compiler : AssetCompilerBase { ... }
+</code></pre>
+<p><code>AssetCompilationContext</code> 是游戏资产编译的标准上下文。还有其他上下文用于缩略图生成和模板展开，但对于新的引擎资产，<code>AssetCompilationContext</code> 始终是正确的选择。</p>
+<h2 id="实现-prepare">实现 <code>Prepare</code></h2>
+<p><code>Prepare</code> 对每个资产调用一次。它必须用一个或多个执行实际工作的 <code>AssetCommand&lt;T&gt;</code> 实例填充 <code>result.BuildSteps</code>。这些命令稍后执行，可能与其他资产的命令并行执行。</p>
+<pre><code>protected override void Prepare(
+    AssetCompilerContext context,
+    AssetItem assetItem,
+    string targetUrlInStorage,
+    AssetCompilerResult result)
+{
+    var asset = (%%AssetName%%Asset)assetItem.Asset;
+    result.BuildSteps = new AssetBuildStep(assetItem);
+    result.BuildSteps.Add(new %%AssetName%%Command(targetUrlInStorage, asset, assetItem.Package));
+}
+</code></pre>
+<p><code>targetUrlInStorage</code> 是编译输出在内容数据库中保存时所使用的 URL。在 <code>DoCommandOverride</code> 中把它传给 <code>ContentManager.Save</code>。</p>
+<h2 id="实现构建命令">实现构建命令</h2>
+<p>命令执行实际的编译工作。它继承 <code>AssetCommand&lt;TParameters&gt;</code>，其中 <code>TParameters</code> 是资产类型（或用于复杂转换的专用参数结构体）。</p>
+<pre><code>public class %%AssetName%%Command(string url, %%AssetName%%Asset parameters, IAssetFinder assetFinder)
+    : AssetCommand&lt;%%AssetName%%Asset&gt;(url, parameters, assetFinder)
+{
+    protected override Task&lt;ResultStatus&gt; DoCommandOverride(ICommandContext commandContext)
+    {
+        var contentManager = new ContentManager(MicrothreadLocalDatabases.ProviderService);
+
+        // 从 Parameters（资产）构建运行时对象。
+        var runtimeObject = new %%AssetName%%
+        {
+            // 把资产属性 → 映射到运行时属性。
+        };
+
+        contentManager.Save(Url, runtimeObject);
+        return Task.FromResult(ResultStatus.Successful);
+    }
+}
+</code></pre>
+<p><code>Parameters</code> 是从 <code>Prepare</code> 传入的带类型的资产实例。<code>Url</code> 是传给构造函数的 <code>targetUrlInStorage</code> 值。<code>MicrothreadLocalDatabases.ProviderService</code> 在编译器线程上向 <code>ContentManager</code> 提供内容数据库。</p>
+<h2 id="声明外部文件依赖getinputfiles">声明外部文件依赖（<code>GetInputFiles</code>）</h2>
+<p>当编译器读取外部文件（例如 <code>.png</code> 或 <code>.fbx</code>）时，重写 <code>GetInputFiles</code>。这让构建系统能检测更改并正确使缓存失效。</p>
+<p>该模式需要<strong>两部分</strong>：在编译器类上重写 <code>GetInputFiles</code>，并通过 <code>Prepare</code> 中的 <code>InputFilesGetter</code> 把它接到构建命令上。没有接线，源文件变化时构建缓存永远不会失效。</p>
+<p><strong>第 1 步 —— 在编译器上重写 <code>GetInputFiles</code>：</strong></p>
+<pre><code>public override IEnumerable&lt;ObjectUrl&gt; GetInputFiles(AssetItem assetItem)
+{
+    var asset = (%%AssetName%%Asset)assetItem.Asset;
+    if (!string.IsNullOrEmpty(asset.Source))
+        yield return new ObjectUrl(UrlType.File, GetAbsolutePath(assetItem, asset.Source));
+}
+</code></pre>
+<p>在调用 <code>GetAbsolutePath</code> 之前检查 <code>asset.Source</code> 不为 null 或空——如果传入 null 或空路径，<code>GetAbsolutePath</code> 会抛出 <code>ArgumentException</code>。<code>GetAbsolutePath</code> 是 <code>AssetCompilerBase</code> 上的一个辅助方法，它相对于资产在磁盘上的位置解析 <code>UFile</code> 源路径。</p>
+<p><strong>第 2 步 —— 在 <code>Prepare</code> 中把它接到命令上：</strong></p>
+<pre><code>result.BuildSteps.Add(
+    new %%AssetName%%Command(targetUrlInStorage, asset, assetItem.Package)
+    { InputFilesGetter = () =&gt; GetInputFiles(assetItem) });
+</code></pre>
+<p><code>InputFilesGetter</code> 是 <code>Command</code> 上一个 <code>Func&lt;IEnumerable&lt;ObjectUrl&gt;&gt;</code> 委托。构建引擎在计算命令哈希时调用它；没有它，文件更改对缓存不可见。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<h5 id="注意">注意</h5>
+<p>或者，直接在命令类本身上重写 <code>GetInputFiles()</code>（无参数）。<code>Command.GetInputFiles()</code> 默认调用 <code>InputFilesGetter</code>，但你可以改为重写它，把逻辑自包含在命令上——这完全避免了委托接线。<code>TextureConvertCommand</code> 使用了这种方式。</p>
+</div>
+<h2 id="声明资产依赖getinputtypes">声明资产依赖（<code>GetInputTypes</code>）</h2>
+<p>当编译器需要另一个资产先被编译，或需要在编译期间读取另一个资产的编译输出时，重写 <code>GetInputTypes</code>。</p>
+<pre><code>public override IEnumerable&lt;BuildDependencyInfo&gt; GetInputTypes(AssetItem assetItem)
+{
+    // 要求先编译 GameSettingsAsset（以在编译期间读取平台设置）。
+    yield return new BuildDependencyInfo(
+        typeof(GameSettingsAsset),
+        typeof(AssetCompilationContext),
+        BuildDependencyType.CompileAsset);
+}
+</code></pre>
+<p><code>BuildDependencyType</code> 是一个 <code>[Flags]</code> 枚举：</p>
+<table>
+<thead>
+<tr>
+<th>值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Runtime</code></td>
+<td>依赖项的编译输出在运行时需要（嵌入式引用）。</td>
+</tr>
+<tr>
+<td><code>CompileAsset</code></td>
+<td>编译期间读取依赖项未编译的 <code>Asset</code> 对象。</td>
+</tr>
+<tr>
+<td><code>CompileContent</code></td>
+<td>编译期间读取依赖项的编译输出。</td>
+</tr>
+</tbody>
+</table>
+<p>当你只需要读取资产类属性时使用 <code>CompileAsset</code> ——这很廉价，除了&quot;已加载&quot;之外不施加硬性构建顺序约束。当你需要编译后的二进制输出时使用 <code>CompileContent</code>，这要求依赖项先被完全编译。对于嵌入在编译输出中、而非在编译时访问的运行时引用，使用 <code>Runtime</code>。</p>
+<div class="WARNING">
+<h5>警告</h5>
+<h5 id="警告">警告</h5>
+<p>不要通过 <code>GetInputFiles</code> 或 <code>GetInputTypes</code> 创建循环依赖。资产 A 依赖 B 而 B 又依赖 A 会使构建死锁。</p>
+</div>
+<h2 id="程序集位置">程序集位置</h2>
+<p>编译器类与资产类位于同一程序集中。对于 <code>Stride.Assets</code> 中的引擎资产，编译器也位于 <code>Stride.Assets</code> 中。当程序集注册到 <code>AssemblyCommonCategories.Assets</code> 时，<code>[AssetCompiler]</code> 特性在启动时被发现。编译器不得引用编辑器程序集。</p>
+<h2 id="模板">模板</h2>
+<p>上面展示的 <code>Prepare</code> 方法和构建命令构成了一个新编译器的完整起始模板。复制这两个代码块，把 <code>%%AssetName%%</code> 替换为你资产的 PascalCase 名称，并在 <code>DoCommandOverride</code> 中填入属性映射。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<h5 id="注意-1">注意</h5>
+<p>**对于游戏项目的自定义资产：** 编译器类位于游戏项目本身。在游戏项目的 <code>.csproj</code> 中添加 <code>&lt;PackageReference Include=&quot;Stride.AssetCompiler&quot; IncludeAssets=&quot;build;buildTransitive&quot; /&gt;</code> ——这会引入发现并调用编译器的基础设施；它不会改变编译器类所在的位置。</p>
+</div>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

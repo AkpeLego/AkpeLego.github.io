@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>使用预制体 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="使用预制体 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="使用预制体">使用预制体</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">程序员</span>
+<span class="badge text-bg-success">设计</span></p>
+<p>要实例化预制体，请把它从<strong>资产视图</strong>拖放到场景中。</p>
+<p>你可以像处理其他实体一样重新排列预制体实例中的实体：</p>
+<ul>
+<li>创建子实体和父实体</li>
+<li>拖动实体把它们添加到预制体实例中</li>
+<li>把实体从预制体实例中拖出，使它们成为独立实体</li>
+</ul>
+<h2 id="管理预制体父实体">管理预制体父实体</h2>
+<p>默认情况下，Game Studio 会创建一个空父实体，并把预制体的实体作为其子级。实体树会在子实体旁边用绿色显示预制体父级名称。</p>
+<p><img src="media/prefabs-in-scene-editor.png" alt="实体树中的预制体父级与子级"></p>
+<p>这很有用，因为你可以把预制体实体作为一个组来管理，并保持它们的相对位置。例如，假设你有一个由几个实体（车身、座椅、四个轮子等）组装而成的汽车预制体。你希望把汽车在场景中移动时，它的各个组成实体保持成组。可以通过移动预制体父实体来实现。</p>
+<p>如果不想为预制体创建父实体，在把预制体拖放到场景中时按住 <strong>Alt</strong>。如果你不关心预制体实体的相对位置，也不需要把它们作为一个组一起移动，这会很有用。例如，假设你有一个由几个随意排列的箱子实体组成的预制体。放置后箱子是否保持相对位置并不重要；事实上，几堆一模一样的“随机”排列的箱子看起来很假。</p>
+<p>在这种情况下，父实体是不必要的。相反，你可以创建预制体的多个实例，然后重新排列它们各自的箱子实体，以创造所需的效果。</p>
+<table>
+<thead>
+<tr>
+<th>保持相对位置</th>
+<th>忽略相对位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/boxes-duplicated.jpg" alt="复制的箱子"></td>
+<td><img src="media/boxes-random.jpg" alt="复制的箱子"></td>
+</tr>
+</tbody>
+</table>
+<h2 id="断开与预制体的链接">断开与预制体的链接</h2>
+<p>添加预制体实例后，你可以断开预制体与其任意子实体之间的链接。这意味着该子实体不再受你对预制体所做更改的影响。</p>
+<p>为此，请在<strong>场景编辑器</strong>中右键单击一个或多个子实体，然后选择<strong>断开与预制体的链接</strong>。</p>
+<p><img src="media/use-prefabs-break-link-to-prefab.gif" alt="断开子级与预制体的链接"></p>
+<h2 id="在运行时实例化并添加预制体">在运行时实例化并添加预制体</h2>
+<p>要在运行时使用预制体，需要在代码中实例化它们，然后把它们添加到场景中。</p>
+<pre><code class="lang-cs">public class SpawnPrefabOnStart : StartupScript
+{
+    public Prefab MyPrefab { get; init; } // 这里的 init 防止其他脚本更改此属性
+    
+    public override void Start()
+    {
+        // 一个预制体可能包含多个实体
+        var entities = MyPrefab.Instantiate();
+        // 把它们添加到此实体所在的场景
+        Entity.Scene.Entities.AddRange(entities);
+    }
+}
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>仅靠 <code>Instantiate()</code> 不足以把预制体实例添加到场景。你还需要对场景调用 <code>Add()</code> 或 <code>AddRange()</code>。例如，如果预制体包含模型，在你添加预制体实例之前模型是不可见的。同样，如果预制体包含脚本，在你添加预制体实例之前脚本不会工作。</p>
+</div>
+<p>如果你的工程根文件夹中有一个名为 <em>MyBulletPrefab</em> 的预制体，可以用以下代码实例化并添加它：</p>
+<pre><code class="lang-cs">private void InstantiateBulletPrefab()
+{
+    // 注意 &quot;MyBulletPrefab&quot; 指的是预制体资产的名称和位置
+    var myBulletPrefab = Content.Load&lt;Prefab&gt;(&quot;MyBulletPrefab&quot;);
+
+    // 实例化预制体
+    var instance = myBulletPrefab.Instantiate();
+    var bullet = instance[0];
+
+    // 更改 X 坐标
+    bullet.Transform.Position.X = 20.0f;
+
+    // 只把子弹添加到根场景
+    SceneSystem.SceneInstance.RootScene.Entities.Add(bullet);
+}
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>运行时对预制体（上面示例中的 <em>myBulletPrefab</em>）所做的更改不会影响已有的预制体实例（上面示例中的 <em>bullet</em>）。后续对 <code>Instantiate(Prefab)</code> 的调用会包含新更改。
+例如，假设你有一个树预制体，其中包含一个在运行时把树从绿色变为红色的脚本。该脚本不会影响预制体的现有实例；它只能改变<strong>未来</strong>实例的颜色。这意味着代码运行后实例化的预制体会使用新颜色，但现有预制体不会。</p>
+</div>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="index.html">预制体索引</a></li>
+<li><a href="create-a-prefab.html">创建预制体</a></li>
+<li><a href="edit-prefabs.html">编辑预制体</a></li>
+<li><a href="nested-prefabs.html">嵌套预制体</a></li>
+<li><a href="override-prefab-properties.html">覆盖预制体属性</a></li>
+<li><a href="prefab-models.html">预制体模型</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

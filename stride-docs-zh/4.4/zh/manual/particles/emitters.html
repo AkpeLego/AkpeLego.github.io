@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>发射器 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="发射器 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="发射器">发射器</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p><strong>粒子发射器</strong>管理一个效果中有多少粒子、粒子如何出现、运动和消失，以及如何绘制它们。例如，火焰效果可能由三个独立的粒子效果组成：火苗、火星和烟雾。其中每个效果都由单独的粒子发射器管理。</p>
+<p>发射器包含进一步的控制项，例如<a href="spawners.html">生成器</a>、<a href="initializers.html">初始化器</a>和<a href="updaters.html">更新器</a>。</p>
+<p><img src="media/particles-reference-emitters-1.png" alt="media/particles-reference-emitters-1.png"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发射器名称</td>
+<td>粒子发射器的唯一标识符</td>
+</tr>
+<tr>
+<td>最大粒子数</td>
+<td>发射器在给定时刻可以管理的活跃粒子最大数量，取决于粒子的生成速率和生命周期。如果保留为 0，Stride 会使用自己的估算值。</td>
+</tr>
+<tr>
+<td>生命周期</td>
+<td>新粒子的生命周期介于这两个值之间</td>
+</tr>
+<tr>
+<td>空间</td>
+<td><strong>世界</strong>空间中的粒子在发射器移开后仍留在世界空间中。<strong>局部</strong>空间中的粒子始终存在于发射器的局部坐标系中；如果发射器移动、旋转或缩放，粒子会随之移动。</td>
+</tr>
+<tr>
+<td>随机化</td>
+<td>粒子在所有需要随机性的地方使用伪随机值。如果设置为<strong>时间</strong>，不同的发射器会生成不同的随机数。如果设置为<strong>固定</strong>，同一效果的不同实例行为完全相同。<strong>位置</strong>的作用与“固定”类似，但不同位置的结果不同。</td>
+</tr>
+<tr>
+<td>绘制优先级</td>
+<td>控制粒子绘制的顺序。数值越大优先级越高。例如，如果此粒子效果的绘制优先级为 2，它会在绘制优先级为 1 的粒子效果之后绘制。</td>
+</tr>
+<tr>
+<td>排序</td>
+<td>选择粒子是按<strong>深度</strong>（远离相机）、<strong>年龄</strong>（先生成的粒子绘制在上层）、<strong>顺序</strong>绘制，还是不排序 <strong>none</strong>（适合不需要排序的叠加粒子）。</td>
+</tr>
+<tr>
+<td>形状</td>
+<td>指定用于绘制粒子的<a href="shapes.html">形状</a></td>
+</tr>
+<tr>
+<td>材质</td>
+<td>指定用于渲染粒子的<a href="materials.html">材质</a></td>
+</tr>
+<tr>
+<td>生成器</td>
+<td><a href="spawners.html">生成器</a>控制新粒子的发射速度。发射器必须至少有一个生成器才能发射粒子。</td>
+</tr>
+<tr>
+<td>初始化器</td>
+<td><a href="initializers.html">初始化器</a>设置新粒子的初始值</td>
+</tr>
+<tr>
+<td>更新器</td>
+<td><a href="updaters.html">更新器</a>每帧更新存活的粒子，改变它们的属性。更新器按它们在列表中的顺序执行。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="create-particles.html">创建粒子</a></li>
+<li><a href="shapes.html">形状</a></li>
+<li><a href="materials.html">材质</a></li>
+<li><a href="spawners.html">生成器</a></li>
+<li><a href="initializers.html">初始化器</a></li>
+<li><a href="updaters.html">更新器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

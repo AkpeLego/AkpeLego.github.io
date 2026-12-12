@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 KeyedSortedList&lt;TKey, T&gt; | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 KeyedSortedList&lt;TKey, T&gt; | Stride API " name="title"/>
+<meta content="List of items, stored sequentially and sorted by an implicit invariant key that are extracted from items by implementing ." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Collections_KeyedSortedList_2.md&amp;value=---%0Auid%3A%20Stride.Core.Collections.KeyedSortedList%602%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Collections.KeyedSortedList`2">
+<h1 class="text-break" data-uid="Stride.Core.Collections.KeyedSortedList`2" id="Stride_Core_Collections_KeyedSortedList_2">
+类   KeyedSortedList&lt;TKey, T&gt;  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L15" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Collections.html">Collections</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>通过执行从项目中提取的、按顺序储存和以隐含的无变键排序的项目清单<a class="xref" href="Stride.Core.Collections.KeyedSortedList-2.html#Stride_Core_Collections_KeyedSortedList_2_GetKeyForItem__1_">GetKeyForItem(T)</a>。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract class KeyedSortedList&lt;TKey, T&gt; : ICollection&lt;T&gt;, IEnumerable&lt;T&gt;, ICollection, IEnumerable where TKey : notnull</code></pre>
+</div>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TKey</code></dt>
+<dd><p>键的类型。</p>
+</dd>
+<dt><code>T</code></dt>
+<dd><p>收藏中项目的类型。</p>
+</dd>
+</dl>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">KeyedSortedList&lt;TKey, T&gt;</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;T&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.icollection">ICollection</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerable">IEnumerable</a></div>
+</dd>
+</dl>
+<dl class="typelist derived">
+<dt>派生</dt>
+<dd>
+<div><a class="xref" href="Stride.Core.Assets.RootAssetCollection.html">RootAssetCollection</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.Extensions.ArrayExtensions.html#Stride_Core_Extensions_ArrayExtensions_ComputeHash__1_System_Collections_Generic_ICollection___0__System_Collections_Generic_IEqualityComparer___0__">ArrayExtensions.ComputeHash&lt;T&gt;(ICollection&lt;T&gt;, IEqualityComparer&lt;T&gt;?)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_ForEach__1_System_Collections_Generic_IEnumerable___0__System_Action___0__">EnumerableExtensions.ForEach&lt;T&gt;(IEnumerable&lt;T&gt;, Action&lt;T&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_IndexOf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__">EnumerableExtensions.IndexOf&lt;T&gt;(IEnumerable&lt;T&gt;, Func&lt;T, bool&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_LastIndexOf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__">EnumerableExtensions.LastIndexOf&lt;T&gt;(IEnumerable&lt;T&gt;, Func&lt;T, bool&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_ForEach__1_System_Collections_IEnumerable_System_Action___0__">EnumerableExtensions.ForEach&lt;T&gt;(IEnumerable, Action&lt;T&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_IsNullOrEmpty_System_Collections_IEnumerable_">EnumerableExtensions.IsNullOrEmpty(IEnumerable?)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.#ctor*" id="Stride_Core_Collections_KeyedSortedList_2__ctor_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.#ctor" id="Stride_Core_Collections_KeyedSortedList_2__ctor">
+  KeyedSortedList()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L21" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected KeyedSortedList()</code></pre>
+</div>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.#ctor*" id="Stride_Core_Collections_KeyedSortedList_2__ctor_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.#ctor(System.Collections.Generic.IComparer{`0})" id="Stride_Core_Collections_KeyedSortedList_2__ctor_System_Collections_Generic_IComparer__0__">
+  KeyedSortedList(IComparer&lt;TKey&gt;?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L25" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected KeyedSortedList(IComparer&lt;TKey&gt;? comparer)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>comparer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icomparer-1">IComparer</a>&lt;TKey&gt;</dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.items" id="Stride_Core_Collections_KeyedSortedList_2_items">
+  items
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L18" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected FastListStruct&lt;T&gt; items</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.FastListStruct-1.html">FastListStruct</a>&lt;T&gt;</dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.Count*" id="Stride_Core_Collections_KeyedSortedList_2_Count_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.Count" id="Stride_Core_Collections_KeyedSortedList_2_Count">
+  Count
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L167" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取该<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int Count { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>《公约》所载要素的数目<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.IsReadOnly*" id="Stride_Core_Collections_KeyedSortedList_2_IsReadOnly_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.IsReadOnly" id="Stride_Core_Collections_KeyedSortedList_2_IsReadOnly">
+  IsReadOnly
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L176" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个表示是否为<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>仅读。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsReadOnly { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.Item*" id="Stride_Core_Collections_KeyedSortedList_2_Item_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.Item(System.Int32)" id="Stride_Core_Collections_KeyedSortedList_2_Item_System_Int32_">
+  this[int]
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L92" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public T this[int index] { get; set; }</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.Item*" id="Stride_Core_Collections_KeyedSortedList_2_Item_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.Item(`0)" id="Stride_Core_Collections_KeyedSortedList_2_Item__0_">
+  this[TKey]
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L98" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public T this[TKey key] { get; set; }</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <span class="xref">TKey</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">T</span></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.Add*" id="Stride_Core_Collections_KeyedSortedList_2_Add_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.Add(`1)" id="Stride_Core_Collections_KeyedSortedList_2_Add__1_">
+  Add(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L65" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将项目添加到<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Add(T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd><p>要添加的对象<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.BinarySearch*" id="Stride_Core_Collections_KeyedSortedList_2_BinarySearch_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.BinarySearch(`0)" id="Stride_Core_Collections_KeyedSortedList_2_BinarySearch__0_">
+  BinarySearch(TKey)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L211" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int BinarySearch(TKey searchKey)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>searchKey</code> <span class="xref">TKey</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.Clear*" id="Stride_Core_Collections_KeyedSortedList_2_Clear_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.Clear" id="Stride_Core_Collections_KeyedSortedList_2_Clear">
+  Clear()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L131" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除全部项目<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Clear()</code></pre>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.Contains*" id="Stride_Core_Collections_KeyedSortedList_2_Contains_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.Contains(`1)" id="Stride_Core_Collections_KeyedSortedList_2_Contains__1_">
+  Contains(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L137" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>包含特定值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Contains(T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd><p>位于<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>若为<code class="paramref">item</code>可见于<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>否则<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.ContainsKey*" id="Stride_Core_Collections_KeyedSortedList_2_ContainsKey_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.ContainsKey(`0)" id="Stride_Core_Collections_KeyedSortedList_2_ContainsKey__0_">
+  ContainsKey(TKey)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L76" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool ContainsKey(TKey key)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <span class="xref">TKey</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.GetEnumerator*" id="Stride_Core_Collections_KeyedSortedList_2_GetEnumerator_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.GetEnumerator" id="Stride_Core_Collections_KeyedSortedList_2_GetEnumerator">
+  GetEnumerator()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L206" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public KeyedSortedList&lt;TKey, T&gt;.Enumerator GetEnumerator()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Collections.KeyedSortedList-2.html">KeyedSortedList</a>&lt;TKey, T&gt;.<a class="xref" href="Stride.Core.Collections.KeyedSortedList-2.Enumerator.html">Enumerator</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.GetKeyForItem*" id="Stride_Core_Collections_KeyedSortedList_2_GetKeyForItem_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.GetKeyForItem(`1)" id="Stride_Core_Collections_KeyedSortedList_2_GetKeyForItem__1_">
+  GetKeyForItem(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L35" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>提取指定元素的密钥。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected abstract TKey GetKeyForItem(T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd><p>用于提取密钥的元素。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">TKey</span></dt>
+<dd><p>指定项目的密钥。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.IndexOf*" id="Stride_Core_Collections_KeyedSortedList_2_IndexOf_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.IndexOf(`1)" id="Stride_Core_Collections_KeyedSortedList_2_IndexOf__1_">
+  IndexOf(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L178" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int IndexOf(T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.InsertItem*" id="Stride_Core_Collections_KeyedSortedList_2_InsertItem_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.InsertItem(System.Int32,`1)" id="Stride_Core_Collections_KeyedSortedList_2_InsertItem_System_Int32__1_">
+  InsertItem(int, T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L42" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>每次在给定索引中添加项目时都会被调用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void InsertItem(int index, T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>索引</p>
+</dd>
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd><p>此项。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.Remove*" id="Stride_Core_Collections_KeyedSortedList_2_Remove_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.Remove(`0)" id="Stride_Core_Collections_KeyedSortedList_2_Remove__0_">
+  Remove(TKey)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L81" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Remove(TKey key)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <span class="xref">TKey</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.Remove*" id="Stride_Core_Collections_KeyedSortedList_2_Remove_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.Remove(`1)" id="Stride_Core_Collections_KeyedSortedList_2_Remove__1_">
+  Remove(T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L189" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Remove(T item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <span class="xref">T</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.RemoveItem*" id="Stride_Core_Collections_KeyedSortedList_2_RemoveItem_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.RemoveItem(System.Int32)" id="Stride_Core_Collections_KeyedSortedList_2_RemoveItem_System_Int32_">
+  RemoveItem(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L51" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>每次以给定索引删除某个项目时都会调用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void RemoveItem(int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>索引</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.Sort*" id="Stride_Core_Collections_KeyedSortedList_2_Sort_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.Sort" id="Stride_Core_Collections_KeyedSortedList_2_Sort">
+  Sort()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L59" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>再次排序此列表( 如果密钥已变异 )。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Sort()</code></pre>
+</div>
+<a data-uid="Stride.Core.Collections.KeyedSortedList`2.TryGetValue*" id="Stride_Core_Collections_KeyedSortedList_2_TryGetValue_"></a>
+<h3 data-uid="Stride.Core.Collections.KeyedSortedList`2.TryGetValue(`0,`1@)" id="Stride_Core_Collections_KeyedSortedList_2_TryGetValue__0__1__">
+  TryGetValue(TKey, out T)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L117" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool TryGetValue(TKey key, out T value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <span class="xref">TKey</span></dt>
+<dd></dd>
+<dt><code>value</code> <span class="xref">T</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Collections/KeyedSortedList.cs/#L15">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

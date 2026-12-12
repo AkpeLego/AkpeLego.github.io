@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>手势 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="手势 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="手势">手势</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>手势是预定义的<a href="pointers.html">指针</a>模式。Stride 可以识别手势并触发相应事件。例如，在策略游戏中，玩家可以用<strong>拖拽</strong>手势把单位拖放到战场上。手势可以使用一根或多根手指。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>配置文件中的所有长度、速度和误差范围都必须使用归一化值。</p>
+</div>
+<h2 id="开启手势识别">开启手势识别</h2>
+<p>默认情况下，输入系统不会识别手势，因为这需要消耗 CPU 时间。</p>
+<p>要开启手势识别：</p>
+<ol>
+<li>为要识别的手势创建配置类的实例。例如，对于拖拽手势，创建 @'Stride.Input.GestureConfigDrag' 的实例。</li>
+<li>配置类参数。</li>
+<li>把手势配置添加到 @'Stride.Input.InputManager.Gestures' 集合。</li>
+</ol>
+<div class="WARNING">
+<h5>警告</h5>
+<p>激活某个手势的识别后，就不能再修改该手势的参数。如果需要修改，请从 @'Stride.Input.InputManager.Gestures' 集合中删除该手势，然后用新参数创建新条目。</p>
+</div>
+<h3 id="关闭手势识别">关闭手势识别</h3>
+<p>从 <a href="xref:Stride.Input.InputManager.Gestures">InputManager.Gestures</a> 集合中删除手势。</p>
+<h2 id="手势识别">手势识别</h2>
+<p>当输入系统检测到手势时，会向 <a href="xref:Stride.Input.InputManager.GestureEvents">InputManager.GestureEvents</a> 列表添加一个 @'Stride.Input.GestureEvent'。事件包含手势及其状态的信息，例如位置和使用的手指数。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>每个手势都有自己的关联手势事件类（见下文）。</p>
+</div>
+<p><a href="xref:Stride.Input.GestureEvent.Type">GestureEvent.Type</a> 字段指示识别出了哪种手势。然后可以把基础手势事件转换为手势专用事件类型，以获取该手势类型的特定信息。</p>
+<p>Stride 可以同时检测多个手势，因此一次更新中事件列表可能包含多个项。</p>
+<p>列表会在每次更新时清空，因此无需手动清除。</p>
+<h2 id="配置手势">配置手势</h2>
+<p>在 @'Stride.Input.GestureConfig' 类中，可以配置以下参数：</p>
+<ul>
+<li><p>手势使用的手指数</p>
+</li>
+<li><p>手势使用的点击次数和持续时间</p>
+</li>
+<li><p>手势方向</p>
+</li>
+</ul>
+<div class="NOTE">
+<h5>注意</h5>
+<p>每个手势都有自己的配置类，具有特定的配置参数（见下文）。</p>
+</div>
+<h2 id="手势类型">手势类型</h2>
+<p>Stride 支持两种主要手势类型：</p>
+<ul>
+<li><p><strong>离散</strong>手势（点击、轻扫、长按）触发单个事件。</p>
+<ul>
+<li><p><a href="#Tap">点击</a></p>
+</li>
+<li><p><a href="#Flick">轻扫</a></p>
+</li>
+<li><p><a href="#Long-press">长按</a></p>
+</li>
+</ul>
+</li>
+<li><p><strong>连续</strong>手势（拖拽和复合）在用户改变手势方向时触发一系列事件。</p>
+<ul>
+<li><p><a href="#Drag">拖拽</a></p>
+</li>
+<li><p><a href="#Composite">复合</a></p>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="离散手势">离散手势</h3>
+<h4 id="-点击-"><a name="Tap"> 点击 </a></h4>
+<p><img src="media/gestures_tap_gesture.png" alt="点击手势"></p>
+<p>用户触摸屏幕并快速移开手指。</p>
+<p><strong>配置类</strong>：@'Stride.Input.GestureConfigTap'</p>
+<p><strong>事件类</strong>：@'Stride.Input.GestureEventTap'</p>
+<p>手势期间屏幕上的手指数不能变化。要设置点击所需的手指数，请修改 @'Stride.Input.GestureConfig.RequiredNumberOfFingers'。</p>
+<div class="TIP">
+<h5>提示</h5>
+<p>为区分单击和多击，系统会在点击事件中使用延迟。要禁用此功能，请把 <a href="xref:Stride.Input.GestureConfigTap.MaximumTimeBetweenTaps">GestureConfigTap.MaximumTimeBetweenTaps</a> 字段设为 <strong>0</strong>。</p>
+</div>
+<h4 id="-轻扫"><a name="Flick"> 轻扫</a></h4>
+<p><img src="media/gestures_flick_gesture.png" alt="轻扫手势"></p>
+<p>用户触摸屏幕，快速直线滑动，然后移开手指。</p>
+<p><strong>配置类</strong>：@'Stride.Input.GestureConfigFlick'</p>
+<p><strong>事件类</strong>：@'Stride.Input.GestureEventFlick'</p>
+<p>手势期间屏幕上的手指数不能变化。</p>
+<p>要设置轻扫手势的最小长度，请使用 <a href="xref:Stride.Input.GestureConfigFlick.MinimumFlickLength">GestureConfigFlick.MinimumFlickLength</a>。</p>
+<p>要把轻扫方向限制为<strong>垂直</strong>或<strong>水平</strong>，请使用 <a href="xref:Stride.Input.GestureConfigFlick.FlickShape">GestureConfigFlick.FlickShape</a>。</p>
+<h4 id="-长按"><a name="Long-press"> 长按</a></h4>
+<p><img src="media/gestures_long_pres_gesture.png" alt="长按手势"></p>
+<p>用户触摸屏幕并保持压力，在一定时间内不移动手指（默认时间为一秒）。</p>
+<p><strong>配置类</strong>：<a href="xref:Stride.Input.GestureConfigLongPress">GestureConfigLongPress</a></p>
+<p><strong>事件类</strong>：<a href="xref:Stride.Input.GestureEventLongPress">GestureEventLongPress</a></p>
+<p>手势期间屏幕上的手指数不能变化。</p>
+<p>要更改长按手势的最短按压时间，请修改 <a href="xref:Stride.Input.GestureConfigLongPress.RequiredPressTime">GestureConfigLongPress.RequiredPressTime</a>。</p>
+<h3 id="连续手势">连续手势</h3>
+<h4 id="-拖拽"><a name="Drag"> 拖拽</a></h4>
+<p><img src="media/gestures_drag_gesture.png" alt="拖拽手势"></p>
+<p>用户触摸屏幕，滑动，然后移开手指。</p>
+<p><strong>配置类</strong>：<a href="xref:Stride.Input.GestureConfigDrag">GestureConfigDrag</a></p>
+<p><strong>事件类</strong>：<a href="xref:Stride.Input.GestureEventDrag">GestureEventDrag</a></p>
+<p>手势期间屏幕上的手指数不能变化。</p>
+<p>要检测更小的拖拽，请减小 <a href="xref:Stride.Input.GestureConfigDrag.MinimumDragDistance">GestureConfigDrag.MinimumDragDistance</a>。</p>
+<p>要把拖拽方向限制为<strong>垂直</strong>或<strong>水平</strong>，请使用 <a href="xref:Stride.Input.GestureConfigDrag.DragShape">GestureConfigDrag.DragShape</a>。</p>
+<h4 id="-复合"><a name="Composite"> 复合</a></h4>
+<p><img src="media/gestures_translation_gesture.png" alt="平移手势"> <img src="media/gestures_scale_gesture.png" alt="缩放手势"> <img src="media/gestures_rotation_gesture.png" alt="旋转手势"></p>
+<p>用户用两根手指触摸屏幕并独立移动它们。</p>
+<p><strong>配置类</strong>：@'Stride.Input.GestureConfigComposite'</p>
+<p><strong>事件类</strong>：@'Stride.Input.GestureEventComposite'</p>
+<p>复合手势要求屏幕上恰好有两根手指。当系统检测到以下三种基本动作之一时触发：</p>
+<ul>
+<li><em>平移</em>：用户把两根手指朝同一方向一起移动。</li>
+<li><em>缩放</em>：用户把两根手指靠近或分开。</li>
+<li><em>旋转</em>：用户让两根手指围绕一个中心点旋转。</li>
+</ul>
+<h2 id="手势状态">手势状态</h2>
+<p>手势始终处于四种状态之一：</p>
+<ul>
+<li><p>Began（开始）</p>
+</li>
+<li><p>Changed（变化）</p>
+</li>
+<li><p>Ended（结束）</p>
+</li>
+<li><p>Occurred（已发生）</p>
+</li>
+</ul>
+<p><strong>离散</strong>手势（点击、轻扫、长按）始终具有 <em>occurred</em> 状态。<strong>连续</strong>手势（拖拽和复合）始终以 <em>began</em> 状态开始，随后是任意 <em>changed</em> 状态，最后以 <em>ended</em> 状态结束。</p>
+<p>要查询手势的当前状态，请使用触发的 gesture event 的 <a href="xref:Stride.Input.GestureEvent.State">GestureEvent.State</a> 字段。</p>
+<h2 id="示例代码">示例代码</h2>
+<h3 id="激活或停用手势识别">激活或停用手势识别</h3>
+<p>创建要识别的手势配置：</p>
+<pre><code class="lang-cs">// 创建要识别的手势配置。
+var singleTapConfig = new GestureConfigTap();
+
+// 开始点击手势识别。
+Input.Gestures.Add(singleTapConfig);
+
+// 创建要识别的手势配置。
+var doubleTapConfig = new GestureConfigTap(2, 1);
+
+// 开始双击手势识别。
+Input.Gestures.Add(doubleTapConfig);
+
+// 停止点击手势识别。
+Input.Gestures.Remove(singleTapConfig);
+
+// 停止所有手势识别。
+Input.Gestures.Clear();
+</code></pre>
+<h3 id="配置手势-1">配置手势</h3>
+<p>每个配置类都有一个无参数构造函数，对应默认手势配置。对于经常修改的参数，可以使用特殊构造函数。</p>
+<div class="WARNING">
+<h5>警告</h5>
+<p>不建议修改其他字段，因为这可能破坏输入系统。但如果确实需要，可以使用对应属性修改它们。</p>
+</div>
+<pre><code class="lang-cs">// 默认手势配置。
+var singleTapConfig = new GestureConfigTap();
+
+// 使用专用构造函数个性化手势配置。
+var doubleTapConfig = new GestureConfigTap(2, 2);
+
+// 通过直接访问所需属性个性化手势配置。
+// 确保你知道自己在做什么！修改此项可能破坏输入系统。
+var noLatencyTap = new GestureConfigTap() { MaximumTimeBetweenTaps= TimeSpan.Zero };
+</code></pre>
+<h3 id="访问手势事件">访问手势事件</h3>
+<p>你可以使用 <a href="xref:Stride.Input.InputManager.GestureEvents">InputManager.GestureEvents</a> 集合访问已识别手势触发的事件列表。该集合在每次更新时自动清空。</p>
+<pre><code class="lang-cs">var currentFrameGestureEvents = Input.GestureEvents;
+</code></pre>
+<h3 id="识别手势类型">识别手势类型</h3>
+<p>使用 <a href="xref:Stride.Input.GestureEvent.Type">GestureEvent.Type</a> 字段识别手势类型，然后转换为相应的事件类型以获取事件的额外信息。</p>
+<pre><code class="lang-cs">foreach( var gestureEvent in Input.GestureEvents)
+{
+   	// 判断事件是否来自点击手势
+    if (gestureEvent.Type != GestureType.Tap)
+        continue;
+   
+    // 转换为特定的点击事件类。
+    GestureEventTap  tapEvent = (GestureEventTap) gestureEvent;
+    
+    // 访问点击事件专用字段。
+    log.Info(&quot;点击位置：{0}。&quot;, tapEvent.TapPosition);
+}
+</code></pre>
+<h3 id="识别手势状态">识别手势状态</h3>
+<p>使用 <a href="xref:Stride.Input.GestureEvent.State">GestureEvent.State</a> 字段获取手势事件状态。</p>
+<pre><code class="lang-cs">switch(compositeGestureEvent.State)
+{
+case GestureState.Began:
+    image.ComputePreview();
+    break;
+case GestureState.Changed:
+    image.TransformPreview(compositeGestureEvent.TotalScale, compositionGestureEvent.TotalRotation);
+    break;
+case GestureState.Ended:
+    image.TransformRealImage(compositeGestureEvent.TotalScale, compositionGestureEvent.TotalRotation);
+    break;
+default:
+    break;
+}
+</code></pre>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="pointers.html">指针</a></li>
+<li><a href="virtual-buttons.html">虚拟按钮</a></li>
+<li><a href="index.html">输入概述</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

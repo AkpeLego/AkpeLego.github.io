@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>着色器类、混入与继承 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="着色器类、混入与继承 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="着色器类混入与继承">着色器类、混入与继承</h1>
+
+<p>Stride 着色语言（SDSL）是 HLSL 的扩展，使其更接近 C# 的语法和概念。该语言是面向对象的：</p>
+<ul>
+<li>着色器类是代码的基础</li>
+<li>着色器类包含方法和成员</li>
+<li>着色器类可以被继承，方法可以被重写</li>
+<li>成员类型可以是着色器类</li>
+</ul>
+<p>SDSL 使用一种独创的方式处理多继承。继承通过混入来实现，因此继承顺序至关重要：</p>
+<ul>
+<li>继承顺序决定方法的实际实现（最后一个重写）</li>
+<li>如果某个混入在继承中出现多次，只有第一次出现会被计入（连同它的成员和方法）</li>
+<li>要调用方法的上一份实现，请使用 <code>base.&lt;method name&gt;(&lt;arguments&gt;)</code></li>
+</ul>
+<h2 id="关键字">关键字</h2>
+<p>SDSL 使用与 HLSL 相同的关键字，并新增了以下关键字：</p>
+<ul>
+<li><code>stage</code>：方法和成员关键字。该关键字确保方法或成员只被定义一次，并且在各个组合中保持一致。</li>
+<li><code>stream</code>：成员关键字。该成员在着色器的每个阶段都可访问。更多信息，参见<a href="automatic-shader-stage-input-output.html">着色器阶段输入/输出自动管理</a>。</li>
+<li><code>streams</code>：一种全局结构，存储着色器多个阶段所需的变量。更多信息，参见<a href="automatic-shader-stage-input-output.html">着色器阶段输入/输出自动管理</a>。</li>
+<li><code>override</code>：方法关键字。如果缺少该关键字，编译会返回错误。</li>
+<li><code>abstract</code>：用于方法声明之前（不带方法体）。</li>
+<li><code>clone</code>：方法关键字。当某个方法在着色器类的继承树中出现多次时，该关键字会强制在继承的每一层创建该方法的多个实例，而不是只有一个。更多信息，参见<a href="composition.html">组合</a>。</li>
+<li><code>Input</code>：用于几何着色器和细分着色器。更多信息，参见<a href="shader-stages.html">着色器阶段</a>。</li>
+<li><code>Output</code>：用于几何着色器和细分着色器。更多信息，参见<a href="shader-stages.html">着色器阶段</a>。</li>
+<li><code>Input2</code>：用于细分着色器。更多信息，参见<a href="shader-stages.html">着色器阶段</a>。</li>
+<li><code>Constants</code>：用于细分着色器。更多信息，参见<a href="shader-stages.html">着色器阶段</a>。</li>
+</ul>
+<h2 id="抽象方法">抽象方法</h2>
+<p>SDSL 支持抽象方法。它们应以 <code>abstract</code> 关键字为前缀。你可以继承带抽象方法的着色器类而不实现它们；编译器只会产生一个无害的警告。不过，你应该在最终着色器中实现它们，以避免编译错误。</p>
+<h2 id="注解">注解</h2>
+<p>与 HLSL 一样，SDSL 支持注解。其中一些最有用的注解是：</p>
+<ul>
+<li><code>[Color]</code> 用于 float4 变量。ParameterKey 的类型将是 <code>Color4</code> 而不是 <code>Vector4</code>。它还告知 Game Studio 该变量应被视为颜色，因此你可以在 Game Studio 中编辑它。</li>
+<li><code>[Link(...)]</code> 指定用哪个 ParameterKey 来设置该值。不过，仍会创建一个独立的默认键。</li>
+<li><code>[Map(...)]</code> 指定用哪个 ParameterKey 来设置该值。不会创建新的 ParameterKey。</li>
+<li><code>[RenameLink]</code> 阻止创建 ParameterKey。它应与 <code>[Link()]</code> 一起使用。</li>
+</ul>
+<h3 id="示例代码注解">示例代码：注解</h3>
+<pre><code class="lang-cs">shader BaseShader
+{
+    [Color] float4 myColor;
+ 
+    [Link(&quot;ProjectKeys.MyTextureKey&quot;)]
+    [RenameLink]
+    Texture2D texture;
+ 
+    [Map(&quot;Texturing.Texture0&quot;)] Texture2D defaultTexture;
+};
+</code></pre>
+<h2 id="示例代码继承">示例代码：继承</h2>
+<pre><code class="lang-cs">shader BaseInterface
+{
+    abstract float Compute();
+};
+ 
+shader BaseShader : BaseInterface
+{
+    float Compute()
+    {
+        return 1.0f;
+    }
+};
+ 
+shader ShaderA : BaseShader
+{
+    override void Compute()
+    {
+        return 2.0f;
+    }
+};
+ 
+shader ShaderB : BaseShader
+{
+    override void Compute()
+    {
+        float prevValue = base.Compute();
+        return (5.0f + prevValue);
+    }
+};
+</code></pre>
+<h3 id="示例代码继承顺序的重要性">示例代码：继承顺序的重要性</h3>
+<p>注意当我们改变 <code>ShaderA</code> 与 <code>ShaderB</code> 之间的继承顺序时会发生什么。</p>
+<pre><code class="lang-cs">shader MixAB : ShaderA, ShaderB
+{
+};
+ 
+shader MixBA : ShaderB, ShaderA
+{
+};
+ 
+// 生成的代码（示意）
+
+shader MixAB : BaseInterface, BaseShader, ShaderA, ShaderB
+{
+    float Compute()
+    {
+        // 来自 BaseShader 的代码
+        float v0 = 1.0f;
+ 
+        // 来自 ShaderA 的代码
+        float v1 = 2.0f;
+ 
+        // 来自 ShaderB 的代码
+        float prevValue = v1;
+        float v2 = 5.0f + prevValue;
+ 
+        return v2; // = 7.0f
+    }
+};
+
+shader MixBA : BaseInterface, BaseShader, ShaderA, ShaderB
+{
+    float Compute()
+    {
+        // 来自 BaseShader 的代码
+        float v0 = 1.0f;
+
+        // 来自 ShaderB 的代码
+        float prevValue = v0;
+        float v1 = 5.0f + prevValue;
+    	
+        // 来自 ShaderA 的代码
+        float v2 = 2.0f;
+
+        return v2; // = 2.0f
+    }
+};
+</code></pre>
+<h2 id="静态调用">静态调用</h2>
+<p>你也可以使用某个着色器中的变量或调用它的方法，而不必继承它。做法是使用 <code>&lt;shader_name&gt;.&lt;variable or method_name&gt;</code>。它的行为与静态调用相同。</p>
+<p>注意，如果你静态调用了使用着色器类变量的方法，该着色器将无法编译。这是只使用着色器一部分的便捷方式，但这并不是一种优化。着色器编译器已经会自动移除任何不必要的变量。</p>
+<h3 id="代码示例静态调用">代码示例：静态调用</h3>
+<pre><code class="lang-cs">shader StaticClass
+{
+    float StaticValue;
+    float StaticMethod(float a)
+    {
+        return 2.0f * a;
+    }
+ 
+    // 该方法使用了
+    float NonStaticMethod()
+    {
+        return 2.0f * StaticValue;
+    }
+};
+ 
+// 这个着色器类没问题
+shader CorrectStaticCallClass
+{
+    float Compute()
+    {
+        return StaticClass.StaticValue * StaticMethod(5.0f);
+    }
+};
+ 
+// 这个着色器类无法编译，因为该调用不是静态的
+shader IncorrectStaticCallClass 
+{
+    float Compute()
+    {
+        return StaticClass.NonStaticMethod();
+    }
+};
+ 
+// 一种修复方式
+shader IncorrectStaticCallClassFixed : StaticClass
+{
+    float Compute()
+    {
+        return NonStaticMethod();
+    }
+};
+</code></pre>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="../effect-language.html">效果语言</a></li>
+<li><a href="index.html">着色语言索引</a>
+<ul>
+<li><a href="composition.html">组合</a></li>
+<li><a href="templates.html">模板</a></li>
+<li><a href="automatic-shader-stage-input-output.html">着色器阶段输入/输出的自动管理</a></li>
+<li><a href="shader-stages.html">着色器阶段</a></li>
+</ul>
+</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

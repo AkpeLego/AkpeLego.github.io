@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 ImageEffect | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 ImageEffect | Stride API " name="title"/>
+<meta content="Post effect base class." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Rendering_Images_ImageEffect.md&amp;value=---%0Auid%3A%20Stride.Rendering.Images.ImageEffect%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Rendering.Images.ImageEffect">
+<h1 class="text-break" data-uid="Stride.Rendering.Images.ImageEffect" id="Stride_Rendering_Images_ImageEffect">
+类   ImageEffect  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L15" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Rendering.html">Rendering</a>.<a class="xref" href="Stride.Rendering.Images.html">Images</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Rendering.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>后效基类。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataContract]
+public abstract class ImageEffect : DrawEffect, IComponent, IReferencable, ICollectorHolder, IImageEffect, IGraphicsRenderer, IGraphicsRendererBase, IGraphicsRendererCore, IDisposable</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><a class="xref" href="Stride.Rendering.RendererCoreBase.html">RendererCoreBase</a></div>
+<div><a class="xref" href="Stride.Rendering.RendererBase.html">RendererBase</a></div>
+<div><a class="xref" href="Stride.Rendering.DrawEffect.html">DrawEffect</a></div>
+<div><span class="xref">ImageEffect</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.IImageEffect.html">IImageEffect</a></div>
+<div><a class="xref" href="Stride.Rendering.IGraphicsRenderer.html">IGraphicsRenderer</a></div>
+<div><a class="xref" href="Stride.Rendering.IGraphicsRendererBase.html">IGraphicsRendererBase</a></div>
+<div><a class="xref" href="Stride.Rendering.IGraphicsRendererCore.html">IGraphicsRendererCore</a></div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+</dd>
+</dl>
+<dl class="typelist derived">
+<dt>派生</dt>
+<dd>
+<div><a class="xref" href="Stride.Rendering.Compositing.MSAAResolver.html">MSAAResolver</a></div>
+<div><a class="xref" href="Stride.Rendering.ComputeEffect.LambertianPrefiltering.LambertianPrefilteringSHNoCompute.html">LambertianPrefilteringSHNoCompute</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.Afterimage.html">Afterimage</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.AmbientOcclusion.html">AmbientOcclusion</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.Bloom.html">Bloom</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.BokehBlur.html">BokehBlur</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.BrightFilter.html">BrightFilter</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.CoCMapBlur.html">CoCMapBlur</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.ColorTransformGroup.html">ColorTransformGroup</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.DepthMinMax.html">DepthMinMax</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.DepthOfField.html">DepthOfField</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.Fog.html">Fog</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.GaussianBlur.html">GaussianBlur</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.ImageEffectShader.html">ImageEffectShader</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.ImageMultiScaler.html">ImageMultiScaler</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.ImageReadback-1.html">ImageReadback&lt;T&gt;</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.LensFlare.html">LensFlare</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.LightShafts.html">LightShafts</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.LightStreak.html">LightStreak</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.LocalReflections.html">LocalReflections</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.LuminanceEffect.html">LuminanceEffect</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.Outline.html">Outline</a></div>
+<div><a class="xref" href="Stride.Rendering.Images.PostProcessingEffects.html">PostProcessingEffects</a></div>
+<div><a class="xref" href="Stride.Rendering.SubsurfaceScattering.SubsurfaceScatteringBlur.html">SubsurfaceScatteringBlur</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Rendering.DrawEffect.html#Stride_Rendering_DrawEffect_SamplingPattern">DrawEffect.SamplingPattern</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.DrawEffect.html#Stride_Rendering_DrawEffect_Parameters">DrawEffect.Parameters</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.DrawEffect.html#Stride_Rendering_DrawEffect_Scaler">DrawEffect.Scaler</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.DrawEffect.html#Stride_Rendering_DrawEffect_SetDefaultParameters">DrawEffect.SetDefaultParameters()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.DrawEffect.html#Stride_Rendering_DrawEffect_Draw_Stride_Rendering_RenderDrawContext_System_String_">DrawEffect.Draw(RenderDrawContext, string)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.DrawEffect.html#Stride_Rendering_DrawEffect_Draw_Stride_Rendering_RenderDrawContext_System_String_System_Object___">DrawEffect.Draw(RenderDrawContext, string, params object[])</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.DrawEffect.html#Stride_Rendering_DrawEffect_ToString">DrawEffect.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererBase.html#Stride_Rendering_RendererBase_DrawCore_Stride_Rendering_RenderDrawContext_">RendererBase.DrawCore(RenderDrawContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererBase.html#Stride_Rendering_RendererBase_Draw_Stride_Rendering_RenderDrawContext_">RendererBase.Draw(RenderDrawContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Enabled">RendererCoreBase.Enabled</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Profiling">RendererCoreBase.Profiling</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_GPUProfilingKey">RendererCoreBase.GPUProfilingKey</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_CPUProfilingKey">RendererCoreBase.CPUProfilingKey</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Context">RendererCoreBase.Context</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Services">RendererCoreBase.Services</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Content">RendererCoreBase.Content</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_GraphicsDevice">RendererCoreBase.GraphicsDevice</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_EffectSystem">RendererCoreBase.EffectSystem</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Initialized">RendererCoreBase.Initialized</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Initialize_Stride_Rendering_RenderContext_">RendererCoreBase.Initialize(RenderContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_InitializeCore">RendererCoreBase.InitializeCore()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Unload">RendererCoreBase.Unload()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_NewScopedBuffer_Stride_Graphics_BufferDescription_Stride_Graphics_PixelFormat_">RendererCoreBase.NewScopedBuffer(BufferDescription, PixelFormat)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_NewScopedTypedBuffer_System_Int32_Stride_Graphics_PixelFormat_System_Boolean_Stride_Graphics_GraphicsResourceUsage_">RendererCoreBase.NewScopedTypedBuffer(int, PixelFormat, bool, GraphicsResourceUsage)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_PushScopedResource__1___0_">RendererCoreBase.PushScopedResource&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_CheckIsInDrawCore">RendererCoreBase.CheckIsInDrawCore()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_Destroy">RendererCoreBase.Destroy()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_ToLoadAndUnload__1___0_">RendererCoreBase.ToLoadAndUnload&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_PreDrawCoreInternal_Stride_Rendering_RenderDrawContext_">RendererCoreBase.PreDrawCoreInternal(RenderDrawContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_EnsureContext_Stride_Rendering_RenderContext_">RendererCoreBase.EnsureContext(RenderContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.RendererCoreBase.html#Stride_Rendering_RendererCoreBase_PostDrawCoreInternal_Stride_Rendering_RenderDrawContext_">RendererCoreBase.PostDrawCoreInternal(RenderDrawContext)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_OnNameChanged">ComponentBase.OnNameChanged()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffectExtensions.html#Stride_Rendering_Images_ImageEffectExtensions_SetInput_Stride_Rendering_Images_IImageEffect_Stride_Graphics_Texture_">ImageEffectExtensions.SetInput(IImageEffect, Texture)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffectExtensions.html#Stride_Rendering_Images_ImageEffectExtensions_SetInput_Stride_Rendering_Images_IImageEffect_Stride_Graphics_Texture_Stride_Graphics_Texture_">ImageEffectExtensions.SetInput(IImageEffect, Texture, Texture)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Rendering.Images.ImageEffectExtensions.html#Stride_Rendering_Images_ImageEffectExtensions_SetInput_Stride_Rendering_Images_IImageEffect_Stride_Graphics_Texture_Stride_Graphics_Texture_Stride_Graphics_Texture_">ImageEffectExtensions.SetInput(IImageEffect, Texture, Texture, Texture)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Rendering.Images.ImageEffect.#ctor*" id="Stride_Rendering_Images_ImageEffect__ctor_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.#ctor" id="Stride_Rendering_Images_ImageEffect__ctor">
+  ImageEffect()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L50" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Rendering.Images.ImageEffect.html">ImageEffect</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected ImageEffect()</code></pre>
+</div>
+<a data-uid="Stride.Rendering.Images.ImageEffect.#ctor*" id="Stride_Rendering_Images_ImageEffect__ctor_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.#ctor(Stride.Rendering.RenderContext,System.String)" id="Stride_Rendering_Images_ImageEffect__ctor_Stride_Rendering_RenderContext_System_String_">
+  ImageEffect(RenderContext, string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L61" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Rendering.Images.ImageEffect.html">ImageEffect</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected ImageEffect(RenderContext context, string name = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>context</code> <a class="xref" href="Stride.Rendering.RenderContext.html">RenderContext</a></dt>
+<dd><p>语境。</p>
+</dd>
+<dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>这个名字</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>上下文</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.#ctor*" id="Stride_Rendering_Images_ImageEffect__ctor_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.#ctor(System.String,System.Boolean)" id="Stride_Rendering_Images_ImageEffect__ctor_System_String_System_Boolean_">
+  ImageEffect(string, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L38" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Rendering.Images.ImageEffect.html">ImageEffect</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected ImageEffect(string name, bool supersample = false)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>这个名字</p>
+</dd>
+<dt><code>supersample</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>是否启用超级采样。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>上下文</p>
+</dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Rendering.Images.ImageEffect.DepthStencil*" id="Stride_Rendering_Images_ImageEffect_DepthStencil_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.DepthStencil" id="Stride_Rendering_Images_ImageEffect_DepthStencil">
+  DepthStencil
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L365" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取输出深度纹理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected Texture DepthStencil { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>深度速率输出。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.EnableSetRenderTargets*" id="Stride_Rendering_Images_ImageEffect_EnableSetRenderTargets_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.EnableSetRenderTargets" id="Stride_Rendering_Images_ImageEffect_EnableSetRenderTargets">
+  EnableSetRenderTargets
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L71" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置布尔以启用 GraphicsDevice。 设定输出的深度和渲染目标。 默认为<code>true</code>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected bool EnableSetRenderTargets { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>一个布林以启用 GraphicsDevice。 设定输出的深度和渲染目标。 默认为<code>true</code></p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.HasDepthStencilOutput*" id="Stride_Rendering_Images_ImageEffect_HasDepthStencilOutput_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.HasDepthStencilOutput" id="Stride_Rendering_Images_ImageEffect_HasDepthStencilOutput">
+  HasDepthStencilOutput
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L373" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个值，以显示此效果是否具有深度输出纹理绑定。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected bool HasDepthStencilOutput { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果此实例具有深度速率输出； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.InputCount*" id="Stride_Rendering_Images_ImageEffect_InputCount_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.InputCount" id="Stride_Rendering_Images_ImageEffect_InputCount">
+  InputCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L319" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得输入纹理的数量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int InputCount { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>输入数。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.OutputCount*" id="Stride_Rendering_Images_ImageEffect_OutputCount_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.OutputCount" id="Stride_Rendering_Images_ImageEffect_OutputCount">
+  OutputCount
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L379" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得输出渲染目标的数量。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int OutputCount { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>输出数。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Rendering.Images.ImageEffect.DisposeCreatedRenderTargetViews*" id="Stride_Rendering_Images_ImageEffect_DisposeCreatedRenderTargetViews_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.DisposeCreatedRenderTargetViews(Stride.Rendering.RenderDrawContext)" id="Stride_Rendering_Images_ImageEffect_DisposeCreatedRenderTargetViews_Stride_Rendering_RenderDrawContext_">
+  DisposeCreatedRenderTargetViews(RenderDrawContext)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L303" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>处理已创建的渲染目标视图。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void DisposeCreatedRenderTargetViews(RenderDrawContext context)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>context</code> <a class="xref" href="Stride.Rendering.RenderDrawContext.html">RenderDrawContext</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.GetInput*" id="Stride_Rendering_Images_ImageEffect_GetInput_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.GetInput(System.Int32)" id="Stride_Rendering_Images_ImageEffect_GetInput_System_Int32_">
+  GetInput(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L333" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过指定的索引获得输入纹理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Texture GetInput(int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>索引</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>纹理</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>指数</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.GetOutput*" id="Stride_Rendering_Images_ImageEffect_GetOutput_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.GetOutput(System.Int32)" id="Stride_Rendering_Images_ImageEffect_GetOutput_System_Int32_">
+  GetOutput(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L393" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得指定索引的输出渲染目标。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Texture GetOutput(int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>索引</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>兰德塔吉特。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p>指数</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.GetSafeInput*" id="Stride_Rendering_Images_ImageEffect_GetSafeInput_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.GetSafeInput(System.Int32)" id="Stride_Rendering_Images_ImageEffect_GetSafeInput_System_Int32_">
+  GetSafeInput(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L348" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过指定的索引获取非无输入纹理。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected Texture GetSafeInput(int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>索引</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>纹理</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.GetSafeOutput*" id="Stride_Rendering_Images_ImageEffect_GetSafeOutput_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.GetSafeOutput(System.Int32)" id="Stride_Rendering_Images_ImageEffect_GetSafeOutput_System_Int32_">
+  GetSafeOutput(int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L409" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得指定的索引的非无效输出渲染目标。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected Texture GetSafeOutput(int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>索引</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>兰德塔吉特。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.NewScopedRenderTarget2D*" id="Stride_Rendering_Images_ImageEffect_NewScopedRenderTarget2D_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.NewScopedRenderTarget2D(Stride.Graphics.TextureDescription)" id="Stride_Rendering_Images_ImageEffect_NewScopedRenderTarget2D_Stride_Graphics_TextureDescription_">
+  NewScopedRenderTarget2D(TextureDescription)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L424" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得带有指定描述的渲染目标，范围为：<a class="xref" href="Stride.Rendering.RendererBase.html#Stride_Rendering_RendererBase_DrawCore_Stride_Rendering_RenderDrawContext_">DrawCore(RenderDrawContext)</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected Texture NewScopedRenderTarget2D(TextureDescription description)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>description</code> <a class="xref" href="Stride.Graphics.TextureDescription.html">TextureDescription</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>一个新的纹理实例。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.NewScopedRenderTarget2D*" id="Stride_Rendering_Images_ImageEffect_NewScopedRenderTarget2D_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.NewScopedRenderTarget2D(System.Int32,System.Int32,Stride.Graphics.PixelFormat,Stride.Graphics.MipMapCount,Stride.Graphics.TextureFlags,System.Int32)" id="Stride_Rendering_Images_ImageEffect_NewScopedRenderTarget2D_System_Int32_System_Int32_Stride_Graphics_PixelFormat_Stride_Graphics_MipMapCount_Stride_Graphics_TextureFlags_System_Int32_">
+  NewScopedRenderTarget2D(int, int, PixelFormat, MipMapCount, TextureFlags, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L462" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取指定描述的渲染目标输出，范围为<a class="xref" href="Stride.Rendering.RendererBase.html#Stride_Rendering_RendererBase_DrawCore_Stride_Rendering_RenderDrawContext_">DrawCore(RenderDrawContext)</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected Texture NewScopedRenderTarget2D(int width, int height, PixelFormat format, MipMapCount mipCount, TextureFlags flags = TextureFlags.ShaderResource | TextureFlags.RenderTarget, int arraySize = 1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>宽度。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>高处。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>描述要使用的格式。</p>
+</dd>
+<dt><code>mipCount</code> <span class="xref">MipMapCount</span></dt>
+<dd><p>mipmaps 数， 设置为 true 以拥有所有 mipmaps , 设置为 int QQ1 对于特定的 mipmap 计数。</p>
+</dd>
+<dt><code>flags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>设置纹理标记( 对于无序访问... etc.)。</p>
+</dd>
+<dt><code>arraySize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理2D阵列的大小，默认为 1。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新例纹理类。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.NewScopedRenderTarget2D*" id="Stride_Rendering_Images_ImageEffect_NewScopedRenderTarget2D_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.NewScopedRenderTarget2D(System.Int32,System.Int32,Stride.Graphics.PixelFormat,Stride.Graphics.TextureFlags,System.Int32)" id="Stride_Rendering_Images_ImageEffect_NewScopedRenderTarget2D_System_Int32_System_Int32_Stride_Graphics_PixelFormat_Stride_Graphics_TextureFlags_System_Int32_">
+  NewScopedRenderTarget2D(int, int, PixelFormat, TextureFlags, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L443" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个带有单个 mipmap 的指定描述的渲染目标输出，范围为<a class="xref" href="Stride.Rendering.RendererBase.html#Stride_Rendering_RendererBase_DrawCore_Stride_Rendering_RenderDrawContext_">DrawCore(RenderDrawContext)</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected Texture NewScopedRenderTarget2D(int width, int height, PixelFormat format, TextureFlags flags = TextureFlags.ShaderResource | TextureFlags.RenderTarget, int arraySize = 1)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>宽度。</p>
+</dd>
+<dt><code>height</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>高处。</p>
+</dd>
+<dt><code>format</code> <span class="xref">PixelFormat</span></dt>
+<dd><p>描述要使用的格式。</p>
+</dd>
+<dt><code>flags</code> <a class="xref" href="Stride.Graphics.TextureFlags.html">TextureFlags</a></dt>
+<dd><p>设置纹理标记( 对于无序访问... etc.)。</p>
+</dd>
+<dt><code>arraySize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>纹理2D阵列的大小，默认为 1。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>新例纹理类。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.PostDrawCore*" id="Stride_Rendering_Images_ImageEffect_PostDrawCore_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.PostDrawCore(Stride.Rendering.RenderDrawContext)" id="Stride_Rendering_Images_ImageEffect_PostDrawCore_Stride_Rendering_RenderDrawContext_">
+  PostDrawCore(RenderDrawContext)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L290" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void PostDrawCore(RenderDrawContext context)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>context</code> <a class="xref" href="Stride.Rendering.RenderDrawContext.html">RenderDrawContext</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.PreDrawCore*" id="Stride_Rendering_Images_ImageEffect_PreDrawCore_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.PreDrawCore(Stride.Rendering.RenderDrawContext)" id="Stride_Rendering_Images_ImageEffect_PreDrawCore_Stride_Rendering_RenderDrawContext_">
+  PreDrawCore(RenderDrawContext)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L218" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected override void PreDrawCore(RenderDrawContext context)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>context</code> <a class="xref" href="Stride.Rendering.RenderDrawContext.html">RenderDrawContext</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.Reset*" id="Stride_Rendering_Images_ImageEffect_Reset_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.Reset" id="Stride_Rendering_Images_ImageEffect_Reset">
+  Reset()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L93" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>恢复此效果的状态。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override void Reset()</code></pre>
+</div>
+<a data-uid="Stride.Rendering.Images.ImageEffect.SetDepthOutput*" id="Stride_Rendering_Images_ImageEffect_SetDepthOutput_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.SetDepthOutput(Stride.Graphics.Texture,Stride.Graphics.Texture)" id="Stride_Rendering_Images_ImageEffect_SetDepthOutput_Stride_Graphics_Texture_Stride_Graphics_Texture_">
+  SetDepthOutput(Texture, Texture)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L132" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设定渲染目标输出。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetDepthOutput(Texture depthStencilView, Texture renderTargetView)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>depthStencilView</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>深度速率输出视图。</p>
+</dd>
+<dt><code>renderTargetView</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>渲染目标输出视图。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.SetDepthOutput*" id="Stride_Rendering_Images_ImageEffect_SetDepthOutput_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.SetDepthOutput(Stride.Graphics.Texture,Stride.Graphics.Texture[])" id="Stride_Rendering_Images_ImageEffect_SetDepthOutput_Stride_Graphics_Texture_Stride_Graphics_Texture___">
+  SetDepthOutput(Texture, params Texture[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L144" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设置渲染目标输出。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetDepthOutput(Texture depthStencilView, params Texture[] renderTargetViews)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>depthStencilView</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>深度速率输出视图。</p>
+</dd>
+<dt><code>renderTargetViews</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a>[]</dt>
+<dd><p>渲染目标输出视图。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.SetInput*" id="Stride_Rendering_Images_ImageEffect_SetInput_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.SetInput(System.Int32,Stride.Graphics.Texture)" id="Stride_Rendering_Images_ImageEffect_SetInput_System_Int32_Stride_Graphics_Texture_">
+  SetInput(int, Texture)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L78" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设置输入纹理</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetInput(int slot, Texture texture)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>slot</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>槽头。</p>
+</dd>
+<dt><code>texture</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>纹理。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.SetOutput*" id="Stride_Rendering_Images_ImageEffect_SetOutput_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.SetOutput(Stride.Graphics.Texture)" id="Stride_Rendering_Images_ImageEffect_SetOutput_Stride_Graphics_Texture_">
+  SetOutput(Texture)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L109" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设定渲染目标输出。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetOutput(Texture view)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>view</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd><p>渲染目标输出视图。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>视图</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.SetOutput*" id="Stride_Rendering_Images_ImageEffect_SetOutput_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.SetOutput(Stride.Graphics.Texture[])" id="Stride_Rendering_Images_ImageEffect_SetOutput_Stride_Graphics_Texture___">
+  SetOutput(params Texture[])
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L120" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设置渲染目标输出。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetOutput(params Texture[] views)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>views</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a>[]</dt>
+<dd><p>渲染目标输出视图。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.SetRenderTargets*" id="Stride_Rendering_Images_ImageEffect_SetRenderTargets_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.SetRenderTargets(Stride.Rendering.RenderDrawContext)" id="Stride_Rendering_Images_ImageEffect_SetRenderTargets_Stride_Rendering_RenderDrawContext_">
+  SetRenderTargets(RenderDrawContext)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L232" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设定图像效果的渲染目标。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected virtual void SetRenderTargets(RenderDrawContext context)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>context</code> <a class="xref" href="Stride.Rendering.RenderDrawContext.html">RenderDrawContext</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.SetScissorRectangle*" id="Stride_Rendering_Images_ImageEffect_SetScissorRectangle_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.SetScissorRectangle(System.Nullable{Stride.Core.Mathematics.Rectangle})" id="Stride_Rendering_Images_ImageEffect_SetScissorRectangle_System_Nullable_Stride_Core_Mathematics_Rectangle__">
+  SetScissorRectangle(Rectangle?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L189" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将单剪刀矩形带入光栅级。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetScissorRectangle(Rectangle? value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a>?</dt>
+<dd><p>剪刀长方形。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.SetScissorRectangles*" id="Stride_Rendering_Images_ImageEffect_SetScissorRectangles_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.SetScissorRectangles(System.ReadOnlySpan{Stride.Core.Mathematics.Rectangle})" id="Stride_Rendering_Images_ImageEffect_SetScissorRectangles_System_ReadOnlySpan_Stride_Core_Mathematics_Rectangle__">
+  SetScissorRectangles(ReadOnlySpan&lt;Rectangle&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L207" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将一组剪刀矩形带入光栅级。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetScissorRectangles(ReadOnlySpan&lt;Rectangle&gt; values)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a>&gt;</dt>
+<dd><p>剪刀矩形的套装来捆绑。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Rendering_Images_ImageEffect_SetScissorRectangles_System_ReadOnlySpan_Stride_Core_Mathematics_Rectangle___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>仅<a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a>因为<code>MaxViewportAndScissorRectangleCount</code>视图可以同时使用</p>
+</div>
+<a data-uid="Stride.Rendering.Images.ImageEffect.SetViewport*" id="Stride_Rendering_Images_ImageEffect_SetViewport_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.SetViewport(System.Nullable{Stride.Graphics.Viewport})" id="Stride_Rendering_Images_ImageEffect_SetViewport_System_Nullable_Stride_Graphics_Viewport__">
+  SetViewport(Viewport?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L156" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将单一的视门连接到光栅舞台。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetViewport(Viewport? value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>value</code> <a class="xref" href="Stride.Graphics.Viewport.html">Viewport</a>?</dt>
+<dd><p>观音门。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Images.ImageEffect.SetViewports*" id="Stride_Rendering_Images_ImageEffect_SetViewports_"></a>
+<h3 data-uid="Stride.Rendering.Images.ImageEffect.SetViewports(System.ReadOnlySpan{Stride.Graphics.Viewport})" id="Stride_Rendering_Images_ImageEffect_SetViewports_System_ReadOnlySpan_Stride_Graphics_Viewport__">
+  SetViewports(ReadOnlySpan&lt;Viewport&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L174" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将一组景点固定在光栅舞台上。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetViewports(ReadOnlySpan&lt;Viewport&gt; values)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>values</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="Stride.Graphics.Viewport.html">Viewport</a>&gt;</dt>
+<dd><p>一组景点装订。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Rendering_Images_ImageEffect_SetViewports_System_ReadOnlySpan_Stride_Graphics_Viewport___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>仅<a class="xref" href="Stride.Graphics.CommandList.html">CommandList</a>因为<code>MaxViewportAndScissorRectangleCount</code>剪刀可以同时使用</p>
+</div>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Images/ImageEffect.cs/#L15">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

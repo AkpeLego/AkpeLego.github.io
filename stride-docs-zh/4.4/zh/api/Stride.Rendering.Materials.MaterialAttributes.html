@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 MaterialAttributes | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 MaterialAttributes | Stride API " name="title"/>
+<meta content="Common material attributes." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Rendering_Materials_MaterialAttributes.md&amp;value=---%0Auid%3A%20Stride.Rendering.Materials.MaterialAttributes%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Rendering.Materials.MaterialAttributes">
+<h1 class="text-break" data-uid="Stride.Rendering.Materials.MaterialAttributes" id="Stride_Rendering_Materials_MaterialAttributes">
+类   MaterialAttributes  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L14" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Rendering.html">Rendering</a>.<a class="xref" href="Stride.Rendering.Materials.html">Materials</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Rendering.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>常见物质属性。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataContract("MaterialAttributes")]
+[Display("Material attributes", null)]
+[CategoryOrder(5, "Geometry")]
+[CategoryOrder(10, "Shading")]
+[CategoryOrder(15, "Misc")]
+public class MaterialAttributes : IMaterialAttributes, IMaterialFeature, IMaterialShaderGenerator</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">MaterialAttributes</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="Stride.Rendering.Materials.IMaterialAttributes.html">IMaterialAttributes</a></div>
+<div><a class="xref" href="Stride.Rendering.Materials.IMaterialFeature.html">IMaterialFeature</a></div>
+<div><a class="xref" href="Stride.Rendering.Materials.IMaterialShaderGenerator.html">IMaterialShaderGenerator</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.#ctor*" id="Stride_Rendering_Materials_MaterialAttributes__ctor_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.#ctor" id="Stride_Rendering_Materials_MaterialAttributes__ctor">
+  MaterialAttributes()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L24" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Rendering.Materials.MaterialAttributes.html">MaterialAttributes</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public MaterialAttributes()</code></pre>
+</div>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.ClearCoat*" id="Stride_Rendering_Materials_MaterialAttributes_ClearCoat_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.ClearCoat" id="Stride_Rendering_Materials_MaterialAttributes_ClearCoat">
+  ClearCoat
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L188" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>为材料获取或设置清晰的涂料阴影特征。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Display("Clear Coat", "Misc")]
+[DataMember(140)]
+public IMaterialClearCoatFeature ClearCoat { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.IMaterialClearCoatFeature.html">IMaterialClearCoatFeature</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.CullMode*" id="Stride_Rendering_Materials_MaterialAttributes_CullMode_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.CullMode" id="Stride_Rendering_Materials_MaterialAttributes_CullMode">
+  CullMode
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L170" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置用于材料的槽模式。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Display("Cull Mode", "Misc")]
+[DataMember(130)]
+public CullMode CullMode { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.CullMode.html">CullMode</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.DepthFunction*" id="Stride_Rendering_Materials_MaterialAttributes_DepthFunction_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.DepthFunction" id="Stride_Rendering_Materials_MaterialAttributes_DepthFunction">
+  DepthFunction
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L179" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>测试用来确定当其他模型后面是否应该绘制材料</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Display("Depth Function", "Misc")]
+[DataMember(135)]
+public CompareFunction DepthFunction { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">CompareFunction</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.Diffuse*" id="Stride_Rendering_Materials_MaterialAttributes_Diffuse_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.Diffuse" id="Stride_Rendering_Materials_MaterialAttributes_Diffuse">
+  Diffuse
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L84" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>得到或设置扩散。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Display("Diffuse", "Shading", Expand = ExpandRule.Once)]
+[DataMember(50)]
+public IMaterialDiffuseFeature Diffuse { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.IMaterialDiffuseFeature.html">IMaterialDiffuseFeature</a></dt>
+<dd><p>扩散。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.DiffuseModel*" id="Stride_Rendering_Materials_MaterialAttributes_DiffuseModel_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.DiffuseModel" id="Stride_Rendering_Materials_MaterialAttributes_DiffuseModel">
+  DiffuseModel
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L94" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置扩散模型。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Display("Diffuse Model", "Shading")]
+[DataMember(60)]
+public IMaterialDiffuseModelFeature DiffuseModel { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.IMaterialDiffuseModelFeature.html">IMaterialDiffuseModelFeature</a></dt>
+<dd><p>扩散模型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.Displacement*" id="Stride_Rendering_Materials_MaterialAttributes_Displacement_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.Displacement" id="Stride_Rendering_Materials_MaterialAttributes_Displacement">
+  Displacement
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L53" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置迁移。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Display("Displacement", "Geometry")]
+[DataMember(20)]
+public IMaterialDisplacementFeature Displacement { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.IMaterialDisplacementFeature.html">IMaterialDisplacementFeature</a></dt>
+<dd><p>驱离。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.Emissive*" id="Stride_Rendering_Materials_MaterialAttributes_Emissive_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.Emissive" id="Stride_Rendering_Materials_MaterialAttributes_Emissive">
+  Emissive
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L137" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置使者。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Display("Emissive", "Shading")]
+[DataMember(100)]
+public IMaterialEmissiveFeature Emissive { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.IMaterialEmissiveFeature.html">IMaterialEmissiveFeature</a></dt>
+<dd><p>传者。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.Enabled*" id="Stride_Rendering_Materials_MaterialAttributes_Enabled_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.Enabled" id="Stride_Rendering_Materials_MaterialAttributes_Enabled">
+  Enabled
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L34" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置一个表示是否此值的值<a class="xref" href="Stride.Rendering.Materials.MaterialAttributes.html">MaterialAttributes</a>已启用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(-20)]
+public bool Enabled { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果启用； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.MicroSurface*" id="Stride_Rendering_Materials_MaterialAttributes_MicroSurface_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.MicroSurface" id="Stride_Rendering_Materials_MaterialAttributes_MicroSurface">
+  MicroSurface
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L73" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置微表面。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Display("MicroSurface", "Geometry", Expand = ExpandRule.Once)]
+[DataMember(40)]
+public IMaterialMicroSurfaceFeature MicroSurface { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.IMaterialMicroSurfaceFeature.html">IMaterialMicroSurfaceFeature</a></dt>
+<dd><p>显微表面。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.Occlusion*" id="Stride_Rendering_Materials_MaterialAttributes_Occlusion_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.Occlusion" id="Stride_Rendering_Materials_MaterialAttributes_Occlusion">
+  Occlusion
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L126" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置隔离。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Display("Occlusion", "Misc")]
+[DataMember(90)]
+public IMaterialOcclusionFeature Occlusion { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.IMaterialOcclusionFeature.html">IMaterialOcclusionFeature</a></dt>
+<dd><p>隐居者。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.Overrides*" id="Stride_Rendering_Materials_MaterialAttributes_Overrides_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.Overrides" id="Stride_Rendering_Materials_MaterialAttributes_Overrides">
+  Overrides
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L162" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置 覆盖。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Display("Overrides", "Misc")]
+[DataMember(120)]
+public MaterialOverrides Overrides { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.MaterialOverrides.html">MaterialOverrides</a></dt>
+<dd><p>控制器。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.Specular*" id="Stride_Rendering_Materials_MaterialAttributes_Specular_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.Specular" id="Stride_Rendering_Materials_MaterialAttributes_Specular">
+  Specular
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L105" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置光谱。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Display("Specular", "Shading", Expand = ExpandRule.Once)]
+[DataMember(70)]
+public IMaterialSpecularFeature Specular { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.IMaterialSpecularFeature.html">IMaterialSpecularFeature</a></dt>
+<dd><p>脉者。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.SpecularModel*" id="Stride_Rendering_Materials_MaterialAttributes_SpecularModel_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.SpecularModel" id="Stride_Rendering_Materials_MaterialAttributes_SpecularModel">
+  SpecularModel
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L115" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置光谱模型。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Display("Specular model", "Shading", Expand = ExpandRule.Once)]
+[DataMember(80)]
+public IMaterialSpecularModelFeature SpecularModel { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.IMaterialSpecularModelFeature.html">IMaterialSpecularModelFeature</a></dt>
+<dd><p>光谱模型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.SubsurfaceScattering*" id="Stride_Rendering_Materials_MaterialAttributes_SubsurfaceScattering_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.SubsurfaceScattering" id="Stride_Rendering_Materials_MaterialAttributes_SubsurfaceScattering">
+  SubsurfaceScattering
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L142" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Display("Subsurface Scattering", "Shading")]
+[DataMember(105)]
+public IMaterialSubsurfaceScatteringFeature SubsurfaceScattering { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.IMaterialSubsurfaceScatteringFeature.html">IMaterialSubsurfaceScatteringFeature</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.Surface*" id="Stride_Rendering_Materials_MaterialAttributes_Surface_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.Surface" id="Stride_Rendering_Materials_MaterialAttributes_Surface">
+  Surface
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L63" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置表面。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Display("Surface", "Geometry")]
+[DataMember(30)]
+public IMaterialSurfaceFeature Surface { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.IMaterialSurfaceFeature.html">IMaterialSurfaceFeature</a></dt>
+<dd><p>水面 水面 水面</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.Tessellation*" id="Stride_Rendering_Materials_MaterialAttributes_Tessellation_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.Tessellation" id="Stride_Rendering_Materials_MaterialAttributes_Tessellation">
+  Tessellation
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L43" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>得到或设置 切换。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Display("Tessellation", "Geometry")]
+[DataMember(10)]
+public IMaterialTessellationFeature Tessellation { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.IMaterialTessellationFeature.html">IMaterialTessellationFeature</a></dt>
+<dd><p>脱衣舞</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.Transparency*" id="Stride_Rendering_Materials_MaterialAttributes_Transparency_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.Transparency" id="Stride_Rendering_Materials_MaterialAttributes_Transparency">
+  Transparency
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L152" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置透明度。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Display("Transparency", "Misc")]
+[DataMember(110)]
+public IMaterialTransparencyFeature Transparency { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.IMaterialTransparencyFeature.html">IMaterialTransparencyFeature</a></dt>
+<dd><p>透明度。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Rendering.Materials.MaterialAttributes.Visit*" id="Stride_Rendering_Materials_MaterialAttributes_Visit_"></a>
+<h3 data-uid="Stride.Rendering.Materials.MaterialAttributes.Visit(Stride.Rendering.Materials.MaterialGeneratorContext)" id="Stride_Rendering_Materials_MaterialAttributes_Visit_Stride_Rendering_Materials_MaterialGeneratorContext_">
+  Visit(MaterialGeneratorContext)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L193" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>生成阴者。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Visit(MaterialGeneratorContext context)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>context</code> <a class="xref" href="Stride.Rendering.Materials.MaterialGeneratorContext.html">MaterialGeneratorContext</a></dt>
+<dd><p>语境。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/MaterialAttributes.cs/#L14">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

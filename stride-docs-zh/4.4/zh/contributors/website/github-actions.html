@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>GitHub Actions | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="GitHub Actions | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="github-actions">GitHub Actions</h1>
+
+<p>Stride 网站由 <a href="https://github.com/stride3d/stride-website/tree/master/.github/workflows">GitHub Actions</a> 构建和发布。每个工作流做的事情本质上相同：把 <a href="https://www.11ty.dev/">Eleventy</a> 网站构建到 <code>_site</code> 文件夹中；区别只在于<strong>触发方式</strong>和<strong>输出去向</strong>。</p>
+<p>贡献内容时你无需改动这些工作流。本页的作用是：当你打开 <strong>Actions</strong> 选项卡看到某次运行时，能理解它在做什么、为什么做。</p>
+<table>
+<thead>
+<tr>
+<th>工作流文件</th>
+<th>Actions 选项卡中的名称</th>
+<th>触发器</th>
+<th>目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/stride3d/stride-website/blob/master/.github/workflows/stride-website-release-azure.yml">stride-website-release-azure.yml</a></td>
+<td>Build Stride Web for Azure Web App Release 🚀</td>
+<td>仅手动，从 <code>master</code> 触发</td>
+<td>Azure Web App <code>stride-website</code>，<strong>Production</strong> 槽 → <a href="https://www.stride3d.net/">www.stride3d.net</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/stride3d/stride-website/blob/master/.github/workflows/stride-website-staging-azure.yml">stride-website-staging-azure.yml</a></td>
+<td>Build Stride Web for Azure Web App Staging</td>
+<td>推送到 <code>staging</code>，或手动</td>
+<td>Azure Web App <code>stride-website</code>，<strong>staging</strong> 槽 → <a href="https://stride-website-staging.azurewebsites.net/">stride-website-staging.azurewebsites.net</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/stride3d/stride-website/blob/master/.github/workflows/stride-website-github.yml">stride-website-github.yml</a></td>
+<td>Build Stride Web for GitHub Staging</td>
+<td>仅手动</td>
+<td>你分叉仓库的 <code>gh-pages</code> 分支（GitHub Pages）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="全局概览">全局概览</h2>
+<pre><code class="lang-mermaid">flowchart LR
+    PR[Pull request] --&gt; master[master branch]
+    master --&gt;|merge| staging[staging branch]
+
+    staging --&gt; WS[stride-website-staging-azure.yml]
+    master -.-&gt;|manual dispatch only| WR[stride-website-release-azure.yml]
+    master -.-&gt;|manual dispatch only| WG[stride-website-github.yml]
+
+    WS --&gt; AS[Azure slot: staging]
+    WR --&gt; AP[Azure slot: Production]
+    WG --&gt; GH[gh-pages branch]
+
+    AS --&gt; URLS[stride-website-staging.azurewebsites.net]
+    AP --&gt; URLP[www.stride3d.net]
+    GH --&gt; URLG[GitHub Pages site]
+</code></pre>
+<p><code>master</code> 是默认分支，也是拉取请求的目标分支。<strong>不会从 <code>master</code> 自动部署任何内容。</strong> 把工作从 <code>master</code> 合并到 <code>staging</code> 会将其部署到 staging；维护者通过 <strong>Actions</strong> 选项卡运行发布工作流，将 <code>master</code> 部署到生产环境。维护者也可以选择手动运行任何工作流。</p>
+<h2 id="谁可以运行这些工作流">谁可以运行这些工作流</h2>
+<p>在 <a href="https://github.com/stride3d/stride-website">stride3d/stride-website</a> 仓库中，运行工作流需要写入权限，因此实际上<strong>只有维护者能触发部署</strong>。如果你没有写入权限，可以查看运行记录、阅读日志和下载构建产物，但<strong>Run workflow</strong> 按钮对你不可用。</p>
+<p>打开拉取请求也不会部署任何内容。这些工作流都没有声明 <code>pull_request</code> 触发器，所以你的 PR 是通过 diff 和你自己提供的任何预览来审核的。</p>
+<p>这时你自己的分叉仓库就派上用场了。三个工作流文件都会随分叉一起复制，但它们的可用性不同：</p>
+<table>
+<thead>
+<tr>
+<th>工作流</th>
+<th>在你的分叉中</th>
+<th>需要什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stride-website-github.yml</code></td>
+<td>✅ 可用</td>
+<td>一项仓库设置，然后点击 <strong>Run workflow</strong></td>
+</tr>
+<tr>
+<td><code>stride-website-release-azure.yml</code></td>
+<td>❌ 在部署阶段失败</td>
+<td>你自己的 Azure Web App、应用服务计划和发布配置文件机密</td>
+</tr>
+<tr>
+<td><code>stride-website-staging-azure.yml</code></td>
+<td>❌ 在部署阶段失败</td>
+<td>你自己的 Azure Web App、应用服务计划和发布配置文件机密</td>
+</tr>
+</tbody>
+</table>
+<p>Azure 工作流引用了只存在于 Stride 仓库中的发布配置文件机密。在分叉中这些机密为空，因此 <code>build</code> 作业仍会成功，但 <code>deploy</code> 作业会因身份验证错误而失败。要让它们工作，需要搭建你自己的 Azure 基础设施并付费，具体见<a href="deployment-azure.html#%E8%AE%BE%E7%BD%AE%E6%96%B0%E7%9A%84-azure-web-app">设置新的 Azure Web App</a>。</p>
+<div class="TIP">
+<h5>提示</h5>
+<p><strong>部署到 GitHub Pages 是迄今为止更简单的途径</strong>，我们推荐用它来展示改动。它免费、不需要 Azure 账号，唯一设置是在运行工作流之前，将 <strong>设置</strong> → <strong>Actions</strong> → <strong>常规</strong> → <strong>工作流权限</strong> 切换为<strong>读写权限</strong>。按照<a href="deployment-azure.html#%E9%83%A8%E7%BD%B2%E5%88%B0-github-pages">部署到 GitHub Pages</a> 操作，并在拉取请求中分享得到的链接。你也可以选择在本地运行，使用<a href="installation.html">安装</a>并分享本地预览的截图。</p>
+</div>
+<p>请注意，GitHub 默认在新分叉的仓库上禁用 Actions。第一次在分叉中打开 <strong>Actions</strong> 选项卡时，你需要确认要启用它们，之后才会出现 <strong>Run workflow</strong> 按钮。</p>
+<h2 id="共享的构建过程">共享的构建过程</h2>
+<p>两个 Azure 工作流都在 <code>ubuntu-latest</code> 上运行相同的 <code>build</code> 作业：</p>
+<ol>
+<li><code>actions/checkout@v6</code> 克隆仓库</li>
+<li><code>actions/setup-node@v6</code> 安装 Node <strong>24.x</strong></li>
+<li><code>npm install</code>，然后 <code>npm run build --if-present</code> 和 <code>npm run test --if-present</code>
+<ul>
+<li><code>build</code> 运行 <code>npx @11ty/eleventy</code>，将网站渲染到 <code>_site</code>，这与你在本地运行的命令相同，见<a href="installation.html">本地安装</a></li>
+<li><code>package.json</code> 中没有 <code>test</code> 脚本，因此 <code>--if-present</code> 让这一步静默地什么都不做</li>
+</ul>
+</li>
+<li><code>actions/upload-artifact@v7</code> 将 <code>./_site</code> 的内容上传为名为 <code>node-app</code> 的产物</li>
+</ol>
+<p>随后一个单独的 <code>deploy</code> 作业下载该产物并将其推送到 Azure。把构建与部署拆开有两个好处：部署作业无需签出源码，并且构建好的网站会作为可下载产物保留在运行页面上，你可以准确查看发布了什么。</p>
+<pre><code class="lang-mermaid">flowchart TD
+    subgraph Trigger
+      T1[push to staging] --&gt; J1
+      T2[workflow_dispatch] --&gt; J1
+    end
+
+    subgraph &quot;job: build (ubuntu-latest)&quot;
+      J1[checkout] --&gt; J2[setup-node 24.x]
+      J2 --&gt; J3[&quot;npm install&lt;br/&gt;npm run build&lt;br/&gt;npm run test&quot;]
+      J3 --&gt; J4[&quot;upload-artifact 'node-app' from ./_site&quot;]
+    end
+
+    J4 --&gt;|needs: build| J5
+
+    subgraph &quot;job: deploy (ubuntu-latest)&quot;
+      J5[&quot;download-artifact 'node-app'&quot;] --&gt; J6[azure/webapps-deploy]
+      J6 --&gt; J7[Environment URL published on the run page]
+      J6 -.-&gt;|release only| J8[Purge of the Azure Front Door cache]
+    end
+</code></pre>
+<h2 id="azure-工作流">Azure 工作流</h2>
+<p>发布工作流和 staging 工作流除了触发器、Azure 槽、发布配置文件机密和缓存清除之外，是同一个文件。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Release</th>
+<th>Staging</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分支</td>
+<td><code>master</code>（手动）</td>
+<td><code>staging</code></td>
+</tr>
+<tr>
+<td><code>app-name</code></td>
+<td><code>stride-website</code></td>
+<td><code>stride-website</code></td>
+</tr>
+<tr>
+<td><code>slot-name</code></td>
+<td><code>Production</code></td>
+<td><code>staging</code></td>
+</tr>
+<tr>
+<td>GitHub 环境</td>
+<td><code>Production</code></td>
+<td><code>Staging</code></td>
+</tr>
+<tr>
+<td>发布配置文件</td>
+<td><code>Production</code> 环境的机密 <code>AZURE_PUBLISH_PROFILE</code></td>
+<td><code>Staging</code> 环境的机密 <code>AZURE_PUBLISH_PROFILE</code></td>
+</tr>
+</tbody>
+</table>
+<p>两者都使用 <a href="https://github.com/Azure/webapps-deploy">Azure Web Apps Deploy v3</a>，并设置 <code>package: .</code>，表示包含所下载产物内容的工作目录。</p>
+<h3 id="azure-front-door-缓存">Azure Front Door 缓存</h3>
+<p><a href="https://www.stride3d.net/">www.stride3d.net</a> 通过 Azure Front Door（配置文件 <code>stride-frontdoor</code>，终结点 <code>stride-website</code>）提供服务，它会缓存 Production 槽的文件。页面以 <code>Cache-Control: no-cache</code> 发送，CSS 和脚本的 URL 中带有网站版本，但图片、<code>search.json</code> 和 <code>sitemap.xml</code> 仍会保持缓存。部署完成后，发布工作流会清除整个缓存（<code>/*</code>）。</p>
+<p>它以托管标识 <code>stride-frontdoor-purge</code> 登录 Azure，该标识的联合凭据信任 <code>stride3d/stride-website</code> 的 <code>Production</code> 环境的作业，因此 GitHub 中不存储任何机密。它的角色是仅针对 <code>stride-website</code> 终结点的 <strong>CDN 配置文件参与者</strong>。<code>Production</code> 环境在变量 <code>AZURE_CLIENT_ID</code>、<code>AZURE_TENANT_ID</code> 和 <code>AZURE_SUBSCRIPTION_ID</code> 中保存客户端 ID、租户 ID 和订阅 ID。</p>
+<p>每个发布配置文件都是其环境的机密，因此只有在该环境中运行的作业才能使用它。两个环境都将团队 <code>stride-website-publishers</code> 设为必需的审核者：部署会一直等待其中一名成员批准（运行页面上的 <strong>Review deployments</strong>），即使部署是他们自己发起的。<code>Production</code> 环境只接受 <code>master</code> 分支。</p>
+<p>关于 Azure Web App 本身的配置，请参阅<a href="deployment-azure.html">部署</a>。</p>
+<h3 id="哪些推送会被忽略">哪些推送会被忽略</h3>
+<p>当推送到 <code>staging</code> 只涉及文档或仓库杂项时，会被忽略：</p>
+<pre><code class="lang-yaml">paths-ignore:
+  - 'README.md'
+  - 'Stride.Web.sln'
+  - 'Stride.Web.slnx'
+  - 'wiki/**'
+  - '_drafts/**'
+  - .gitignore
+  - '.github/**'
+</code></pre>
+<p>因此在 <code>staging</code> 上编辑草稿文章或工作流文件<strong>不会</strong>重新部署 staging 网站。如果你仍需要运行，请从 Actions 选项卡手动启动，两个工作流也都声明了 <code>workflow_dispatch</code>。</p>
+<h3 id="发布配置文件">发布配置文件</h3>
+<p>发布配置文件作为环境的机密存储。如果其中一个在 Azure 门户中被轮换（应用或槽上的 <strong>Download publish profile</strong>），相应环境的机密也必须更新，否则部署会开始因身份验证错误而失败。配置文件决定文件去向：<code>Staging</code> 环境必须放置 staging 槽的配置文件，绝不能放应用的配置文件。</p>
+<h2 id="github-pages-工作流">GitHub Pages 工作流</h2>
+<pre><code class="lang-mermaid">flowchart TD
+    D[workflow_dispatch only] --&gt; A[checkout]
+    A --&gt; B[&quot;setup-node&lt;br/&gt;matrix: 24.x&quot;]
+    B --&gt; C[&quot;npm install&lt;br/&gt;npm run build&quot;]
+    C --&gt; E[&quot;peaceiris/actions-gh-pages&lt;br/&gt;publish_dir: ./_site&quot;]
+    E --&gt; F[gh-pages branch]
+</code></pre>
+<p>这个工作流是单个作业，没有产物交接，它使用 <a href="https://github.com/peaceiris/actions-gh-pages">peaceiris/actions-gh-pages</a> 就地构建和发布，用自动的 <code>GITHUB_TOKEN</code> 将 <code>_site</code> 推送到 <code>gh-pages</code> 分支。它从不在推送时运行；必须由某人在 Actions 选项卡中启动。</p>
+<p>它作为一个免费的预览目标而存在，与 Azure 无关，因此是在合并前向维护者展示设计改动的推荐方式。完整流程见<a href="deployment-azure.html#%E9%83%A8%E7%BD%B2%E5%88%B0-github-pages">部署到 GitHub Pages</a>，包括你需要先在分叉中启用的仓库权限。</p>
+<div class="TIP">
+<h5>提示</h5>
+<p>此工作流中的 <code>strategy.matrix.node-version: [24.x]</code> 是单条目矩阵，因此它只产生一个作业。它不提供并行性，只是命名了一个变量。</p>
+</div>
+<h2 id="手动运行工作流">手动运行工作流</h2>
+<ol>
+<li>进入仓库的 <strong>Actions</strong> 选项卡</li>
+<li>在左侧边栏选择工作流</li>
+<li>点击 <strong>Run workflow</strong>，选择分支并确认</li>
+</ol>
+<div class="CAUTION">
+<h5>小心</h5>
+<p>对于 Azure 工作流，请选择与目标匹配的分支。从功能分支运行发布工作流会构建该分支的内容，并直接发布到 <a href="https://www.stride3d.net/">www.stride3d.net</a>。</p>
+</div>
+<h2 id="相关页面">相关页面</h2>
+<ul>
+<li><a href="deployment-azure.html">部署</a>，设置 Azure Web App 并部署到 GitHub Pages</li>
+<li><a href="installation.html">本地安装</a>，在你的机器上跑同样的构建</li>
+<li><a href="major-release-workflow.html">重大版本发布流程</a>，网站发布如何协调</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

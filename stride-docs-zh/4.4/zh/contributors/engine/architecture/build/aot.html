@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>NativeAOT 与裁剪指南 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="NativeAOT 与裁剪指南 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="nativeaot-与裁剪指南">NativeAOT 与裁剪指南</h1>
+
+<p>如何用 NativeAOT 或裁剪发布 Stride 游戏，哪些可选子系统会被丢弃，以及在贡献代码时如何保持引擎对 AOT 友好。</p>
+<h2 id="状态">状态</h2>
+<p>Stride 引擎的<strong>运行时</strong>程序集对 NativeAOT 和裁剪是干净的：示例可以用 <code>PublishAot</code> 发布并运行（渲染、截图、销毁），没有 ILC 错误。CI 通过下面的测试守卫对此进行验证。<strong>编辑器</strong>（Game Studio）是 WPF，不以 AOT 方式发布——AOT 仅适用于发布的游戏。</p>
+<h2 id="发布游戏">发布游戏</h2>
+<pre><code># NativeAOT（单个自包含本机 exe）。Windows 需要 MSVC 工具链；ILC 链接步骤
+# 会调用 vswhere.exe，因此 VS Installer 目录必须在 PATH 上（VS 开发者命令行已具备）。
+dotnet publish MyGame.Windows.csproj -c Release -r win-x64 -p:PublishAot=true -p:SelfContained=true
+
+# 裁剪后（仍为 JIT）。裁剪后的程序集仍以 DLL 形式留在磁盘上，因此这是检查哪些内容
+# 保留下来的简便方式（例如确认某个后端已被丢弃）。
+dotnet publish MyGame.Windows.csproj -c Release -r win-x64 -p:PublishTrimmed=true -p:SelfContained=true
+</code></pre>
+<h2 id="可选子系统与功能开关">可选子系统与功能开关</h2>
+<p>可选/仅开发用的子系统由 <code>[FeatureSwitchDefinition]</code> 开关守卫，以便裁剪/AOT 丢弃它们。默认值在使用方游戏的发布时通过各声明程序集的 <code>buildTransitive/&lt;Assembly&gt;.targets</code> 中的 <code>RuntimeHostConfigurationOption</code> 项来应用。</p>
+<table>
+<thead>
+<tr>
+<th>开关</th>
+<th>声明于</th>
+<th>正常/JIT</th>
+<th>裁剪</th>
+<th>AOT</th>
+<th>覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Stride.Engine.RemoteEffectCompilerEnabled</code></td>
+<td>Stride.Engine</td>
+<td>开</td>
+<td><strong>关</strong></td>
+<td><strong>关</strong></td>
+<td><code>-p:StrideRemoteEffectCompilerEnabled=true</code></td>
+</tr>
+<tr>
+<td><code>Stride.Games.WinFormsBackendEnabled</code></td>
+<td>Stride.Games</td>
+<td>开</td>
+<td>开</td>
+<td>开</td>
+<td>把开关设为 <code>false</code>（见下）</td>
+</tr>
+<tr>
+<td><code>Stride.Games.SDLBackendEnabled</code></td>
+<td>Stride.Games</td>
+<td>开</td>
+<td>开</td>
+<td>开</td>
+<td>把开关设为 <code>false</code>（见下）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p><strong>远程效果编译器</strong> —— Game Studio 的着色器编译器套接字客户端；没有任何发布的游戏使用它（它会回退到本地编译器），因此默认在裁剪/AOT 下被丢弃。</p>
+</li>
+<li><p><strong>窗口后端</strong> —— WinForms 是对 AOT 安全的默认 Windows 后端，因此保持开启。要丢弃某个后端，显式把它的开关设为关闭：</p>
+<pre><code>&lt;ItemGroup&gt;
+  &lt;RuntimeHostConfigurationOption Include=&quot;Stride.Games.WinFormsBackendEnabled&quot; Value=&quot;false&quot; Trim=&quot;true&quot; /&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<p>丢弃 WinForms 还要求游戏使用 <strong>SDL</strong> 后端（Windows 默认使用 WinForms；开关关闭时的 <code>DesktopWinForms</code> 上下文会在创建窗口时抛异常）。WPF <strong>不是</strong>运行时后端——永远不会产生 <code>AppContextType.DesktopWPF</code>；WPF 宿主通过 WinForms 互操作实现。</p>
+</li>
+</ul>
+<h2 id="保持引擎-aot-干净贡献者指南">保持引擎 AOT 干净（贡献者指南）</h2>
+<ul>
+<li><strong>不要向运行时程序集添加 AOT 不兼容的依赖。</strong> 已知的问题来源：
+<ul>
+<li><code>Microsoft.Management.Infrastructure</code> / <code>System.Management</code>（WMI/CIM）—— 本机委托封送在 AOT 下抛出 <code>NotSupportedException</code>。改用 P/Invoke 方案（例如 Raw Input 取代了 <code>Stride.Input</code> 中基于 WMI 的 XInput 检测查询）。</li>
+<li>基于反射的 <code>System.Text.Json</code> —— 在 AOT 下禁用。改用 <code>Utf8JsonWriter</code>/源生成器。</li>
+<li><code>Marshal.SizeOf</code> —— 改用 <code>Unsafe.SizeOf&lt;T&gt;()</code>。</li>
+</ul>
+</li>
+<li><strong>把可选子系统置于功能开关之后，并且对它们的<em>注册</em>也加门控</strong>，让裁剪器能证明该分支是死代码并移除该类型（及其依赖）。用 <code>[FeatureSwitchDefinition(&quot;...&quot;)]</code> 声明开关，返回 <code>!AppContext.TryGetSwitch(name, out var v) || v</code>。</li>
+<li><strong>把开关的裁剪/AOT 默认值放在<em>声明</em>程序集的 <code>buildTransitive/&lt;Assembly&gt;.targets</code> 中</strong>（以 <code>PublishAot</code>/<code>PublishTrimmed</code> 为条件，并受一个可选启用属性保护），这样它会传递性地随附到使用方游戏。仅靠 <code>buildTransitive/</code> 就能同时覆盖直接和传递的使用方。</li>
+<li><strong>消除裁剪警告</strong>：反射确实存在的地方用 <code>[DynamicallyAccessedMembers]</code>，某条路径确实安全的地方（按名称解析、单文件、由程序集处理器作为根）用有理由的 <code>[UnconditionalSuppressMessage]</code>。不要盲目抑制。</li>
+</ul>
+<h2 id="测试守卫">测试守卫</h2>
+<p><code>Stride.Samples.Tests</code> 中有两个 xunit fact 守卫 AOT 干净性（仅限 Direct3D11；它们会执行发布，较慢）：</p>
+<ul>
+<li><strong><code>TopDownRPGAot</code></strong> —— 以 AOT 发布一个示例，并用与 JIT 通道相同的截图 + LPIPS 比较来运行它。捕获 ILC 失败、反射序列化回归和本机销毁崩溃。</li>
+<li><strong><code>TopDownRPGTrimsWinForms</code></strong> —— 在 <code>WinFormsBackendEnabled=false</code> 的情况下以裁剪方式发布，并断言 <code>System.Windows.Forms.dll</code> 已从输出中消失，证明 WinForms 门控确实起了裁剪作用（并捕获任何未加门控的 <code>System.Windows.Forms</code> 引用）。</li>
+</ul>
+<pre><code>dotnet test tests/enduser/Stride.Samples.Tests/Stride.Samples.Tests.csproj --filter &quot;FullyQualifiedName~TopDownRPGAot&quot;
+</code></pre>
+<p>CI 必须为这些测试设置 <code>STRIDE_TESTS_CRASH_DUMPS=1</code> —— 见下。</p>
+<h2 id="调试本机-aot-崩溃">调试本机 AOT 崩溃</h2>
+<p>NativeAOT 崩溃就是本机访问冲突——像处理其他本机崩溃一样捕获和分析它；参见<a href="https://github.com/stride3d/stride/tree/master/debugging/native-crashes.md">调试本机崩溃</a>。一个 AOT 专属的辅助手段：Debug AOT 发布会在 exe 旁生成一个本机 <code>&lt;app&gt;.pdb</code>，因此把调试器的符号路径指向发布目录。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

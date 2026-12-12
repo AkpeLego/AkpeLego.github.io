@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>部署 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="部署 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="部署">部署</h1>
+
+<p>我们的团队探索了各种部署方案，最终选择了本指南详述的方法，因为它卓有成效。此外，出于演示目的，你可以参考<a href="deployment-azure.html#%E9%83%A8%E7%BD%B2%E5%88%B0-github-pages">部署到 GitHub Pages</a> 一节，了解可用于展示更新的其他部署策略。</p>
+<h2 id="使用-iis-部署到-azure-web-appswindows">使用 IIS 部署到 Azure Web Apps（Windows）</h2>
+<p>本指南面向已经拥有 Azure 订阅的用户。它提供了设置新 Azure Web App 的分步说明，专门针对 staging 环境。请注意，设置生产环境的过程类似，但需要使用不同的 Web App 名称。</p>
+<p>部署到 Azure Web Apps 通过 GitHub Actions 完成。每个版本的文档都从自己的分支部署到网站自己的文件夹中（即 <code>4.4/</code>），而网站根目录下所有版本共享的文件（<code>versions.json</code>、<code>web.config</code> 和 <code>robots.txt</code>）则从 <code>master</code> 部署。详情见 <a href="github-actions.html">GitHub Actions</a>。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>此处概述的部署流程已经建立并正在运行，由 Azure 托管并由 .NET Foundation 赞助。本指南主要作为维护者在需要新部署配置时的参考。</p>
+</div>
+<h3 id="设置新的-azure-web-app">设置新的 Azure Web App</h3>
+<p>仔细按照以下说明在 staging 环境中建立你的 Azure Web App。对于生产环境部署，请重复这些步骤，但使用不同的 Web App 名称以作区分。</p>
+<ol>
+<li>导航到 <a href="https://portal.azure.com/">Azure Portal</a></li>
+<li>选择 <strong>创建资源</strong></li>
+<li>选择 <strong>创建 Web App</strong></li>
+<li>在“基本信息”选项卡中
+<ul>
+<li>选择你现有的订阅和资源组</li>
+<li>在“实例详细信息”下，输入：
+<ul>
+<li>名称：<strong>stride-docs-staging</strong></li>
+<li>发布：<strong>代码</strong></li>
+<li>运行时堆栈：<strong>ASP.NET V4.8</strong></li>
+<li>操作系统：<strong>Windows</strong></li>
+<li>区域：与当前网站相同</li>
+<li>定价计划 - 如果区域和资源组与现有 Web App 匹配，应会出现一个现有的应用服务计划。目前我们使用 <strong>Standard S1</strong>。</li>
+<li>点击 <strong>下一步</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>在“部署”选项卡中 - 如果愿意，此步骤可以稍后完成。
+<ul>
+<li>启用持续部署</li>
+<li>选择账户、组织 <code>Stride</code>、仓库 <code>stride-docs</code> 和分支 <code>staging</code></li>
+<li>点击 <strong>下一步</strong></li>
+</ul>
+</li>
+<li>在“监控”选项卡中
+<ul>
+<li>保留所有设置为默认值</li>
+<li>点击 <strong>下一步</strong></li>
+</ul>
+</li>
+<li>监控选项卡
+<ul>
+<li>禁用 Application Insights - 现阶段不需要</li>
+<li>点击 <strong>下一步</strong></li>
+</ul>
+</li>
+<li>在“标签”选项卡中
+<ul>
+<li>留空，除非你想添加标签</li>
+<li>点击 <strong>下一步</strong></li>
+</ul>
+</li>
+<li>在“审阅”选项卡中
+<ul>
+<li>检查你的设置</li>
+<li>点击 <strong>创建</strong></li>
+<li>GitHub Action 将被添加到仓库并自动运行。此时它会失败，但将在后续步骤中解决。</li>
+</ul>
+</li>
+</ol>
+<div class="CAUTION">
+<h5>小心</h5>
+<p>如果你完成了<strong>部署选项卡</strong>的流程，生成的工作流会部署整个网站。请按下文所述禁用它：Stride Docs 的部署只替换某一个版本的文件夹（或根目录文件），这样才能维护 <code>4.2</code>、<code>4.1</code> 等多个版本。</p>
+</div>
+<h3 id="调整-web-app-配置">调整 Web App 配置</h3>
+<ol>
+<li>进入新创建的 Web App</li>
+<li>点击 <strong>配置</strong></li>
+<li>选择 <strong>常规设置</strong></li>
+<li>将 <code>Http version</code> 改为 <strong>2.0</strong></li>
+<li>将 <code>Ftp state</code> 改为 <strong>仅 FTPS</strong></li>
+<li>将 <code>HTTPS Only</code> 改为 <strong>开启</strong></li>
+<li>点击 <strong>保存</strong> 以应用更改</li>
+</ol>
+<h3 id="修改-github-action">修改 GitHub Action</h3>
+<p>上一步会向你的仓库添加一个 GitHub Action，它最初可能会失败。要解决这个问题，你需要修改该 GitHub Action：</p>
+<ol>
+<li>导航到仓库</li>
+<li>选择 <strong>Actions</strong></li>
+<li>你可以选择停止当前正在运行的 action</li>
+<li>找到由 Azure Portal 自动生成的新 GitHub Action 文件 <em>（stride-docs/blob/master/.github/workflows/some-file-name.yml）</em>。我们需要从中提取 <code>app-name</code> 和 <code>publish-profile</code> 的值，并禁用 push 触发器。
+<ul>
+<li>要禁用 push 触发器，只保留 <strong>workflow_dispatch</strong>（手动触发），如下所示：</li>
+</ul>
+<pre><code>on:
+#  push:
+#    branches:
+#      - staging
+    workflow_dispatch:
+</code></pre>
+</li>
+<li>打开 <code>stride-docs-deploy-azure.yml</code> 工作流，用上一步获得的值更新它。保存更改。</li>
+<li>从 <code>master</code> 执行 <code>stride-docs-deploy-azure.yml</code> 工作流，选择槽位并点击 <strong>Run workflow</strong>。使用 <strong>Sections</strong> <code>all</code> 时，它会部署 <code>master</code> 的版本、未版本化章节以及所有版本共享的文件。</li>
+<li>从要部署的版本所在分支执行它，例如 4.3 用 <code>master-4.3</code>。每次运行都会向 Azure Web App 部署一个版本文件夹。</li>
+</ol>
+<h3 id="github-actions">GitHub Actions</h3>
+<ul>
+<li><code>stride-docs-github.yml</code>：支持在分叉仓库中手动部署到 GitHub Pages，主要用于展示更新</li>
+<li><code>stride-docs-deploy-azure.yml</code>：将工作流所在分支的文档手动部署到其版本文件夹，目标为 <a href="https://stride-doc-staging.azurewebsites.net/latest/en/index.html">staging</a> 或生产环境；从 <code>master</code> 部署时还包括未版本化章节以及 <code>versions.json</code>、<code>web.config</code> 和 <code>robots.txt</code></li>
+<li><code>stride-docs-test-build.yml</code>：手动构建文档并上传为产物，不部署到任何地方，用于验证改动能否构建</li>
+</ul>
+<p>关于这些工作流使用的作业、触发器、输入项和机密的详细说明，请参阅 <a href="github-actions.html">GitHub Actions</a>。</p>
+<h3 id="azure-front-door-缓存">Azure Front Door 缓存</h3>
+<p><code>doc.stride3d.net</code> 通过 Azure Front Door（配置文件 <code>stride-frontdoor</code>，终结点 <code>stride-doc</code>）提供服务，它会缓存 Production 槽的文件。<code>web.config</code> 以 <code>Cache-Control: max-age</code> 一小时的方式发送这些文件：Front Door 和浏览器都会保留这么长时间。</p>
+<p>生产部署会清除它们从 Front Door 中替换掉的内容（见 <a href="github-actions.html#azure-%E5%B7%A5%E4%BD%9C%E6%B5%81">GitHub Actions</a>）。它们以托管标识 <code>stride-frontdoor-purge</code>（资源组 <code>Stride3d</code>）登录 Azure：</p>
+<ul>
+<li>其联合凭据信任 <code>stride3d/stride-docs</code> 的 <code>Production</code> 环境的 GitHub Actions 作业（subject 为 <code>repo:stride3d/stride-docs:environment:Production</code>），因此 GitHub 中不存储任何机密</li>
+<li>它的角色是仅针对 <code>stride-doc</code> 终结点的 <strong>CDN 配置文件参与者</strong></li>
+<li>仓库的 <code>Production</code> 环境在变量 <code>AZURE_CLIENT_ID</code>、<code>AZURE_TENANT_ID</code> 和 <code>AZURE_SUBSCRIPTION_ID</code> 中保存客户端 ID、租户 ID 和订阅 ID</li>
+</ul>
+<p>要手动清除，可使用 Azure CLI 并拥有该订阅的访问权限（需要几分钟）：</p>
+<pre><code class="lang-bash">az afd endpoint purge -g Stride3d --profile-name stride-frontdoor --endpoint-name stride-doc --content-paths &quot;/en/*&quot; &quot;/latest/*&quot;
+</code></pre>
+<p>在 Git Bash 中，请先设置 <code>MSYS_NO_PATHCONV=1</code>：否则它会将这些路径转换为 Windows 路径。清除不会影响到浏览器，浏览器会一直保留其副本直到过期（或直到强制刷新 Ctrl+F5）。</p>
+<h3 id="kudu高级工具">Kudu（高级工具）</h3>
+<p>每个 Azure Web App 都自带 Kudu，这是一个管理站点，无需部署即可浏览、编辑 Web App 的文件并在其上执行命令：</p>
+<ul>
+<li>生产环境：https://stride-doc.scm.azurewebsites.net</li>
+<li>Staging：https://stride-doc-staging.scm.azurewebsites.net</li>
+</ul>
+<p>它也可以从 Azure Portal 的 Web App 中访问：<strong>开发工具</strong> → <strong>高级工具</strong> → <strong>前往</strong>。这需要 Azure 订阅的访问权限。</p>
+<p>在 <strong>调试控制台</strong> → <strong>PowerShell</strong> 中，网站位于 <code>D:\home\site\wwwroot</code>（每个版本一个文件夹，所有版本共享的文件位于其根目录），日志位于 <code>D:\home\LogFiles</code>。文件可以在浏览器中编辑，也可以在控制台中用命令编辑。</p>
+<h3 id="旧版本">旧版本</h3>
+<p>4.2 及更早版本的文档无法再重建：其工具链（Docfx 版本、构建脚本）过于陈旧，而且其分支（<code>master-3.0</code> ... <code>master-4.2</code>）没有部署工作流。它们被冻结在已部署的状态，所需的罕见修复（例如版本选择器）是直接用 Kudu 在服务器上完成的。</p>
+<ul>
+<li>编辑文件前先备份（例如 <code>main.js.bak</code>），当同一改动适用于多个版本时，优先使用幂等脚本。</li>
+<li>将相同改动提交到该版本的分支，使分支与已部署的内容保持一致。</li>
+<li>这些版本从网站根目录读取 <code>versions.json</code>，因此其格式只能新增字段（见文件中的注释）。</li>
+</ul>
+<h3 id="请求日志">请求日志</h3>
+<p><code>web.config</code> 的某些规则只对旧客户端（例如 Stride Launcher 5.x 及更早版本）有用，并注明了它们何时会过时。要检查某个 URL 是否仍被请求，请启用 Web 服务器日志：在 Web App 中，进入 <strong>监控</strong> → <strong>App Service 日志</strong> → <strong>Web 服务器日志记录</strong>：选择<strong>文件系统</strong>，并设置配额（例如 35 MB）和保留期（例如 30 天）。</p>
+<p>IIS 日志随后位于 <code>D:\home\LogFiles\http\RawLogs</code>。例如，要在 Kudu PowerShell 控制台中统计 5.x 及更早版本的 launcher 请求发布说明的次数：</p>
+<pre><code class="lang-powershell">Select-String -Path D:\home\LogFiles\http\RawLogs\*.log -Pattern ' /\d+\.\d+/ReleaseNotes/ReleaseNotes\.md ' | Measure-Object
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<p>Azure Front Door 会尽可能从其缓存中提供网站内容，因此 Web App 只记录部分请求。统计数字低于真实流量，但某个 URL 连续几周没有出现在日志中，就说明它不再被请求了。</p>
+</div>
+<h2 id="部署到-github-pages">部署到 GitHub Pages</h2>
+<p>要展示你的更新（尤其适合等待审核的设计改动），你可以将文档网站部署到自己的基础设施或 GitHub Pages（一项免费的托管服务）。部署完成后，把链接发给我们以供审核。</p>
+<h3 id="先决条件">先决条件</h3>
+<p>在你的分叉 <code>stride-docs</code> 仓库中：</p>
+<ol>
+<li>导航到 <strong>设置</strong> → <strong>Pages</strong> → <strong>构建和部署</strong>
+<ul>
+<li>在 <strong>Source</strong> 下，选择 <strong>GitHub Actions</strong></li>
+</ul>
+</li>
+</ol>
+<div class="NOTE">
+<h5>注意</h5>
+<p>此工作流使用 GitHub 原生的 Pages 部署，直接从工作流运行中发布构建好的网站。它<strong>不会</strong>创建 <code>gh-pages</code> 分支，因此不要选择 <em>Deploy from a branch</em>。</p>
+</div>
+<h3 id="运行-github-action">运行 GitHub Action</h3>
+<ol>
+<li>进入 <strong>Actions</strong>，选择 <strong>Build Stride Docs for GitHub Staging</strong>
+<ul>
+<li>点击 <strong>Run workflow</strong>；你可以选择分支并调整构建输入项</li>
+</ul>
+</li>
+<li>在 action 运行期间监控构建日志</li>
+<li>构建成功后，<code>deploy</code> 作业会发布网站，生成的 URL 会显示在运行页面上，<strong>github-pages</strong> 环境旁边</li>
+<li>网站可通过 <code>https://[your-username].github.io/stride-docs/4.4/en</code> 访问
+<ul>
+<li>请相应地更改 URL 中的版本。你可能会看到一些 JS 错误，这与预期位于根目录级别的文件有关</li>
+</ul>
+</li>
+</ol>
+<h3 id="添加自定义域名">添加自定义域名</h3>
+<p>你可以选择添加自定义域名。这应该能解决与 JS URL 相关的错误。</p>
+<ol>
+<li>进入 <strong>设置</strong> → <strong>Pages</strong> → <strong>自定义域名</strong>
+<ul>
+<li>输入你的自定义域名并按照验证说明操作</li>
+</ul>
+</li>
+<li>重新运行工作流，使网站在新域名下重新发布</li>
+<li>现在你的网站应该能在自定义域名下正常运行，例如 <code>https://stride-docs.vaclavelias.com/4.4/en/</code> 就托管在 GitHub Pages 上</li>
+</ol>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

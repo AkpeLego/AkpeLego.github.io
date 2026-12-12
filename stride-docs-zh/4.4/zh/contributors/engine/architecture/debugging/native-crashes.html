@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>调试本机崩溃 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="调试本机崩溃 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="调试本机崩溃">调试本机崩溃</h1>
+
+<p>本机访问冲突——来自 GPU 驱动（包括 WARP 和 Lavapipe 这类软件渲染器）、本机音频（XAudio2）、本机互操作，或 NativeAOT 发布的应用程序——是 .NET 运行时<strong>无法通过 <code>try</code>/<code>catch</code> 捕获</strong>的崩溃。若不加以处理，它们会静默退出（例如退出码 <code>139</code>，且不生成转储），这对偶发崩溃和 CI 尤其棘手——因此 Stride 安装了一个处理器来捕获它们。本页是本地操作指南：如何捕获转储并分析它。随附工具如何捕获和报告崩溃（进程外报告器、接管 <code>createdump</code>、Sentry）参见 <a href="crash-reporting.html">crash-reporting.md</a>。</p>
+<h2 id="测试工具中的崩溃处理器">测试工具中的崩溃处理器</h2>
+<p><code>sources/shared/NativeCrashHandler.cs</code> 通过编译链接进入测试程序集 <code>Stride.Graphics.Regression</code> 和 <code>Stride.Games.AutoTesting</code>，它们从 <code>[ModuleInitializer]</code> 调用 <code>Install()</code>。（资产编译器链接同一文件，用于一个仅记录的处理器，它在 <code>createdump</code> 写入的转储旁标注本机错误帧；GUI 宿主则改用本机触发器 <code>libstridecrash</code>。参见 crash-reporting.md。）在测试中它会：</p>
+<ul>
+<li>调用 <code>SetErrorMode</code> 隐藏 Windows 崩溃对话框，以免崩溃挂起 CI。</li>
+<li>注册一个<strong>向量化异常处理处理器（Vectored Exception Handler）</strong>，在进程内捕获<em>纯</em>本机访问冲突，并在故障发生时写入小型转储——包括本机空指针解引用。这是唯一能观察到这些的东西：纯本机 AV 是一种状态已损坏的异常，运行时会快速失败，<em>不会</em>引发 <code>FirstChanceException</code>。它被<strong>最后</strong>注册（<code>first=0</code>），以便运行时仍能托管的硬件空值检查转换为 <code>NullReferenceException</code>（它们保持可捕获），并且它依据<em>出错指令</em>所在位置进行过滤——位于本机模块内的故障是真实的；位于 JIT 编译的托管代码中（无 backing 模块）且低于 64 KB 的故障则是运行时自身的空值检查。在 <strong>NativeAOT</strong> 下，这种托管与本机之间的区分不成立（AOT 代码位于模块中），因此那里会跳过 VEH。</li>
+<li>同时为那些<em>确实</em>通过托管/SEH 层浮现的 AV 注册一个 <code>FirstChanceException</code> 处理器。</li>
+<li><strong>注意 —— <code>SEM_NOGPFAULTERRORBOX</code> 会破坏 WER/createdump。</strong> 该标志会抑制纯本机崩溃的 WER LocalDump <em>以及</em>运行时小型转储（<code>DOTNET_DbgEnableMiniDump</code>）。在测试路径中，捕获模式下会<strong>省略</strong>它，使这些机制仍能作为后备触发。</li>
+</ul>
+<div class="IMPORTANT">
+<h5>重要事项</h5>
+<h5 id="重要">重要</h5>
+<p>测试转储仅在 <code>STRIDE\_TESTS\_CRASH\_DUMPS=1</code> 时生成。CI 会在截图/GPU 测试作业中设置它（以及 <code>STRIDE\_TESTS\_CRASH\_DUMP\_DIR</code>）；在本地复现本机崩溃时请设置它。</p>
+</div>
+<h3 id="进程内-veh-覆盖与不覆盖的范围">进程内 VEH 覆盖与不覆盖的范围</h3>
+<p>VEH 无需任何外部设置即可捕获常见情形——本机访问冲突。它<strong>无法</strong>覆盖进程内处理器触及不到的事情，CI 会为这些保留 <code>DOTNET_DbgEnableMiniDump</code> + WER：<strong>栈溢出</strong>（没有剩余的栈来运行处理器）、<strong>模块初始化器启用它之前的崩溃</strong>、<strong>未处理的托管异常</strong>（VEH 只过滤 AV），以及<strong>非 AV 的本机故障</strong>（除零、非法指令）。为避免生成重复的多 GB 转储，当 <code>DOTNET_DbgEnableMiniDump=1</code> 时（即在 CI 中）测试路径会跳过 VEH，让那条路径完全保持原样。</p>
+<h2 id="在本地捕获转储">在本地捕获转储</h2>
+<ol>
+<li><p><code>set STRIDE_TESTS_CRASH_DUMPS=1</code> 和 <code>set STRIDE_TESTS_CRASH_DUMP_DIR=C:\dumps</code>。</p>
+</li>
+<li><p>循环运行测试/exe，直到（通常是偶发的）崩溃发生；转储会落到转储文件夹中。对本机访问冲突，进程内 VEH 会写入它——<strong>无需 WER 注册表项或管理员步骤</strong>。</p>
+</li>
+<li><p>仅当你需要 VEH 触及不到的情形时（栈溢出、初始化前的崩溃、非 AV 的本机故障）：再 <code>set DOTNET_DbgEnableMiniDump=1</code>（环境变量，无需管理员）——运行时的 createdump 随后会覆盖所有情况，VEH 则让位。WER LocalDumps（需要管理员，见下）是更进一步的后备方案，主要用于 createdump 不适用的 <strong>NativeAOT</strong> 发布应用程序：</p>
+<pre><code>$wer = &quot;HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting&quot;
+reg add &quot;$wer&quot; /v DontShowUI /t REG_DWORD /d 1 /f
+reg add &quot;$wer\LocalDumps&quot; /v DumpFolder /t REG_EXPAND_SZ /d &quot;C:\dumps&quot; /f
+reg add &quot;$wer\LocalDumps&quot; /v DumpType /t REG_DWORD /d 2 /f   # 2 = 完整内存
+</code></pre>
+</li>
+</ol>
+<h2 id="分析转储">分析转储</h2>
+<p><code>winget install Microsoft.WinDbg</code> 会提供 <code>cdbX64.exe</code>（位于 <code>%LOCALAPPDATA%\Microsoft\WindowsApps\</code> 下）。Debug 构建会生成本机 PDB（Debug NativeAOT 发布会在 exe 旁生成 <code>&lt;app&gt;.pdb</code>）。把调试器的符号路径指向存放 PDB 的目录：</p>
+<pre><code>cdbX64.exe -z dump.dmp -y &quot;&lt;dir-with-pdbs&gt;;srv*C:\symbols*https://msdl.microsoft.com/download/symbols&quot; \
+  -c &quot;!analyze -v; .ecxr; kb 60; q&quot;
+</code></pre>
+<p><code>!analyze -v</code> 直接报告出错的模块/线程和 <code>FAILURE_BUCKET</code>；<code>.ecxr; kb</code> 显示崩溃的调用栈。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

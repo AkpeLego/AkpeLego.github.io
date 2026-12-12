@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>运行时类型 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="运行时类型 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="运行时类型">运行时类型</h1>
+
+<h2 id="作用">作用</h2>
+<p>运行时类型是 <code>ContentManager</code> 在运行时加载的、面向引擎的类。它是构建管线的编译产物：当编译器处理一个设计时资产（<code>Asset</code> 子类）时，它的 <code>DoCommandOverride</code> 方法构造一个运行时类型的实例，并通过调用 <code>contentManager.Save(url, runtimeInstance)</code> 把它写入磁盘。在游戏运行时，<code>ContentManager.Load&lt;T&gt;(url)</code> 反序列化存储的数据并返回该类型的一个实例。运行时类型<strong>不是</strong>资产类——资产类是仅限编辑器的设计时对应物，位于 <code>sources/editor/</code> 或 <code>sources/engine/*Assets*</code> 层，永远不会被游戏可执行文件加载。</p>
+<h2 id="必需特性">必需特性</h2>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>必需？</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[DataContract]</code></td>
+<td>是</td>
+<td>把类型标记为可 YAML/二进制序列化。没有该特性，序列化系统会完全忽略此类型。</td>
+</tr>
+<tr>
+<td><code>[ContentSerializer(typeof(DataContentSerializer&lt;T&gt;))]</code></td>
+<td>是</td>
+<td>选择通过 <code>ContentManager</code> 加载/保存该类型时使用的序列化器。当实例应在预制体实例化时复用而非克隆，使用 <code>DataContentSerializerWithReuse&lt;T&gt;</code>。</td>
+</tr>
+<tr>
+<td><code>[ReferenceSerializer, DataSerializerGlobal(typeof(ReferenceSerializer&lt;T&gt;), Profile = &quot;Content&quot;)]</code></td>
+<td>是</td>
+<td>为 <code>&quot;Content&quot;</code> 配置文件注册一个引用序列化器，用于另一个内容对象按 URL 而非内联嵌入副本来引用本对象的情况。（<code>[ReferenceSerializer]</code> 是 <code>Stride.Core.Serialization.Contents</code> 中 <code>[ReferenceSerializerAttribute]</code> 的简写；第二部分命名泛型类 <code>ReferenceSerializer&lt;T&gt;</code>。）</td>
+</tr>
+<tr>
+<td><code>[DataSerializerGlobal(typeof(CloneSerializer&lt;T&gt;), Profile = &quot;Clone&quot;)]</code></td>
+<td>推荐</td>
+<td>为 <code>&quot;Clone&quot;</code> 配置文件注册一个克隆序列化器，撤销/重做和预制体实例化需要它。仅当该类型在编辑器中从不被克隆时可省略。对于那些程序集已被 <code>EntityCloner</code> 集中注册覆盖的类型（参见 <code>sources/engine/Stride.Engine/Engine/Design/EntityCloner.cs</code>），在此类型上放置该特性会造成注册重复——先检查 <code>EntityCloner.cs</code>。对于位于未被覆盖的新程序集中的类型，在类型上放置该特性是正确的现代做法。</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>决策：</strong> 当某类型应按引用在多个预制体实例之间共享时（例如共享的精灵表、共享的材质），使用 <code>DataContentSerializerWithReuse&lt;T&gt;</code> 而非 <code>DataContentSerializer&lt;T&gt;</code>。当每个使用者都应获得自己独立的副本时，使用 <code>DataContentSerializer&lt;T&gt;</code>。</p>
+</blockquote>
+<h2 id="序列化约束">序列化约束</h2>
+<ul>
+<li>所有成员类型如果是类或结构体，自身也必须带有 <code>[DataContract]</code>。</li>
+<li>对绝不应被序列化的成员（例如计算缓存、事件处理器）使用 <code>[DataMemberIgnore]</code>。</li>
+<li>支持有序集合（<code>List&lt;T&gt;</code>）；不支持无序集合（集、袋）。</li>
+<li>当键类型是基元类型（<code>string</code>、<code>int</code>、<code>Guid</code>、<code>enum</code> 等）时支持字典。</li>
+<li><strong>不</strong>支持数组——改用 <code>List&lt;T&gt;</code>。</li>
+<li>不支持可空值类型（<code>int?</code>）。</li>
+<li>当运行时类型需要引用另一个内容对象（由 <code>ContentManager</code> 加载的对象）时，存储 URL 字符串，并在运行时调用 <code>ContentManager.Load&lt;T&gt;()</code> 来解析它。不要内联嵌入所引用的对象，这会阻碍内容系统正确去重加载和跟踪依赖。在编译期间记录 URL 是编译器的职责（通过 <code>AttachedReferenceManager.GetUrl()</code>），而不是运行时类型的职责。</li>
+</ul>
+<h2 id="程序集位置">程序集位置</h2>
+<p>运行时类型与它所代表的引擎特性位于同一程序集中，通常在 <code>sources/engine/</code> 下。它们必须位于注册到 <code>AssemblyCommonCategories.Assets</code> 或 <code>AssemblyCommonCategories.Engine</code> 的程序集中（参见 <a href="registration.html">registration.md</a>）。它们<strong>不得</strong>放在仅限编辑器的程序集中（例如 <code>sources/editor/</code> 下的程序集），因为它们由游戏可执行文件在运行时加载，而编辑器专用程序集不会随游戏构建一起发布。</p>
+<h2 id="模板">模板</h2>
+<p>下面使用的占位符：</p>
+<ul>
+<li><code>%%AssetName%%</code> —— PascalCase 名称，不带 <code>Asset</code> 后缀（例如 <code>SpriteSheet</code>、<code>Texture</code>、<code>MyEffect</code>）</li>
+</ul>
+<pre><code>using Stride.Core;
+using Stride.Core.Serialization;
+using Stride.Core.Serialization.Contents;
+using Stride.Engine.Design;
+
+namespace Your.Namespace;
+
+/// &lt;summary&gt;Runtime representation of &lt;see cref=&quot;%%AssetName%%Asset&quot;/&gt;.&lt;/summary&gt;
+[DataContract]
+[ContentSerializer(typeof(DataContentSerializer&lt;%%AssetName%%&gt;))]
+[ReferenceSerializer, DataSerializerGlobal(typeof(ReferenceSerializer&lt;%%AssetName%%&gt;), Profile = &quot;Content&quot;)]
+[DataSerializerGlobal(typeof(CloneSerializer&lt;%%AssetName%%&gt;), Profile = &quot;Clone&quot;)]
+public class %%AssetName%%
+{
+    // Add runtime properties here.
+    // All member types must be [DataContract]-annotated.
+}
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<h5 id="注意">注意</h5>
+<p>**对于游戏项目：** 游戏项目的运行时类型遵循同样的模式。包含它们的程序集会被自动发现，因为编译器程序集会扫描游戏项目引用的所有程序集。不需要显式调用 <code>AssemblyRegistry.Register</code>。</p>
+</div>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

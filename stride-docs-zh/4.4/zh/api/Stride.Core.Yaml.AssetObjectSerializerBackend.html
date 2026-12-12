@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 AssetObjectSerializerBackend | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 AssetObjectSerializerBackend | Stride API " name="title"/>
+<meta content="Internal class used when serializing/deserializing an object." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Yaml_AssetObjectSerializerBackend.md&amp;value=---%0Auid%3A%20Stride.Core.Yaml.AssetObjectSerializerBackend%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend">
+<h1 class="text-break" data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend" id="Stride_Core_Yaml_AssetObjectSerializerBackend">
+类   AssetObjectSerializerBackend  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L17" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Yaml.html">Yaml</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.Assets.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>序列化/去序化对象时所用的内部类。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class AssetObjectSerializerBackend : DefaultObjectSerializerBackend, IObjectSerializerBackend</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">DefaultObjectSerializerBackend</span></div>
+<div><span class="xref">AssetObjectSerializerBackend</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><span class="xref">IObjectSerializerBackend</span></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<span class="xref">DefaultObjectSerializerBackend.GetStyle(ref ObjectContext)</span>
+</div>
+<div>
+<span class="xref">DefaultObjectSerializerBackend.ReadYaml(ref ObjectContext)</span>
+</div>
+<div>
+<span class="xref">DefaultObjectSerializerBackend.WriteYaml(ref ObjectContext)</span>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.#ctor*" id="Stride_Core_Yaml_AssetObjectSerializerBackend__ctor_"></a>
+<h3 data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.#ctor(Stride.Core.Reflection.ITypeDescriptorFactory)" id="Stride_Core_Yaml_AssetObjectSerializerBackend__ctor_Stride_Core_Reflection_ITypeDescriptorFactory_">
+  AssetObjectSerializerBackend(ITypeDescriptorFactory)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L29" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AssetObjectSerializerBackend(ITypeDescriptorFactory typeDescriptorFactory)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>typeDescriptorFactory</code> <span class="xref">ITypeDescriptorFactory</span></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.AssetNamespaceKey" id="Stride_Core_Yaml_AssetObjectSerializerBackend_AssetNamespaceKey">
+  AssetNamespaceKey
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L27" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>保存包的资产命名空间：在其下方的参考 URL 序列化赤裸(相同前缀的引用在文件中保持稳定；IDs在负载时还原根状).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly PropertyKey&lt;string&gt; AssetNamespaceKey</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.PropertyKey-1.html">PropertyKey</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.ObjectReferencesKey" id="Stride_Core_Yaml_AssetObjectSerializerBackend_ObjectReferencesKey">
+  ObjectReferencesKey
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L22" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly PropertyKey&lt;YamlAssetMetadata&lt;Guid&gt;&gt; ObjectReferencesKey</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.PropertyKey-1.html">PropertyKey</a>&lt;<a class="xref" href="Stride.Core.Assets.Yaml.YamlAssetMetadata-1.html">YamlAssetMetadata</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a>&gt;&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.OverrideDictionaryKey" id="Stride_Core_Yaml_AssetObjectSerializerBackend_OverrideDictionaryKey">
+  OverrideDictionaryKey
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L21" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static readonly PropertyKey&lt;YamlAssetMetadata&lt;OverrideType&gt;&gt; OverrideDictionaryKey</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.PropertyKey-1.html">PropertyKey</a>&lt;<a class="xref" href="Stride.Core.Assets.Yaml.YamlAssetMetadata-1.html">YamlAssetMetadata</a>&lt;<a class="xref" href="Stride.Core.Reflection.OverrideType.html">OverrideType</a>&gt;&gt;</dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.GetCurrentPath*" id="Stride_Core_Yaml_AssetObjectSerializerBackend_GetCurrentPath_"></a>
+<h3 data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.GetCurrentPath(Stride.Core.Yaml.Serialization.ObjectContext@,System.Boolean)" id="Stride_Core_Yaml_AssetObjectSerializerBackend_GetCurrentPath_Stride_Core_Yaml_Serialization_ObjectContext__System_Boolean_">
+  GetCurrentPath(ref ObjectContext, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L338" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static YamlAssetPath GetCurrentPath(ref ObjectContext objectContext, bool clone)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectContext</code> <span class="xref">ObjectContext</span></dt>
+<dd></dd>
+<dt><code>clone</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.Yaml.YamlAssetPath.html">YamlAssetPath</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.ReadCollectionItem*" id="Stride_Core_Yaml_AssetObjectSerializerBackend_ReadCollectionItem_"></a>
+<h3 data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.ReadCollectionItem(Stride.Core.Yaml.Serialization.ObjectContext@,System.Object,System.Type,System.Int32)" id="Stride_Core_Yaml_AssetObjectSerializerBackend_ReadCollectionItem_Stride_Core_Yaml_Serialization_ObjectContext__System_Object_System_Type_System_Int32_">
+  ReadCollectionItem(ref ObjectContext, object, Type, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L141" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从当前 YAML 流读取收藏项。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override object ReadCollectionItem(ref ObjectContext objectContext, object value, Type itemType, int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectContext</code> <span class="xref">ObjectContext</span></dt>
+<dd><p>对象上下文。</p>
+</dd>
+<dt><code>value</code> <span class="xref">object</span></dt>
+<dd><p>其价值。</p>
+</dd>
+<dt><code>itemType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>项目类型。</p>
+</dd>
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">object</span></dt>
+<dd><p>收藏项从YAML流读取。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.ReadDictionaryKey*" id="Stride_Core_Yaml_AssetObjectSerializerBackend_ReadDictionaryKey_"></a>
+<h3 data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.ReadDictionaryKey(Stride.Core.Yaml.Serialization.ObjectContext@,System.Type)" id="Stride_Core_Yaml_AssetObjectSerializerBackend_ReadDictionaryKey_Stride_Core_Yaml_Serialization_ObjectContext__System_Type_">
+  ReadDictionaryKey(ref ObjectContext, Type)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L159" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从当前 YAML 流读取字典项目的密钥。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override object ReadDictionaryKey(ref ObjectContext objectContext, Type keyType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectContext</code> <span class="xref">ObjectContext</span></dt>
+<dd><p>对象上下文。</p>
+</dd>
+<dt><code>keyType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>键的类型。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">object</span></dt>
+<dd><p>字典项目的密钥从YAML流读取。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.ReadDictionaryValue*" id="Stride_Core_Yaml_AssetObjectSerializerBackend_ReadDictionaryValue_"></a>
+<h3 data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.ReadDictionaryValue(Stride.Core.Yaml.Serialization.ObjectContext@,System.Type,System.Object)" id="Stride_Core_Yaml_AssetObjectSerializerBackend_ReadDictionaryValue_Stride_Core_Yaml_Serialization_ObjectContext__System_Type_System_Object_">
+  ReadDictionaryValue(ref ObjectContext, Type, object)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L257" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从当前 YAML 流中读取字典项的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override object ReadDictionaryValue(ref ObjectContext objectContext, Type valueType, object key)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectContext</code> <span class="xref">ObjectContext</span></dt>
+<dd><p>对象上下文。</p>
+</dd>
+<dt><code>valueType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>值的类型。</p>
+</dd>
+<dt><code>key</code> <span class="xref">object</span></dt>
+<dd><p>与值对应的密钥。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">object</span></dt>
+<dd><p>字典项目从YAML流读取的值。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.ReadMemberName*" id="Stride_Core_Yaml_AssetObjectSerializerBackend_ReadMemberName_"></a>
+<h3 data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.ReadMemberName(Stride.Core.Yaml.Serialization.ObjectContext@,System.String,System.Boolean@)" id="Stride_Core_Yaml_AssetObjectSerializerBackend_ReadMemberName_Stride_Core_Yaml_Serialization_ObjectContext__System_String_System_Boolean__">
+  ReadMemberName(ref ObjectContext, string, out bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L80" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>允许在读取指定对象上下文时转换成员名称。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override string ReadMemberName(ref ObjectContext objectContext, string memberName, out bool skipMember)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectContext</code> <span class="xref">ObjectContext</span></dt>
+<dd><p>成员名称的对象上下文。</p>
+</dd>
+<dt><code>memberName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>成员名称从当前 Yaml 流读取。</p>
+</dd>
+<dt><code>skipMember</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>用于获取<span class="xref">Stride.Core.Reflection.IMemberDescriptor</span>从当前对象上下文。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.ReadMemberValue*" id="Stride_Core_Yaml_AssetObjectSerializerBackend_ReadMemberValue_"></a>
+<h3 data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.ReadMemberValue(Stride.Core.Yaml.Serialization.ObjectContext@,Stride.Core.Reflection.IMemberDescriptor,System.Object,System.Type)" id="Stride_Core_Yaml_AssetObjectSerializerBackend_ReadMemberValue_Stride_Core_Yaml_Serialization_ObjectContext__Stride_Core_Reflection_IMemberDescriptor_System_Object_System_Type_">
+  ReadMemberValue(ref ObjectContext, IMemberDescriptor, object, Type)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L35" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从当前 YAML 流中读取指定成员的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override object ReadMemberValue(ref ObjectContext objectContext, IMemberDescriptor memberDescriptor, object memberValue, Type memberType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectContext</code> <span class="xref">ObjectContext</span></dt>
+<dd><p>对象上下文。</p>
+</dd>
+<dt><code>memberDescriptor</code> <span class="xref">IMemberDescriptor</span></dt>
+<dd></dd>
+<dt><code>memberValue</code> <span class="xref">object</span></dt>
+<dd><p>成员价值。 见注释</p>
+</dd>
+<dt><code>memberType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>成员类型。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">object</span></dt>
+<dd><p>从 YAML 流读取的值。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Yaml_AssetObjectSerializerBackend_ReadMemberValue_Stride_Core_Yaml_Serialization_ObjectContext__Stride_Core_Reflection_IMemberDescriptor_System_Object_System_Type__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>TODO: 解释成员Value 何时不能无效</p>
+</div>
+<a data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.ShouldSerialize*" id="Stride_Core_Yaml_AssetObjectSerializerBackend_ShouldSerialize_"></a>
+<h3 data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.ShouldSerialize(Stride.Core.Reflection.IMemberDescriptor,Stride.Core.Yaml.Serialization.ObjectContext@)" id="Stride_Core_Yaml_AssetObjectSerializerBackend_ShouldSerialize_Stride_Core_Reflection_IMemberDescriptor_Stride_Core_Yaml_Serialization_ObjectContext__">
+  ShouldSerialize(IMemberDescriptor, ref ObjectContext)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L289" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>说明该成员是否应当序列化。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override bool ShouldSerialize(IMemberDescriptor member, ref ObjectContext objectContext)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>member</code> <span class="xref">IMemberDescriptor</span></dt>
+<dd><p>成员评估。</p>
+</dd>
+<dt><code>objectContext</code> <span class="xref">ObjectContext</span></dt>
+<dd><p>对象上下文。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果成员应该被序列化，则属实。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.WriteCollectionItem*" id="Stride_Core_Yaml_AssetObjectSerializerBackend_WriteCollectionItem_"></a>
+<h3 data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.WriteCollectionItem(Stride.Core.Yaml.Serialization.ObjectContext@,System.Object,System.Type,System.Int32)" id="Stride_Core_Yaml_AssetObjectSerializerBackend_WriteCollectionItem_Stride_Core_Yaml_Serialization_ObjectContext__System_Object_System_Type_System_Int32_">
+  WriteCollectionItem(ref ObjectContext, object, Type, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L150" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>写收藏项。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override void WriteCollectionItem(ref ObjectContext objectContext, object item, Type itemType, int index)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectContext</code> <span class="xref">ObjectContext</span></dt>
+<dd><p>对象上下文。</p>
+</dd>
+<dt><code>item</code> <span class="xref">object</span></dt>
+<dd><p>此项。</p>
+</dd>
+<dt><code>itemType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>项目类型。</p>
+</dd>
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.WriteDictionaryKey*" id="Stride_Core_Yaml_AssetObjectSerializerBackend_WriteDictionaryKey_"></a>
+<h3 data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.WriteDictionaryKey(Stride.Core.Yaml.Serialization.ObjectContext@,System.Object,System.Type)" id="Stride_Core_Yaml_AssetObjectSerializerBackend_WriteDictionaryKey_Stride_Core_Yaml_Serialization_ObjectContext__System_Object_System_Type_">
+  WriteDictionaryKey(ref ObjectContext, object, Type)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L216" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>写入字典项目的密钥。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override void WriteDictionaryKey(ref ObjectContext objectContext, object key, Type keyType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectContext</code> <span class="xref">ObjectContext</span></dt>
+<dd><p>对象上下文。</p>
+</dd>
+<dt><code>key</code> <span class="xref">object</span></dt>
+<dd><p>字典项目的关键。</p>
+</dd>
+<dt><code>keyType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>键的类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.WriteDictionaryValue*" id="Stride_Core_Yaml_AssetObjectSerializerBackend_WriteDictionaryValue_"></a>
+<h3 data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.WriteDictionaryValue(Stride.Core.Yaml.Serialization.ObjectContext@,System.Object,System.Object,System.Type)" id="Stride_Core_Yaml_AssetObjectSerializerBackend_WriteDictionaryValue_Stride_Core_Yaml_Serialization_ObjectContext__System_Object_System_Object_System_Type_">
+  WriteDictionaryValue(ref ObjectContext, object, object, Type)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L273" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>写入字典项的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override void WriteDictionaryValue(ref ObjectContext objectContext, object key, object value, Type valueType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectContext</code> <span class="xref">ObjectContext</span></dt>
+<dd><p>对象上下文。</p>
+</dd>
+<dt><code>key</code> <span class="xref">object</span></dt>
+<dd></dd>
+<dt><code>value</code> <span class="xref">object</span></dt>
+<dd><p>字典项目值。</p>
+</dd>
+<dt><code>valueType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>值的类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.WriteMemberName*" id="Stride_Core_Yaml_AssetObjectSerializerBackend_WriteMemberName_"></a>
+<h3 data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.WriteMemberName(Stride.Core.Yaml.Serialization.ObjectContext@,Stride.Core.Reflection.IMemberDescriptor,System.String)" id="Stride_Core_Yaml_AssetObjectSerializerBackend_WriteMemberName_Stride_Core_Yaml_Serialization_ObjectContext__Stride_Core_Reflection_IMemberDescriptor_System_String_">
+  WriteMemberName(ref ObjectContext, IMemberDescriptor, string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L105" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>写会员姓名。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override void WriteMemberName(ref ObjectContext objectContext, IMemberDescriptor member, string memberName)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectContext</code> <span class="xref">ObjectContext</span></dt>
+<dd><p>对象上下文。</p>
+</dd>
+<dt><code>member</code> <span class="xref">IMemberDescriptor</span></dt>
+<dd><p>会员。</p>
+</dd>
+<dt><code>memberName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>成员姓名。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.WriteMemberValue*" id="Stride_Core_Yaml_AssetObjectSerializerBackend_WriteMemberValue_"></a>
+<h3 data-uid="Stride.Core.Yaml.AssetObjectSerializerBackend.WriteMemberValue(Stride.Core.Yaml.Serialization.ObjectContext@,Stride.Core.Reflection.IMemberDescriptor,System.Object,System.Type)" id="Stride_Core_Yaml_AssetObjectSerializerBackend_WriteMemberValue_Stride_Core_Yaml_Serialization_ObjectContext__Stride_Core_Reflection_IMemberDescriptor_System_Object_System_Type_">
+  WriteMemberValue(ref ObjectContext, IMemberDescriptor, object, Type)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L52" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>写成员值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public override void WriteMemberValue(ref ObjectContext objectContext, IMemberDescriptor memberDescriptor, object memberValue, Type memberType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>objectContext</code> <span class="xref">ObjectContext</span></dt>
+<dd><p>对象上下文。</p>
+</dd>
+<dt><code>memberDescriptor</code> <span class="xref">IMemberDescriptor</span></dt>
+<dd></dd>
+<dt><code>memberValue</code> <span class="xref">object</span></dt>
+<dd><p>成员价值。</p>
+</dd>
+<dt><code>memberType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>成员类型。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Yaml/AssetObjectSerializerBackend.cs/#L17">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

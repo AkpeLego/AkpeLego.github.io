@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>依赖项 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="依赖项 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="依赖项">依赖项</h1>
+
+<p><span class="badge text-bg-primary">中级</span></p>
+<p>工程包可以依赖其他包，以使用它们的代码和/或资产。</p>
+<p><strong>对 .NET 开发者而言：</strong> Stride 工程包就是标准的 C# 项目。</p>
+<p><img src="media/project-package-dependencies.webp" alt=""></p>
+<p>包<strong>不能相互依赖</strong>：如果 <strong>packageA</strong> 依赖于 <strong>packageB</strong>，那么 <strong>packageB</strong> 就不能依赖于 <strong>packageA</strong>。</p>
+<p><img src="media/project-package-codependency.webp" alt=""></p>
+<h2 id="添加依赖项">添加依赖项</h2>
+<div class="tabGroup" id="tabgroup_1">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_1_game-studio" role="tab" aria-controls="tabpanel_1_game-studio" data-tab="game-studio" tabindex="0" aria-selected="true">Game Studio</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_visual-studio" role="tab" aria-controls="tabpanel_1_visual-studio" data-tab="visual-studio" tabindex="-1">Visual Studio</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_command-line" role="tab" aria-controls="tabpanel_1_command-line" data-tab="command-line" tabindex="-1">命令行</a>
+</li>
+</ul>
+<section id="tabpanel_1_game-studio" role="tabpanel" data-tab="game-studio">
+
+<p>要把 <strong>PackageA</strong> 添加为 <strong>PackageB</strong> 的依赖项（<strong>PackageB</strong> 将使用 <strong>PackageA</strong>），可以在<strong>解决方案资源管理器</strong>面板中右键单击 <strong>PackageB</strong>，然后选择<strong>添加依赖项...</strong></p>
+<p><img src="media/game-studio-add-dependency.webp" alt=""></p>
+</section>
+<section id="tabpanel_1_visual-studio" role="tabpanel" data-tab="visual-studio" aria-hidden="true" hidden="hidden">
+
+<p>要把 <strong>PackageA</strong> 添加为 <strong>PackageB</strong> 的依赖项（<strong>PackageB</strong> 将使用 <strong>PackageA</strong>），可以在<strong>解决方案资源管理器</strong>面板中右键单击 <strong>PackageB</strong>，然后选择<strong>添加 &gt; 项目引用...</strong></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>记得保存！</p>
+</div>
+<p><img src="media/visual-studio-add-dependency.webp" alt=""></p>
+</section>
+<section id="tabpanel_1_command-line" role="tabpanel" data-tab="command-line" aria-hidden="true" hidden="hidden">
+
+<p>如果你选择的 IDE 不在此列表中，可以通过终端中的 <code>dotnet</code> 命令来完成。</p>
+<p>下面的命令会把 <strong>PackageA</strong> 添加为 <strong>PackageB</strong> 的依赖项（<strong>PackageB</strong> 将使用 <strong>PackageA</strong>）。</p>
+<pre><code class="lang-bash">dotnet add PackageB reference PackageA
+</code></pre>
+</section>
+</div>
+<h2 id="未被引用的包">未被引用的包</h2>
+<p>有些工程包既没有被任何平台包引用，也没有被它们的依赖项引用。</p>
+<p><img src="media/project-package-unreferenced.webp" alt=""></p>
+<p>这些包会被编译器忽略，<strong>不会被包含在构建中</strong>。这有助于创建包含额外内容的特殊版本工程，或者只包含游戏一部分的版本（例如演示版）。</p>
+<p><img src="media/project-package-special-builds.webp" alt=""></p>
+<div class="WARNING">
+<h5>警告</h5>
+<p>如果构建中包含的某个工程包使用了未引用包中的资产，<strong>Game Studio 将无法打开，游戏也将无法构建</strong>。</p>
+</div>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="create-a-package.html">创建包</a></li>
+<li><a href="package-properties.html">包属性</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

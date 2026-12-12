@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>动画脚本 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="动画脚本 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="动画脚本">动画脚本</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>动画通过脚本控制。</p>
+<p>你可以给实体添加 <a href="xref:Stride.Engine.AnimationComponent">AnimationComponent</a>，并在 Game Studio 中<a href="set-up-animations.html">设置它的参数</a>。<a href="xref:Stride.Engine.AnimationComponent">AnimationComponent</a> 类主要是设计为从脚本中使用的。</p>
+<p>比较有用的属性包括：</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="xref:Stride.Engine.AnimationComponent#Stride_Engine_AnimationComponent_Animations">Animations</a></td>
+<td>获取与该 <a href="xref:Stride.Engine.AnimationComponent">AnimationComponent</a> 关联的动画剪辑</td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Engine.AnimationComponent#Stride_Engine_AnimationComponent_BlendTreeBuilder">BlendTreeBuilder</a></td>
+<td>获取或设置动画混合树构建器。注意你可以创建自定义混合树；更多信息请参阅<a href="custom-blend-trees.html">自定义混合树</a></td>
+</tr>
+<tr>
+<td><a href="xref:Stride.Engine.AnimationComponent#Stride_Engine_AnimationComponent_PlayingAnimations">PlayingAnimations</a></td>
+<td>获取活动动画的列表。可用它来自定义启动时的动画。正在播放的动画由动画处理器自动更新，所以在更改该列表或保留对某个正在播放动画的引用时要小心</td>
+</tr>
+</tbody>
+</table>
+<div class="NOTE">
+<h5>注意</h5>
+<p>你在脚本中引用的动画剪辑必须添加到同一实体上的 <a href="xref:Stride.Engine.AnimationComponent">AnimationComponent</a> 下。</p>
+<p><img src="media/animations-added-to-component.png" alt="添加到组件的动画"></p>
+<p>更多信息请参阅<a href="set-up-animations.html">设置动画</a>。</p>
+</div>
+<h2 id="使用预置的-animationstart-脚本">使用预置的 <strong>AnimationStart</strong> 脚本</h2>
+<p>Stride 包含一个预置的 <strong>AnimationStart</strong> 脚本。你可以把这个脚本当作模板来编写自己的动画脚本。</p>
+<p>要使用 <strong>AnimationStart</strong> 脚本：</p>
+<ol>
+<li><p>在 <strong>资产视图</strong> 中（默认在底部窗格），点击 <strong>添加资产</strong>。</p>
+</li>
+<li><p>选择 <strong>添加资产 &gt; 脚本 &gt; Animation start</strong>。</p>
+<p><img src="media/animations-additive-animations-animation-start.png" alt="添加动画脚本"></p>
+</li>
+<li><p>为脚本指定名称并点击 <strong>创建脚本</strong>。</p>
+<p><img src="media/name-animation-script.png" alt="创建脚本"></p>
+<p>3a. 如果 Game Studio 询问是否要保存脚本，请点击 <strong>保存脚本</strong>。</p>
+<p>3b. 如果 Game Studio 询问是否要重新加载程序集，请点击 <strong>重新加载程序集</strong>。</p>
+</li>
+<li><p>按需编辑脚本并保存。</p>
+</li>
+</ol>
+<h2 id="示例动画脚本">示例动画脚本</h2>
+<p>这个示例脚本会根据角色的行走速度为它指定一个简单的动画。</p>
+<pre><code class="lang-cs">using Stride.Engine;
+
+namespace AdditiveAnimation
+{
+    public class AnimationClipExample : SyncScript
+    {
+        public float MovementSpeed { get; set; } = 0f;
+
+        private float walkingSpeedLimit = 1.0f;
+
+        // 假设该脚本附加在一个拥有动画组件的实体上
+        private AnimationComponent animationComponent;
+
+        public override void Start()
+        {
+            // 缓存一些稍后会用到的变量
+            animationComponent = Entity.Get&lt;AnimationComponent&gt;();
+            animationComponent.Play(&quot;Idle&quot;);
+        }
+
+        protected void PlayAnimation(string name)
+        {
+            if (!animationComponent.IsPlaying(name))
+                animationComponent.Play(name);
+        }
+
+        public override void Update()
+        {
+            if (MovementSpeed &lt;= 0)
+            {
+                PlayAnimation(&quot;Idle&quot;);
+            }
+            else if (MovementSpeed &lt;= walkingSpeedLimit)
+            {
+                PlayAnimation(&quot;Walk&quot;);
+            }
+            else 
+            {
+                PlayAnimation(&quot;Run&quot;);
+            }
+        }
+    }
+}
+</code></pre>
+<h2 id="覆盖动画混合树">覆盖动画混合树</h2>
+<p>你也可以覆盖动画混合树，在脚本中完成所有动画混合。使用了若干高级技术的模板 <em>第一人称射击</em>、<em>第三人称平台跳跃</em> 和 <em>俯视角 RPG</em> 就是这方面的示例。更多信息请参阅<a href="custom-blend-trees.html">自定义混合树</a>。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="../scripts/index.html">脚本</a></li>
+<li><a href="index.html">动画索引</a></li>
+<li><a href="import-animations.html">导入动画</a></li>
+<li><a href="animation-properties.html">动画属性</a></li>
+<li><a href="set-up-animations.html">设置动画</a></li>
+<li><a href="preview-animations.html">预览动画</a></li>
+<li><a href="additive-animation.html">叠加动画</a></li>
+<li><a href="procedural-animation.html">程序化动画</a></li>
+<li><a href="custom-blend-trees.html">自定义混合树</a></li>
+<li><a href="model-node-links.html">模型节点链接</a></li>
+<li><a href="custom-attributes.html">自定义特性</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

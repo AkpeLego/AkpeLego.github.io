@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>纹理 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="纹理 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="纹理">纹理</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p><strong>纹理</strong>是主要用于 <a href="../materials/index.html">材质</a> 的图像。Stride 把纹理映射到材质所覆盖的表面上。</p>
+<p>纹理可以为材质添加颜色信息——例如给墙壁添加砖块图案，或给桌子添加木纹图案。纹理中像素（<strong>纹素</strong>）的值也可以用于其他计算，例如高光贴图、金属度贴图或 <a href="normal-maps.html">法线贴图</a>。</p>
+<p>材质通常包含多个纹理；例如，一个材质可能包含一个颜色纹理、一个法线贴图纹理和一个粗糙度纹理。</p>
+<p>纹理也可以用在材质之外；例如，你可以把它们直接绘制到 UI 上，或在 <a href="../../sprites/index.html">精灵</a> 中使用它们。</p>
+<h2 id="支持的文件类型">支持的文件类型</h2>
+<p>你可以使用以下文件类型作为纹理：</p>
+<ul>
+<li><code>.dds</code></li>
+<li><code>.jpg</code></li>
+<li><code>.jpeg</code></li>
+<li><code>.png</code></li>
+<li><code>.gif</code></li>
+<li><code>.bmp</code></li>
+<li><code>.tga</code></li>
+<li><code>.psd</code></li>
+<li><code>.tif</code></li>
+<li><code>.tiff</code></li>
+</ul>
+<div class="NOTE">
+<h5>注意</h5>
+<ul>
+<li>Stride 只导入动画图像文件（例如动态 gif 或动画 PNG）的第一帧。它们在 Stride 中不会播放动画，而是作为静态图像显示。</li>
+<li>Stride 目前不支持影片文件。</li>
+</ul>
+</div>
+<h2 id="添加纹理">添加纹理</h2>
+<p>在<strong>资产视图</strong>中，单击 <strong>添加资产</strong> &gt; <strong>纹理</strong>，然后为纹理选择一个模板（<strong>颜色</strong>、<strong>灰度</strong> 或 <strong>法线贴图</strong>）：</p>
+<p><img src="media/add-texture.png" alt="添加纹理"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>渲染目标是另一种纹理，它们不使用图像，而是渲染来自 <a href="../cameras/index.html">相机</a> 的输出。更多信息，参见 <a href="../graphics-compositor/render-textures.html">渲染目标</a>。</p>
+</div>
+<p>或者，把纹理文件从资源管理器拖到资产视图中：</p>
+<p><img src="media/create-assets-drop-resource.png" alt="将资源文件拖放到资产视图"></p>
+<p>然后选择一个纹理模板（<strong>颜色</strong>、<strong>灰度</strong> 或 <strong>法线贴图</strong>）：</p>
+<p><img src="media/create-assets-drag-drop-select-asset-template.png" alt="资产模板列表"></p>
+<p>Game Studio 会把纹理添加到资产视图中：</p>
+<p><img src="media/create-assets-drag-drop-asset-created.png" alt="已创建纹理资产"></p>
+<h2 id="纹理属性">纹理属性</h2>
+<p>以下属性对所有纹理都是通用的。</p>
+<p><img src="media/texture-properties.png" alt="纹理属性"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>宽度</td>
+<td>纹理在游戏中的宽度</td>
+</tr>
+<tr>
+<td>高度</td>
+<td>纹理在游戏中的高度</td>
+</tr>
+<tr>
+<td>使用百分比</td>
+<td>用百分比而非实际像素尺寸来表示宽度和高度</td>
+</tr>
+<tr>
+<td>类型</td>
+<td>对于要作为图像显示的纹理使用 <strong>颜色</strong>，对法线贴图使用 <strong>法线贴图</strong>，对为其他内容（例如高光贴图、金属度贴图、粗糙度贴图）提供数值的纹理使用 <strong>灰度</strong>。颜色纹理和法线贴图有额外的属性（见下文）。</td>
+</tr>
+<tr>
+<td>生成 Mipmap</td>
+<td>生成纹理在不同分辨率下的多个版本，以便在不同距离显示。可提升性能、消除视觉瑕疵，并在使用<strong>流式加载</strong>时减少弹出感，但会占用更多内存。对于始终与相机保持相同距离的纹理（例如 UI）则没有必要。</td>
+</tr>
+<tr>
+<td>压缩</td>
+<td>根据目标平台和用途，把最终纹理压缩为相应格式。最终纹理的尺寸是 4 的倍数。更多信息，参见 <a href="compression.html">纹理压缩</a>。</td>
+</tr>
+<tr>
+<td>流式加载</td>
+<td>在运行时动态流式加载纹理。这可提升性能和场景加载时间。不建议用于你希望始终加载的重要纹理，例如启动画面。更多信息，参见 <a href="streaming.html">流式加载</a>。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="颜色纹理属性">颜色纹理属性</h3>
+<p>如果你把纹理<strong>类型</strong>设为<strong>颜色</strong>，则以下属性适用。</p>
+<p><img src="media/color-texture-properties.png" alt="颜色纹理属性"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sRGB 采样</td>
+<td>以 sRGB 格式存储纹理，并在采样时转换为线性空间。建议用于所有颜色纹理，除非它们明确处于线性空间。</td>
+</tr>
+<tr>
+<td>启用颜色键</td>
+<td>在运行时使用 <strong>颜色键颜色</strong> 属性中设置的颜色作为透明色。若禁用，则工程改用纹理中的透明区域</td>
+</tr>
+<tr>
+<td>颜色键颜色</td>
+<td>运行时用于透明色的颜色。仅在选中 <strong>启用颜色键</strong> 时生效。</td>
+</tr>
+<tr>
+<td>Alpha</td>
+<td>纹理的 Alpha 格式（<strong>None</strong>、<strong>Mask</strong>、<strong>Explicit</strong>、<strong>Interpolated</strong> 或 <strong>Auto</strong>）</td>
+</tr>
+<tr>
+<td>预乘 Alpha</td>
+<td>将图像的所有颜色分量按其 Alpha 分量预乘</td>
+</tr>
+</tbody>
+</table>
+<h3 id="法线贴图属性">法线贴图属性</h3>
+<p>如果你把纹理<strong>类型</strong>设为<strong>法线贴图</strong>，则以下属性适用。</p>
+<p><img src="media/normal-map-texture-properties.png" alt="法线贴图纹理"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>反转 Y</td>
+<td>让正的 Y 分量（绿色）在切线空间中朝上。这取决于你创建法线贴图所使用的工具。</td>
+</tr>
+</tbody>
+</table>
+<p>关于法线贴图的更多信息，参见 <a href="normal-maps.html">法线贴图</a> 页面。</p>
+<h2 id="灰度纹理">灰度纹理</h2>
+<p>灰度纹理只使用图像的 R 通道（finalRGBA = originalRRRR）。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果你把纹理添加到场景中（作为精灵组件），并把纹理类型设为灰度，它会显示为红色而非单色。这是因为图像使用的是 R（红色）通道。</p>
+<p>要让该通道显示为单色，请在 <strong>精灵</strong> 组件属性中把 <strong>类型</strong> 设为 <strong>灰度</strong>。关于精灵组件属性的更多信息，参见 <a href="../../sprites/use-sprites.html">使用精灵</a>。</p>
+</div>
+<p>你可以使用灰度纹理在 <a href="../materials/material-maps.html">材质贴图</a> 中提供数值。例如，你可以把某个纹理用作 <strong>混合贴图</strong> 来混合两个材质层：</p>
+<p><img src="../materials/media/blend-map-diagram.png" alt="混合贴图示意"></p>
+<p><img src="../materials/media/blend-map-diagram2.png" alt="混合贴图示意"></p>
+<p>注意混合贴图纹理如何与结果上的图案相对应。</p>
+<p>更多信息，参见 <a href="../materials/material-maps.html">材质贴图</a>。</p>
+<h3 id="全局纹理设置">全局纹理设置</h3>
+<p>关于如何访问全局纹理设置的说明，参见 <a href="../../game-studio/game-settings.html">游戏设置</a> 页面。</p>
+<p><img src="../../game-studio/media/texture-settings.png" alt="纹理设置"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>纹理质量</td>
+<td>编码纹理时的纹理质量。<strong>Fast</strong> 占用的 CPU 最少，但质量最低。更高的设置可能导致构建变慢，具体取决于目标平台。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="normal-maps.html">法线贴图</a></li>
+<li><a href="compression.html">纹理压缩</a></li>
+<li><a href="streaming.html">纹理流式加载</a></li>
+<li><a href="../materials/index.html">材质</a></li>
+<li><a href="../../sprites/index.html">精灵</a></li>
+<li><a href="../graphics-compositor/render-textures.html">渲染纹理</a></li>
+<li><a href="skyboxes-and-backgrounds.html">天空盒与背景</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

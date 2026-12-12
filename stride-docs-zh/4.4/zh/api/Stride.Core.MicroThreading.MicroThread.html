@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 MicroThread | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 MicroThread | Stride API " name="title"/>
+<meta content="Represents an execution context managed by a , that can cooperatively yield execution to another  at any point (usually using async calls)." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_MicroThreading_MicroThread.md&amp;value=---%0Auid%3A%20Stride.Core.MicroThreading.MicroThread%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.MicroThreading.MicroThread">
+<h1 class="text-break" data-uid="Stride.Core.MicroThreading.MicroThread" id="Stride_Core_MicroThreading_MicroThread">
+类   MicroThread  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L14" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.MicroThreading.html">MicroThreading</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.MicroThreading.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>由 a 管理的执行语境<a class="xref" href="Stride.Core.MicroThreading.MicroThread.html#Stride_Core_MicroThreading_MicroThread_Scheduler">Scheduler</a>,可以合作将执行交付给另一个<a class="xref" href="Stride.Core.MicroThreading.MicroThread.html">MicroThread</a>在任何时刻(通常使用Aync调用).</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class MicroThread</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">MicroThread</span></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.MicroThreading.MicroThread.#ctor*" id="Stride_Core_MicroThreading_MicroThread__ctor_"></a>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.#ctor(Stride.Core.MicroThreading.Scheduler,Stride.Core.MicroThreading.MicroThreadFlags)" id="Stride_Core_MicroThreading_MicroThread__ctor_Stride_Core_MicroThreading_Scheduler_Stride_Core_MicroThreading_MicroThreadFlags_">
+  MicroThread(Scheduler, MicroThreadFlags)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L33" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public MicroThread(Scheduler scheduler, MicroThreadFlags flags = MicroThreadFlags.None)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>scheduler</code> <a class="xref" href="Stride.Core.MicroThreading.Scheduler.html">Scheduler</a></dt>
+<dd></dd>
+<dt><code>flags</code> <a class="xref" href="Stride.Core.MicroThreading.MicroThreadFlags.html">MicroThreadFlags</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.Tags" id="Stride_Core_MicroThreading_MicroThread_Tags">
+  Tags
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L21" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取此组件的属性。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PropertyContainer Tags</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.PropertyContainer.html">PropertyContainer</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.MicroThreading.MicroThread.CancellationToken*" id="Stride_Core_MicroThreading_MicroThread_CancellationToken_"></a>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.CancellationToken" id="Stride_Core_MicroThreading_MicroThread_CancellationToken">
+  CancellationToken
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L123" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>收听微信取消的标志。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public CancellationToken CancellationToken { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.MicroThreading.MicroThread.Current*" id="Stride_Core_MicroThreading_MicroThread_Current_"></a>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.Current" id="Stride_Core_MicroThreading_MicroThread_Current">
+  Current
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L141" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取当前微线程( 自 )。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static MicroThread? Current { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.MicroThreading.MicroThread.html">MicroThread</a></dt>
+<dd><p>当前微线程( 自 ).</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.MicroThreading.MicroThread.Exception*" id="Stride_Core_MicroThreading_MicroThread_Exception_"></a>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.Exception" id="Stride_Core_MicroThreading_MicroThread_Exception">
+  Exception
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L97" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>得到例外 被这个扔<a class="xref" href="Stride.Core.MicroThreading.MicroThread.html">MicroThread</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Exception? Exception { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception">Exception</a></dt>
+<dd><p>这个例外</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.MicroThreading.MicroThread.Flags*" id="Stride_Core_MicroThreading_MicroThread_Flags_"></a>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.Flags" id="Stride_Core_MicroThreading_MicroThread_Flags">
+  Flags
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L105" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得<a class="xref" href="Stride.Core.MicroThreading.MicroThread.html">MicroThread</a>旗帜。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public MicroThreadFlags Flags { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.MicroThreading.MicroThreadFlags.html">MicroThreadFlags</a></dt>
+<dd><p>诸旗。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.MicroThreading.MicroThread.Id*" id="Stride_Core_MicroThreading_MicroThread_Id_"></a>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.Id" id="Stride_Core_MicroThreading_MicroThread_Id">
+  Id
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L70" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>得到这个的ID<a class="xref" href="Stride.Core.MicroThreading.MicroThread.html">MicroThread</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public long Id { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd><p>身份证</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.MicroThreading.MicroThread.IsOver*" id="Stride_Core_MicroThreading_MicroThread_IsOver_"></a>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.IsOver" id="Stride_Core_MicroThreading_MicroThread_IsOver">
+  IsOver
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L128" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>显示是否终止微图， 无论是已完成、 取消还是失败。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsOver { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.MicroThreading.MicroThread.Name*" id="Stride_Core_MicroThreading_MicroThread_Name_"></a>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.Name" id="Stride_Core_MicroThreading_MicroThread_Name">
+  Name
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L78" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置此名称<a class="xref" href="Stride.Core.MicroThreading.MicroThread.html">MicroThread</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public string? Name { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>这个名字</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.MicroThreading.MicroThread.Priority*" id="Stride_Core_MicroThreading_MicroThread_Priority_"></a>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.Priority" id="Stride_Core_MicroThreading_MicroThread_Priority">
+  Priority
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L51" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设定此优先级<a class="xref" href="Stride.Core.MicroThreading.MicroThread.html">MicroThread</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public long Priority { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+<dd><p>重点</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.MicroThreading.MicroThread.ScheduleMode*" id="Stride_Core_MicroThreading_MicroThread_ScheduleMode_"></a>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.ScheduleMode" id="Stride_Core_MicroThreading_MicroThread_ScheduleMode">
+  ScheduleMode
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L113" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置<a class="xref" href="Stride.Core.MicroThreading.MicroThread.html">MicroThread</a>调度模式。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ScheduleMode ScheduleMode { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.MicroThreading.ScheduleMode.html">ScheduleMode</a></dt>
+<dd><p>调度模式。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.MicroThreading.MicroThread.Scheduler*" id="Stride_Core_MicroThreading_MicroThread_Scheduler_"></a>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.Scheduler" id="Stride_Core_MicroThreading_MicroThread_Scheduler">
+  Scheduler
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L84" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取与此相关的调度器<a class="xref" href="Stride.Core.MicroThreading.MicroThread.html">MicroThread</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Scheduler Scheduler { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.MicroThreading.Scheduler.html">Scheduler</a></dt>
+<dd><p>与此相关的调度器<a class="xref" href="Stride.Core.MicroThreading.MicroThread.html">微线</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.MicroThreading.MicroThread.State*" id="Stride_Core_MicroThreading_MicroThread_State_"></a>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.State" id="Stride_Core_MicroThreading_MicroThread_State">
+  State
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L90" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>得到这个状态<a class="xref" href="Stride.Core.MicroThreading.MicroThread.html">MicroThread</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public MicroThreadState State { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.MicroThreading.MicroThreadState.html">MicroThreadState</a></dt>
+<dd><p>情况<a class="xref" href="Stride.Core.MicroThreading.MicroThread.html">微线</a>。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.MicroThreading.MicroThread.Cancel*" id="Stride_Core_MicroThreading_MicroThread_Cancel_"></a>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.Cancel" id="Stride_Core_MicroThreading_MicroThread_Cancel">
+  Cancel()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L230" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>取消<a class="xref" href="Stride.Core.MicroThreading.MicroThread.html">MicroThread</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Cancel()</code></pre>
+</div>
+<a data-uid="Stride.Core.MicroThreading.MicroThread.Migrate*" id="Stride_Core_MicroThreading_MicroThread_Migrate_"></a>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.Migrate(Stride.Core.MicroThreading.Scheduler)" id="Stride_Core_MicroThreading_MicroThread_Migrate_Stride_Core_MicroThreading_Scheduler_">
+  Migrate(Scheduler)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L146" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Migrate(Scheduler scheduler)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>scheduler</code> <a class="xref" href="Stride.Core.MicroThreading.Scheduler.html">Scheduler</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.MicroThreading.MicroThread.Remove*" id="Stride_Core_MicroThreading_MicroThread_Remove_"></a>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.Remove" id="Stride_Core_MicroThreading_MicroThread_Remove">
+  Remove()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L151" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Remove()</code></pre>
+</div>
+<a data-uid="Stride.Core.MicroThreading.MicroThread.Run*" id="Stride_Core_MicroThreading_MicroThread_Run_"></a>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.Run" id="Stride_Core_MicroThreading_MicroThread_Run">
+  Run()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L219" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>顺其自然吧<a class="xref" href="Stride.Core.MicroThreading.MicroThread.html">MicroThread</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Task Run()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+<dd><p>任务</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.MicroThreading.MicroThread.Start*" id="Stride_Core_MicroThreading_MicroThread_Start_"></a>
+<h3 data-uid="Stride.Core.MicroThreading.MicroThread.Start(System.Func{System.Threading.Tasks.Task},Stride.Core.MicroThreading.ScheduleMode)" id="Stride_Core_MicroThreading_MicroThread_Start_System_Func_System_Threading_Tasks_Task__Stride_Core_MicroThreading_ScheduleMode_">
+  Start(Func&lt;Task&gt;, ScheduleMode)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L162" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>开始这个<a class="xref" href="Stride.Core.MicroThreading.MicroThread.html">MicroThread</a>带有指定的函数。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Start(Func&lt;Task&gt; microThreadFunction, ScheduleMode scheduleMode = ScheduleMode.Last)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>microThreadFunction</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a>&gt;</dt>
+<dd><p>微线程函数。</p>
+</dd>
+<dt><code>scheduleMode</code> <a class="xref" href="Stride.Core.MicroThreading.ScheduleMode.html">ScheduleMode</a></dt>
+<dd><p>计时模式。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd><p>MicroThread 之前已经开始了。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core.MicroThreading/MicroThread.cs/#L14">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

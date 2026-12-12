@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>动画属性 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="动画属性 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="动画属性">动画属性</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">设计</span></p>
+<p><a href="import-animations.html">导入动画</a>之后，你可以在 <strong>资产视图</strong> 中（默认在底部窗格）选中它，并在 <strong>属性面板</strong> 中（默认在右侧）查看和编辑它的属性。</p>
+<p><img src="media/assets-in-asset-view1.png" alt="资产视图中的资产"></p>
+<p><img src="media/animations-properties.png" alt="属性"></p>
+<h2 id="源">源</h2>
+<p>该动画资产使用的源文件。如果你更改它，Game Studio 会重新导入动画。</p>
+<h2 id="剪辑时长">剪辑时长</h2>
+<p>默认情况下，剪辑时长是禁用的。这意味着动画从第 0 帧开始，一直运行到文件中最后一个已写入的关键帧。</p>
+<p>不过，单个动画轨道有时会包含多个动画。这种情况下你必须拆分轨道。为此，请启用 <strong>剪辑时长</strong>，并调整 <strong>起始</strong> 帧和 <strong>结束</strong> 帧，使之与每个动画的时长匹配。</p>
+<p>起始帧和结束帧仍然受文件中导出的关键帧限制。例如，如果你原本从动画工具中导出了第 20 帧到第 40 帧，那么起始帧不能小于 20，结束帧不能大于 40。</p>
+<p>默认情况下，Game Studio 假定帧率为 30。你可以在 <strong>游戏设置</strong> 资产属性的 <strong>编辑器设置 &gt; 动画帧率</strong> 下更改它。</p>
+<h2 id="枢轴位置">枢轴位置</h2>
+<p>Game Studio 假定枢轴就是该动画局部坐标系的坐标原点。它应被设置为 <code>(0, 0, 0)</code>。如果你的动画在导出时被从原点偏移了，可以用这个属性重新调整。</p>
+<h2 id="缩放导入">缩放导入</h2>
+<p>缩放导入应设置为 <code>1</code>。Stride 会检测你的数据导出时使用的单位并自动调整。如果动画文件中没有导出设置，且缩放看起来不正确，你可以用缩放导入属性重新调整。</p>
+<h2 id="重复模式">重复模式</h2>
+<p>你可以选择 <strong>PlayOnce</strong>、<strong>LoopInfinite</strong> 或 <strong>PlayOnce&amp;Hold</strong>。这只是给引擎的一个<em>提示</em>。当你把动画资产赋给模型时，可以另行指定。如果你之后没有指定模式，Stride 默认使用你在此处设置的属性。</p>
+<h2 id="类型">类型</h2>
+<p>Stride 支持两种动画剪辑。常规动画默认为 <strong>动画剪辑</strong>，混合时使用线性混合。对于 <strong>差异剪辑</strong>，还有几个额外设置。更多信息请参阅<a href="additive-animation.html">叠加动画</a>。</p>
+<h2 id="骨架">骨架</h2>
+<p>如果你想为骨骼/关节做动画，动画就需要一个骨架。</p>
+<p>骨架由构成层级的骨骼组成。父骨骼改变位置时，也会影响子骨骼的位置。例如，手部骨骼可能有五根子骨骼（手指和拇指）；手上下移动时，手指和拇指也会随之移动。</p>
+<p>请确保你引用的是要为之做动画的模型所使用的同一个骨架。如果动画文件中的骨架的骨骼/关节层级与目标骨架之间存在缺失的骨骼或其他差异，Stride 会尽可能贴近地重定向（retarget）动画。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>目前无法在 Game Studio 中可视化骨架。</p>
+</div>
+<h2 id="根运动">根运动</h2>
+<p>启用根运动后，Stride 会把 <strong>根节点动画</strong> 应用到添加动画的那个实体的 <a href="xref:Stride.Engine.TransformComponent">TransformComponent</a> 上，而不是应用到骨架上。</p>
+<p>这很有用，例如可以为不需要骨架的实体做动画，比如一个来回移动的<a href="../graphics/lights-and-shadows/spot-lights.html">聚光灯</a>。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果动画的 <strong>骨架</strong> 中没有指定骨架，那么即使 <strong>根运动</strong> 被禁用，Stride 也总是把动画应用到 <a href="xref:Stride.Engine.TransformComponent">TransformComponent</a> 上。</p>
+</div>
+<div class="NOTE">
+<h5>注意</h5>
+<p><a href="xref:Stride.Engine.TransformComponent">TransformComponent</a> 会给模型节点位置施加一个偏移。如果你不想添加偏移，请确保 <a href="xref:Stride.Engine.TransformComponent">TransformComponent</a> 被设置为 <code>0,0,0</code>。</p>
+</div>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="index.html">动画索引</a></li>
+<li><a href="import-animations.html">导入动画</a></li>
+<li><a href="set-up-animations.html">设置动画</a></li>
+<li><a href="preview-animations.html">预览动画</a></li>
+<li><a href="animation-scripts.html">动画脚本</a></li>
+<li><a href="additive-animation.html">叠加动画</a></li>
+<li><a href="procedural-animation.html">程序化动画</a></li>
+<li><a href="custom-blend-trees.html">自定义混合树</a></li>
+<li><a href="model-node-links.html">模型节点链接</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

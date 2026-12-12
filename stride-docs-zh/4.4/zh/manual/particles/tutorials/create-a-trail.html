@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>教程：创建拖尾 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="教程：创建拖尾 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="教程创建拖尾">教程：创建拖尾</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>本教程演示如何使用粒子为挥剑动作创建<a href="../ribbons-and-trails.html">拖尾效果</a>。</p>
+<div class="ratio ratio-16x9 mb-3">
+<video autoplay controls loop preload="none" poster="media/sword-slash-9.jpg">
+<source src="media/sword-slash-9.mp4" type="video/mp4">
+</video>
+</div>
+<h2 id="1-创建工程">1. 创建工程</h2>
+<ol>
+<li><p>在 Stride Launcher 中，点击<strong>开始</strong>并选择<strong>新游戏</strong>。</p>
+</li>
+<li><p>在<strong>创建新游戏</strong>对话框中，在资产包下选择<strong>动画模型</strong>。动画模型包包含本示例中要使用的资产。（注意，我们将从头开始制作粒子效果。）</p>
+<p><img src="media/create-a-new-game.png" alt="创建新游戏"></p>
+</li>
+<li><p>给工程起一个名字（例如 <em>MyTrailEffect</em>），然后点击<strong>确定</strong>。Game Studio 会加载一个包含几个实体的简单场景。</p>
+</li>
+<li><p>本教程不需要<strong>球体</strong>实体，直接删除它（选中它并按 <strong>Delete</strong>）。</p>
+</li>
+</ol>
+<h2 id="2-设置模型与动画">2. 设置模型与动画</h2>
+<ol>
+<li><p>在<strong>资产视图</strong>中，打开 <strong>Models</strong> 文件夹，把 <strong>mannequinModel</strong> 拖放到场景中。mannequinModel 包含一个骨骼资产，我们将用它来制作挥剑动画。</p>
+</li>
+<li><p>选中 <strong>mannequinModel</strong>，在<strong>属性面板</strong>中选择<strong>添加组件 &gt; 动画</strong>。这会向模型添加动画组件。</p>
+<p><img src="media/add-animation.png" alt="添加动画"></p>
+</li>
+<li><p>在<strong>动画</strong>组件下，点击 <img src="../../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）。</p>
+<p><img src="media/add-new-playing-animation.png" alt="添加动画"></p>
+</li>
+<li><p>输入动画的名称。</p>
+</li>
+<li><p>在<strong>剪辑</strong>旁边，点击 <img src="../../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p><img src="media/select-animation-asset.png" alt="选择动画资产"></p>
+</li>
+<li><p>浏览到 <strong>Animations</strong> 文件夹，选择 <strong>Sword_R animation</strong>，然后点击<strong>确定</strong>。这就是我们从右向左挥剑的动画。</p>
+<p><img src="media/select-animation-asset-in-asset-picker.png" alt="选择动画资产"></p>
+</li>
+<li><p>要在运行时播放动画，需要添加一个<a href="../../animation/animation-scripts.html">动画脚本</a>。我们可以使用预置的 <strong>AnimationStart</strong> 脚本。在<strong>资产视图</strong>（默认在底部窗格）中，点击<strong>添加资产</strong>，选择<strong>脚本 &gt; 动画开始</strong>。</p>
+<p><img src="../../animation/media/animations-additive-animations-animation-start.png" alt="添加动画脚本"></p>
+</li>
+<li><p>为脚本指定名称，然后点击<strong>创建脚本</strong>。</p>
+<p><img src="../../animation/media/name-animation-script.png" alt="创建脚本"></p>
+<p>9a. 如果 Game Studio 询问是否保存脚本，点击<strong>保存脚本</strong>。</p>
+<p>9b. 如果 Game Studio 询问是否重新加载程序集，点击<strong>重新加载程序集</strong>。</p>
+</li>
+<li><p>选中 <strong>mannequinModel</strong>，在<strong>属性面板</strong>中点击<strong>添加组件</strong>并选择 <strong>AnimationStart</strong> 脚本。</p>
+<p><img src="../../animation/media/select-animation-start.png" alt="添加 AnimationStart 脚本"></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果动画脚本不在组件列表中，请在任务栏中保存工程，然后点击<strong>重新加载游戏程序集并更新脚本</strong>。</p>
+</div>
+</li>
+<li><p>在<strong>动画</strong>组件下的<strong>项 0</strong> 下，点击 <img src="../../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p><img src="media/select-animation-asset.png" alt="选择动画资产"></p>
+</li>
+<li><p>浏览到 <strong>Animations</strong> 文件夹，再次选择 <strong>Sword_R animation</strong>。</p>
+<p><img src="media/select-animation-asset-in-asset-picker.png" alt="选择动画资产"></p>
+</li>
+<li><p>现在给假人一把武器。在<strong>资产视图</strong>中，浏览到 <strong>Models</strong> 文件夹，把 <strong>SwordModel</strong> 拖到实体树中的 mannequinModel 上。这会让 SwordModel 成为 <strong>mannequinModel</strong> 的子实体。</p>
+</li>
+<li><p>在实体树中，展开 <strong>mannequinModel</strong> 查看其子实体，并选择 <strong>SwordModel</strong>。</p>
+<p><img src="media/SwordModel-child-entity.png" alt="SwordModel 子实体"></p>
+</li>
+<li><p>在<strong>属性面板</strong>中，点击<strong>添加组件</strong>并选择 <strong>Model Node Link</strong>。在某些版本的 Stride 中，这称为<strong>骨骼链接</strong>。</p>
+<p><img src="media/add-model-node-link.png" alt="添加模型节点链接"></p>
+<p>我们可以用这个把 SwordModel 链接到 mannequinModel 骨架上的某个点。不需要指定目标，因为实体默认使用其父实体（<strong>mannequinModel</strong>）。</p>
+<p>有关更多信息，请参阅<a href="../../animation/model-node-links.html">模型节点链接</a>页面。</p>
+</li>
+<li><p>在<strong>模型节点链接</strong>下的<strong>节点名称</strong>（或<strong>骨骼</strong>）字段中，选择 <strong>weapon_bone_R</strong>。这会把模型附加到骨架中使用右手武器的位置。</p>
+</li>
+<li><p>我们来看看目前的效果。点击<strong>播放</strong>运行游戏查看。记住，你可以用鼠标和 WASD 键移动相机，从不同视角观察动画。</p>
+</li>
+</ol>
+<div class="ratio ratio-16x9 mb-3">
+<video autoplay controls loop preload="none" poster="media/sword-slash-1.jpg">
+<source src="media/sword-slash-1.mp4" type="video/mp4">
+</video>
+</div>
+<p>我们已经有挥剑动画了。接下来添加拖尾效果。</p>
+<h2 id="3-创建基础拖尾">3. 创建基础拖尾</h2>
+<p>首先我们构建一个基础拖尾，看看它是什么样子。</p>
+<ol>
+<li><p>在 Game Studio 中，选择 <strong>SwordModel</strong>。在<strong>属性面板</strong>中，点击<strong>添加组件</strong>并选择 <strong>Particle System</strong>。</p>
+<p><img src="media/add-particle-system.png" alt="添加粒子系统"></p>
+<p>这会向模型添加粒子系统组件，我们将用它来构建拖尾效果。</p>
+</li>
+<li><p>点击<strong>源</strong>展开其属性。</p>
+<p><img src="media/expand-source-properties.png" alt="展开源属性"></p>
+</li>
+<li><p>在<strong>发射器</strong>旁边，点击 <img src="../../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）。这会添加一个新的粒子发射器。</p>
+</li>
+<li><p>在发射器属性下，把<strong>形状</strong>设置为<strong>拖尾</strong>。</p>
+<p><img src="media/emitter-shape-trail.png" alt="把形状设置为拖尾"></p>
+</li>
+<li><p>很遗憾，由于 Stride 中的一个 bug，我们需要稍微绕一下。在<strong>形状</strong>属性下，把<strong>轴</strong>设置为<strong>中心</strong>。（形状实际上应该设置为“边缘”，但 UI 中“边缘”和“中心”的设置是反的。这将在 Stride 1.9.3 中修复。）</p>
+<p><img src="media/set-axis-to-center.png" alt="把轴设置为中心"></p>
+</li>
+<li><p>在<strong>生成器</strong>旁边，点击 <img src="../../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）并选择<strong>每帧</strong>。</p>
+<p><img src="media/add-per-frame-spawner.png" alt="添加逐帧生成器"></p>
+<p>这会向发射器添加一个逐帧生成器，它每帧生成 X 个粒子（而不是例如每秒生成）。</p>
+</li>
+<li><p>在<strong>初始化器</strong>旁边，点击 <img src="../../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）并选择<strong>速度</strong>。</p>
+<p><img src="media/add-velocity-initializer.png" alt="添加速度初始化器"></p>
+<p>这会向发射器添加速度初始化器。</p>
+<p>这时，你可以抓住假人并在场景里移动它，看看粒子的表现。它们看起来像一团方块状的烟雾。</p>
+</li>
+<li><p>在速度初始化器下，把<strong>最小速度</strong>和<strong>最大速度</strong>都设置为 <strong>0, 5, 0</strong>。</p>
+<p><img src="media/set-velocity-min-and-max.png" alt="设置最小速度和最大速度"></p>
+<p>这会把粒子限制在 Y 轴上，像一张无限薄的纸。</p>
+</li>
+<li><p>在<strong>初始化器</strong>旁边，点击 <img src="../../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）并选择<strong>方向</strong>。</p>
+<p><img src="media/add-direction-initializer.png" alt="添加方向初始化器"></p>
+<p>这会向发射器添加方向初始化器。</p>
+</li>
+<li><p>展开方向初始化器查看属性。把<strong>最小方向</strong>和<strong>最大方向</strong>都设置为 <strong>0, 0, -1</strong>。这会让拖尾与挥剑动画的方向对齐。</p>
+</li>
+<li><p>运行游戏，看看粒子在挥剑动画中的效果。</p>
+</li>
+</ol>
+<div class="ratio ratio-16x9 mb-3">
+<video autoplay controls loop preload="none" poster="media/sword-slash-2.jpg">
+<source src="media/sword-slash-2.mp4" type="video/mp4">
+</video>
+</div>
+<p>我们有了一条拖尾，但它看起来还不太好。它太长、只是一整块颜色、粒子之间的连接很奇怪，而且永远不会消失。</p>
+<h2 id="4-粒子排序">4. 粒子排序</h2>
+<p>由于粒子被渲染为公告板，拖尾的各个分段之间连接得很奇怪。要创建合适的拖尾效果，我们需要添加一个<strong>生成顺序初始化器</strong>把粒子排成一定顺序。</p>
+<ol>
+<li><p>在 SwordModel 属性中，在<strong>粒子系统 &gt; 源 &gt; 发射器</strong>下的<strong>初始化器</strong>旁边，点击 <img src="../../game-studio/media/green-plus-icon.png" alt="绿色加号按钮">（<strong>添加</strong>）并选择<strong>生成顺序</strong>。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>注意不要选成<strong>生成顺序（父级）<strong>或</strong>生成顺序（组）</strong>。</p>
+</div>
+<p><img src="media/add-spawn-order-initializer.png" alt="添加生成顺序初始化器"></p>
+<p>这会向发射器添加生成顺序初始化器。它没有任何属性，但会给粒子一个 SpawnID，我们可以按它排序。</p>
+</li>
+<li><p>在<strong>发射器</strong>下的<strong>排序</strong>下，选择<strong>按顺序</strong>。</p>
+<p><img src="media/sort-by-order.png" alt="按顺序排序"></p>
+</li>
+<li><p>在<strong>初始化器</strong>下的<strong>速度</strong>初始化器下，把<strong>最小速度</strong>和<strong>最大速度</strong>都改为 <strong>0,0.5,0</strong>。</p>
+<p><img src="media/change-velocity.png" alt="更改速度"></p>
+</li>
+<li><p>运行游戏。</p>
+</li>
+</ol>
+<div class="ratio ratio-16x9 mb-3">
+<video autoplay controls loop preload="none" poster="media/sword-slash-3.jpg">
+<source src="media/sword-slash-3.mp4" type="video/mp4">
+</video>
+</div>
+<p>现在粒子运动得连贯了。</p>
+<h2 id="5-更改长度">5. 更改长度</h2>
+<p>在 SwordModel 属性中，在<strong>粒子系统 &gt; 源 &gt; 发射器</strong>下，把<strong>生命周期</strong>改为 <strong>0.2, 0.2</strong>。</p>
+<p><img src="media/change-emitter-lifespan.png" alt="更改发射器生命周期"></p>
+<p>在场景中移动假人，注意拖尾消失得更快了。</p>
+<h2 id="6-添加纹理">6. 添加纹理</h2>
+<p>要修正颜色，我们给粒子赋予一张“嗖”声效果的纹理：</p>
+<p><img src="media/swoosh.png" alt="Swoosh.png 纹理"></p>
+<ol>
+<li><p>把上面的纹理图片（<strong>swoosh.png</strong>）保存到磁盘。</p>
+</li>
+<li><p>把它导入工程。为此，在<strong>资产视图</strong>中点击<strong>添加资产 &gt; 纹理 &gt; 颜色</strong>，然后选择 <strong>swoosh.png</strong>。</p>
+<p><img src="media/add-texture.png" alt="添加纹理"></p>
+</li>
+<li><p>在 <strong>SwordModel</strong> 属性中，展开<strong>发射器 &gt; 材质</strong>。点击 <img src="../../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。浏览到 <strong>Textures</strong> 文件夹并选择 <strong>swoosh.png</strong>。</p>
+<p><img src="media/add-material.png" alt="添加材质纹理"></p>
+</li>
+<li><p>把 <strong>Alpha-Add</strong> 滑块设置为 <strong>1</strong>，也就是 100% 自发光。</p>
+<p><img src="media/alpha-add.png" alt="Alpha 叠加滑块"></p>
+</li>
+<li><p>在<strong>粒子发射器</strong>属性下，展开<strong>形状</strong>，把 <strong>UV 坐标</strong>设置为<strong>拉伸</strong>，<strong>UV 系数</strong>设置为 <strong>1</strong>。</p>
+<p><img src="media/UV-coords-and-factor.png" alt="设置 UV"></p>
+</li>
+<li><p>展开 <strong>UV 旋转</strong>。在<strong>顺时针</strong>下选择 90 度。这会把纹理顺时针旋转 90 度，让“嗖”的线条指向正确的方向。</p>
+<p><img src="media/rotate-material.png" alt="旋转材质"></p>
+</li>
+<li><p>运行游戏。</p>
+</li>
+</ol>
+<div class="ratio ratio-16x9 mb-3">
+<video autoplay controls loop preload="none" poster="media/sword-slash-4.jpg">
+<source src="media/sword-slash-4.mp4" type="video/mp4">
+</video>
+</div>
+<p>我们越来越接近了。但拖尾不会消失，看起来就像粘在剑上一样。我们需要让效果在假人挥剑时出现，并在挥剑结束时消失。</p>
+<h2 id="7-把粒子效果做成预制体">7. 把粒子效果做成预制体</h2>
+<p>到目前为止，我们是通过把粒子效果作为组件附加到剑上来创建它的。现在我们要把效果从剑上分离出来，做成一个可以随时打开和关闭的独立实体。为此，我们将创建一个预制体。关于预制体的更多信息，请参阅<a href="../../game-studio/prefabs/index.html">预制体文档</a>。</p>
+<ol>
+<li><p>右键单击 <strong>SwordModel</strong>，选择<strong>从所选内容创建预制体</strong>。</p>
+<p><img src="media/create-prefab-from-selection.png" alt="从所选内容创建预制体"></p>
+<p>Game Studio 会从 SwordModel 创建一个预制体，并把它添加到资产视图中。通过从所选内容创建预制体，我们可以快速复制目前已经设置好的选项。</p>
+</li>
+<li><p>我们并不希望 SwordModel 本身成为预制体——我们只是用它作为创建预制体的模板。它应该与新的粒子效果预制体分开，所以右键单击它并选择<strong>断开与预制体的链接</strong>。</p>
+<p><img src="media/break-link-to-prefab.png" alt="断开与预制体的链接"></p>
+</li>
+<li><p>合理的命名会让一切更简单，把预制体重命名为 <em>SwordTrail</em>。为此，在<strong>资产视图</strong>中右键单击 <strong>SwordModel</strong> 预制体，选择<strong>重命名</strong>，然后输入 <em>SwordTrail</em>。</p>
+<p><img src="media/rename-prefab.png" alt="重命名预制体"></p>
+</li>
+<li><p>双击 <strong>SwordTrail</strong> 预制体，在预制体编辑器中打开它。我们将在这里自定义预制体。</p>
+<p><img src="media/prefab-editor.png" alt="预制体编辑器"></p>
+</li>
+<li><p>预制体只包含一个实体 SwordModel。它很快就不再是一个模型了，所以把这个实体重命名为 <em>SwordTrail</em>（与它所属的预制体同名）。</p>
+</li>
+<li><p>从 <strong>SwordTrail</strong> 实体上移除 <strong>Model</strong> 和 <strong>Model Node Link</strong>（或<strong>骨骼链接</strong>）组件。我们不再需要它们——这个预制体将只是一个粒子效果。</p>
+</li>
+<li><p>同样，在<strong>粒子系统 &gt; 源 &gt; 发射器 &gt; 初始化器</strong>下，删除<strong>速度</strong>初始化器。目前，我们希望预制体效果是静态的。</p>
+<p><img src="media/delete-velocity-initializer.png" alt="删除速度初始化器"></p>
+</li>
+<li><p>在 <strong>SwordTrail</strong> 属性中，在<strong>粒子系统 &gt; 源 &gt; 发射器 &gt; 生成器</strong>下，把<strong>循环</strong>设置为<strong>一次性</strong>，并把<strong>持续时间</strong>改为 <strong>0.2, 0.2</strong>。</p>
+<p><img src="media/initializers-loop.png" alt="设置初始化器循环与持续时间"></p>
+</li>
+<li><p>现在我们已经为粒子效果创建了独立的预制体，不需要再在剑模型上保留粒子效果。在主场景中，选择 <strong>SwordModel</strong> 并删除<strong>粒子系统</strong>组件。</p>
+</li>
+</ol>
+<h2 id="8-用脚本控制效果预制体">8. 用脚本控制效果预制体</h2>
+<p>我们已经创建了剑的拖尾效果预制体。接下来将使用脚本在假人每次挥剑时生成效果，并在几帧后删除它。</p>
+<ol>
+<li><p>在 Visual Studio 中打开工程。为此，在 Game Studio 中点击 Visual Studio 图标（<strong>在 IDE 中打开</strong>）。</p>
+<p><img src="media/open-visual-studio.png" alt="打开 Visual Studio"></p>
+</li>
+<li><p>在 Visual Studio 中，右键单击游戏工程，选择<strong>添加 &gt; 新建项</strong>。在<strong>名称</strong>字段中，把脚本命名为 <em>SpawnTrail</em>，然后点击<strong>添加</strong>。</p>
+</li>
+<li><p>用下面脚本中的代码替换脚本内容：<a href="https://github.com/stride3d/stride-docs/blob/master/en/manual/particles/tutorials/media/SpawnTrail.cs">SpawnTrail.cs</a></p>
+<p>这是 Stride 附带的预制体实例脚本的修改版。它不监听事件或按键，而是监听动画变化——例如我们的挥剑动画。</p>
+</li>
+<li><p>在脚本中，确保 <code>namespace</code> 正确。它通常与你的 Stride 工程名一致（例如 <em>MyTrailEffect</em>）。</p>
+<p><img src="media/script-namespace.png" alt="命名空间"></p>
+</li>
+<li><p>保存脚本和 Visual Studio 工程（<strong>Ctrl + Shift + S</strong>）。</p>
+</li>
+<li><p>在 Game Studio 中，重新加载程序集。</p>
+<p><img src="media/reload-assemblies.png" alt="重新加载程序集"></p>
+</li>
+<li><p>在<strong>主场景</strong>中，选择 <strong>SwordModel</strong>。</p>
+<p><img src="media/select-swordmodel.png" alt="选择 SwordModel"></p>
+</li>
+<li><p>在 SwordModel 属性中，点击<strong>添加组件</strong>并选择 <strong>SpawnTrail</strong> 脚本。这会把脚本作为组件添加。</p>
+<p><img src="media/add-script-component.png" alt="添加脚本组件"></p>
+</li>
+<li><p>在 <strong>SpawnTrail</strong> 组件属性中，在<strong>源</strong>旁边，点击 <img src="../../game-studio/media/hand-icon.png" alt="手形图标">（<strong>选择资产</strong>）。</p>
+<p><img src="media/select-asset-for-script.png" alt="选择源"></p>
+</li>
+<li><p>在实体选择器中，选择 <strong>SwordTrail</strong> 预制体。</p>
+<p><img src="media/select-swordtrail-prefab-as-asset.png" alt="选择剑拖尾预制体"></p>
+</li>
+<li><p>在 SpawnTrail 组件中，在<strong>动画</strong>字段中点击手形图标（<strong>选择资产</strong>）。此时会打开<strong>选择资产</strong>窗口。</p>
+<p>在左侧窗格中，选择 <strong>mannequinModel</strong> 并点击<strong>确定</strong>。</p>
+<p><img src="media/pick-mannequin-model.png" alt="在实体选择器中选取假人模型"></p>
+</li>
+<li><p>运行游戏。</p>
+</li>
+</ol>
+<div class="ratio ratio-16x9 mb-3">
+<video autoplay controls loop preload="none" poster="media/sword-slash-5.jpg">
+<source src="media/sword-slash-5.mp4" type="video/mp4">
+</video>
+</div>
+<p>多亏了我们的脚本，粒子效果会在挥剑动画开始时出现，并在结束时消失。</p>
+<h2 id="9-调整拖尾起始时间">9. 调整拖尾起始时间</h2>
+<ol>
+<li><p>选中 <strong>Sword_R animation</strong> 资产，在右下角的<strong>资产预览</strong>中查看挥剑动画。（如果资产预览没有显示，请检查<strong>视图 &gt; 资产预览</strong>。）</p>
+<p>资产预览会以秒为单位显示动画长度。仔细观察，你会发现假人直到动画开始约 0.1 秒后才开始向下挥剑。我们把拖尾效果设置为在假人挥剑时正好生成。</p>
+</li>
+<li><p>选中 <strong>SwordModel</strong>。</p>
+</li>
+<li><p>在 <strong>SpawnTrail</strong> 属性中，把<strong>开始时间</strong>设置为 0.06。这意味着拖尾效果要到挥剑动画开始 0.06 秒后才生成，看起来更自然一些。可以随意调整这个数值，直到你满意为止。</p>
+</li>
+<li><p>运行游戏看看效果。</p>
+</li>
+</ol>
+<div class="ratio ratio-16x9 mb-3">
+<video autoplay controls loop preload="none" poster="media/sword-slash-6.jpg">
+<source src="media/sword-slash-6.mp4" type="video/mp4">
+</video>
+</div>
+<p>你可能注意到拖尾效果有点锯齿状，形成了一种“蜘蛛网”效果。我们来让它更弯曲一些。</p>
+<h2 id="10-让拖尾弯曲">10. 让拖尾弯曲</h2>
+<ol>
+<li><p>在 <strong>SwordTrail</strong> 预制体中，在 <strong>SwordTrail</strong> 实体上，在<strong>粒子系统 &gt; 源 &gt; 发射器 &gt; 形状</strong>下，把<strong>平滑</strong>设置为<strong>最佳</strong>，并把<strong>分段数</strong>设置为 <strong>5</strong>。</p>
+<p><img src="media/smoothing-best.png" alt="平滑与分段数"></p>
+<p>这会在拖尾的粒子之间添加三个顶点，应该足以创建出明显更平滑的效果。</p>
+</li>
+<li><p>运行游戏。</p>
+</li>
+</ol>
+<div class="ratio ratio-16x9 mb-3">
+<video autoplay controls loop preload="none" poster="media/sword-slash-7.jpg">
+<source src="media/sword-slash-7.mp4" type="video/mp4">
+</video>
+</div>
+<p>剑柄处的内侧曲线更平滑了。但剑刃处的曲线仍然是锯齿状的。</p>
+<p><img src="media/smoothing.png" alt="平滑与未平滑区域"></p>
+<p>我们想要平滑剑刃处的效果，因为那里更显眼。为此，我们要翻转粒子方向。</p>
+<ol>
+<li><p>仍在 <strong>SwordTrail</strong> 预制体中，在<strong>变换</strong>组件属性下，把<strong>位置</strong>改为 <strong>0, 0, -1</strong>。</p>
+<p><img src="media/swordtrail-position.png" alt="剑拖尾位置"></p>
+<p>这会把粒子效果的起点移到剑尖。</p>
+</li>
+<li><p>运行游戏。</p>
+</li>
+</ol>
+<div class="ratio ratio-16x9 mb-3">
+<video autoplay controls loop preload="none" poster="media/sword-slash-8.jpg">
+<source src="media/sword-slash-8.mp4" type="video/mp4">
+</video>
+</div>
+<p>现在我们出现了新问题。由于把粒子效果移到了剑尖，粒子从剑尖飞出。我们需要反转它们的方向，让它们沿着剑刃向下移动到剑柄。</p>
+<ol start="6">
+<li><p>在<strong>粒子系统 &gt; 源 &gt; 发射器 &gt; 初始化器</strong>下，在<strong>方向</strong>初始化器下，把<strong>最小方向</strong>和<strong>最大方向</strong>都改为 <strong>0, 0, 1</strong>。这会反转拖尾的方向。</p>
+<p><img src="media/initializer-direction.png" alt="初始化器方向"></p>
+</li>
+<li><p>运行游戏。</p>
+</li>
+</ol>
+<div class="ratio ratio-16x9 mb-3">
+<video autoplay controls loop preload="none" poster="media/sword-slash-9.jpg">
+<source src="media/sword-slash-9.mp4" type="video/mp4">
+</video>
+</div>
+<p>恭喜！你从头开始创建了一个拖尾效果。接下来如何调整它，由你决定。</p>
+<h2 id="示例工程">示例工程</h2>
+<p>这里有一个更复杂的拖尾，它组合了多个粒子效果：</p>
+<div class="ratio ratio-16x9 mb-3">
+<video autoplay controls loop preload="none" poster="media/sword-slash-10.jpg">
+<source src="media/sword-slash-10.mp4" type="video/mp4">
+</video>
+</div>
+<p>如果想看看它是怎么实现的，可以<a href="media/MyTrailEffect.zip">下载工程文件</a>查看。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="custom-particles.html">教程：自定义粒子</a></li>
+<li><a href="inheritance.html">教程：继承</a></li>
+<li><a href="lasers-and-lightning.html">教程：激光与闪电</a></li>
+<li><a href="../index.html">粒子</a></li>
+<li><a href="../create-particles.html">创建粒子</a></li>
+<li><a href="../../animation/model-node-links.html">模型节点链接</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

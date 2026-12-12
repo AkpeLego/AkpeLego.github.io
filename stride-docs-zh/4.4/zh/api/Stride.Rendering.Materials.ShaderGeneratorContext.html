@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 ShaderGeneratorContext | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 ShaderGeneratorContext | Stride API " name="title"/>
+<meta content="Base class for generating shader class source with associated parameters." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Rendering_Materials_ShaderGeneratorContext.md&amp;value=---%0Auid%3A%20Stride.Rendering.Materials.ShaderGeneratorContext%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Rendering.Materials.ShaderGeneratorContext">
+<h1 class="text-break" data-uid="Stride.Rendering.Materials.ShaderGeneratorContext" id="Stride_Rendering_Materials_ShaderGeneratorContext">
+类   ShaderGeneratorContext  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L20" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Rendering.html">Rendering</a>.<a class="xref" href="Stride.Rendering.Materials.html">Materials</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Rendering.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>用于生成带有相关参数的阴影类源的基准类。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public class ShaderGeneratorContext : ComponentBase, IDisposable, IComponent, IReferencable, ICollectorHolder</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><span class="xref">ShaderGeneratorContext</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+</dd>
+</dl>
+<dl class="typelist derived">
+<dt>派生</dt>
+<dd>
+<div><a class="xref" href="Stride.Rendering.Materials.MaterialGeneratorContext.html">MaterialGeneratorContext</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Destroy">ComponentBase.Destroy()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_OnNameChanged">ComponentBase.OnNameChanged()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_ToString">ComponentBase.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.#ctor*" id="Stride_Rendering_Materials_ShaderGeneratorContext__ctor_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.#ctor(Stride.Graphics.GraphicsDevice)" id="Stride_Rendering_Materials_ShaderGeneratorContext__ctor_Stride_Graphics_GraphicsDevice_">
+  ShaderGeneratorContext(GraphicsDevice)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L53" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ShaderGeneratorContext(GraphicsDevice graphicsDevice = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>graphicsDevice</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.ColorSpace*" id="Stride_Rendering_Materials_ShaderGeneratorContext_ColorSpace_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.ColorSpace" id="Stride_Rendering_Materials_ShaderGeneratorContext_ColorSpace">
+  ColorSpace
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L72" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ColorSpace ColorSpace { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">ColorSpace</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.Content*" id="Stride_Rendering_Materials_ShaderGeneratorContext_Content_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.Content" id="Stride_Rendering_Materials_ShaderGeneratorContext_Content">
+  Content
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L51" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置资产管理人。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ContentManager Content { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Serialization.Contents.ContentManager.html">ContentManager</a></dt>
+<dd><p>资产经理</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.CurrentOverrides*" id="Stride_Rendering_Materials_ShaderGeneratorContext_CurrentOverrides_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.CurrentOverrides" id="Stride_Rendering_Materials_ShaderGeneratorContext_CurrentOverrides">
+  CurrentOverrides
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L64" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public MaterialOverrides CurrentOverrides { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.MaterialOverrides.html">MaterialOverrides</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.FindAsset*" id="Stride_Rendering_Materials_ShaderGeneratorContext_FindAsset_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.FindAsset" id="Stride_Rendering_Materials_ShaderGeneratorContext_FindAsset">
+  FindAsset
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L37" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ShaderGeneratorContext.FindAssetDelegate FindAsset { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.ShaderGeneratorContext.html">ShaderGeneratorContext</a>.<a class="xref" href="Stride.Rendering.Materials.ShaderGeneratorContext.FindAssetDelegate.html">FindAssetDelegate</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.GetAssetFriendlyName*" id="Stride_Rendering_Materials_ShaderGeneratorContext_GetAssetFriendlyName_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.GetAssetFriendlyName" id="Stride_Rendering_Materials_ShaderGeneratorContext_GetAssetFriendlyName">
+  GetAssetFriendlyName
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L39" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ShaderGeneratorContext.GetAssetFriendlyNameDelegate GetAssetFriendlyName { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.ShaderGeneratorContext.html">ShaderGeneratorContext</a>.<a class="xref" href="Stride.Rendering.Materials.ShaderGeneratorContext.GetAssetFriendlyNameDelegate.html">GetAssetFriendlyNameDelegate</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.IsNotPixelStage*" id="Stride_Rendering_Materials_ShaderGeneratorContext_IsNotPixelStage_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.IsNotPixelStage" id="Stride_Rendering_Materials_ShaderGeneratorContext_IsNotPixelStage">
+  IsNotPixelStage
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L73" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsNotPixelStage { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.Log*" id="Stride_Rendering_Materials_ShaderGeneratorContext_Log_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.Log" id="Stride_Rendering_Materials_ShaderGeneratorContext_Log">
+  Log
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L41" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public LoggerResult Log { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Diagnostics.LoggerResult.html">LoggerResult</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.OptimizeMaterials*" id="Stride_Rendering_Materials_ShaderGeneratorContext_OptimizeMaterials_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.OptimizeMaterials" id="Stride_Rendering_Materials_ShaderGeneratorContext_OptimizeMaterials">
+  OptimizeMaterials
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L81" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得或设置一个表示材料是否将优化的值(纹理混合在一起，生成优化的遮荫布层等).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool OptimizeMaterials { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果[材料已优化];否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.Parameters*" id="Stride_Rendering_Materials_ShaderGeneratorContext_Parameters_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.Parameters" id="Stride_Rendering_Materials_ShaderGeneratorContext_Parameters">
+  Parameters
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L62" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ParameterCollection Parameters { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">ParameterCollection</span></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.GenerateTextureFromColor*" id="Stride_Rendering_Materials_ShaderGeneratorContext_GenerateTextureFromColor_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.GenerateTextureFromColor(Stride.Core.Mathematics.Color)" id="Stride_Rendering_Materials_ShaderGeneratorContext_GenerateTextureFromColor_Stride_Core_Mathematics_Color_">
+  GenerateTextureFromColor(Color)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L98" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Texture GenerateTextureFromColor(Color color)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>color</code> <a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.GetParameterKey*" id="Stride_Rendering_Materials_ShaderGeneratorContext_GetParameterKey_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.GetParameterKey(Stride.Rendering.ParameterKey)" id="Stride_Rendering_Materials_ShaderGeneratorContext_GetParameterKey_Stride_Rendering_ParameterKey_">
+  GetParameterKey(ParameterKey)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L83" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ParameterKey GetParameterKey(ParameterKey key)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <span class="xref">ParameterKey</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">ParameterKey</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.GetSamplerKey*" id="Stride_Rendering_Materials_ShaderGeneratorContext_GetSamplerKey_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.GetSamplerKey(Stride.Graphics.SamplerStateDescription,Stride.Graphics.GraphicsDevice)" id="Stride_Rendering_Materials_ShaderGeneratorContext_GetSamplerKey_Stride_Graphics_SamplerStateDescription_Stride_Graphics_GraphicsDevice_">
+  GetSamplerKey(SamplerStateDescription, GraphicsDevice)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L140" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ObjectParameterKey&lt;SamplerState&gt; GetSamplerKey(SamplerStateDescription samplerStateDesc, GraphicsDevice graphicsDevice)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>samplerStateDesc</code> <span class="xref">SamplerStateDescription</span></dt>
+<dd></dd>
+<dt><code>graphicsDevice</code> <a class="xref" href="Stride.Graphics.GraphicsDevice.html">GraphicsDevice</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">ObjectParameterKey</span>&lt;<a class="xref" href="Stride.Graphics.SamplerState.html">SamplerState</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.GetSamplerKey*" id="Stride_Rendering_Materials_ShaderGeneratorContext_GetSamplerKey_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.GetSamplerKey(Stride.Rendering.Materials.ComputeColors.ComputeColorParameterSampler)" id="Stride_Rendering_Materials_ShaderGeneratorContext_GetSamplerKey_Stride_Rendering_Materials_ComputeColors_ComputeColorParameterSampler_">
+  GetSamplerKey(ComputeColorParameterSampler)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L161" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ObjectParameterKey&lt;SamplerState&gt; GetSamplerKey(ComputeColorParameterSampler sampler)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>sampler</code> <a class="xref" href="Stride.Rendering.Materials.ComputeColors.ComputeColorParameterSampler.html">ComputeColorParameterSampler</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">ObjectParameterKey</span>&lt;<a class="xref" href="Stride.Graphics.SamplerState.html">SamplerState</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.GetTextureKey*" id="Stride_Rendering_Materials_ShaderGeneratorContext_GetTextureKey_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.GetTextureKey(Stride.Graphics.Texture,Stride.Rendering.ObjectParameterKey{Stride.Graphics.Texture},System.Nullable{Stride.Core.Mathematics.Color})" id="Stride_Rendering_Materials_ShaderGeneratorContext_GetTextureKey_Stride_Graphics_Texture_Stride_Rendering_ObjectParameterKey_Stride_Graphics_Texture__System_Nullable_Stride_Core_Mathematics_Color__">
+  GetTextureKey(Texture, ObjectParameterKey&lt;Texture&gt;, Color?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L125" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ObjectParameterKey&lt;Texture&gt; GetTextureKey(Texture texture, ObjectParameterKey&lt;Texture&gt; key, Color? defaultTextureValue = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>texture</code> <a class="xref" href="Stride.Graphics.Texture.html">Texture</a></dt>
+<dd></dd>
+<dt><code>key</code> <span class="xref">ObjectParameterKey</span>&lt;<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>&gt;</dt>
+<dd></dd>
+<dt><code>defaultTextureValue</code> <a class="xref" href="Stride.Core.Mathematics.Color.html">Color</a>?</dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">ObjectParameterKey</span>&lt;<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.GetTextureKey*" id="Stride_Rendering_Materials_ShaderGeneratorContext_GetTextureKey_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.GetTextureKey(Stride.Rendering.Materials.ComputeColors.ComputeTextureBase,Stride.Rendering.Materials.MaterialComputeColorKeys)" id="Stride_Rendering_Materials_ShaderGeneratorContext_GetTextureKey_Stride_Rendering_Materials_ComputeColors_ComputeTextureBase_Stride_Rendering_Materials_MaterialComputeColorKeys_">
+  GetTextureKey(ComputeTextureBase, MaterialComputeColorKeys)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L155" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ObjectParameterKey&lt;Texture&gt; GetTextureKey(ComputeTextureBase computeTexture, MaterialComputeColorKeys baseKeys)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>computeTexture</code> <a class="xref" href="Stride.Rendering.Materials.ComputeColors.ComputeTextureBase.html">ComputeTextureBase</a></dt>
+<dd></dd>
+<dt><code>baseKeys</code> <a class="xref" href="Stride.Rendering.Materials.MaterialComputeColorKeys.html">MaterialComputeColorKeys</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">ObjectParameterKey</span>&lt;<a class="xref" href="Stride.Graphics.Texture.html">Texture</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.PopOverrides*" id="Stride_Rendering_Materials_ShaderGeneratorContext_PopOverrides_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.PopOverrides" id="Stride_Rendering_Materials_ShaderGeneratorContext_PopOverrides">
+  PopOverrides()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L186" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void PopOverrides()</code></pre>
+</div>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.PushOverrides*" id="Stride_Rendering_Materials_ShaderGeneratorContext_PushOverrides_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.PushOverrides(Stride.Rendering.Materials.MaterialOverrides)" id="Stride_Rendering_Materials_ShaderGeneratorContext_PushOverrides_Stride_Rendering_Materials_MaterialOverrides_">
+  PushOverrides(MaterialOverrides)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L179" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void PushOverrides(MaterialOverrides overrides)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>overrides</code> <a class="xref" href="Stride.Rendering.Materials.MaterialOverrides.html">MaterialOverrides</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.ResetParameterKeys*" id="Stride_Rendering_Materials_ShaderGeneratorContext_ResetParameterKeys_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ShaderGeneratorContext.ResetParameterKeys" id="Stride_Rendering_Materials_ShaderGeneratorContext_ResetParameterKeys">
+  ResetParameterKeys()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L173" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void ResetParameterKeys()</code></pre>
+</div>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ShaderGeneratorContext.cs/#L20">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

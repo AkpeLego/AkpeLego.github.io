@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 ComputeColorParameters | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 ComputeColorParameters | Stride API " name="title"/>
+<meta content="A custom dictionary to keep track of the order the elements were inserted." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Rendering_Materials_ComputeColors_ComputeColorParameters.md&amp;value=---%0Auid%3A%20Stride.Rendering.Materials.ComputeColors.ComputeColorParameters%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters">
+<h1 class="text-break" data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters">
+类   ComputeColorParameters  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L18" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Rendering.html">Rendering</a>.<a class="xref" href="Stride.Rendering.Materials.html">Materials</a>.<a class="xref" href="Stride.Rendering.Materials.ComputeColors.html">ComputeColors</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Rendering.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>插入了一个自定义词典来跟踪这些元素的顺序。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataSerializer(typeof(ComputeColorParameters.Serializer))]
+[DataContract("ComputeColorParameters")]
+public class ComputeColorParameters : IDictionary&lt;string, IComputeColorParameter&gt;, ICollection&lt;KeyValuePair&lt;string, IComputeColorParameter&gt;&gt;, IEnumerable&lt;KeyValuePair&lt;string, IComputeColorParameter&gt;&gt;, IEnumerable</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">ComputeColorParameters</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">IDictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="Stride.Rendering.Materials.ComputeColors.IComputeColorParameter.html">IComputeColorParameter</a>&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="Stride.Rendering.Materials.ComputeColors.IComputeColorParameter.html">IComputeColorParameter</a>&gt;&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="Stride.Rendering.Materials.ComputeColors.IComputeColorParameter.html">IComputeColorParameter</a>&gt;&gt;</div>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.ienumerable">IEnumerable</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.Extensions.ArrayExtensions.html#Stride_Core_Extensions_ArrayExtensions_ComputeHash__1_System_Collections_Generic_ICollection___0__System_Collections_Generic_IEqualityComparer___0__">ArrayExtensions.ComputeHash&lt;T&gt;(ICollection&lt;T&gt;, IEqualityComparer&lt;T&gt;?)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_ForEach__1_System_Collections_Generic_IEnumerable___0__System_Action___0__">EnumerableExtensions.ForEach&lt;T&gt;(IEnumerable&lt;T&gt;, Action&lt;T&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_IndexOf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__">EnumerableExtensions.IndexOf&lt;T&gt;(IEnumerable&lt;T&gt;, Func&lt;T, bool&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_LastIndexOf__1_System_Collections_Generic_IEnumerable___0__System_Func___0_System_Boolean__">EnumerableExtensions.LastIndexOf&lt;T&gt;(IEnumerable&lt;T&gt;, Func&lt;T, bool&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_ForEach__1_System_Collections_IEnumerable_System_Action___0__">EnumerableExtensions.ForEach&lt;T&gt;(IEnumerable, Action&lt;T&gt;)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Extensions.EnumerableExtensions.html#Stride_Core_Extensions_EnumerableExtensions_IsNullOrEmpty_System_Collections_IEnumerable_">EnumerableExtensions.IsNullOrEmpty(IEnumerable?)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.#ctor*" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters__ctor_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.#ctor" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters__ctor">
+  ComputeColorParameters()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L24" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ComputeColorParameters()</code></pre>
+</div>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Count*" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Count_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Count" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Count">
+  Count
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L69" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取该<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public int Count { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>《公约》所载要素的数目<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.IsReadOnly*" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_IsReadOnly_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.IsReadOnly" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_IsReadOnly">
+  IsReadOnly
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L77" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个表示是否为<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>仅读。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsReadOnly { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Item*" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Item_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Item(System.String)" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Item_System_String_">
+  this[string]
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L116" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>用指定的密钥获取或设置元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IComputeColorParameter this[string key] { get; set; }</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>要获取或设定的元素键。</p>
+</dd>
+</dl>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Rendering.Materials.ComputeColors.IComputeColorParameter.html">IComputeColorParameter</a></dt>
+<dd><p>带有指定密钥的元素。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">key</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keynotfoundexception">KeyNotFoundException</a></dt>
+<dd><p>收回财产，<code class="paramref">key</code>无法找到。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>财产设定和<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Keys*" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Keys_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Keys" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Keys">
+  Keys
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L136" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>得到一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>包含<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">IDictionary&lt;TKey, TValue&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ICollection&lt;string&gt; Keys { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+<dd><p>一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>包含执行对象的密钥<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Values*" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Values_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Values" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Values">
+  Values
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L144" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>得到一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>包含在<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">IDictionary&lt;TKey, TValue&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public ICollection&lt;IComputeColorParameter&gt; Values { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection</a>&lt;<a class="xref" href="Stride.Rendering.Materials.ComputeColors.IComputeColorParameter.html">IComputeColorParameter</a>&gt;</dt>
+<dd><p>一个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>包含执行对象中的值<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Add*" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Add_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Add(System.Collections.Generic.KeyValuePair{System.String,Stride.Rendering.Materials.ComputeColors.IComputeColorParameter})" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Add_System_Collections_Generic_KeyValuePair_System_String_Stride_Rendering_Materials_ComputeColors_IComputeColorParameter__">
+  Add(KeyValuePair&lt;string, IComputeColorParameter&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L40" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将项目添加到<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Add(KeyValuePair&lt;string, IComputeColorParameter&gt; item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="Stride.Rendering.Materials.ComputeColors.IComputeColorParameter.html">IComputeColorParameter</a>&gt;</dt>
+<dd><p>要添加的对象<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Add*" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Add_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Add(System.String,Stride.Rendering.Materials.ComputeColors.IComputeColorParameter)" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Add_System_String_Stride_Rendering_Materials_ComputeColors_IComputeColorParameter_">
+  Add(string, IComputeColorParameter)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L90" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>添加带有所提供密钥和值的元素到<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">IDictionary&lt;TKey, TValue&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Add(string key, IComputeColorParameter value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>用作要添加元素的密钥的对象。</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="Stride.Rendering.Materials.ComputeColors.IComputeColorParameter.html">IComputeColorParameter</a></dt>
+<dd><p>用作要添加元素的值的对象。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">key</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>键相同的元素已经存在于<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Clear*" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Clear_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Clear" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Clear">
+  Clear()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L45" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除全部项目<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void Clear()</code></pre>
+</div>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Contains*" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Contains_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Contains(System.Collections.Generic.KeyValuePair{System.String,Stride.Rendering.Materials.ComputeColors.IComputeColorParameter})" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Contains_System_Collections_Generic_KeyValuePair_System_String_Stride_Rendering_Materials_ComputeColors_IComputeColorParameter__">
+  Contains(KeyValuePair&lt;string, IComputeColorParameter&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L50" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>包含特定值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Contains(KeyValuePair&lt;string, IComputeColorParameter&gt; item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="Stride.Rendering.Materials.ComputeColors.IComputeColorParameter.html">IComputeColorParameter</a>&gt;</dt>
+<dd><p>位于<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>若为<code class="paramref">item</code>可见于<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>否则<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.ContainsKey*" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_ContainsKey_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.ContainsKey(System.String)" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_ContainsKey_System_String_">
+  ContainsKey(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L85" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定是否<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">IDictionary&lt;TKey, TValue&gt;</a>包含带有指定密钥的元素。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool ContainsKey(string key)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>位于<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>包含带有密钥的元素；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">key</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.CopyTo*" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_CopyTo_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.CopyTo(System.Collections.Generic.KeyValuePair{System.String,Stride.Rendering.Materials.ComputeColors.IComputeColorParameter}[],System.Int32)" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_CopyTo_System_Collections_Generic_KeyValuePair_System_String_Stride_Rendering_Materials_ComputeColors_IComputeColorParameter____System_Int32_">
+  CopyTo(KeyValuePair&lt;string, IComputeColorParameter&gt;[], int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L55" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>复制本摘要的要点<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>改为：<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.array">Array</a>,从特定的开始<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.array">Array</a>索引。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void CopyTo(KeyValuePair&lt;string, IComputeColorParameter&gt;[] array, int arrayIndex)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>array</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="Stride.Rendering.Materials.ComputeColors.IComputeColorParameter.html">IComputeColorParameter</a>&gt;[]</dt>
+<dd><p>一维<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.array">阵列</a>是从<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>编辑<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.array">阵列</a>必须有基于零的索引。</p>
+</dd>
+<dt><code>arrayIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>零基指数<code class="paramref">array</code>复制开始。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">array</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+<dd><p><code class="paramref">arrayIndex</code>低于 0。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+<dd><p>来源中的元素数量<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>大于可用空间<code class="paramref">arrayIndex</code>目的地<code class="paramref">array</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.GetEnumerator*" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_GetEnumerator_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.GetEnumerator" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_GetEnumerator">
+  GetEnumerator()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L30" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回通过收藏重现的计数器。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IEnumerator&lt;KeyValuePair&lt;string, IComputeColorParameter&gt;&gt; GetEnumerator()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerator-1">IEnumerator</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="Stride.Rendering.Materials.ComputeColors.IComputeColorParameter.html">IComputeColorParameter</a>&gt;&gt;</dt>
+<dd><p>一个可以用来通过收藏进行斜拉的点数器。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Remove*" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Remove_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Remove(System.Collections.Generic.KeyValuePair{System.String,Stride.Rendering.Materials.ComputeColors.IComputeColorParameter})" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Remove_System_Collections_Generic_KeyValuePair_System_String_Stride_Rendering_Materials_ComputeColors_IComputeColorParameter__">
+  Remove(KeyValuePair&lt;string, IComputeColorParameter&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L64" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>删除特定对象的首次发生<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Remove(KeyValuePair&lt;string, IComputeColorParameter&gt; item)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>item</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.keyvaluepair-2">KeyValuePair</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="Stride.Rendering.Materials.ComputeColors.IComputeColorParameter.html">IComputeColorParameter</a>&gt;</dt>
+<dd><p>删除对象<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>若为<code class="paramref">item</code>已成功删除<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>否则<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。这种方法也返回<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>若为<code class="paramref">item</code>在原始文件中找不到<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">缩写&lt;T&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Remove*" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Remove_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.Remove(System.String)" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_Remove_System_String_">
+  Remove(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L95" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从中删除带有指定密钥的元素<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">IDictionary&lt;TKey, TValue&gt;</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool Remove(string key)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>要删除元素的密钥。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果元素被成功删除； 否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。这种方法也返回<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>若为<code class="paramref">key</code>原图中找不到<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">key</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></dt>
+<dd><p>那个<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>仅读。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.TryGetValue*" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_TryGetValue_"></a>
+<h3 data-uid="Stride.Rendering.Materials.ComputeColors.ComputeColorParameters.TryGetValue(System.String,Stride.Rendering.Materials.ComputeColors.IComputeColorParameter@)" id="Stride_Rendering_Materials_ComputeColors_ComputeColorParameters_TryGetValue_System_String_Stride_Rendering_Materials_ComputeColors_IComputeColorParameter__">
+  TryGetValue(string, out IComputeColorParameter)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L105" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得与指定的密钥相关的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool TryGetValue(string key, out IComputeColorParameter value)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>key</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>这把钥匙的价值</p>
+</dd>
+<dt><code>value</code> <a class="xref" href="Stride.Rendering.Materials.ComputeColors.IComputeColorParameter.html">IComputeColorParameter</a></dt>
+<dd><p>当此方法返回时， 与指定的密钥相关的值， 如果找到该密钥； 否则， 默认该密钥类型的值<code class="paramref">value</code>参数。 此参数未初始化。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>如果执行对象<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2">词典&lt;TKey, TValue&gt;</a>包含带有指定密钥的元素；否则，<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p><code class="paramref">key</code>这是<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">无效</a>。</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Rendering/Rendering/Materials/ComputeColors/ComputeColorParameters.cs/#L18">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

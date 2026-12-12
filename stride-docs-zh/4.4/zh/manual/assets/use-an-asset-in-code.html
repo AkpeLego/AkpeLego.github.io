@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>在代码中使用资产 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="在代码中使用资产 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="在代码中使用资产">在代码中使用资产</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>在代码中使用资产有几种方式：</p>
+<ul>
+<li><a href="#%E5%BC%95%E7%94%A8%E8%B5%84%E4%BA%A7"><strong>引用</strong></a> - 最简单的方式，在<strong>属性面板</strong>中创建可指定的引用。</li>
+<li><a href="#url-%E5%BC%95%E7%94%A8"><strong>Url 引用</strong></a> - 在<strong>属性面板</strong>中创建可指定的引用，但让你手动处理加载和卸载（最常用于<a href="../game-studio/scenes.html">场景</a>）。</li>
+<li><a href="#%E7%9B%B4%E6%8E%A5%E5%8A%A0%E8%BD%BD"><strong>直接加载</strong></a> - 无需在<strong>属性面板</strong>中指定任何内容，手动加载资产。</li>
+</ul>
+<h2 id="引用资产">引用资产</h2>
+<p>在你自己的脚本中使用资产最简单的方式，是通过公共属性或字段<strong>创建可指定的引用</strong>。</p>
+<pre><code class="lang-csharp">public class Example : StartupScript
+{
+    public Model ModelAsset { get; set; }
+}
+</code></pre>
+<p>上面的代码会在<strong>属性面板</strong>中显示如下：</p>
+<p><img src="media/property-grid-direct-reference-example.webp" alt="属性面板中的脚本图像，显示属性文本“未选择资产”，以及手形和橡皮擦两个图标，还有一个带手形图标的空方块。"></p>
+<p>Stride 会自动处理加载和卸载。如果你想更精细地控制资产加载方式，可以考虑使用 <a href="#url-%E5%BC%95%E7%94%A8">url 引用</a>。</p>
+<h2 id="url-引用">Url 引用</h2>
+<p><strong>Url 引用</strong>提供了一种在属性面板中指定资产但<strong>不加载它</strong>的方式。</p>
+<p>你可以使用 <a href="xref:Stride.Core.Serialization.UrlReference%601"><code>UrlReference&lt;T&gt;</code></a> 在脚本中创建可指定的资产 url 引用，其中 <code>T</code> 是要使用的资产类型。</p>
+<pre><code class="lang-csharp">public class Example : StartupScript
+{
+    public UrlReference&lt;Model&gt; MyAssetReference { get; set; }
+}
+</code></pre>
+<p>它会在<strong>属性面板</strong>中显示如下：</p>
+<p><img src="media/property-grid-url-reference-example.webp" alt="属性面板中的脚本图像，显示属性文本“未选择资产”，以及手形和橡皮擦两个图标，还有一个带手形图标的空方块。"></p>
+<p>可以通过<strong>内容系统</strong>使用 <a href="xref:Stride.Core.Serialization.UrlReferenceContentManagerExtenstions.Load*"><code>Content.Load</code></a> 或 <a href="xref:Stride.Engine.ContentManagerAsyncExtensions.LoadAsync%60%601(Stride.Core.Serialization.Contents.IContentManager,Stride.Core.Serialization.UrlReference%7B%60%600%7D,Stride.Core.Serialization.Contents.ContentManagerLoaderSettings)"><code>Content.LoadAsync</code></a> 加载资产，然后使用扩展方法 <a href="xref:Stride.Core.Serialization.Contents.ContentManager.Unload*"><code>Content.Unload</code></a> 卸载。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>这些方法需要引用 <code>Stride.Core.Serialization</code> 才可用。</p>
+</div>
+<pre><code class="lang-csharp">using Stride.Core.Serialization;
+
+public override void Start()
+{
+    var asset = Content.Load(MyAssetReference);
+}
+
+public override void Cancel()
+{
+    Content.Unload(MyAssetReference);
+}
+</code></pre>
+<div class="WARNING">
+<h5>警告</h5>
+<p>手动加载资产时，<strong>也必须手动卸载它们</strong>，否则 Stride 会把这些资产<strong>永远保留在内存中</strong>。</p>
+</div>
+<h2 id="直接加载">直接加载</h2>
+<p>你可以使用自动生成的 <code>Assets</code> 类，通过代码直接访问工程中的所有资产。它包含对构建中所有可用资产的引用。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>这些方法需要引用 <code>Stride.Core.Serialization</code> 才可用。</p>
+</div>
+<pre><code class="lang-csharp">using Stride.Core.Serialization;
+
+public override void Start()
+{
+    var loadedModel = Content.Load(Assets.Models.Sphere_Model);
+}
+
+public override void Cancel()
+{
+    Content.Unload(Assets.Models.Sphere_Model);
+}
+</code></pre>
+<div class="WARNING">
+<h5>警告</h5>
+<p>你可能需要重新构建工程并重新加载 IDE，资产才会显示出来。如果仍然显示缺失，说明它没有被包含在构建中。更多信息请访问<a href="#%E7%BC%BA%E5%A4%B1%E8%B5%84%E4%BA%A7">缺失资产</a>。</p>
+</div>
+<p>或者，你可以使用<strong>内容系统</strong>按路径加载资产：使用 <a href="xref:Stride.Core.Serialization.Contents.ContentManager.Load%60%601(System.String,Stride.Core.Serialization.Contents.ContentManagerLoaderSettings)"><code>Content.Load&lt;T&gt;</code></a> 或 <a href="xref:Stride.Engine.ContentManagerAsyncExtensions.LoadAsync%60%601(Stride.Core.Serialization.Contents.IContentManager,System.String,Stride.Core.Serialization.Contents.ContentManagerLoaderSettings)"><code>Content.LoadAsync&lt;T&gt;</code></a>，然后使用 <a href="xref:Stride.Core.Serialization.Contents.ContentManager.Unload*"><code>Content.Unload</code></a> 卸载它们。</p>
+<pre><code class="lang-csharp">public override void Start()
+{
+    var loadedModel = Content.Load&lt;Model&gt;(&quot;path/to/asset&quot;);
+}
+
+public override void Cancel()
+{
+    Content.Unload(&quot;path/to/asset&quot;);
+}
+</code></pre>
+<div class="WARNING">
+<h5>警告</h5>
+<p>手动加载资产时，<strong>也必须手动卸载它们</strong>，否则 Stride 会把这些资产<strong>永远保留在内存中</strong>。</p>
+</div>
+<h3 id="缺失资产">缺失资产</h3>
+<p>资产编译器只根据引用关系知道哪些资产要包含在构建中。直接加载资产时，<strong>Stride 不知道需要该资产</strong>。</p>
+<p>要解决此问题，你可以<a href="asset-compilation.html#%E5%A6%82%E4%BD%95%E6%8A%8A%E8%B5%84%E4%BA%A7%E6%A0%87%E8%AE%B0%E4%B8%BA%E6%A0%B9%E8%B5%84%E4%BA%A7">把缺失的资产标记为根资产</a>，确保它们始终包含在构建中，或者改用 <a href="#url-%E5%BC%95%E7%94%A8">url 引用</a>。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="use-an-asset.html">使用资产</a></li>
+<li><a href="asset-compilation.html">资产编译</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

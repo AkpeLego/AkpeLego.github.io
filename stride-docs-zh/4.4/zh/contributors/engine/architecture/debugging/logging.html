@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>日志记录 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="日志记录 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="日志记录">日志记录</h1>
+
+<p>日志消息在 Stride 中如何被过滤，以及在开发引擎或 Game Studio 时如何查看它们。关于崩溃，参见 <a href="crash-reporting.html">crash-reporting.md</a>。</p>
+<h2 id="两道过滤">两道过滤</h2>
+<p>一条消息在显示之前要经过两道过滤。</p>
+<ol>
+<li><strong>发出它的记录器。</strong> 每个 <code>Logger</code> 都有一个最低级别（<code>ActivateLog</code>）。低于该级别时消息根本不会被创建，所以这是廉价的过滤。全局记录器（<code>GlobalLogger.GetLogger(module)</code>）从 Info 开始，取自 <code>Logger.MinimumLevelEnabled</code>。<code>GlobalLogger.SetModuleLevel(module, level)</code> 设置某个模块的记录器级别，无论它已经存在还是稍后创建。</li>
+<li><strong>显示它的监听器。</strong> 每个 <code>LogListener</code> 都有一个 <code>MinimumLevel</code>（默认 Debug，因此让所有内容通过）和 <code>ModuleLevels</code>，即按消息的 <code>Module</code> 为键的按模块覆盖。一个监听器可以整体保持安静，同时详细跟踪少数几个模块。</li>
+</ol>
+<p>两者都是必需的：发出端级别省下了没人要的消息的开销，监听器级别让多个输出目标（控制台、调试器、日志窗格）对同一消息流显示不同数量的内容。</p>
+<p>严重性和模块属于元数据，因此过滤针对它们进行。打印多少元数据是格式化器的选择。</p>
+<h2 id="game-studio">Game Studio</h2>
+<p>在 Debug 构建中，Game Studio 把所有经由 <code>GlobalLogger</code> 记录的内容路由到所附加调试器的输出（VS 输出窗格）。到达它的内容在 <code>%APPDATA%\stride\GameStudioSettings.conf</code> 的 <code>Logging</code> 键下配置。这些键在启动时读取一次，因此更改需要重启。</p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>默认值</th>
+<th>在设置对话框中</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Logging/DebugOutputLevel</code></td>
+<td><code>Warning</code></td>
+<td>是，在&quot;日志记录&quot;下</td>
+</tr>
+<tr>
+<td><code>Logging/DebugOutputModuleLevels</code></td>
+<td><code>GraphicsDevice: Debug</code>、<code>GraphicsDebug: Debug</code></td>
+<td>否，仅文件</td>
+</tr>
+<tr>
+<td><code>Logging/SourceModuleLevels</code></td>
+<td><code>AssetBuilderService</code>、<code>EffectCompilerCache</code>、<code>Preview</code>、<code>Quantum</code>: <code>Debug</code></td>
+<td>否，仅文件</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>DebugOutputLevel</code> 是调试器输出监听器的通用级别。默认为 Warning，因为在资产构建或 NuGet 还原期间，Info 和 Verbose 的量会明显拖慢调试器。</li>
+<li><code>DebugOutputModuleLevels</code> 按模块覆盖它。两个图形模块默认为 Debug：后端在这里报告验证层状态和消息，而在没有调试设备（<code>/DebugEditorGraphics</code>）时它们是安静的。</li>
+<li><code>SourceModuleLevels</code> 设置全局记录器的发出级别。默认值涵盖调试窗口中显示的记录器（帮助 &gt; 显示调试窗口），因此那些页面能获得完整历史。</li>
+</ul>
+<p>该文件是稀疏的：只写入你设置的内容，其余保持默认。两个映射在默认值之上合并，因此一个条目只覆盖一个模块，其他模块保持原样。要让某个默认条目静默，显式把它设为更高的级别。</p>
+<p>级别有 <code>Debug</code>、<code>Verbose</code>、<code>Info</code>、<code>Warning</code>、<code>Error</code>、<code>Fatal</code>。</p>
+<h3 id="示例">示例</h3>
+<p>查看所有内容的 Info，并逐步跟踪构建引擎：</p>
+<pre><code>!SettingsFile
+Settings:
+    Logging/DebugOutputLevel: Info
+    Logging/DebugOutputModuleLevels:
+        BuildStep: Debug
+</code></pre>
+<p>保持默认的 Warning 级别，但让图形模块静默：</p>
+<pre><code>    Logging/DebugOutputModuleLevels:
+        GraphicsDevice: Warning
+        GraphicsDebug: Warning
+</code></pre>
+<p>让某个全局记录器发出 Debug，使其调试页面显示所有内容，或使其在调试器输出中可被跟踪：</p>
+<pre><code>    Logging/SourceModuleLevels:
+        Preview: Debug
+    Logging/DebugOutputModuleLevels:
+        Preview: Debug
+</code></pre>
+<p>两个条目都需要，每个过滤器一个。<code>Preview</code> 记录器从 Info 开始，所以没有第一条时它的 Debug 调用会在不创建消息的情况下返回，任何监听器设置都无法显示从未发出的内容。没有第二条时，调试器输出监听器会丢弃这些消息，因为它的通用级别是 Warning。</p>
+<h3 id="构建窗格">构建窗格</h3>
+<p>构建窗格显示 MSBuild 对项目构建报告的内容，连同其严重性和位置一起转发：错误和警告显示为 <code>file(line,col): CODE: text</code>。资产编译器在 Game Studio 下以 <code>--verbose</code> 运行，其输出以 Verbose 形式传送，默认隐藏；打开 Verbose 开关即可看到。它的错误和警告保留其严重性，因此无论如何都会以彩色显示。</p>
+<h2 id="游戏">游戏</h2>
+<p><code>Game</code> 把一个 <code>ConsoleLogListener</code> 附加到 <code>GlobalLogger</code>。<code>Game.ConsoleLogLevel</code> 设置它的级别。<code>ConsoleLogMode</code> 决定是否为它打开控制台窗口：<code>Always</code>、<code>None</code> 或 <code>Auto</code>，后者在没有附加调试器时为 Debug 构建打开一个。附加的调试器会收到每一条通过级别的消息，无论模式如何。</p>
+<h2 id="着色器编译">着色器编译</h2>
+<p>效果编译的消息带有一个模块，以便监听器过滤它们：</p>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>消息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EffectCompiler</code></td>
+<td>SDSL 错误、警告和通知，以及在其之后运行的着色器编译器</td>
+</tr>
+<tr>
+<td><code>EffectCompilerCache</code></td>
+<td>效果编译器缓存：它编译过或未能编译的效果</td>
+</tr>
+<tr>
+<td><code>ShaderBackend.FXC</code></td>
+<td>FXC，针对 SPIRV-Cross 为 Direct3D 11 生成的 HLSL</td>
+</tr>
+</tbody>
+</table>
+<p>没有模块而创建的消息（例如由着色器加载器创建的）会获得它们最终所在的编译日志的模块（<code>EffectCompileLog</code>）。</p>
+<h3 id="着色器后端">着色器后端</h3>
+<p>在 Direct3D 11 上，FXC 编译 SPIRV-Cross 从效果的 SPIR-V 生成的 HLSL。它的消息是关于那段生成的代码的，因此有自己的模块 <code>ShaderBackend.FXC</code>，并保留其严重性。它们把 HLSL 命名为 <code>&lt;Effect&gt;_&lt;stage&gt;.spirv-cross.hlsl</code>，其行和列是 HLSL 的，而不是 <code>.sdsl</code> 的。HLSL 本身被写入应用程序缓存中效果所在的文件夹，<code>cache/effects/&lt;Effect&gt;/&lt;hash&gt;_&lt;stage&gt;.hlsl</code>。</p>
+<p>编译结果保留每一条后端消息。在记录结果的地方（游戏或 Game Studio 的效果编译器缓存、资产编译器的效果构建步骤），一条后端消息只有在其模块的全局记录器让它通过时才会出现，而该记录器从 Error 开始。因此游戏显示 FXC 的错误，而只在请求时显示其警告：</p>
+<pre><code>GlobalLogger.SetModuleLevel(&quot;ShaderBackend.FXC&quot;, LogMessageType.Warning);
+</code></pre>
+<p>在 Game Studio 中，同样的效果来自 <code>Logging/SourceModuleLevels</code>：</p>
+<pre><code>    Logging/SourceModuleLevels:
+        ShaderBackend.FXC: Warning
+</code></pre>
+<p>该级别是记录结果的那个进程的级别：游戏（也包括效果编译器服务器为它编译的效果），以及 Game Studio 中它自己的编辑器和预览的效果。效果日志中的效果由资产编译器编译和记录，资产编译器没有这样的设置。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

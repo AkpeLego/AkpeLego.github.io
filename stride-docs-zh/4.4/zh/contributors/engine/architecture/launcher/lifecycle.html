@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>启动器生命周期 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="启动器生命周期 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="启动器生命周期">启动器生命周期</h1>
+
+<p>本文件涵盖从操作系统启动 <code>Stride.Launcher.exe</code> 的那一刻到它退出之间发生的事情——进程入口、单实例强制、参数解析、应用启动、Game Studio 启动以及崩溃报告。</p>
+<h2 id="入口点">入口点</h2>
+<pre><code>flowchart TD
+    OS[&quot;操作系统启动 Stride.Launcher.exe&quot;]
+    PM[&quot;Program.Main&lt;br/&gt;STAThread&quot;]
+    LM[&quot;Launcher.Main&lt;br/&gt;未处理异常处理器，&lt;br/&gt;ProcessArguments、ProcessAction&quot;]
+    FL[&quot;FileLock.TryLock&lt;br/&gt;EditorPath.DefaultTempPath 中的 launcher.lock&quot;]
+    RUN[&quot;Program.RunNewApp&amp;lt;App&amp;gt;&quot;]
+    APPMAIN[&quot;AppMainAsync：&lt;br/&gt;派发 LauncherArguments.Actions&quot;]
+    TR[&quot;TryRun → 显示 MainWindow&quot;]
+    UN[&quot;UninstallAsync&quot;]
+    EXIT[&quot;返回 LauncherErrorCode&quot;]
+
+    OS --&gt; PM --&gt; LM --&gt; FL
+    FL -- &quot;获得锁&quot; --&gt; RUN --&gt; APPMAIN
+    APPMAIN --&gt; TR
+    APPMAIN --&gt; UN
+    TR --&gt; EXIT
+    UN --&gt; EXIT
+    FL -- &quot;已被锁定&quot; --&gt; EXIT
+</code></pre>
+<ul>
+<li><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/Program.cs">Program.cs</a> 是 <code>[STAThread]</code> 入口点。它立即委托给 <code>Launcher.Main</code>，并把 <code>LauncherErrorCode</code> 枚举转换为 <code>int</code> 作为进程退出代码。</li>
+<li><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/Launcher.cs">Launcher.cs</a> 安装一个 <code>AppDomain.UnhandledException</code> 处理器，解析参数，并派发到正确的动作。</li>
+</ul>
+<h2 id="单实例强制">单实例强制</h2>
+<p><code>Launcher.ProcessAction</code> 在 <code>{EditorPath.DefaultTempPath}/launcher.lock</code> 上获取一个 <code>FileLock</code>（见 <code>Stride.Core.IO.FileLock</code>）。该锁存储在静态的 <code>Launcher.Mutex</code> 中，以便自更新器在派生替换进程之前释放它。如果锁已被持有，启动器会通过一个独立的最小 Avalonia 应用弹出警告对话框，并返回 <code>LauncherErrorCode.ServerAlreadyRunning</code>（值 <code>1</code>）。</p>
+<h2 id="命令行参数">命令行参数</h2>
+<p><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/LauncherArguments.cs">LauncherArguments.cs</a> 定义了参数模型。参数由 <code>Launcher.ProcessArguments</code> 解析：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>（无）</em></td>
+<td>默认动作——显示启动器窗口并管理版本</td>
+</tr>
+<tr>
+<td><code>/Uninstall</code></td>
+<td>清除其他所有动作并运行 <code>UninstallAsync</code>（见 <a href="versions.html#%E5%8D%B8%E8%BD%BD%E6%B5%81%E7%A8%8B">versions.md</a>）</td>
+</tr>
+<tr>
+<td><code>/Quiet</code></td>
+<td>与 <code>/Uninstall</code> 配合：完全没有 UI，保留 Stride 版本。由静默卸载中的安装程序传入</td>
+</tr>
+<tr>
+<td><code>/UpdateTargets</code></td>
+<td>自更新后由 <code>SelfUpdater.RestartApplication</code> 追加（目前不单独解释，与默认 Run 相同）</td>
+</tr>
+<tr>
+<td><code>/LauncherWindowHandle &lt;hwnd&gt;</code></td>
+<td><strong>向外传出</strong>，而非传入——当 <code>AutoCloseLauncher</code> 开启时，启动器把它传给 Game Studio，以便 Game Studio 反向发信号</td>
+</tr>
+</tbody>
+</table>
+<p>要添加新动作：</p>
+<ol>
+<li>向 <code>LauncherArguments.ActionType</code> 添加一个值。</li>
+<li>在 <code>Launcher.ProcessArguments</code> 中解析它。</li>
+<li>在 <code>Launcher.ProcessAction</code> 内的 <code>AppMainAsync</code> switch 中处理它。</li>
+<li>在 <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/LauncherErrorCode.cs">LauncherErrorCode.cs</a> 中预留一个新的错误代码范围。</li>
+</ol>
+<h2 id="错误代码">错误代码</h2>
+<p>退出代码定义在 <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/LauncherErrorCode.cs">LauncherErrorCode.cs</a> 中。约定如下：</p>
+<ul>
+<li><code>0</code> → <code>Success</code></li>
+<li><strong>正数</strong> → 非错误结果（<code>ServerAlreadyRunning = 1</code>）</li>
+<li><strong>负数</strong> → 错误，按动作分组：
+<ul>
+<li><code>-1..-100</code> — RunServer 错误</li>
+<li><code>-101..-200</code> — UpdateTargets 错误</li>
+<li><code>-201..-300</code> — Uninstall 错误</li>
+<li><code>-10000</code> — <code>UnknownError</code></li>
+</ul>
+</li>
+</ul>
+<p>外部安装程序和包装器依赖这些代码来决定是否重试、是否显示对话框等。</p>
+<h2 id="应用启动">应用启动</h2>
+<p>一旦获取到锁，<code>Program.RunNewApp&lt;App&gt;</code> 就会构建 Avalonia 应用：</p>
+<pre><code>AppBuilder.Configure&lt;App&gt;()
+    .UsePlatformDetect()
+    .WithInterFont()
+    .LogToTrace();
+</code></pre>
+<p>然后 <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/App.axaml.cs">App.axaml.cs</a> 会：</p>
+<ol>
+<li>在 Debug 构建中挂载 Avalonia 开发工具。</li>
+<li>初始化全局 MarkView/Markdig 管线（告警块、脚注、图表、Mermaid、SVG、TextMate 高亮，以及通过 <code>ShellExecute</code> 打开 URL 的链接处理器）。</li>
+<li>用 <code>DispatcherService</code> 和 <code>DialogService</code> 创建 <code>ViewModelServiceProvider</code>。</li>
+<li>实例化 <code>MainViewModel</code> 并将其连接为 <code>MainWindow.DataContext</code>。</li>
+</ol>
+<p><code>MinimalApp : App</code>（同一文件中）是用于次要窗口（崩溃报告、&quot;已在运行&quot;消息、自更新进度）的精简应用。它把 <code>OnFrameworkInitializationCompleted</code> 重写为空操作，因此除了调用方安排的内容之外不会构建任何东西。</p>
+<h2 id="game-studio-启动">Game Studio 启动</h2>
+<p>点击 <strong>Start（启动）</strong> 会调用 <code>MainViewModel.StartStudio(string argument)</code>：</p>
+<ol>
+<li>如果 <code>AutoCloseLauncher</code> 开启，启动器会在参数字符串前面加上 <code>/LauncherWindowHandle {MainViewModel.WindowHandle}</code>，以便 Game Studio 反向给它发消息。</li>
+<li><code>ActiveVersion.LocateMainExecutable()</code> 解析路径——即 <code>SelectedEditor</code> 在 <code>tools/</code> 或 <code>lib/</code> 下记住的文件夹，回退到旧路径 <code>lib/net472/Stride.GameStudio.exe</code>。</li>
+<li>若显式选择了运行时，启动器运行 <code>dotnet exec --runtimeconfig &lt;generated&gt; &lt;dll&gt; &lt;args&gt;</code>（<code>DotNetHostSelector.RelaunchStartInfo</code>）；否则运行 apphost，若没有 apphost 则运行 <code>dotnet &lt;dll&gt;</code>（<code>NativeStartInfo</code>）。<code>WorkingDirectory</code> 被设置为可执行文件所在目录，以便正确解析 <code>global.json</code>。</li>
+<li>该命令被禁用五秒以对双击去抖，然后如果版本仍为 <code>CanStart</code> 则重新启用。</li>
+<li>活动版本通过 <code>LauncherSettings.ActiveVersion</code> 持久化。</li>
+</ol>
+<p><code>MainViewModel.WindowHandle</code> 是一个静态 <code>IntPtr</code>，在主窗口实现后由视图的后台代码设置——启动器把它保存在静态字段上，这样对话框辅助代码无需再穿透另一个服务就能访问它。</p>
+<h2 id="崩溃报告">崩溃报告</h2>
+<p>两个入口点汇入同一条管线：</p>
+<ul>
+<li><code>Launcher.Main</code> 的 <code>try/catch</code>（参数解析 / 动作派发期间的同步异常）。</li>
+<li><code>AppDomain.CurrentDomain.UnhandledException</code>（异步异常）。</li>
+</ul>
+<p>两者都会调用 <code>HandleException</code>，它会：</p>
+<ol>
+<li>对 <code>terminating</code> 使用 <code>Interlocked.CompareExchange</code>，确保只报告一次。</li>
+<li>强制使用 <code>en-US</code> 区域性，使报告可复现。</li>
+<li>用异常、崩溃位置和当前线程名构建一个 <code>CrashReportArgs</code>。</li>
+<li>调用 <code>CrashReport</code>，它启动一个 <code>MinimalApp</code>，显示绑定到 <code>CrashReportViewModel</code> 的 <code>CrashReportWindow</code>，并阻塞直到它被关闭。</li>
+</ol>
+<p>UI 位于 <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/Crash/">Crash/</a> 下——见 <a href="views.html#%E5%B4%A9%E6%BA%83%E6%8A%A5%E5%91%8A">views.md</a>。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 AssetRegistry | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 AssetRegistry | Stride API " name="title"/>
+<meta content="A registry for various content associated with assets." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Assets_AssetRegistry.md&amp;value=---%0Auid%3A%20Stride.Core.Assets.AssetRegistry%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Assets.AssetRegistry">
+<h1 class="text-break" data-uid="Stride.Core.Assets.AssetRegistry" id="Stride_Core_Assets_AssetRegistry">
+类   AssetRegistry  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L20" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Assets.html">Assets</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.Assets.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>资产相关各种内容的登记处。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static class AssetRegistry</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">AssetRegistry</span></div>
+</dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Assets.AssetRegistry.AssetAssemblies*" id="Stride_Core_Assets_AssetRegistry_AssetAssemblies_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.AssetAssemblies" id="Stride_Core_Assets_AssetRegistry_AssetAssemblies">
+  AssetAssemblies
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L54" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得目前注册的资产组件列表。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static IEnumerable&lt;Assembly&gt; AssetAssemblies { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.reflection.assembly">Assembly</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.EngineAssemblies*" id="Stride_Core_Assets_AssetRegistry_EngineAssemblies_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.EngineAssemblies" id="Stride_Core_Assets_AssetRegistry_EngineAssemblies">
+  EngineAssemblies
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L49" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取当前注册的引擎组件列表。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static IEnumerable&lt;Assembly&gt; EngineAssemblies { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.reflection.assembly">Assembly</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.RegisteredImporters*" id="Stride_Core_Assets_AssetRegistry_RegisteredImporters_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.RegisteredImporters" id="Stride_Core_Assets_AssetRegistry_RegisteredImporters">
+  RegisteredImporters
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L66" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>列出注册进口商。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static IEnumerable&lt;IAssetImporter&gt; RegisteredImporters { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Stride.Core.Assets.IAssetImporter.html">IAssetImporter</a>&gt;</dt>
+<dd><p>注册进口商。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.SupportedPlatforms*" id="Stride_Core_Assets_AssetRegistry_SupportedPlatforms_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.SupportedPlatforms" id="Stride_Core_Assets_AssetRegistry_SupportedPlatforms">
+  SupportedPlatforms
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L60" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取支持的平台。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static SolutionPlatformCollection SupportedPlatforms { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.SolutionPlatformCollection.html">SolutionPlatformCollection</a></dt>
+<dd><p>支持的平台。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.TypesVersion*" id="Stride_Core_Assets_AssetRegistry_TypesVersion_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.TypesVersion" id="Stride_Core_Assets_AssetRegistry_TypesVersion">
+  TypesVersion
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L248" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>每次资产组装注册或未注册时都会更改，所以从<a class="xref" href="Stride.Core.Assets.AssetRegistry.html#Stride_Core_Assets_AssetRegistry_GetPublicTypes">GetPublicTypes()</a>知道已经过时了</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int TypesVersion { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Assets.AssetRegistry.CanBeAssignedToContentTypes*" id="Stride_Core_Assets_AssetRegistry_CanBeAssignedToContentTypes_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.CanBeAssignedToContentTypes(System.Type,System.Boolean)" id="Stride_Core_Assets_AssetRegistry_CanBeAssignedToContentTypes_System_Type_System_Boolean_">
+  CanBeAssignedToContentTypes(Type, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L450" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>这类财产能否持有内容</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool CanBeAssignedToContentTypes(Type type, bool checkIsUrlType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>type</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd></dd>
+<dt><code>checkIsUrlType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_Assets_AssetRegistry_CanBeAssignedToContentTypes_System_Type_System_Boolean__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>您也许想使用<a class="xref" href="Stride.Core.Assets.AssetRegistry.html#Stride_Core_Assets_AssetRegistry_IsExactContentType_System_Type_">IsExactContentType(Type?)</a>相反，如果你正在检查该类型是否是一个具体内容类型</p>
+</div>
+<a data-uid="Stride.Core.Assets.AssetRegistry.CanPropertyHandleAssets*" id="Stride_Core_Assets_AssetRegistry_CanPropertyHandleAssets_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.CanPropertyHandleAssets(System.Type,System.Collections.Generic.HashSet{System.Type}@)" id="Stride_Core_Assets_AssetRegistry_CanPropertyHandleAssets_System_Type_System_Collections_Generic_HashSet_System_Type___">
+  CanPropertyHandleAssets(Type, out HashSet&lt;Type&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L297" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>这类财产能否设定为资产内容，如果true，则输出其持有的资产</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool CanPropertyHandleAssets(Type propertyType, out HashSet&lt;Type&gt; assetTypes)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>propertyType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd></dd>
+<dt><code>assetTypes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.hashset-1">HashSet</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_Assets_AssetRegistry_CanPropertyHandleAssets_System_Type_System_Collections_Generic_HashSet_System_Type____remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这个和<a class="xref" href="Stride.Core.Assets.AssetRegistry.html#Stride_Core_Assets_AssetRegistry_CanPropertyHandleContent_System_Type_System_Collections_Generic_IReadOnlyList_System_Type___">CanPropertyHandleContent(Type, out IReadOnlyList&lt;Type&gt;)</a>是一个返回资产类型， 意思是将编译成“ 内容” 的类型， 用于运行时。 这意味着：<span class="xref">Stride.Core.Assets.AssetRegistry.AssetTypes</span>无法直接转让给<code class="paramref">propertyType</code></p>
+</div>
+<a data-uid="Stride.Core.Assets.AssetRegistry.CanPropertyHandleContent*" id="Stride_Core_Assets_AssetRegistry_CanPropertyHandleContent_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.CanPropertyHandleContent(System.Type,System.Collections.Generic.IReadOnlyList{System.Type}@)" id="Stride_Core_Assets_AssetRegistry_CanPropertyHandleContent_System_Type_System_Collections_Generic_IReadOnlyList_System_Type___">
+  CanPropertyHandleContent(Type, out IReadOnlyList&lt;Type&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L341" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>此类型属性是否可设定为内容， 输出它持有的内容类型( 如果为真)</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool CanPropertyHandleContent(Type propertyType, out IReadOnlyList&lt;Type&gt; contentTypes)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>propertyType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd></dd>
+<dt><code>contentTypes</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_Assets_AssetRegistry_CanPropertyHandleContent_System_Type_System_Collections_Generic_IReadOnlyList_System_Type____remarks">备注</h4>
+<div class="markdown level1 remarks"><p>这个和<a class="xref" href="Stride.Core.Assets.AssetRegistry.html#Stride_Core_Assets_AssetRegistry_CanPropertyHandleAssets_System_Type_System_Collections_Generic_HashSet_System_Type___">CanPropertyHandleAssets(Type, out HashSet&lt;Type&gt;)</a>是一个返回内容类型， 意思是将编译成“ 内容” 在运行时使用的具体类型。 包含的类别<code class="paramref">contentTypes</code>无法保证可转让给<code class="paramref">propertyType</code></p>
+</div>
+<a data-uid="Stride.Core.Assets.AssetRegistry.FindImporterById*" id="Stride_Core_Assets_AssetRegistry_FindImporterById_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.FindImporterById(System.Guid)" id="Stride_Core_Assets_AssetRegistry_FindImporterById_System_Guid_">
+  FindImporterById(Guid)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L405" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以其身份识别进口商。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static IAssetImporter? FindImporterById(Guid importerId)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>importerId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+<dd><p>进口商的身份证明。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.IAssetImporter.html">IAssetImporter</a></dt>
+<dd><p>未找到的进口商为无效。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.FindImporterForFile*" id="Stride_Core_Assets_AssetRegistry_FindImporterForFile_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.FindImporterForFile(System.String)" id="Stride_Core_Assets_AssetRegistry_FindImporterForFile_System_String_">
+  FindImporterForFile(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L379" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过要导入的文件文件查找与资产有关的进口商。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static IEnumerable&lt;IAssetImporter&gt; FindImporterForFile(string file)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>file</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>要导入的文件。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Stride.Core.Assets.IAssetImporter.html">IAssetImporter</a>&gt;</dt>
+<dd><p>未找到的进口商为无效。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.GetAllAssetFactories*" id="Stride_Core_Assets_AssetRegistry_GetAllAssetFactories_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.GetAllAssetFactories" id="Stride_Core_Assets_AssetRegistry_GetAllAssetFactories">
+  GetAllAssetFactories()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L228" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static IEnumerable&lt;IAssetFactory&lt;Asset&gt;&gt; GetAllAssetFactories()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Stride.Core.Assets.IAssetFactory-1.html">IAssetFactory</a>&lt;<a class="xref" href="Stride.Core.Assets.Asset.html">Asset</a>&gt;&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.GetAssetFactory*" id="Stride_Core_Assets_AssetRegistry_GetAssetFactory_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.GetAssetFactory(System.String)" id="Stride_Core_Assets_AssetRegistry_GetAssetFactory_System_String_">
+  GetAssetFactory(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L218" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static IAssetFactory&lt;Asset&gt;? GetAssetFactory(string typeName)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>typeName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.IAssetFactory-1.html">IAssetFactory</a>&lt;<a class="xref" href="Stride.Core.Assets.Asset.html">Asset</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.GetAssetTypeFromFileExtension*" id="Stride_Core_Assets_AssetRegistry_GetAssetTypeFromFileExtension_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.GetAssetTypeFromFileExtension(System.String)" id="Stride_Core_Assets_AssetRegistry_GetAssetTypeFromFileExtension_System_String_">
+  GetAssetTypeFromFileExtension(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L99" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从扩展名中获取资产类型。 如果没有找到资产类型，则返回无效。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Type? GetAssetTypeFromFileExtension(string extension)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>extension</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>资产文件的扩展。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>关联资产的类型，如果没有找到，则无效。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.GetAssetTypes*" id="Stride_Core_Assets_AssetRegistry_GetAssetTypes_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.GetAssetTypes(System.Type)" id="Stride_Core_Assets_AssetRegistry_GetAssetTypes_System_Type_">
+  GetAssetTypes(Type)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L361" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static IReadOnlyList&lt;Type&gt; GetAssetTypes(Type contentType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>contentType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.GetAssetUpgraders*" id="Stride_Core_Assets_AssetRegistry_GetAssetUpgraders_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.GetAssetUpgraders(System.Type,System.String)" id="Stride_Core_Assets_AssetRegistry_GetAssetUpgraders_System_Type_System_String_">
+  GetAssetUpgraders(Type, string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L181" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得<a class="xref" href="Stride.Core.Assets.AssetUpgraderCollection.html">AssetUpgraderCollection</a>资产类型，如果有的话。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static AssetUpgraderCollection? GetAssetUpgraders(Type assetType, string dependencyName)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>assetType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>资产类型。</p>
+</dd>
+<dt><code>dependencyName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>依附名称。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.AssetUpgraderCollection.html">AssetUpgraderCollection</a></dt>
+<dd><p>那个<a class="xref" href="Stride.Core.Assets.AssetUpgraderCollection.html">资产更新采集</a>资产类型，如果有，或<code>null</code>否则。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.GetContentType*" id="Stride_Core_Assets_AssetRegistry_GetContentType_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.GetContentType(System.Type)" id="Stride_Core_Assets_AssetRegistry_GetContentType_System_Type_">
+  GetContentType(Type)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L272" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Type? GetContentType(Type assetType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>assetType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.GetContentTypes*" id="Stride_Core_Assets_AssetRegistry_GetContentTypes_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.GetContentTypes" id="Stride_Core_Assets_AssetRegistry_GetContentTypes">
+  GetContentTypes()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L264" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static IList&lt;Type&gt; GetContentTypes()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1">IList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.GetCurrentFormatVersions*" id="Stride_Core_Assets_AssetRegistry_GetCurrentFormatVersions_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.GetCurrentFormatVersions(System.Type)" id="Stride_Core_Assets_AssetRegistry_GetCurrentFormatVersions_System_Type_">
+  GetCurrentFormatVersions(Type)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L165" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取资产当前格式版本。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static SortedList&lt;string, PackageVersion&gt;? GetCurrentFormatVersions(Type assetType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>assetType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>资产类型。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.sortedlist-2">SortedList</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <span class="xref">PackageVersion</span>&gt;</dt>
+<dd><p>此资产的当前格式版本。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.GetDataVisitNodes*" id="Stride_Core_Assets_AssetRegistry_GetDataVisitNodes_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.GetDataVisitNodes" id="Stride_Core_Assets_AssetRegistry_GetDataVisitNodes">
+  GetDataVisitNodes()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L436" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static IEnumerable&lt;IDataCustomVisitor&gt; GetDataVisitNodes()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<span class="xref">IDataCustomVisitor</span>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.GetDefaultExtension*" id="Stride_Core_Assets_AssetRegistry_GetDefaultExtension_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.GetDefaultExtension(System.Type)" id="Stride_Core_Assets_AssetRegistry_GetDefaultExtension_System_Type_">
+  GetDefaultExtension(Type)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L150" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取与资产相关的默认文件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static string? GetDefaultExtension(Type assetType)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>assetType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>类型</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>系统 弦乐</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.GetDefaultExtension*" id="Stride_Core_Assets_AssetRegistry_GetDefaultExtension_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.GetDefaultExtension``1" id="Stride_Core_Assets_AssetRegistry_GetDefaultExtension__1">
+  GetDefaultExtension&lt;T&gt;()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L205" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取与资产相关的默认文件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static string? GetDefaultExtension&lt;T&gt;() where T : Asset</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>系统 弦乐</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd><p>资产类型。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.GetPackageSessionAnalysisTypes*" id="Stride_Core_Assets_AssetRegistry_GetPackageSessionAnalysisTypes_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.GetPackageSessionAnalysisTypes" id="Stride_Core_Assets_AssetRegistry_GetPackageSessionAnalysisTypes">
+  GetPackageSessionAnalysisTypes()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L210" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static IEnumerable&lt;Type&gt; GetPackageSessionAnalysisTypes()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.GetPackageUpgrader*" id="Stride_Core_Assets_AssetRegistry_GetPackageUpgrader_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.GetPackageUpgrader(System.String)" id="Stride_Core_Assets_AssetRegistry_GetPackageUpgrader_System_String_">
+  GetPackageUpgrader(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L191" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static PackageUpgrader? GetPackageUpgrader(string packageName)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>packageName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.PackageUpgrader.html">PackageUpgrader</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.GetPublicTypes*" id="Stride_Core_Assets_AssetRegistry_GetPublicTypes_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.GetPublicTypes" id="Stride_Core_Assets_AssetRegistry_GetPublicTypes">
+  GetPublicTypes()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L256" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>返回非抽象和公开的资产类型。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Type[] GetPublicTypes()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a>[]</dt>
+<dd><p>数组<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">类型</a>要素。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.IsAssetFileExtension*" id="Stride_Core_Assets_AssetRegistry_IsAssetFileExtension_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.IsAssetFileExtension(System.String)" id="Stride_Core_Assets_AssetRegistry_IsAssetFileExtension_System_String_">
+  IsAssetFileExtension(string?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L85" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>确定文件是否属于资产文件类型。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsAssetFileExtension(string? extension)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>extension</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>档案</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果[是资产档案][指定档案];否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.IsAssetOrPackageType*" id="Stride_Core_Assets_AssetRegistry_IsAssetOrPackageType_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.IsAssetOrPackageType(System.Type,System.Boolean)" id="Stride_Core_Assets_AssetRegistry_IsAssetOrPackageType_System_Type_System_Boolean_">
+  IsAssetOrPackageType(Type, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L898" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>检查指定类型是否为资产。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsAssetOrPackageType(Type assetType, bool throwException = false)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>assetType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>资产类型。</p>
+</dd>
+<dt><code>throwException</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>布尔表示如果类型不是资产类型，该方法是否应当丢弃例外。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果资产属于资产类型，则不实。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.IsAssetType*" id="Stride_Core_Assets_AssetRegistry_IsAssetType_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.IsAssetType(System.Type,System.Boolean)" id="Stride_Core_Assets_AssetRegistry_IsAssetType_System_Type_System_Boolean_">
+  IsAssetType(Type, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L879" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>检查指定类型是否为资产。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsAssetType(Type assetType, bool throwException = false)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>assetType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd><p>资产类型。</p>
+</dd>
+<dt><code>throwException</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>布尔表示如果类型不是资产类型，该方法是否应当丢弃例外。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果资产属于资产类型，则不实。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.IsAssetTypeAlwaysMarkAsRoot*" id="Stride_Core_Assets_AssetRegistry_IsAssetTypeAlwaysMarkAsRoot_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.IsAssetTypeAlwaysMarkAsRoot(System.Type)" id="Stride_Core_Assets_AssetRegistry_IsAssetTypeAlwaysMarkAsRoot_System_Type_">
+  IsAssetTypeAlwaysMarkAsRoot(Type)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L236" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsAssetTypeAlwaysMarkAsRoot(Type type)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>type</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.IsExactContentType*" id="Stride_Core_Assets_AssetRegistry_IsExactContentType_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.IsExactContentType(System.Type)" id="Stride_Core_Assets_AssetRegistry_IsExactContentType_System_Type_">
+  IsExactContentType(Type?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L468" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>该类型是具体内容类型，还是来自具体内容类型</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsExactContentType(Type? type)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>type</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_Assets_AssetRegistry_IsExactContentType_System_Type__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>您也许想使用<a class="xref" href="Stride.Core.Assets.AssetRegistry.html#Stride_Core_Assets_AssetRegistry_CanBeAssignedToContentTypes_System_Type_System_Boolean_">CanBeAssignedToContentTypes(Type, bool)</a>相反，如果你正在检查 某类属性 是否可以持有至少一种类型的内容</p>
+</div>
+<a data-uid="Stride.Core.Assets.AssetRegistry.IsProjectAssetFileExtension*" id="Stride_Core_Assets_AssetRegistry_IsProjectAssetFileExtension_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.IsProjectAssetFileExtension(System.String)" id="Stride_Core_Assets_AssetRegistry_IsProjectAssetFileExtension_System_String_">
+  IsProjectAssetFileExtension(string?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L127" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsProjectAssetFileExtension(string? extension)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>extension</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.IsProjectCodeGeneratorAssetFileExtension*" id="Stride_Core_Assets_AssetRegistry_IsProjectCodeGeneratorAssetFileExtension_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.IsProjectCodeGeneratorAssetFileExtension(System.String)" id="Stride_Core_Assets_AssetRegistry_IsProjectCodeGeneratorAssetFileExtension_System_String_">
+  IsProjectCodeGeneratorAssetFileExtension(string?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L109" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool IsProjectCodeGeneratorAssetFileExtension(string? extension)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>extension</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.RegisterImporter*" id="Stride_Core_Assets_AssetRegistry_RegisterImporter_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.RegisterImporter(Stride.Core.Assets.IAssetImporter)" id="Stride_Core_Assets_AssetRegistry_RegisterImporter_Stride_Core_Assets_IAssetImporter_">
+  RegisterImporter(IAssetImporter)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L418" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>登记a<a class="xref" href="Stride.Core.Assets.IAssetImporter.html">IAssetImporter</a>用于指定资产类型。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void RegisterImporter(IAssetImporter importer)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>importer</code> <a class="xref" href="Stride.Core.Assets.IAssetImporter.html">IAssetImporter</a></dt>
+<dd><p>进口商。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>进口商</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.AssetRegistry.RegisterSupportedPlatforms*" id="Stride_Core_Assets_AssetRegistry_RegisterSupportedPlatforms_"></a>
+<h3 data-uid="Stride.Core.Assets.AssetRegistry.RegisterSupportedPlatforms(System.Collections.Generic.List{Stride.Core.Assets.SolutionPlatform})" id="Stride_Core_Assets_AssetRegistry_RegisterSupportedPlatforms_System_Collections_Generic_List_Stride_Core_Assets_SolutionPlatform__">
+  RegisterSupportedPlatforms(List&lt;SolutionPlatform&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L73" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>注册所支持的平台。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void RegisterSupportedPlatforms(List&lt;SolutionPlatform&gt; platforms)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>platforms</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Stride.Core.Assets.SolutionPlatform.html">SolutionPlatform</a>&gt;</dt>
+<dd><p>平台报。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>平台</p>
+</dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/AssetRegistry.cs/#L20">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

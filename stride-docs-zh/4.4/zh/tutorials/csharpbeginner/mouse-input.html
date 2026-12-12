@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>鼠标输入 | Stride 教程 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="鼠标输入 | Stride 教程 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="鼠标输入">鼠标输入</h1>
+
+<p>你可以在教程工程中找到这个示例：<strong>菜单</strong> → <strong>鼠标输入</strong></p>
+<h2 id="说明">说明</h2>
+<p>这篇 C# 入门教程介绍如何处理鼠标输入。</p>
+<p>我们可以检查是否存在鼠标，然后使用各种方法检查鼠标键是被点击、按住还是释放。</p>
+<p>我们还可以检查鼠标滚轮（鼠标中键）是否被点击。可以使用鼠标滚轮增量来判断某一帧中滚轮是否被滚动。</p>
+<p>最后，我们学习如何使用鼠标的绝对位置，在屏幕上的鼠标位置绘制文本。</p>
+<p><img src="media/mouse-input.webp" alt="鼠标输入"></p>
+<div class="embeddedvideo"><iframe src="https://www.youtube-nocookie.com/embed/HuA80JIZ8hA?rel=0" frameborder="0" allowfullscreen="true"></iframe></div>
+<h2 id="代码">代码</h2>
+<pre><code class="lang-csharp" name="Entity">using Stride.Core.Mathematics;
+using Stride.Engine;
+using Stride.Input;
+
+namespace CSharpBeginner.Code
+{
+    /// &lt;summary&gt;
+    /// 该脚本演示如何检查鼠标输入。
+    /// &lt;para&gt;
+    /// https://doc.stride3d.net/latest/en/tutorials/csharpbeginner/mouse-input.html
+    /// &lt;/para&gt;
+    /// &lt;/summary&gt;
+    public class MouseInputDemo : SyncScript
+    {
+        public Entity BlueTeapot;
+        public Entity YellowTeapot;
+        public Entity GreenTeapot;
+        public Entity PinkTeapot;
+
+        private float currentScrollIndex = 0;
+
+        public override void Start() { }
+
+        public override void Update()
+        {
+            // 首先检查是否存在鼠标。
+            if (Input.HasMouse)
+            {
+                // 当某个键被按住时，使用 Key down。
+                DebugText.Print(&quot;Hold the left mouse button down to rotate the blue teapot&quot;, new Int2(400, 600));
+                if (Input.IsMouseButtonDown(MouseButton.Left))
+                {
+                    var deltaTime = (float)Game.UpdateTime.WarpElapsed.TotalSeconds;
+                    BlueTeapot.Transform.Rotation *= Quaternion.RotationY(0.4f * deltaTime);
+                }
+
+                // 对于单次鼠标点击事件，使用 &#x27;IsMouseButtonPressed&#x27;。
+                DebugText.Print(&quot;Click the right mouse button to rotate the yellow teapot&quot;, new Int2(400, 620));
+                if (Input.IsMouseButtonPressed(MouseButton.Right))
+                {
+                    YellowTeapot.Transform.Rotation *= Quaternion.RotationY(-0.4f);
+                }
+
+                // 当你想知道某个鼠标按钮在按住或点击之后何时被释放时，使用 &#x27;IsMouseButtonReleased&#x27;。
+                DebugText.Print(&quot;Press and release the scrollwheel to rotate the green teapot&quot;, new Int2(400, 640));
+                if (Input.IsMouseButtonReleased(MouseButton.Middle))
+                {
+                    GreenTeapot.Transform.Rotation *= Quaternion.RotationY(0.4f);
+                }
+
+                // 可以使用滚轮增量判断鼠标滚轮是否转动过。
+                // 向前滚动时滚轮增量为 1，向后滚动时为 -1。
+                // 如果下一帧没有滚动鼠标滚轮，滚轮增量会再次变为 0。
+                currentScrollIndex += Input.MouseWheelDelta;
+                DebugText.Print(&quot;Scroll the mouse wheel to rotate the pink teapot. Scroll index: &quot; + currentScrollIndex, new Int2(400, 660));
+                PinkTeapot.Transform.Rotation = Quaternion.RotationY(0.02f * currentScrollIndex);
+
+                // 通过获取鼠标的绝对位置，可以在鼠标所在位置绘制文本
+                var mousePos = Input.AbsoluteMousePosition;
+                DebugText.Print(&quot;Mouse position: &quot; + mousePos, new Int2(mousePos));
+            }
+        }
+    }
+}
+</code></pre>
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

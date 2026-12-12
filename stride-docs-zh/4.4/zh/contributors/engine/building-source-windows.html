@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>在 Windows 上从源码构建 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="在 Windows 上从源码构建 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="在-windows-上从源码构建">在 Windows 上从源码构建</h1>
+
+<h2 id="先决条件">先决条件</h2>
+<ol>
+<li>安装最新的 <a href="https://git-scm.com/downloads">Git</a>，并在安装过程中勾选<strong>大文件支持</strong>。为方便起见，你也可以使用 <a href="https://gitextensions.github.io/">GitExtensions</a> 这样的 Git UI 客户端。</li>
+<li><strong><a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10.0 SDK</a></strong>
+<ul>
+<li>在控制台或 PowerShell 窗口中运行 <code>dotnet --info</code>，查看已安装的版本。</li>
+</ul>
+</li>
+<li><strong><a href="https://visualstudio.microsoft.com/downloads/">Visual Studio 2026</a></strong>（Community 版本免费），并安装以下工作负载。如果你更愿意使用<a href="building-source-windows-other-ide.html">其他 IDE 或命令行</a>，请点击此链接。
+<ul>
+<li><strong>.NET 桌面开发</strong>，并勾选 <strong>.NET Framework 4.7.2 目标包</strong> <em>（默认应已启用）</em></li>
+<li><strong>使用 C++ 的桌面开发</strong>，包括：
+<ul>
+<li><strong>Windows 11 SDK (10.0.22621.0)</strong> 或更高版本 <em>（默认应已启用）</em></li>
+<li><strong>MSVC v143 - VS 2022 C++ x64/x86 生成工具（最新）</strong> <em>（默认应已启用）</em></li>
+<li><strong>MSVC v143 - VS 2022 C++ ARM64/ARM64EC 生成工具（最新）</strong> <em>（默认未启用，请点击“单个组件”选项卡选择或搜索）</em></li>
+<li><strong>适用于 v143 生成工具的 C++/CLI 支持（最新）</strong> <em>（默认未启用）</em></li>
+</ul>
+</li>
+<li><em>可选</em>（面向 iOS/Android）：<strong>.NET 多平台应用 UI 开发</strong>以及 <strong>Android SDK 设置</strong>单个组件（默认启用）。然后，在 Visual Studio 中进入 <code>工具 &gt; Android &gt; Android SDK 管理器</code>，从 <code>工具</code> 选项卡安装 <strong>NDK</strong>（20.1 或更高版本）。</li>
+<li><em>可选</em>（构建 VSIX 包）：<strong>Visual Studio 扩展开发</strong></li>
+</ul>
+</li>
+</ol>
+<div class="NOTE">
+<h5>注意</h5>
+<p>根据你的系统和所选组件，安装带有所需组件的 Visual Studio 可能需要多达 <strong>19 GB 的磁盘空间</strong>。</p>
+</div>
+<div class="WARNING">
+<h5>警告</h5>
+<p>如果这是你首次安装 .NET SDK，可能需要在安装后重启系统，以便系统识别新的环境变量。</p>
+</div>
+<h2 id="构建-stride">构建 Stride</h2>
+<ul>
+<li><a href="building-source-windows-visual-studio.html">Visual Studio 2026 说明</a></li>
+<li><a href="building-source-windows-other-ide.html">Rider 或 Visual Studio Code 说明</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

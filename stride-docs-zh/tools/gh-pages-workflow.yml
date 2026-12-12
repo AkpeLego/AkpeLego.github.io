@@ -1,0 +1,30 @@
+# 可选：从 main 分支自动发布到 gh-pages 分支
+# 放到仓库 .github/workflows/deploy.yml 后生效
+name: Deploy Stride Docs to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish site content
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
+          keep_files: false
+          force_orphan: true
+          commit_message: 'Deploy Stride Docs 4.4 zh-CN'

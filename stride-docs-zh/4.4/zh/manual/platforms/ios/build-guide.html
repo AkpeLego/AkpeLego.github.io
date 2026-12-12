@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>iOS | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="iOS | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="ios">iOS</h1>
+
+<div class="WARNING">
+<h5>警告</h5>
+<p>此页面可能已过时，只应作为参考使用。</p>
+</div>
+
+<p>要把游戏部署到 iOS 设备上，你需要把设备连接到装有 Xamarin 的 Mac。</p>
+<ol>
+<li><p>请确保 PC 和 Mac 上都安装了 Xamarin。关于如何安装和配置 Xamarin 的说明，请参阅 Xamarin 文档：</p>
+<ul>
+<li><p><a href="https://developer.xamarin.com/guides/cross-platform/getting_started/installation/windows/">在 Windows 的 Visual Studio 中安装 Xamarin</a></p>
+</li>
+<li><p><a href="https://developer.xamarin.com/guides/ios/getting_started/installation/windows/connecting-to-mac/">连接到 Mac</a></p>
+</li>
+</ul>
+</li>
+<li><p>请确保你的 iOS 设备已完成配置。操作说明请参阅 Xamarin 文档中的<a href="https://developer.xamarin.com/guides/ios/getting_started/installation/device_provisioning/">设备配置</a>。</p>
+</li>
+<li><p>请确保 iOS 平台已添加到你的 Stride 工程中。为此，请在 Game Studio 中右键单击解决方案，选择 <strong>更新包 &gt; 更新平台</strong>，并确保勾选了 <strong>iOS</strong>。</p>
+<p><img src="media/add-ios-platform.png" alt="添加 iOS"></p>
+<p>关于在 Game Studio 中添加平台的更多信息，请参阅<a href="../add-or-remove-a-platform.html">添加或移除平台</a>。</p>
+</li>
+<li><p>在 Visual Studio 中打开你的解决方案。</p>
+<div class="TIP">
+<h5>提示</h5>
+<p>要从 Game Studio 在 Visual Studio 中打开工程，请在 Game Studio 工具栏中点击 <img src="../../scripts/media/launch-your-game-IDE-icon.png" alt="在 IDE 中打开">（<strong>在 IDE 中打开</strong>）。</p>
+</div>
+</li>
+<li><p>在 Visual Studio 工具栏中，点击 <img src="media/xamarin-button.png" alt="Xamarin 按钮">。</p>
+<p><img src="media/xamarin-button-in-toolbar.png" alt="连接到 Xamarin"></p>
+<p><strong>Xamarin Agent</strong> 会打开。</p>
+<p><img src="media/xamarin-agent.png" alt="Xamarin 代理"></p>
+</li>
+<li><p>通过 Xamarin 连接到 Mac。操作说明请参阅 Xamarin 文档中的<a href="https://developer.xamarin.com/guides/ios/getting_started/installation/windows/introduction_to_xamarin_ios_for_visual_studio/">Visual Studio 的 Xamarin iOS 简介</a>。</p>
+</li>
+<li><p>在 <strong>解决方案资源管理器</strong> 中，右键单击该工程并选择 <strong>设为启动项目</strong>。</p>
+<p><img src="media/set-ios-as-startup-project.png" alt="设为启动项目"></p>
+</li>
+<li><p>在 <strong>解决方案平台</strong> 菜单中，选择 <strong>iPhone</strong> 以在实体 iOS 设备（包括 iPad）上构建，或选择 <strong>iPhoneSimulator</strong> 以为模拟器构建。模拟器会在你的机器上模拟 iOS 设备，但有一些缺点（见下文）。</p>
+<p><img src="media/solution-platform.png" alt="解决方案平台"></p>
+</li>
+<li><p>在 Visual Studio 工具栏中，选择要为其构建的 iOS 设备。</p>
+<p><img src="media/select-ios-device-dropdown.png" alt="选择设备"></p>
+</li>
+<li><p>从 <strong>解决方案资源管理器</strong> 中打开 <code>info.plist</code>。</p>
+<p><img src="media/info-plist.png" alt="选择 info 文件"></p>
+</li>
+<li><p>如果你想创建发行版构建，请设置 <strong>包标识符</strong>。这是你的应用程序的唯一 ID。</p>
+<p><img src="media/bundle-identifier.png" alt="选择包 ID"></p>
+</li>
+<li><p>如果你想部署到 iPad，请在 <strong>目标设备系列</strong> 下点击 <img src="media/add-device-icon.png" alt="添加设备图标">。</p>
+<p><img src="media/ipad-device-added.png" alt="已添加 iPad"></p>
+</li>
+</ol>
+<h2 id="加速-ios-设备上的构建">加速 iOS 设备上的构建</h2>
+<p>在 iOS 设备上构建耗时很长。原因在于：</p>
+<ul>
+<li><p>Mac 需要针对不同设备提前编译代码（AOT）</p>
+</li>
+<li><p>Apple 的沙盒系统不允许增量更新包，所以每次改动后 Mac 都需要把应用程序完整地重新部署到设备上</p>
+</li>
+</ul>
+<p>为了更快地编译代码，请在解决方案资源管理器中右键单击 iOS 工程并选择 <strong>属性</strong>。</p>
+<p><img src="media/ios-project-properties.png" alt="工程属性"></p>
+<ul>
+<li>在 <strong>链接器行为</strong> 下，选择 <strong>不链接</strong>。</li>
+<li>在 <strong>支持的体系结构</strong> 下，只选择调试设备的体系结构。</li>
+<li>禁用 <strong>去除本机调试符号</strong>。</li>
+<li>启用 <strong>增量构建</strong>（只对每次执行之间发生变化的代码做 AOT）</li>
+</ul>
+<p>更多信息请参阅 Xamarin 文档中的 <a href="https://developer.xamarin.com/guides/ios/advanced_topics/ios-build-mechanics/">iOS 构建机制</a>。关于性能分析的信息，请参阅<a href="https://developer.xamarin.com/guides/ios/deployment,_testing,_and_metrics/using_instruments_to_detect_native_leaks_using_markheap">使用 instruments 通过 markheap 检测本机内存泄漏</a>。</p>
+<p>为了让每次重新部署更快，请把调试包尽量做小。</p>
+<ul>
+<li><p>在 Game Studio 中，减小工程中<a href="../../graphics/textures/index.html">纹理</a>的 <strong>尺寸</strong>。</p>
+</li>
+<li><p>移除未使用的资产。</p>
+</li>
+<li><p>逐个测试场景，而不是同时加载它们。</p>
+</li>
+<li><p>在 <strong>iPhone 模拟器</strong> 上而不是真实设备上调试应用程序。不过模拟器上的执行速度很慢，并且会产生一些渲染瑕疵，所以不建议用它调试实时图形。</p>
+</li>
+</ul>
+<h2 id="在-ios-上编译着色器">在 iOS 上编译着色器</h2>
+<p>由于在 iPhone 设备上把 Stride 着色器转换为 OpenGL 着色器很慢，建议你远程转换它们（即在 Game Studio 中转换）。</p>
+<p>我们推荐的工作流程是：</p>
+<ol>
+<li><p>在 Windows 上运行应用。这会创建着色器排列。</p>
+<p><img src="../../graphics/effects-and-shaders/media/new-effects-to-import.png" alt="新效果"></p>
+</li>
+<li><p>在 Game Studio 中导入新的着色器。这会生成效果日志。</p>
+<p><img src="../../graphics/effects-and-shaders/media/effect-log.png" alt="效果日志"></p>
+</li>
+<li><p>保存并在 iOS 上运行游戏。</p>
+</li>
+</ol>
+<p>理想情况下，这样会在远程创建所有着色器排列，你就不需要在设备上转换它们了。不过，由于受支持的屏幕分辨率等差异，仍可能出现新的排列。关于更多信息（包括如何在 iOS 上远程编译着色器），请参阅<a href="../../graphics/effects-and-shaders/compile-shaders.html">编译着色器</a>。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="https://developer.xamarin.com/guides/ios/">Xamarin 文档中的 iOS</a></li>
+<li><a href="../../graphics/effects-and-shaders/compile-shaders.html">编译着色器</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

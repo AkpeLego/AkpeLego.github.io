@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Stride 启动器——概览 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Stride 启动器——概览 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="stride-启动器概览">Stride 启动器——概览</h1>
+
+<p>Stride 启动器是最终用户在安装 Stride 后运行的入口。它是一个 Avalonia MVVM 应用，负责管理本地安装的 Stride 版本（下载、更新、卸载），展示最近的项目和适用于 Visual Studio 的 VSIX 扩展，呈现发行说明、新闻和文档，最后启动所选版本的 Game Studio。</p>
+<p>启动器的源码位于 <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/">sources/launcher/</a>。应用本身是 <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/">Stride.Launcher</a>，针对 <code>net10.0</code> 构建，RID 为 <code>linux-x64</code> 和 <code>win-x64</code>。它以 NuGet 包（<code>Stride.Launcher</code>）形式分发，在 Windows 上由 Advanced Installer 安装程序包装。</p>
+<h2 id="全局概览">全局概览</h2>
+<pre><code>flowchart TD
+    User[&quot;用户&quot;]
+    Setup[&quot;StrideSetup.exe&lt;br/&gt;Advanced Installer 捆绑包&lt;br/&gt;sources/launcher/Setup/&quot;]
+    Prereq[&quot;launcher-prerequisites.exe&lt;br/&gt;sources/launcher/Prerequisites/&quot;]
+    Exe[&quot;Stride.Launcher.exe&lt;br/&gt;Avalonia MVVM 应用&lt;br/&gt;sources/launcher/Stride.Launcher/&quot;]
+    NuGet[&quot;NuGet 源&lt;br/&gt;(nuget.org)&quot;]
+    Store[&quot;NugetStore&lt;br/&gt;sources/assets/Stride.Core.Packages/&quot;]
+    GS[&quot;Stride.GameStudio&lt;br/&gt;（所选版本）&quot;]
+
+    User -- &quot;运行&quot; --&gt; Setup
+    Setup -- &quot;安装&quot; --&gt; Exe
+    Setup -- &quot;安装&quot; --&gt; Prereq
+    Exe -- &quot;使用&quot; --&gt; Store
+    Store -- &quot;获取包&quot; --&gt; NuGet
+    Exe -- &quot;启动&quot; --&gt; GS
+    GS -. &quot;可选：/LauncherWindowHandle&quot; .-&gt; Exe
+</code></pre>
+<p>启动器有三项职责：</p>
+<ol>
+<li><strong>自更新。</strong> 启动时检查 NuGet 上是否有较新的 <code>Stride.Launcher</code> 包，并可选择在 UI 显示之前替换当前可执行文件。见 <a href="self-update.html">self-update.md</a>。</li>
+<li><strong>版本管理。</strong> 列出可用的 Stride 版本，通过 <code>NugetStore</code> 下载/安装/卸载它们，并跟踪单个&quot;活动&quot;版本。见 <a href="versions.html">versions.md</a>。</li>
+<li><strong>启动 Game Studio。</strong> 定位活动版本的主可执行文件，用正确的参数启动它，并可选择在 Game Studio 通过 <code>/LauncherWindowHandle</code> 反向发信号时自动关闭。见 <a href="lifecycle.html">lifecycle.md</a>。</li>
+</ol>
+<h2 id="项目">项目</h2>
+<p>启动器的代码库很小，且自包含于 <a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/">sources/launcher/</a> 下：</p>
+<table>
+<thead>
+<tr>
+<th>目录</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Stride.Launcher/">Stride.Launcher/</a></td>
+<td>Avalonia MVVM 应用（<code>Stride.Launcher.exe</code>）</td>
+</tr>
+<tr>
+<td><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Prerequisites/">Prerequisites/</a></td>
+<td>生成 <code>launcher-prerequisites.exe</code> 的 Advanced Installer 项目（仅 Windows）</td>
+</tr>
+<tr>
+<td><a href="https://github.com/stride3d/stride/tree/master/../sources/launcher/Setup/">Setup/</a></td>
+<td>生成面向用户的 <code>StrideSetup.exe</code> 捆绑包的 Advanced Installer 项目（仅 Windows）</td>
+</tr>
+</tbody>
+</table>
+<p>启动器依赖两个 Stride 库：</p>
+<ul>
+<li><a href="https://github.com/stride3d/stride/tree/master/../sources/assets/Stride.Core.Packages/">Stride.Core.Packages</a> — 用于与 NuGet 源通信的 <code>NugetStore</code> 抽象。</li>
+<li><a href="https://github.com/stride3d/stride/tree/master/../sources/presentation/Stride.Core.Presentation.Avalonia/">Stride.Core.Presentation.Avalonia</a> — 共享的 Avalonia MVVM 框架（调度器、对话框、markdown 查看器集成等）。编辑器中对应的 WPF 版本是 <code>Stride.Core.Presentation.Wpf</code>。</li>
+</ul>
+<p>有少量来自编辑器的文件被直接链接进来（而非作为项目引用），以保持启动器的依赖图最小化：</p>
+<ul>
+<li><code>EditorPath.cs</code> — 解析用户数据路径（<code>LauncherSettings.conf</code>、<code>launcher.lock</code>、MRU 等）。</li>
+<li><code>PackageSessionHelper.Solution.cs</code> — 解析 <code>.sln</code> 文件，以发现某个最近项目所使用的 Stride 版本。</li>
+<li><code>Stride.Core.MostRecentlyUsedFiles</code> 共享项目 — 共享的 MRU 列表基础设施。</li>
+</ul>
+<p>完整的布局及每个文件的作用见 <a href="projects.html">projects.md</a>。</p>
+<h2 id="何时需要这些系统">何时需要这些系统</h2>
+<blockquote>
+<p><strong>决策树：</strong></p>
+<ul>
+<li>要添加新的 UI 页面/标签页，或新的版本列表条目类型？
+→ <strong>在 Stride.Launcher 下新增 ViewModel + View。</strong> 见 <a href="viewmodels.html">viewmodels.md</a> 和 <a href="views.html">views.md</a>。</li>
+<li>要更改 Stride 版本的下载、更新或卸载方式？
+→ <strong><code>StrideVersionViewModel</code> 和 <code>PackageVersionViewModel</code></strong> — 它们驱动 <code>NugetStore</code>。见 <a href="versions.html">versions.md</a>。</li>
+<li>要更改启动器的自更新方式？
+→ <strong><code>SelfUpdater</code></strong> 和自更新窗口。见 <a href="self-update.html">self-update.md</a>。</li>
+<li>要添加新的命令行参数或动作？
+→ <strong><code>LauncherArguments</code> + <code>Launcher.ProcessArguments</code>。</strong> 见 <a href="lifecycle.html#%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%8F%82%E6%95%B0">lifecycle.md</a>。</li>
+<li>要持久化新的用户偏好设置？
+→ <strong><code>LauncherSettings</code></strong>（启动器自有）或 <strong><code>GameStudioSettings</code></strong>（与 Game Studio 共享）。见 <a href="settings.html">settings.md</a>。</li>
+<li>要添加新的本地化字符串或 URL？
+→ <strong><code>Assets/Localization/Strings.resx</code> / <code>Urls.resx</code></strong>（以及 <code>.ja-JP</code> 变体）。见 <a href="localization.html">localization.md</a>。</li>
+<li>在处理 Windows 安装程序或先决条件捆绑包？
+→ <strong><code>Prerequisites/</code> 和 <code>Setup/</code> 下的 Advanced Installer 项目。</strong> 见 <a href="packaging.html">packaging.md</a>。</li>
+<li>在 Linux 上运行/调试时行为有所不同？
+→ <strong>平台相关的代码路径。</strong> 见 <a href="cross-platform.html">cross-platform.md</a>。</li>
+</ul>
+</blockquote>
+<h2 id="分支文件">分支文件</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>涵盖内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="projects.html">projects.md</a></td>
+<td>目录与文件布局、外部依赖、链接进来的文件</td>
+</tr>
+<tr>
+<td><a href="lifecycle.html">lifecycle.md</a></td>
+<td>入口点、单实例互斥、命令行参数、错误代码、崩溃报告</td>
+</tr>
+<tr>
+<td><a href="viewmodels.html">viewmodels.md</a></td>
+<td><code>MainViewModel</code>、版本视图模型、最近项目、新闻/文档/公告视图模型</td>
+</tr>
+<tr>
+<td><a href="views.html">views.md</a></td>
+<td>XAML 视图、窗口、转换器、markdown 查看器集成</td>
+</tr>
+<tr>
+<td><a href="versions.html">versions.md</a></td>
+<td>版本发现、通过 <code>NugetStore</code> 的安装/卸载流程、框架选择、beta 筛选、dev 重定向</td>
+</tr>
+<tr>
+<td><a href="self-update.html">self-update.md</a></td>
+<td>启动器自更新：NuGet 更新探测、更新规则、重装、文件交换、重启</td>
+</tr>
+<tr>
+<td><a href="settings.html">settings.md</a></td>
+<td><code>LauncherSettings</code>、<code>GameStudioSettings</code>、配置文件位置</td>
+</tr>
+<tr>
+<td><a href="localization.html">localization.md</a></td>
+<td><code>Strings.resx</code> / <code>Urls.resx</code>、设计器类、添加新语言</td>
+</tr>
+<tr>
+<td><a href="packaging.html">packaging.md</a></td>
+<td><code>Stride.Launcher.nuspec</code>、Advanced Installer 项目、<code>StrideSetup.exe</code>、版本控制</td>
+</tr>
+<tr>
+<td><a href="cross-platform.html">cross-platform.md</a></td>
+<td>仅限 Windows 的代码路径、注册表使用、Linux/macOS 移植状态（xplat-launcher）</td>
+</tr>
+<tr>
+<td><a href="port-status.html">port-status.md</a></td>
+<td>与 <code>master</code> 上 WPF 启动器的完整差异——包括隐性回归——以及用于缩小差距的分阶段路线图</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

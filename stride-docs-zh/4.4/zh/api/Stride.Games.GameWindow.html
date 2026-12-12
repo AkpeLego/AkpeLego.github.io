@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 GameWindow | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 GameWindow | Stride API " name="title"/>
+<meta content="An abstract window." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Games_GameWindow.md&amp;value=---%0Auid%3A%20Stride.Games.GameWindow%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Games.GameWindow">
+<h1 class="text-break" data-uid="Stride.Games.GameWindow" id="Stride_Games_GameWindow">
+类   GameWindow  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L35" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Games.html">Games</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Games.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>一个抽象的窗口。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract class GameWindow : ComponentBase, IDisposable, IComponent, IReferencable, ICollectorHolder</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><a class="xref" href="Stride.Core.DisposeBase.html">DisposeBase</a></div>
+<div><a class="xref" href="Stride.Core.ComponentBase.html">ComponentBase</a></div>
+<div><span class="xref">GameWindow</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+<div><a class="xref" href="Stride.Core.IComponent.html">IComponent</a></div>
+<div><a class="xref" href="Stride.Core.IReferencable.html">IReferencable</a></div>
+<div><a class="xref" href="Stride.Core.ICollectorHolder.html">ICollectorHolder</a></div>
+</dd>
+</dl>
+<dl class="typelist derived">
+<dt>派生</dt>
+<dd>
+<div><a class="xref" href="Stride.Games.GameWindow-1.html">GameWindow&lt;TK&gt;</a></div>
+</dd>
+</dl>
+<dl class="typelist inheritedMembers">
+<dt>继承的成员</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Tags">ComponentBase.Tags</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Name">ComponentBase.Name</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_Destroy">ComponentBase.Destroy()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_OnNameChanged">ComponentBase.OnNameChanged()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBase.html#Stride_Core_ComponentBase_ToString">ComponentBase.ToString()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_IsDisposed">DisposeBase.IsDisposed</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_Dispose">DisposeBase.Dispose()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnAddReference">DisposeBase.OnAddReference()</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.DisposeBase.html#Stride_Core_DisposeBase_OnReleaseReference">DisposeBase.OnReleaseReference()</a>
+</div>
+</dd></dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_PushTagAndRestore__1_Stride_Core_ComponentBase_Stride_Core_PropertyKey___0____0_">ComponentBaseExtensions.PushTagAndRestore&lt;T&gt;(ComponentBase, PropertyKey&lt;T?&gt;, T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_DisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.DisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_KeepReference__1___0_">ComponentBaseExtensions.KeepReference&lt;T&gt;(T)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_ReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.ReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveDisposeBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveDisposeBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.ComponentBaseExtensions.html#Stride_Core_ComponentBaseExtensions_RemoveReleaseBy__1___0_Stride_Core_ICollectorHolder_">ComponentBaseExtensions.RemoveReleaseBy&lt;T&gt;(T, ICollectorHolder)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Games.GameWindow.IsActivated" id="Stride_Games_GameWindow_IsActivated">
+  IsActivated
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L48" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>显示当前窗口是否激活。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsActivated</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Games.GameWindow.AllowUserResizing*" id="Stride_Games_GameWindow_AllowUserResizing_"></a>
+<h3 data-uid="Stride.Games.GameWindow.AllowUserResizing" id="Stride_Games_GameWindow_AllowUserResizing">
+  AllowUserResizing
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L87" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置，用户可以调整此窗口的大小。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract bool AllowUserResizing { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.ClientBounds*" id="Stride_Games_GameWindow_ClientBounds_"></a>
+<h3 data-uid="Stride.Games.GameWindow.ClientBounds" id="Stride_Games_GameWindow_ClientBounds">
+  ClientBounds
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L100" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在窗口坐标(点；等于Windows上的像素)中获取客户端区域的界限。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract Rectangle ClientBounds { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Rectangle.html">Rectangle</a></dt>
+<dd><p>客户区界限。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Games_GameWindow_ClientBounds_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>X和Y是屏幕坐标中的客户区来源。 在窗口系统不暴露全球窗口位置的平台上(Wayland,Android,iOS,无头)，起源是(0,0)，坐标是窗口相对的。 当窗口最小化或没有可用的客户端区域时返回一个空矩形；在使用它来渲染或调整决定大小之前，先检查正大小。</p>
+</div>
+<a data-uid="Stride.Games.GameWindow.CurrentOrientation*" id="Stride_Games_GameWindow_CurrentOrientation_"></a>
+<h3 data-uid="Stride.Games.GameWindow.CurrentOrientation" id="Stride_Games_GameWindow_CurrentOrientation">
+  CurrentOrientation
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L106" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得当前方向。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract DisplayOrientation CurrentOrientation { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">DisplayOrientation</span></dt>
+<dd><p>当前方向。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.Focused*" id="Stride_Games_GameWindow_Focused_"></a>
+<h3 data-uid="Stride.Games.GameWindow.Focused" id="Stride_Games_GameWindow_Focused">
+  Focused
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L118" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个显示此实例是否焦点的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract bool Focused { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果这种情况是重点；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.FullscreenIsBorderlessWindow*" id="Stride_Games_GameWindow_FullscreenIsBorderlessWindow_"></a>
+<h3 data-uid="Stride.Games.GameWindow.FullscreenIsBorderlessWindow" id="Stride_Games_GameWindow_FullscreenIsBorderlessWindow">
+  FullscreenIsBorderlessWindow
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L218" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>全屏模式是否应该是一个符合桌面大小的无边框窗口。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool FullscreenIsBorderlessWindow { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Games_GameWindow_FullscreenIsBorderlessWindow_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>何时<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>,全屏是一个覆盖桌面分辨率显示的无边框窗口，不管要求的大小大小，后缓冲器都会得到这个大小。 何时<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>,全屏只按要求的大小显示，改变显示模式。 无法完全使用显示的窗口(如在UWP上)倒回到无边形窗口，并记录警告。 在全屏开关时立刻把它切换到另一种全屏。</p>
+</div>
+<a data-uid="Stride.Games.GameWindow.IsBorderLess*" id="Stride_Games_GameWindow_IsBorderLess_"></a>
+<h3 data-uid="Stride.Games.GameWindow.IsBorderLess" id="Stride_Games_GameWindow_IsBorderLess">
+  IsBorderLess
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L166" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置一个表示此窗口是否有边框的值</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract bool IsBorderLess { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果此窗口有边框； 否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.IsFullscreen*" id="Stride_Games_GameWindow_IsFullscreen_"></a>
+<h3 data-uid="Stride.Games.GameWindow.IsFullscreen" id="Stride_Games_GameWindow_IsFullscreen">
+  IsFullscreen
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L240" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在全屏模式和窗口模式之间切换。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsFullscreen { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.IsMinimized*" id="Stride_Games_GameWindow_IsMinimized_"></a>
+<h3 data-uid="Stride.Games.GameWindow.IsMinimized" id="Stride_Games_GameWindow_IsMinimized">
+  IsMinimized
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L112" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个表示是否最小化此实例的值。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract bool IsMinimized { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果这种情况最小化；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.IsMouseVisible*" id="Stride_Games_GameWindow_IsMouseVisible_"></a>
+<h3 data-uid="Stride.Games.GameWindow.IsMouseVisible" id="Stride_Games_GameWindow_IsMouseVisible">
+  IsMouseVisible
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L124" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置一个值，表明鼠标指针是否在此窗口上可见。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract bool IsMouseVisible { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果此实例可见鼠标； 否则<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.NativeWindow*" id="Stride_Games_GameWindow_NativeWindow_"></a>
+<h3 data-uid="Stride.Games.GameWindow.NativeWindow" id="Stride_Games_GameWindow_NativeWindow">
+  NativeWindow
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L130" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取本地窗口。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract WindowHandle NativeWindow { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Graphics.WindowHandle.html">WindowHandle</a></dt>
+<dd><p>本土之窗。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.Opacity*" id="Stride_Games_GameWindow_Opacity_"></a>
+<h3 data-uid="Stride.Games.GameWindow.Opacity" id="Stride_Games_GameWindow_Opacity">
+  Opacity
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L143" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置窗口的不透明。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract double Opacity { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+<dd><p>1.0d完全不透明，0.0d完全透明。 该值将自动被夹到[0.0d,1.0d].</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Games_GameWindow_Opacity_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>默认值，如果窗口无效，则视为完全不透明(1.0d).</p>
+</div>
+<a data-uid="Stride.Games.GameWindow.Position*" id="Stride_Games_GameWindow_Position_"></a>
+<h3 data-uid="Stride.Games.GameWindow.Position" id="Stride_Games_GameWindow_Position">
+  Position
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L154" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置窗口客户端区域来源于屏幕，窗口坐标(点；等于Windows上的像素)的位置。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual Int2 Position { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int2.html">Int2</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Games_GameWindow_Position_remarks">备注</h4>
+<div class="markdown level1 remarks"><p>匹配来源<a class="xref" href="Stride.Games.GameWindow.html#Stride_Games_GameWindow_ClientBounds">ClientBounds</a>. 在窗口系统不暴露全球窗口位置的平台上(Wayland,Android,iOS,无头)，获得返回(0,0)和设置没有效果。</p>
+</div>
+<a data-uid="Stride.Games.GameWindow.PreferredFullscreenSize*" id="Stride_Games_GameWindow_PreferredFullscreenSize_"></a>
+<h3 data-uid="Stride.Games.GameWindow.PreferredFullscreenSize" id="Stride_Games_GameWindow_PreferredFullscreenSize">
+  PreferredFullscreenSize
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L206" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>窗口从窗口模式切换到全屏模式时的大小，在窗口坐标(点；等于Windows上的像素)中。 要获得当前实际大小的使用<a class="xref" href="Stride.Games.GameWindow.html#Stride_Games_GameWindow_ClientBounds">ClientBounds</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Int2 PreferredFullscreenSize { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int2.html">Int2</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.PreferredWindowedSize*" id="Stride_Games_GameWindow_PreferredWindowedSize_"></a>
+<h3 data-uid="Stride.Games.GameWindow.PreferredWindowedSize" id="Stride_Games_GameWindow_PreferredWindowedSize">
+  PreferredWindowedSize
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L199" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在窗口坐标(点；等于Windows上的像素)中，窗口在从全屏模式切换到窗口模式时应当有的大小。 要获得当前实际大小的使用<a class="xref" href="Stride.Games.GameWindow.html#Stride_Games_GameWindow_ClientBounds">ClientBounds</a>。当用户调整窗口大小时，此选项会被覆盖。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Int2 PreferredWindowedSize { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Mathematics.Int2.html">Int2</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.ScaleFactor*" id="Stride_Games_GameWindow_ScaleFactor_"></a>
+<h3 data-uid="Stride.Games.GameWindow.ScaleFactor" id="Stride_Games_GameWindow_ScaleFactor">
+  ScaleFactor
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L160" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得每个窗口坐标单元的可绘图像素数量。 1在Windows上；在高DPI显示上可以更高(例如macOS Retina上2).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual float ScaleFactor { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.Title*" id="Stride_Games_GameWindow_Title_"></a>
+<h3 data-uid="Stride.Games.GameWindow.Title" id="Stride_Games_GameWindow_Title">
+  Title
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L171" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置窗口的标题。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public string Title { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.Visible*" id="Stride_Games_GameWindow_Visible_"></a>
+<h3 data-uid="Stride.Games.GameWindow.Visible" id="Stride_Games_GameWindow_Visible">
+  Visible
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L136" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置一个表示是否此值的值<a class="xref" href="Stride.Games.GameWindow.html">GameWindow</a>可见。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract bool Visible { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果可见； 否则，<code>false</code>。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Games.GameWindow.BeginScreenDeviceChange*" id="Stride_Games_GameWindow_BeginScreenDeviceChange_"></a>
+<h3 data-uid="Stride.Games.GameWindow.BeginScreenDeviceChange(System.Boolean)" id="Stride_Games_GameWindow_BeginScreenDeviceChange_System_Boolean_">
+  BeginScreenDeviceChange(bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L272" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract void BeginScreenDeviceChange(bool willBeFullScreen)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>willBeFullScreen</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.CreateUserManagedMessageLoop*" id="Stride_Games_GameWindow_CreateUserManagedMessageLoop_"></a>
+<h3 data-uid="Stride.Games.GameWindow.CreateUserManagedMessageLoop" id="Stride_Games_GameWindow_CreateUserManagedMessageLoop">
+  CreateUserManagedMessageLoop()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L329" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public virtual IMessageLoop CreateUserManagedMessageLoop()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Games.IMessageLoop.html">IMessageLoop</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.EndScreenDeviceChange*" id="Stride_Games_GameWindow_EndScreenDeviceChange_"></a>
+<h3 data-uid="Stride.Games.GameWindow.EndScreenDeviceChange" id="Stride_Games_GameWindow_EndScreenDeviceChange">
+  EndScreenDeviceChange()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L280" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void EndScreenDeviceChange()</code></pre>
+</div>
+<a data-uid="Stride.Games.GameWindow.EndScreenDeviceChange*" id="Stride_Games_GameWindow_EndScreenDeviceChange_"></a>
+<h3 data-uid="Stride.Games.GameWindow.EndScreenDeviceChange(System.Int32,System.Int32)" id="Stride_Games_GameWindow_EndScreenDeviceChange_System_Int32_System_Int32_">
+  EndScreenDeviceChange(int, int)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L278" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在窗口坐标(点；等于Windows上的像素)中完成屏幕设备的更改，应用指定的客户端大小。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public abstract void EndScreenDeviceChange(int clientWidth, int clientHeight)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>clientWidth</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+<dt><code>clientHeight</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.Initialize*" id="Stride_Games_GameWindow_Initialize_"></a>
+<h3 data-uid="Stride.Games.GameWindow.Initialize(Stride.Games.GameContext)" id="Stride_Games_GameWindow_Initialize_Stride_Games_GameContext_">
+  Initialize(GameContext)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L293" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected abstract void Initialize(GameContext gameContext)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>gameContext</code> <a class="xref" href="Stride.Games.GameContext.html">GameContext</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.OnActivated*" id="Stride_Games_GameWindow_OnActivated_"></a>
+<h3 data-uid="Stride.Games.GameWindow.OnActivated(System.Object,System.EventArgs)" id="Stride_Games_GameWindow_OnActivated_System_Object_System_EventArgs_">
+  OnActivated(object, EventArgs)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L339" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void OnActivated(object source, EventArgs e)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <span class="xref">object</span></dt>
+<dd></dd>
+<dt><code>e</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.OnClientSizeChanged*" id="Stride_Games_GameWindow_OnClientSizeChanged_"></a>
+<h3 data-uid="Stride.Games.GameWindow.OnClientSizeChanged(System.Object,System.EventArgs)" id="Stride_Games_GameWindow_OnClientSizeChanged_System_Object_System_EventArgs_">
+  OnClientSizeChanged(object, EventArgs)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L347" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void OnClientSizeChanged(object source, EventArgs e)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <span class="xref">object</span></dt>
+<dd></dd>
+<dt><code>e</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.OnClosing*" id="Stride_Games_GameWindow_OnClosing_"></a>
+<h3 data-uid="Stride.Games.GameWindow.OnClosing(System.Object,System.EventArgs)" id="Stride_Games_GameWindow_OnClosing_System_Object_System_EventArgs_">
+  OnClosing(object, EventArgs)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L388" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void OnClosing(object source, EventArgs e)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <span class="xref">object</span></dt>
+<dd></dd>
+<dt><code>e</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.OnDeactivated*" id="Stride_Games_GameWindow_OnDeactivated_"></a>
+<h3 data-uid="Stride.Games.GameWindow.OnDeactivated(System.Object,System.EventArgs)" id="Stride_Games_GameWindow_OnDeactivated_System_Object_System_EventArgs_">
+  OnDeactivated(object, EventArgs)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L364" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void OnDeactivated(object source, EventArgs e)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <span class="xref">object</span></dt>
+<dd></dd>
+<dt><code>e</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.OnDisableFullScreen*" id="Stride_Games_GameWindow_OnDisableFullScreen_"></a>
+<h3 data-uid="Stride.Games.GameWindow.OnDisableFullScreen(System.Object,System.EventArgs)" id="Stride_Games_GameWindow_OnDisableFullScreen_System_Object_System_EventArgs_">
+  OnDisableFullScreen(object, EventArgs)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L383" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void OnDisableFullScreen(object source, EventArgs e)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <span class="xref">object</span></dt>
+<dd></dd>
+<dt><code>e</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.OnFullscreenToggle*" id="Stride_Games_GameWindow_OnFullscreenToggle_"></a>
+<h3 data-uid="Stride.Games.GameWindow.OnFullscreenToggle(System.Object,System.EventArgs)" id="Stride_Games_GameWindow_OnFullscreenToggle_System_Object_System_EventArgs_">
+  OnFullscreenToggle(object, EventArgs)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L378" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void OnFullscreenToggle(object source, EventArgs e)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <span class="xref">object</span></dt>
+<dd></dd>
+<dt><code>e</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.OnOrientationChanged*" id="Stride_Games_GameWindow_OnOrientationChanged_"></a>
+<h3 data-uid="Stride.Games.GameWindow.OnOrientationChanged(System.Object,System.EventArgs)" id="Stride_Games_GameWindow_OnOrientationChanged_System_Object_System_EventArgs_">
+  OnOrientationChanged(object, EventArgs)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L372" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected void OnOrientationChanged(object source, EventArgs e)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>source</code> <span class="xref">object</span></dt>
+<dd></dd>
+<dt><code>e</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.SetSize*" id="Stride_Games_GameWindow_SetSize_"></a>
+<h3 data-uid="Stride.Games.GameWindow.SetSize(Stride.Core.Mathematics.Int2)" id="Stride_Games_GameWindow_SetSize_Stride_Core_Mathematics_Int2_">
+  SetSize(Int2)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L317" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在窗口坐标(点；等于Windows上的像素)中设定客户端区域的大小，并触发<a class="xref" href="Stride.Games.GameWindow.html#Stride_Games_GameWindow_ClientSizeChanged">ClientSizeChanged</a>活动。 这也会引发后继缓冲器调整大小。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetSize(Int2 size)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>size</code> <a class="xref" href="Stride.Core.Mathematics.Int2.html">Int2</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.SetSupportedOrientations*" id="Stride_Games_GameWindow_SetSupportedOrientations_"></a>
+<h3 data-uid="Stride.Games.GameWindow.SetSupportedOrientations(Stride.Graphics.DisplayOrientation)" id="Stride_Games_GameWindow_SetSupportedOrientations_Stride_Graphics_DisplayOrientation_">
+  SetSupportedOrientations(DisplayOrientation)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L337" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected abstract void SetSupportedOrientations(DisplayOrientation orientations)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>orientations</code> <span class="xref">DisplayOrientation</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Games.GameWindow.SetTitle*" id="Stride_Games_GameWindow_SetTitle_"></a>
+<h3 data-uid="Stride.Games.GameWindow.SetTitle(System.String)" id="Stride_Games_GameWindow_SetTitle_System_String_">
+  SetTitle(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L394" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">protected abstract void SetTitle(string title)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>title</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="events">事件</h2>
+<h3 data-uid="Stride.Games.GameWindow.Activated" id="Stride_Games_GameWindow_Activated">
+  Activated
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L53" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>启用此窗口时的外观。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;EventArgs&gt; Activated</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Games.GameWindow.ClientSizeChanged" id="Stride_Games_GameWindow_ClientSizeChanged">
+  ClientSizeChanged
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L58" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>更改设备客户端大小时的外观。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;EventArgs&gt; ClientSizeChanged</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Games.GameWindow.Closing" id="Stride_Games_GameWindow_Closing">
+  Closing
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L78" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在窗户被摧毁之前穿好衣服</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;EventArgs&gt; Closing</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Games.GameWindow.Deactivated" id="Stride_Games_GameWindow_Deactivated">
+  Deactivated
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L63" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>关闭此窗口时的外观。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;EventArgs&gt; Deactivated</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Games.GameWindow.FullscreenChanged" id="Stride_Games_GameWindow_FullscreenChanged">
+  FullscreenChanged
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L73" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设备全屏模式更改时的外观。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;EventArgs&gt; FullscreenChanged</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Games.GameWindow.OrientationChanged" id="Stride_Games_GameWindow_OrientationChanged">
+  OrientationChanged
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L68" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设备方向改变时的外观。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event EventHandler&lt;EventArgs&gt; OrientationChanged</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventhandler-1">EventHandler</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.eventargs">EventArgs</a>&gt;</dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/engine/Stride.Games/GameWindow.cs/#L35">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

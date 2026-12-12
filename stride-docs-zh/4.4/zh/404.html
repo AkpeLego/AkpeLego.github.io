@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>404 - 页面或文件不存在 | Stride 文档 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="404 - 页面或文件不存在 | Stride 文档 ">
+      
+      
+      <link rel="icon" href="favicon.ico">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+
+<!-- No empty lines in this HTML block, otherwise markdown would end it -->
+<div class="container-xxl">
+    <div class="row postcontent">
+        <div class="col-12">
+            <h1 class="mb-5">404 - 页面或文件不存在</h1>
+            <p>
+                糟糕，这可真让人尴尬 🙈！你要找的页面不存在，或者已经被移到别的地址了。
+            </p>
+            <div id="nearest-pages" hidden>
+                <p>你可能想找的页面在这里：</p>
+                <ul id="nearest-pages-list"></ul>
+            </div>
+            <p>如果你认为地址 <code id="invalid-address"></code> 应该是有效的，<a href="https://www.stride3d.net/contact/">请告诉我们</a>。</p>
+    <script>
+        document.getElementById("invalid-address").textContent = window.location.href;
+        // This page is served for any missing url, whatever its version, language and section.
+        // Before loading docfx (see PostProcessing-Fixing404AbsolutePath in BuildDocs.ps1), it points the navbar
+        // and the sidebar to the tables of contents of the requested version and section, when they exist.
+        (async () => {
+            const getMeta = name => document.querySelector(`meta[name="${name}"]`);
+            // Returns the url (after redirects) if it exists
+            const exists = async url => {
+                try {
+                    const response = await fetch(url, { method: 'HEAD' });
+                    return response.ok ? response.url : null;
+                } catch {
+                    return null;
+                }
+            };
+            const docfxUrl = getMeta('stride:docfx')?.content;
+            if (!docfxUrl) return;
+            // Base url of the docs serving this page, i.e. /4.4/en/
+            const fallbackBase = new URL('../', new URL(docfxUrl, location.href)).pathname;
+            // i.e. /4.3/en/manual/missing.html, or /en/contributors/engine/missing.html (unversioned sections)
+            const match = location.pathname.match(/^\/(?:(latest|\d+\.\d+)\/)?([a-z]{2})\/(.*)$/);
+            const base = match ? `/${match[1] ? match[1] + '/' : ''}${match[2]}/` : fallbackBase;
+            const pathSegments = match ? match[3].split('/') : [];
+            const section = pathSegments.length > 1 ? pathSegments[0] : null;
+            // Documentation of 4.0 and older has no toc.json
+            const navbarBase = await exists(`${base}toc.json`) ? base : fallbackBase;
+            const sectionBase = section && await exists(`${navbarBase}${section}/toc.json`) ? `${navbarBase}${section}/` : navbarBase;
+            getMeta('docfx:rel').content = navbarBase;
+            getMeta('docfx:navrel').content = `${navbarBase}toc.html`;
+            getMeta('docfx:tocrel').content = `${sectionBase}toc.html`;
+            await import(docfxUrl);
+            // Suggest the closest existing parent page, and the same page in the latest version
+            const parentPages = [];
+            for (let i = pathSegments.length - 1; i > 0; i--) {
+                parentPages.push(`${base}${pathSegments.slice(0, i).join('/')}/index.html`);
+            }
+            const suggestions = [(await Promise.all(parentPages.map(exists))).find(url => url)];
+            if (match && match[1] && match[1] !== 'latest') {
+                suggestions.push(await exists(`/latest/${match[2]}/${match[3]}`));
+            }
+            const list = document.getElementById('nearest-pages-list');
+            for (const url of new Set(suggestions.filter(url => url))) {
+                const html = await (await fetch(url)).text();
+                const link = document.createElement('a');
+                link.href = url;
+                link.textContent = new DOMParser().parseFromString(html, 'text/html').title || url;
+                const item = document.createElement('li');
+                item.appendChild(link);
+                list.appendChild(item);
+            }
+            document.getElementById('nearest-pages').hidden = list.children.length === 0;
+        })();
+    </script>
+        </div>
+    </div>
+</div>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

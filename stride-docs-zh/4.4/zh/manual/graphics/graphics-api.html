@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>图形 API | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="图形 API | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="图形-api">图形 API</h1>
+
+<p><span class="badge text-bg-primary">中级</span></p>
+<p><strong>图形 API</strong> 负责执行基础渲染操作。它们在平台可用性上各不相同，也各有优缺点。</p>
+<h2 id="支持的图形-api">支持的图形 API</h2>
+<p>Stride 支持以下 API：</p>
+<h3 id="direct3d11">Direct3D11</h3>
+<p><strong>可用平台：</strong> Windows</p>
+<p>Direct3D 是微软开发的图形 API。Stride 对版本 11 的实现最为成熟，因此在 Windows 上被用作默认选项。</p>
+<h3 id="direct3d12">Direct3D12</h3>
+<p><strong>可用平台：</strong> Windows</p>
+<p>Direct3D 版本 12 是该 API 的最新版本。目前 Stride 对它的实现不如版本 11 稳定，所以没有默认使用。</p>
+<h3 id="vulkan">Vulkan</h3>
+<p><strong>可用平台：</strong> Windows、Linux、MacOS、Android、iOS</p>
+<p>Vulkan 是现代图形 API，在性能和对渲染执行方式的控制方面有很大优势。它在非 Windows 平台上被用作默认选项。</p>
+<h2 id="更改图形-api">更改图形 API</h2>
+<div class="NOTE">
+<h5>注意</h5>
+<p>目前所有非 Windows 平台只能使用 Vulkan，因为 Direct3D 是 Windows 专属的。</p>
+</div>
+<div class="tabGroup" id="tabgroup_1">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_1_game-studio" role="tab" aria-controls="tabpanel_1_game-studio" data-tab="game-studio" tabindex="0" aria-selected="true">Game Studio</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_manual" role="tab" aria-controls="tabpanel_1_manual" data-tab="manual" tabindex="-1">手动</a>
+</li>
+</ul>
+<section id="tabpanel_1_game-studio" role="tabpanel" data-tab="game-studio">
+
+<ol>
+<li><p>在<strong>解决方案资源管理器</strong>中选择 Windows <a href="../files-and-folders/project-packages/index.html#%E5%B9%B3%E5%8F%B0%E5%8C%85">平台包</a>（以 <code>.Windows</code> 结尾的那个）。</p>
+<p><img src="media/graphics-api-select-platform-package.webp" alt=""></p>
+</li>
+<li><p>在<strong>属性面板</strong>中找到名为<strong>图形 API</strong> 的属性，把它改为所需的值。</p>
+<p><img src="media/graphics-api-property.webp" alt=""></p>
+</li>
+</ol>
+</section>
+<section id="tabpanel_1_manual" role="tabpanel" data-tab="manual" aria-hidden="true" hidden="hidden">
+
+<p>你可以通过把下面这行添加到<a href="../files-and-folders/project-packages/index.html#%E5%B9%B3%E5%8F%B0%E5%8C%85">平台包</a>的 <code>.csproj</code> 文件的 <code>PropertyGroup</code> 中，来手动更改图形 API：</p>
+<pre><code class="lang-xml">&lt;StrideGraphicsApi&gt;NameOfGraphicsAPIHere&lt;/StrideGraphicsApi&gt;
+</code></pre>
+<p>支持以下值：</p>
+<ul>
+<li>Direct3D11</li>
+<li>Direct3D12</li>
+<li>Vulkan</li>
+<li>Null</li>
+</ul>
+</section>
+</div>
+<h2 id="更改编辑器-api">更改编辑器 API</h2>
+<p>Game Studio 的图形 API 与游戏独立设置。要更改它，请转到<strong>编辑 &gt; 设置 &gt; 环境 &gt; 图形 API（仅编辑器）</strong>。重启编辑器后会使用新的 API。</p>
+<p><img src="media/game-studio-graphics-api.webp" alt=""></p>
+<p>你也可以通过命令行传入 <code>--graphics-api ApiNameHere</code> 标志，或把环境变量 <code>STRIDE_GRAPHICS_API</code> 设置为所需值，强制使用特定的 API。</p>
+<h2 id="在运行时检查-api">在运行时检查 API</h2>
+<p>你可以从 <a href="xref:Stride.Graphics.GraphicsDevice.Platform"><code>GraphicsDevice.Platform</code></a> 检查工程正在使用哪个 API。</p>
+<pre><code class="lang-csharp">public override void Update()
+{
+    DebugText.Print($&quot;Graphics API: {GraphicsDevice.Platform}&quot;, new(50, 50));
+}
+</code></pre>
+<h2 id="使用不同-api-构建引擎">使用不同 API 构建引擎</h2>
+<p>从源代码构建引擎时，它只包含对当前操作系统默认图形 API 的支持。要构建所有 API，请在构建参数中把 <code>StrideGraphicsApiDependentBuildAll</code> 设置为 <code>true</code>。</p>
+<pre><code class="lang-bash">msbuild -p:StrideGraphicsApiDependentBuildAll=true ./build/Stride.slnx
+</code></pre>
+<p>如果只想构建选定的 API，请把 <code>StrideGraphicsApis</code> 属性设置为所需值。</p>
+<div class="tabGroup" id="tabgroup_2">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_2_powershell" role="tab" aria-controls="tabpanel_2_powershell" data-tab="powershell" tabindex="0" aria-selected="true">Powershell</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_2_bash" role="tab" aria-controls="tabpanel_2_bash" data-tab="bash" tabindex="-1">Bash</a>
+</li>
+</ul>
+<section id="tabpanel_2_powershell" role="tabpanel" data-tab="powershell">
+
+<pre><code class="lang-powershell">msbuild -p:StrideGraphicsApis=`&quot;Api1`;Api2`&quot; ./build/Stride.slnx
+</code></pre>
+</section>
+<section id="tabpanel_2_bash" role="tabpanel" data-tab="bash" aria-hidden="true" hidden="hidden">
+
+<pre><code class="lang-bash">msbuild -p:StrideGraphicsApis=\&quot;Api1\;Api2\&quot; ./build/Stride.slnx
+</code></pre>
+</section>
+</div>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="../platforms/index.html">平台</a></li>
+<li><a href="../files-and-folders/project-structure.html">工程结构</a></li>
+<li><a href="../files-and-folders/project-packages/index.html">工程包</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

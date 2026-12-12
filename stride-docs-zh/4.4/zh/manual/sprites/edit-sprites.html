@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>编辑精灵 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="编辑精灵 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="编辑精灵">编辑精灵</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">设计</span></p>
+<p><a href="import-sprite-sheets.html">导入精灵图</a>后，你可以使用专用的<strong>精灵编辑器</strong>在精灵图内选择精灵。</p>
+<p>你也可以像编辑其他资产一样，在<strong>属性面板</strong>中编辑精灵属性。</p>
+<h2 id="打开精灵编辑器">打开精灵编辑器</h2>
+<p>要打开精灵编辑器，请在<strong>资产视图</strong>中双击精灵图资产。</p>
+<p>精灵图会在精灵编辑器中打开。</p>
+<p><img src="media/sprite-editor.png" alt="精灵编辑器"></p>
+<h3 id="设置精灵图类型">设置精灵图类型</h3>
+<p>你可以设置精灵图包含的是游戏玩法精灵（<strong>Sprite2D</strong>）还是 UI 精灵（<strong>UI</strong>）。这不会影响精灵在运行时的渲染方式，但可以设置略有不同的属性，详见下面的<strong>精灵属性</strong>。你可以随时更改精灵图类型。</p>
+<p><img src="media/sprite2D-UI.png" alt="选择 Sprite 2D 或 UI"></p>
+<h3 id="添加精灵">添加精灵</h3>
+<ol>
+<li><p>点击<strong>添加空精灵</strong>按钮。</p>
+<p><img src="media/add-sprite-button.png" alt="添加精灵"></p>
+<p>Game Studio 会向列表添加一个空精灵。</p>
+</li>
+<li><p>在右侧的<strong>属性面板</strong>中，在<strong>源</strong>字段指定包含该精灵的精灵图。</p>
+</li>
+</ol>
+<div class="TIP">
+<h5>提示</h5>
+<p>如果要从列表中其他精灵所用的同一张精灵图创建新精灵，通常复制现有精灵更快。要复制精灵，请选择它并点击<strong>复制所选精灵</strong>，或按 <strong>Ctrl + D</strong>。</p>
+<p><img src="media/duplicate-selected-sprites.png" alt="复制所选精灵"></p>
+</div>
+<h3 id="精灵列表">精灵列表</h3>
+<p>精灵编辑器在左侧列出工程中的精灵。每个精灵都有一个索引号；第一个是 <em>[0]</em>，第二个是 <em>[1]</em>，依此类推。你可以在脚本中使用这些索引（参见<a href="use-sprites.html">使用精灵</a>）。</p>
+<p><img src="media/sprite-list.png" alt="精灵列表"></p>
+<p>要更改精灵的顺序（和索引号），请使用 <img src="media/move-sprite-up-and-down.png" alt="上移/下移所选精灵">（<strong>上移/下移所选精灵</strong>）按钮。例如，如果把 <em>[1] 精灵</em>下移，它就会变成 <em>[2] 精灵</em>。</p>
+<p>要重命名列表中的精灵，请双击它并输入新名称。</p>
+<h3 id="设置纹理区域">设置纹理区域</h3>
+<p>你通过在精灵图中定义矩形<strong>纹理区域</strong>来创建精灵。</p>
+<p><img src="media/select-sprite.png" alt="选择精灵区域"></p>
+<p>有三种方法：使用魔棒工具、手动设置区域边缘，或在精灵属性中指定像素坐标。</p>
+<h4 id="使用魔棒">使用魔棒</h4>
+<p><strong>魔棒</strong>会自动选择精灵周围的纹理区域。这通常是选择精灵最快的方法。</p>
+<p><img src="media/magic-wand.gif" alt="魔棒"></p>
+<p>要选择或取消选择魔棒，请点击精灵编辑器工具栏中的图标，或按 <strong>M</strong> 键。</p>
+<p><img src="media/select-magic-wand.png" alt="选择魔棒"></p>
+<p>要选择魔棒识别纹理区域的方式，请使用工具栏中的<strong>下拉列表</strong>。</p>
+<p><img src="media/magic-wand-select-transparency-or-color-key.png" alt="选择透明度或颜色键"></p>
+<ul>
+<li><p><strong>透明度</strong>：魔棒把非透明区域的边缘视为纹理区域的边缘。例如，如果精灵周围是透明空间，它会把纹理区域设置在透明空间的边缘。</p>
+</li>
+<li><p><strong>颜色键</strong>：魔棒使用精灵编辑器中<strong>颜色键</strong>下设置的颜色来识别纹理区域。例如，如果精灵周围是纯黑色（#FF000000），并且你把纯黑色设为颜色键，魔棒会把纹理区域设置在纯黑色空间的边缘。</p>
+</li>
+</ul>
+<h4 id="手动设置纹理区域">手动设置纹理区域</h4>
+<p>你可以拖动纹理区域的边缘，手动重新定位区域。</p>
+<p>
+    <video autoplay loop class="responsive-video" poster="media\select-sprite-borders.jpg">
+       <source src="media/select-sprite-borders.mp4" type="video/mp4">
+    </video>
+</p>
+<h4 id="在属性面板中设置纹理区域">在属性面板中设置纹理区域</h4>
+<p>你可以在<strong>属性面板</strong>的<strong>纹理区域</strong>下定义纹理区域的像素坐标。X 是左边缘，Y 是上边缘，Z 是右边缘，W 是下边缘。</p>
+<p><img src="media/set-texture-region-in-property-grid.png" alt="在属性面板中设置纹理区域"></p>
+<h4 id="使用整张精灵图作为精灵">使用整张精灵图作为精灵</h4>
+<p>如果你想把整张精灵图图像用作精灵，可以点击工具栏中的<strong>对此精灵使用整张图像</strong>快速完成。当精灵图中只有一个精灵时，这很有用。</p>
+<p><img src="media/use-entire-sprite-sheet.png" alt="使用整张精灵图"></p>
+<h3 id="设置透明度">设置透明度</h3>
+<p>默认情况下，Stride 在运行时会把精灵图中的透明区域视为透明。或者，你可以把某种关键颜色设为透明。为此，请选择<strong>使用颜色键</strong>并定义颜色。例如，如果设置纯黑色（#FF000000），纯黑色区域在运行时就是透明的。</p>
+<p><img src="media/color-key.png" alt="选择颜色键"></p>
+<p>你也可以使用<strong>取色器</strong>工具从精灵图中选择颜色。</p>
+<p><img src="media/color-picker.png" alt="取色器"></p>
+<h2 id="精灵属性">精灵属性</h2>
+<p>你可以在<strong>属性面板</strong>中设置单个精灵的属性。</p>
+<p><img src="media/adjust-frame-properties.png" alt="调整帧属性"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>源</td>
+<td>精灵图的路径</td>
+</tr>
+<tr>
+<td>名称</td>
+<td>此精灵的名称。你也可以在精灵编辑器的精灵列表中双击精灵来编辑</td>
+</tr>
+<tr>
+<td>纹理区域</td>
+<td>此精灵使用的精灵图区域</td>
+</tr>
+<tr>
+<td>每单位像素数</td>
+<td>表示场景中一个单位的像素数。该数字越大，精灵在场景中渲染得越小</td>
+</tr>
+<tr>
+<td>方向</td>
+<td>如果选择 <strong>Rotated90</strong>，Stride 会在运行时把精灵旋转 90 度</td>
+</tr>
+<tr>
+<td>中心</td>
+<td>精灵中心的位置，以像素为单位。默认中心为 <strong>0, 0</strong>。注意：仅当精灵编辑器中的精灵图类型设为 <strong>Sprite2D</strong> 时，此属性才可用。</td>
+</tr>
+<tr>
+<td>中心相对中间</td>
+<td>让“中心”属性中的值表示精灵中心相对于精灵中间的偏移。注意：仅当精灵编辑器中的精灵图类型设为 <strong>Sprite2D</strong> 时，此属性才可用。</td>
+</tr>
+<tr>
+<td>边框</td>
+<td>精灵边框的大小（以像素为单位，即拉伸时不变形的区域）。X 是左边框，Y 是上边框，Z 是右边框，W 是下边框。更多信息请参阅<a href="set-sprite-borders.html">设置精灵边框</a>。注意：仅当左侧精灵图设为 <strong>UI</strong> 时，此属性才可用。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="精灵图属性">精灵图属性</h2>
+<p>你也可以设置整个精灵图资产的属性。要访问这些属性：</p>
+<ul>
+<li><p>在<strong>资产视图</strong>中选择精灵图资产，然后在<strong>属性面板</strong>中设置属性，或者</p>
+</li>
+<li><p>在精灵编辑器中点击<strong>精灵图属性</strong>。</p>
+<p><img src="media/sprite-sheet-properties-button.png" alt="精灵图属性按钮"></p>
+</li>
+</ul>
+<p>许多属性与纹理属性相同。</p>
+<p><img src="media/sprite-sheet-properties.png" alt="精灵图属性"></p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图集类型</td>
+<td>指定此精灵图用于 2D 精灵还是 UI 元素。如果选择<strong>用于 UI 的精灵图</strong>，就可以在精灵中定义<a href="set-sprite-borders.html">精灵边框</a>。</td>
+</tr>
+<tr>
+<td>颜色键颜色</td>
+<td>运行时用于透明的颜色。仅在下方选择了<strong>启用颜色键</strong>时应用</td>
+</tr>
+<tr>
+<td>启用颜色键</td>
+<td>运行时使用<strong>颜色键颜色</strong>属性中设置的颜色作为透明色。如果未选择，工程会改用精灵图的透明区域</td>
+</tr>
+<tr>
+<td>压缩</td>
+<td>根据目标平台把纹理压缩为相应格式。最终纹理大小将是 4 的倍数。</td>
+</tr>
+<tr>
+<td>色彩空间</td>
+<td>精灵图中精灵的色彩空间（自动、线性或 Gamma）</td>
+</tr>
+<tr>
+<td>Alpha</td>
+<td>精灵图中所有精灵转换成的纹理 Alpha 格式（无、蒙版、显式、插值或自动）</td>
+</tr>
+<tr>
+<td>生成 Mipmap</td>
+<td>为精灵图中的所有精灵生成 Mipmap</td>
+</tr>
+<tr>
+<td>预乘 Alpha</td>
+<td>把图像的所有颜色分量乘以其 Alpha 分量</td>
+</tr>
+<tr>
+<td>允许多重打包</td>
+<td>如果精灵无法放入单个图集，则生成多个图集纹理</td>
+</tr>
+<tr>
+<td>允许旋转</td>
+<td>在精灵图内旋转精灵以优化空间。这不会影响精灵在运行时的显示方式。</td>
+</tr>
+<tr>
+<td>边框大小</td>
+<td>精灵周围边框的大小（以像素为单位）。这可以防止精灵图出现副作用。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="import-sprite-sheets.html">导入精灵图</a></li>
+<li><a href="set-sprite-borders.html">设置精灵边框</a></li>
+<li><a href="use-sprites.html">使用精灵</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

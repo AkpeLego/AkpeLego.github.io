@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 Dispatcher | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 Dispatcher | Stride API " name="title"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Threading_Dispatcher.md&amp;value=---%0Auid%3A%20Stride.Core.Threading.Dispatcher%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Threading.Dispatcher">
+<h1 class="text-break" data-uid="Stride.Core.Threading.Dispatcher" id="Stride_Core_Threading_Dispatcher">
+类   Dispatcher  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/Dispatcher.ForEach.cs/#L8" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Threading.html">Threading</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.dll</dd></dl>
+</div>
+<div class="markdown summary"></div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static class Dispatcher</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">Dispatcher</span></div>
+</dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Threading.Dispatcher.MaxDegreeOfParallelism*" id="Stride_Core_Threading_Dispatcher_MaxDegreeOfParallelism_"></a>
+<h3 data-uid="Stride.Core.Threading.Dispatcher.MaxDegreeOfParallelism" id="Stride_Core_Threading_Dispatcher_MaxDegreeOfParallelism">
+  MaxDegreeOfParallelism
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/Dispatcher.cs/#L23" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static int MaxDegreeOfParallelism { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Threading.Dispatcher.ForBatched*" id="Stride_Core_Threading_Dispatcher_ForBatched_"></a>
+<h3 data-uid="Stride.Core.Threading.Dispatcher.ForBatched``1(System.Int32,``0)" id="Stride_Core_Threading_Dispatcher_ForBatched__1_System_Int32___0_">
+  ForBatched&lt;TJob&gt;(int, TJob)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/Dispatcher.cs/#L55" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>产生最少的间接费用的调用，其他方法都建立在这个方法之上。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void ForBatched&lt;TJob&gt;(int items, TJob batchJob) where TJob : Dispatcher.IBatchJob</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>items</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要处理的项目数量，这个总数将分为多个批次，每批次运行<code class="typeparamref">TJob</code>。<a class="xref" href="Stride.Core.Threading.Dispatcher.IBatchJob.html#Stride_Core_Threading_Dispatcher_IBatchJob_Process_System_Int32_System_Int32_">进程( int, int)</a>包含该批物项的范围</p>
+</dd>
+<dt><code>batchJob</code> <span class="xref">TJob</span></dt>
+<dd><p>运行此任务的所有线程中共享的对象， 如果 TJob 是构造器， 每个线程都会用它唯一的复制件来工作。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TJob</code></dt>
+<dd></dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception">Exception</a></dt>
+<dd><p>投出批次：没有新批次开始，一旦运行批次结束，第一个例外在呼叫者范围重新投放。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Threading.Dispatcher.ForBatched*" id="Stride_Core_Threading_Dispatcher_ForBatched_"></a>
+<h3 data-uid="Stride.Core.Threading.Dispatcher.ForBatched``1(System.Int32,``0,System.Action{``0,System.Int32,System.Int32})" id="Stride_Core_Threading_Dispatcher_ForBatched__1_System_Int32___0_System_Action___0_System_Int32_System_Int32__">
+  ForBatched&lt;TState&gt;(int, TState, Action&lt;TState, int, int&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/Dispatcher.ForBatched.cs/#L15" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>拆分数<code class="paramref">items</code>分批进行并运行<code class="paramref">executeBatch</code>每批，多条线。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void ForBatched&lt;TState&gt;(int items, TState state, Action&lt;TState, int, int&gt; executeBatch)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>items</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>要处理的项目数量。</p>
+</dd>
+<dt><code>state</code> <span class="xref">TState</span></dt>
+<dd><p>每一个值<code class="paramref">executeBatch</code>打电话</p>
+</dd>
+<dt><code>executeBatch</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-3">Action</a>&lt;TState, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+<dd><p>与州及批量范围合称，从包容到独占。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TState</code></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_Threading_Dispatcher_ForBatched__1_System_Int32___0_System_Action___0_System_Int32_System_Int32___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>使用一个<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/static">static</a>羊肉和通过它需要的东西<code class="paramref">state</code>，因此不分配电话。</p>
+</div>
+<a data-uid="Stride.Core.Threading.Dispatcher.ForBatched*" id="Stride_Core_Threading_Dispatcher_ForBatched_"></a>
+<h3 data-uid="Stride.Core.Threading.Dispatcher.ForBatched``1(System.Int32,``0@,)" id="Stride_Core_Threading_Dispatcher_ForBatched__1_System_Int32___0___">
+  ForBatched&lt;T&gt;(int, ref T, delegate*&lt;ref T, int, int, void&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/Dispatcher.ForBatched.cs/#L38" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void ForBatched&lt;T&gt;(int items, ref T parameter, delegate*&lt;ref T, int, int, void&gt; executeBatch)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>items</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+<dt><code>parameter</code> <span class="xref">T</span></dt>
+<dd></dd>
+<dt><code>executeBatch</code> delegate*&lt;ref T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.void">void</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Threading.Dispatcher.ForBatched*" id="Stride_Core_Threading_Dispatcher_ForBatched_"></a>
+<h3 data-uid="Stride.Core.Threading.Dispatcher.ForBatched``1(System.Int32,``0@,)" id="Stride_Core_Threading_Dispatcher_ForBatched__1_System_Int32___0___">
+  ForBatched&lt;T&gt;(int, ref T, delegate*&lt;ref T, int, int, void&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/Dispatcher.ForBatched.cs/#L38" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void ForBatched&lt;T&gt;(int items, ref T parameter, delegate*&lt;ref T, int, int, void&gt; executeBatch)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>items</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+<dt><code>parameter</code> <span class="xref">T</span></dt>
+<dd></dd>
+<dt><code>executeBatch</code> delegate*&lt;ref T, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.void">void</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Threading.Dispatcher.ForEach*" id="Stride_Core_Threading_Dispatcher_ForEach_"></a>
+<h3 data-uid="Stride.Core.Threading.Dispatcher.ForEach``2(System.Collections.Generic.IReadOnlyList{``0},``1,System.Action{``1,``0})" id="Stride_Core_Threading_Dispatcher_ForEach__2_System_Collections_Generic_IReadOnlyList___0____1_System_Action___1___0__">
+  ForEach&lt;T, TState&gt;(IReadOnlyList&lt;T&gt;, TState, Action&lt;TState, T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/Dispatcher.ForEach.cs/#L17" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>运行<code class="paramref">action</code>每个项目<code class="paramref">collection</code>在多个线条上。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void ForEach&lt;T, TState&gt;(IReadOnlyList&lt;T&gt; collection, TState state, Action&lt;TState, T&gt; action)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>collection</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;T&gt;</dt>
+<dd><p>要处理的项目。</p>
+</dd>
+<dt><code>state</code> <span class="xref">TState</span></dt>
+<dd><p>每一个值<code class="paramref">action</code>打电话</p>
+</dd>
+<dt><code>action</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-2">Action</a>&lt;TState, T&gt;</dt>
+<dd><p>随州及项召。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd></dd>
+<dt><code>TState</code></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_Threading_Dispatcher_ForEach__2_System_Collections_Generic_IReadOnlyList___0____1_System_Action___1___0___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>使用一个<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/static">static</a>羊肉和通过它需要的东西<code class="paramref">state</code>，因此不分配电话。</p>
+</div>
+<a data-uid="Stride.Core.Threading.Dispatcher.For*" id="Stride_Core_Threading_Dispatcher_For_"></a>
+<h3 data-uid="Stride.Core.Threading.Dispatcher.For``1(System.Int32,System.Int32,``0,System.Action{``0,System.Int32})" id="Stride_Core_Threading_Dispatcher_For__1_System_Int32_System_Int32___0_System_Action___0_System_Int32__">
+  For&lt;TState&gt;(int, int, TState, Action&lt;TState, int&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/Dispatcher.For.cs/#L16" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>运行<code class="paramref">action</code>每个索引<code class="paramref">fromInclusive</code>改为<code class="paramref">toExclusive</code>在多个线条上。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void For&lt;TState&gt;(int fromInclusive, int toExclusive, TState state, Action&lt;TState, int&gt; action)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>fromInclusive</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>第一指数。</p>
+</dd>
+<dt><code>toExclusive</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd><p>上一部之后的索引。</p>
+</dd>
+<dt><code>state</code> <span class="xref">TState</span></dt>
+<dd><p>每一个值<code class="paramref">action</code>打电话</p>
+</dd>
+<dt><code>action</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-2">Action</a>&lt;TState, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</dt>
+<dd><p>以州及索引召之。</p>
+</dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>TState</code></dt>
+<dd></dd>
+</dl>
+<h4 class="section" id="Stride_Core_Threading_Dispatcher_For__1_System_Int32_System_Int32___0_System_Action___0_System_Int32___remarks">备注</h4>
+<div class="markdown level1 remarks"><p>使用一个<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/static">static</a>羊肉和通过它需要的东西<code class="paramref">state</code>，因此不分配电话。</p>
+</div>
+<a data-uid="Stride.Core.Threading.Dispatcher.Sort*" id="Stride_Core_Threading_Dispatcher_Sort_"></a>
+<h3 data-uid="Stride.Core.Threading.Dispatcher.Sort``1(Stride.Core.Collections.FastList{``0},System.Collections.Generic.IComparer{``0})" id="Stride_Core_Threading_Dispatcher_Sort__1_Stride_Core_Collections_FastList___0__System_Collections_Generic_IComparer___0__">
+  Sort&lt;T&gt;(FastList&lt;T&gt;, IComparer&lt;T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/Dispatcher.cs/#L166" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Obsolete("This method will be removed in the future alongside FastList. We will have an alternative using Span&lt;T&gt; which you will be able to fallback to.")]
+public static void Sort&lt;T&gt;(FastList&lt;T&gt; collection, IComparer&lt;T&gt; comparer)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>collection</code> <a class="xref" href="Stride.Core.Collections.FastList-1.html">FastList</a>&lt;T&gt;</dt>
+<dd></dd>
+<dt><code>comparer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icomparer-1">IComparer</a>&lt;T&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Threading.Dispatcher.Sort*" id="Stride_Core_Threading_Dispatcher_Sort_"></a>
+<h3 data-uid="Stride.Core.Threading.Dispatcher.Sort``1(Stride.Core.Threading.ConcurrentCollector{``0},System.Collections.Generic.IComparer{``0})" id="Stride_Core_Threading_Dispatcher_Sort__1_Stride_Core_Threading_ConcurrentCollector___0__System_Collections_Generic_IComparer___0__">
+  Sort&lt;T&gt;(ConcurrentCollector&lt;T&gt;, IComparer&lt;T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/Dispatcher.cs/#L161" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Sort&lt;T&gt;(ConcurrentCollector&lt;T&gt; collection, IComparer&lt;T&gt; comparer)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>collection</code> <a class="xref" href="Stride.Core.Threading.ConcurrentCollector-1.html">ConcurrentCollector</a>&lt;T&gt;</dt>
+<dd></dd>
+<dt><code>comparer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icomparer-1">IComparer</a>&lt;T&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Threading.Dispatcher.Sort*" id="Stride_Core_Threading_Dispatcher_Sort_"></a>
+<h3 data-uid="Stride.Core.Threading.Dispatcher.Sort``1(``0[],System.Int32,System.Int32,System.Collections.Generic.IComparer{``0})" id="Stride_Core_Threading_Dispatcher_Sort__1___0___System_Int32_System_Int32_System_Collections_Generic_IComparer___0__">
+  Sort&lt;T&gt;(T[], int, int, IComparer&lt;T&gt;)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/Dispatcher.cs/#L187" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>排序范围<code class="paramref">collection</code>，在线程之间将2 048个以上的项目分割。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static void Sort&lt;T&gt;(T[] collection, int index, int length, IComparer&lt;T&gt; comparer)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>collection</code> T[]</dt>
+<dd></dd>
+<dt><code>index</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+<dt><code>length</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+<dd></dd>
+<dt><code>comparer</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icomparer-1">IComparer</a>&lt;T&gt;</dt>
+<dd></dd>
+</dl>
+<h4 class="section">类型参数</h4>
+<dl class="parameters">
+<dt><code>T</code></dt>
+<dd></dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd><p><code class="paramref">comparer</code>扔进去<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.array.sort#system-array-sort-1(-0()-system-int32-system-int32-system-collections-generic-icomparer((-0)))">排序&lt;T&gt;(T[], int, int, imparer&lt;T&gt;)</a>，将每个范围最多2 048项排序；比较者的例外是内在例外。</p>
+</dd>
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.exception">Exception</a></dt>
+<dd><p><code class="paramref">comparer</code>当更大的范围被拆分时扔出； 一旦其他线程停止， 就会重新扔出。</p>
+</dd>
+</dl>
+<h2 class="section" id="events">事件</h2>
+<h3 data-uid="Stride.Core.Threading.Dispatcher.OnMaxDegreeOfParallelismChanged" id="Stride_Core_Threading_Dispatcher_OnMaxDegreeOfParallelismChanged">
+  OnMaxDegreeOfParallelismChanged
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/Dispatcher.cs/#L39" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static event Action? OnMaxDegreeOfParallelismChanged</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action">Action</a></dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/core/Stride.Core/Threading/Dispatcher.ForEach.cs/#L8">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

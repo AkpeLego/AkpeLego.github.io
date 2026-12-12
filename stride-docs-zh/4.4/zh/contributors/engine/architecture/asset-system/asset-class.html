@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>资产类 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="资产类 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="资产类">资产类</h1>
+
+<h2 id="作用">作用</h2>
+<p>资产类是资产的设计时表示形式。一个实例被序列化为磁盘上的 <code>.sdXXX</code> YAML 文件，并由 GameStudio 加载，在那里它保存作者在编辑器中设置的所有属性。在构建管线中，编译器读取此类的一个实例并把它转换为运行时类型。资产类从不在运行时加载——只有编译输出会被加载。</p>
+<h2 id="选择基类">选择基类</h2>
+<table>
+<thead>
+<tr>
+<th>基类</th>
+<th>使用时机</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Asset</code></td>
+<td>资产的数据完全在 GameStudio 中定义（没有外部源文件）。</td>
+<td><code>MaterialAsset</code>、<code>SpriteSheetAsset</code></td>
+</tr>
+<tr>
+<td><code>AssetWithSource</code></td>
+<td>资产从外部文件（例如 <code>.fbx</code>、<code>.png</code>）导入数据。提供类型为 <code>UFile</code> 的 <code>Source</code> 属性。</td>
+<td><code>TextureAsset</code>、<code>SoundAsset</code>、<code>HeightmapAsset</code></td>
+</tr>
+<tr>
+<td><code>AssetComposite</code></td>
+<td>资产由命名的子部分组成，这些子部分可以在派生资产中被单独引用和覆盖。</td>
+<td><code>SceneAsset</code>、<code>PrefabAsset</code></td>
+</tr>
+<tr>
+<td><code>AssetCompositeHierarchy&lt;TAssetPartDesign, TAssetPart&gt;</code></td>
+<td>类似 <code>AssetComposite</code>，但各部分之间有父子层级。用于场景和预制体。除非需要树状结构，否则优先使用 <code>AssetComposite</code>。</td>
+<td><code>SceneAsset</code>、<code>PrefabAsset</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>决策：</strong> 从 <code>Asset</code> 开始。如果资产的主要内容来自 Stride 未生成的磁盘文件，则升级为 <code>AssetWithSource</code>。只有当资产必须支持按部分的原型继承时，才使用 <code>AssetComposite</code>。</p>
+</blockquote>
+<h2 id="必需特性">必需特性</h2>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>必需？</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[DataContract(&quot;Name&quot;)]</code></td>
+<td>是</td>
+<td>YAML 序列化名称。在所有资产中必须唯一。使用简短、稳定的 PascalCase 字符串（例如 <code>&quot;SpriteSheet&quot;</code>、<code>&quot;Texture&quot;</code>）。</td>
+</tr>
+<tr>
+<td><code>[AssetDescription(&quot;.sdXXX&quot;)]</code></td>
+<td>是</td>
+<td>为该资产类型注册文件扩展名。多个扩展名：<code>&quot;.sdm3d;pdxm3d&quot;</code>（只有第一个扩展名带前导点——后续扩展名省略）。主扩展名在所有资产类型中必须唯一。</td>
+</tr>
+<tr>
+<td><code>[AssetContentType(typeof(RuntimeType))]</code></td>
+<td>是</td>
+<td>把这个设计时类映射到它的运行时类型。由 <code>AssetRegistry</code> 和构建管线使用。</td>
+</tr>
+<tr>
+<td><code>[AssetFormatVersion(packageName, currentConst, initialVersion)]</code></td>
+<td>是</td>
+<td>声明当前序列化版本和初始版本（用于触发升级器）。对引擎资产，<code>packageName</code> 是 <code>StrideConfig.PackageName</code>（<code>&quot;Stride&quot;</code>）。</td>
+</tr>
+<tr>
+<td><code>[AssetUpgrader(...)]</code></td>
+<td>提高版本时</td>
+<td>参见下面的版本控制一节。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="属性约定">属性约定</h2>
+<ul>
+<li>在每个应被序列化的公共属性上使用 <code>[DataMember(N)]</code>，其中 <code>N</code> 是决定 YAML 字段顺序的整数。留出间隔（例如 <code>10</code>、<code>20</code>、<code>30</code>），以便将来插入而无需重新编号。</li>
+<li>在绝不应被序列化的属性（计算值、缓存）上使用 <code>[DataMemberIgnore]</code>。</li>
+<li>资产类上的属性是面向编辑器的设置。让资产类保持不含设计时不可用的引擎类型（着色器对象、GPU 资源等）。</li>
+<li>当资产在设计时引用另一个资产时，成员类型应为运行时类型（例如 <code>Texture</code>），而不是资产类型（<code>TextureAsset</code>）。在编译期间，<code>AttachedReferenceManager</code> 把资产引用作为 URL 记录在运行时对象上。</li>
+</ul>
+<h2 id="文件扩展名命名">文件扩展名命名</h2>
+<ul>
+<li><p>引擎资产扩展名使用 <code>.sd</code> 前缀，后跟一个简短缩写：<code>.sdtex</code>、<code>.sdmat</code>、<code>.sdm3d</code>、<code>.sdsheet</code>、<code>.sdscene</code>、<code>.sdprefab</code>。</p>
+</li>
+<li><p>扩展名不区分大小写，并且在整个引擎中必须全局唯一。</p>
+</li>
+<li><p>在 <code>[AssetDescription]</code> 中注册新扩展名。通过搜索验证唯一性：</p>
+<pre><code>grep -rn 'AssetDescription(&quot;\.sd' sources/ --include=&quot;*.cs&quot;
+</code></pre>
+</li>
+</ul>
+<h2 id="版本控制与升级器">版本控制与升级器</h2>
+<p>任何会使现有 <code>.sdXXX</code> 文件无法读取的序列化属性名或类型更改都需要提高版本。如果更改纯粹是增量的——一个带默认值的新可选属性——严格来说不必提高版本，但这是良好实践，因为它使迁移边界显式化，并允许升级器为较旧的文件设置合理的默认值。</p>
+<p>提高版本的步骤：</p>
+<ol>
+<li>把 <code>CurrentVersion</code> 常量更新为新的版本字符串（例如 <code>&quot;2.0.0.0&quot;</code>）。</li>
+<li>添加一个 <code>[AssetUpgrader]</code> 特性，指向一个新的升级器类。</li>
+<li>实现该升级器。</li>
+</ol>
+<pre><code>[AssetUpgrader(StrideConfig.PackageName, &quot;1.0.0.0&quot;, &quot;2.0.0.0&quot;, typeof(%%AssetName%%V2Upgrader))]
+public sealed class %%AssetName%%Asset : Asset { ... }
+
+internal class %%AssetName%%V2Upgrader : AssetUpgraderBase
+{
+    protected override void UpgradeAsset(
+        AssetMigrationContext context,
+        PackageVersion currentVersion,
+        PackageVersion targetVersion,
+        dynamic asset,
+        PackageLoadingAssetFile assetFile,
+        OverrideUpgraderHint overrideHint)
+    {
+        // 修改资产动态对象以匹配新架构。
+        // 例如 asset.NewPropertyName = asset.OldPropertyName;
+        //      asset.OldPropertyName = DynamicYamlEmpty.Default;
+    }
+}
+</code></pre>
+<p>优先使用 <code>AssetUpgraderBase</code>，而不是直接实现 <code>IAssetUpgrader</code> ——它处理 YAML 的底层管道，并公开一个更简单的 <code>UpgradeAsset</code> 重写，带有节点的动态视图。直接实现 <code>IAssetUpgrader</code> 需要处理原始的 <code>YamlMappingNode</code> 并手动调用 <code>SetSerializableVersion</code>。</p>
+<h2 id="程序集位置">程序集位置</h2>
+<p>引擎资产类位于 <code>sources/engine/Stride.Assets/</code>（核心引擎资产）或某个特性专用程序集中，例如 <code>sources/engine/Stride.Assets.Models/</code>。该程序集必须在其 <code>Module.cs</code> 初始化器中注册到 <code>AssemblyCommonCategories.Assets</code>（参见 <a href="registration.html">registration.md</a>）。资产类不得位于仅限编辑器的程序集中——构建管线在编辑器进程之外运行，必须能在不依赖任何编辑器的情况下加载和实例化资产类。</p>
+<h2 id="模板">模板</h2>
+<pre><code>using Stride.Core;
+using Stride.Core.Assets;
+using Stride.Core.Assets.Compiler;
+
+namespace Your.Namespace;
+
+[DataContract(&quot;%%AssetName%%&quot;)]
+[AssetDescription(FileExtension)]
+[AssetContentType(typeof(%%AssetName%%))]               // 运行时类型
+[AssetFormatVersion(StrideConfig.PackageName, CurrentVersion, &quot;1.0.0.0&quot;)]
+// 当你提高 CurrentVersion 时在此添加 [AssetUpgrader(...)] —— 参见上面的版本控制一节
+public sealed class %%AssetName%%Asset : Asset          // 或 AssetWithSource
+{
+    private const string CurrentVersion = &quot;1.0.0.0&quot;;
+    public const string FileExtension = &quot;.sd%%shortname%%&quot;;  // 选择一个唯一的扩展名
+
+    [DataMember(10)]
+    public SomeType SomeProperty { get; set; }
+}
+</code></pre>
+<div class="NOTE">
+<h5>注意</h5>
+<h5 id="注意">注意</h5>
+<p>**对于游戏项目：** 把 <code>StrideConfig.PackageName</code> 替换为与你游戏包名匹配的字符串字面量（例如 <code>&quot;MyGame&quot;</code>）。其余模式完全相同。</p>
+</div>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

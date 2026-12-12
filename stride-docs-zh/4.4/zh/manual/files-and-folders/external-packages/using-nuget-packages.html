@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>使用 NuGet 包 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="使用 NuGet 包 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="使用-nuget-包">使用 NuGet 包</h1>
+
+<p><span class="badge text-bg-primary">中级</span></p>
+<p>本指南介绍如何在 Stride 中使用外部 NuGet 包。</p>
+<h2 id="基本思路">基本思路</h2>
+<p>外部 NuGet 包可以<strong>作为另一个工程包的依赖项</strong>添加（对 .NET 开发者来说：作为另一个 C# 项目的依赖项）。</p>
+<p>大多数情况下，你会把它添加到<strong>主要的非平台工程包</strong>中（例如 <strong>MyGame.Game</strong>，而不是 <strong>MyGame.Windows</strong>），其中包含大部分代码和资产。</p>
+<h2 id="寻找-nuget-包">寻找 NuGet 包</h2>
+<p>NuGet 包托管在 <a href="https://nuget.org">nuget.org</a> 上。<strong>你可以用这个网站搜索它们</strong>。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>也可以托管自己的 NuGet 源，用于组织内部使用的包。有关更多信息，请阅读<a href="https://learn.microsoft.com/en-us/nuget/hosting-packages/overview">微软的文章</a>。</p>
+</div>
+<p>另外，检查你选择的 IDE 是否有内置的包浏览器（例如 Visual Studio）。</p>
+<h2 id="把外部-nuget-包添加为依赖项">把外部 NuGet 包添加为依赖项</h2>
+<div class="NOTE">
+<h5>注意</h5>
+<p>目前无法使用 <strong>Game Studio</strong> 完成此操作。</p>
+</div>
+<div class="tabGroup" id="tabgroup_1">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_1_add-visual-studio" role="tab" aria-controls="tabpanel_1_add-visual-studio" data-tab="add-visual-studio" tabindex="0" aria-selected="true">Visual Studio</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_1_add-command-line" role="tab" aria-controls="tabpanel_1_add-command-line" data-tab="add-command-line" tabindex="-1">命令行</a>
+</li>
+</ul>
+<section id="tabpanel_1_add-visual-studio" role="tabpanel" data-tab="add-visual-studio">
+
+<p>在<strong>解决方案资源管理器</strong>面板中，右键单击要添加 NuGet 包的工程包，然后选择<strong>管理 NuGet 包...</strong></p>
+<p><img src="media/visual-studio-manage-nuget-context-menu.webp" alt=""></p>
+<p>选择<strong>浏览</strong>选项卡，搜索要添加的包。</p>
+<p><img src="media/visual-studio-nuget-browser.webp" alt=""></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果没有显示任何包，请确保<strong>包源</strong>设置为 <strong>nuget.org</strong>。</p>
+<p><img src="media/visual-studio-manage-nuget-source.webp" alt=""></p>
+</div>
+<div class="NOTE">
+<h5>注意</h5>
+<p>如果要找的包没有出现，请尝试勾选<strong>包括预发布版本</strong>复选框。</p>
+<p><img src="media/visual-studio-manage-nuget-prerelease.webp" alt=""></p>
+</div>
+<p>选择包之后，点击右侧的<strong>安装</strong>按钮。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>记得保存！</p>
+</div>
+</section>
+<section id="tabpanel_1_add-command-line" role="tabpanel" data-tab="add-command-line" aria-hidden="true" hidden="hidden">
+
+<p>如果你的 IDE 没有添加 NuGet 包的方式，可以在终端中使用 <code>dotnet</code> 命令。</p>
+<pre><code class="lang-bash">dotnet add Path/To/Project/Package package NameOfNugetPackage
+</code></pre>
+</section>
+</div>
+<h2 id="在-game-studio-中使用资产">在 Game Studio 中使用资产</h2>
+<div class="NOTE">
+<h5>注意</h5>
+<p>这仅适用于包含自定义 Stride 资产的包。</p>
+</div>
+<p>在 <strong>Game Studio</strong> 的<strong>解决方案资源管理器</strong>面板中，展开<strong>外部包</strong>并查找刚添加的包。</p>
+<p><img src="media/game-studio-external-package-assets.webp" alt=""></p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>可能需要重新加载工程，包才会显示出来。</p>
+</div>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="what-is-nuget.html">什么是 NuGet</a></li>
+<li><a href="../project-packages/dependencies.html">依赖项</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

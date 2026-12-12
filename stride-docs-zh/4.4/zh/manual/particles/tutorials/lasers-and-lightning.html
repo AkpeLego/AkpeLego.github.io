@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>教程：激光与闪电 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="教程：激光与闪电 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../../favicon.ico">
+      <link rel="stylesheet" href="../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../toc.html">
+      <meta name="docfx:tocrel" content="../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="教程激光与闪电">教程：激光与闪电</h1>
+
+<p><span class="badge text-bg-primary">中级</span>
+<span class="badge text-bg-success">美术</span>
+<span class="badge text-bg-success">程序员</span></p>
+<p>本教程介绍如何使用粒子和自定义材质创建激光与闪电。</p>
+<p>假设我们想创建这样一道闪电弧：</p>
+<p><img src="media/particles-tutorials-lasers-1.gif" alt="media/particles-tutorials-lasers-1.gif"></p>
+<p>这个效果是一条带状条带，它：</p>
+<ul>
+<li><p>连接两个固定点</p>
+</li>
+<li><p>极快地改变位置</p>
+</li>
+<li><p>可以渲染为单条带</p>
+</li>
+</ul>
+<p>由于闪电是单线条带，我们可以用带状粒子形状构建器来渲染它，但有几个重要区别。这些粒子：</p>
+<ul>
+<li><p>同时生成，而不是依次生成</p>
+</li>
+<li><p>出现在一条直线或弧线上，但位置带有半随机性，以营造闪电的错觉</p>
+</li>
+<li><p>应该非常快地重新出现</p>
+</li>
+</ul>
+<h2 id="同时生成">同时生成</h2>
+<p>我们可以创建一个逐帧生成器，让它在<strong>每一</strong>帧生成一定数量的粒子（比如 50 个）。</p>
+<p>由于我们只需要同时看到一组粒子，因此把发射器上的最大粒子数限制为 50，并让它们具有相同的生命周期（例如 0.2 秒）。</p>
+<p>这意味着生成器会尝试每帧发射 50 个粒子，但由于我们限制了数量，它只会在第一帧生成 50 个粒子。</p>
+<p>它们的生命周期相同，因此当它们同时死亡时，新的一批 50 个粒子就会生成。</p>
+<h4 id="连接两点">连接两点</h4>
+<p>我们将使用**位置（弧形）**初始化器。它会从另一个实体选取第二个点，并把粒子的位置设置为位于发射器和目标实体之间的弧线上。</p>
+<p>勾选“有序”复选框，可以强制粒子从发射器开始向目标实体移动，按相等间距排列。
+当我们用带状粒子形状构建器渲染它们时，这一点很重要，因为如果它们沿着弧线随机（无序）出现，结果会一团糟。
+我们还必须添加生成顺序初始化器，并按顺序对粒子排序（这对所有带状粒子都适用，不只是闪电。）</p>
+<p>弧形位置初始化器还允许随机偏移，我们把它设置为一个较小的值。</p>
+<h4 id="快速改变位置">快速改变位置</h4>
+<p>我们可以把粒子的生命周期设为一个很小的值（例如 0.2 秒）。使用时间缩放参数，我们还可以控制整个粒子系统的速度。</p>
+<p>为了更好地说明这里发生了什么，下面是用公告板形状构建器代替带状粒子、并把速度放慢 30 倍的同样效果：</p>
+<p><img src="media/particles-tutorials-lasers-2.gif" alt="media/particles-tutorials-lasers-2.gif"></p>
+<h4 id="移动的闪电">移动的闪电</h4>
+<p>还有一种方法可以让闪电弧从 A 点移动到 B 点，而不是保持静止。</p>
+<p><img src="media/particles-tutorials-lasers-3.gif" alt="media/particles-tutorials-lasers-3.gif"></p>
+<p>我们需要做一些调整：</p>
+<ul>
+<li><p>把生成速率调低。上面的例子使用 600/秒，并以 0.1 的时间缩放播放，这意味着大约每帧 1 个粒子。</p>
+</li>
+<li><p>在弧形定位器上设置固定数量（50）。因为它根据<em>每</em>帧生成的粒子数来插值距离，如果按顺序生成，它们都会停留在弧线的起始处。把数量设为 50，就是告诉弧形定位器总共有 50 个粒子。</p>
+</li>
+<li><p>给生成器设置延迟，让旧的闪电弧在重新开始之前完全消失。否则，带状粒子会错误地把新旧粒子连接在一起，因为它不知道如何拆分它们。</p>
+</li>
+</ul>
+<h2 id="用粒子创建激光">用粒子创建激光</h2>
+<p>用粒子创建激光与创建闪电非常相似。实际上我们需要更少的粒子，因为激光是笔直的，不会偏离。
+把弧形定位器的弧高设为 0，随机偏移设为 (0, 0, 0)，我们就能沿着一条直线生成粒子。如果需要，可以让它们的尺寸略有不同，让激光束看起来闪闪发光。</p>
+<p>关于激光要注意的一点是：通常当目标移动时，你希望激光随之移动。由于弧形定位器是初始化器而不是更新器，它对已经生成的粒子没有影响，这些粒子会留在原地。有三种方法可以解决这个问题。</p>
+<ul>
+<li><p>非常快地生成粒子。如果它们只存活 1-2 帧，激光的重建速度会快到用户察觉不到任何视觉差异。</p>
+</li>
+<li><p>在局部空间中生成粒子。这意味着它们会随发射器一起移动，但你必须旋转和缩放发射器，使其始终指向目标实体。</p>
+</li>
+<li><p>创建自定义更新器。如果你创建一个与弧形定位器类似（或更简单）的自定义后更新器，就可以强制它每帧更新粒子位置，即使两个点在移动，也能正确地把它们放在两点之间。</p>
+</li>
+</ul>
+<p>根据你要制作的游戏类型，每种方案都各有利弊。每帧生成粒子是最容易、最简单的方法，足以满足大多数需求。</p>
+<h2 id="用自定义材质创建激光">用自定义材质创建激光</h2>
+<p>用自定义材质创建激光与在局部空间中使用粒子类似。我们需要手动旋转和缩放发射器，使其始终面向目标实体。</p>
+<p>我们可以指定指向目标的轴为长度方向，另外两个轴作为激光的宽度。</p>
+<p>渲染一个高度为 1 的圆柱体，并把它放在经过旋转的实体下，圆柱体会被拉伸并到达目标点。</p>
+<p>自定义材质用于在圆柱体上放置滚动纹理。或者你也可以使用不带滚动的普通自发光贴图，这样就不需要自定义材质。</p>
+<p>粒子示例工程已经包含了用这种方式创建激光的示例。<strong>LaserOrientationScript</strong> 会让实体朝目标点旋转和缩放，<strong>ComputeColorTextureScroll</strong> 着色器会采样滚动纹理。</p>
+<h2 id="示例工程">示例工程</h2>
+<p>要查看本页所述一些技术在工程中的实现，请新建一个 <strong>Sample: Particles</strong> 工程，并打开 <strong>Lasers</strong> 场景。</p>
+<p><img src="media/select-particles-sample-project.png" alt="粒子示例工程"></p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="create-a-trail.html">教程：创建拖尾</a></li>
+<li><a href="custom-particles.html">教程：自定义粒子</a></li>
+<li><a href="inheritance.html">教程：继承</a></li>
+<li><a href="../index.html">粒子</a></li>
+<li><a href="../create-particles.html">创建粒子</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

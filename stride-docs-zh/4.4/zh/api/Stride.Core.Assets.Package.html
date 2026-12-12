@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>类 Package | Stride API </title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="类 Package | Stride API " name="title"/>
+<meta content="A package managing assets." name="description"/>
+<link href="../favicon.ico" rel="icon"/>
+<link href="../public/docfx.min.css" rel="stylesheet"/>
+<link href="../public/main.css" rel="stylesheet"/>
+<meta content="../toc.html" name="docfx:navrel"/>
+<meta content="toc.html" name="docfx:tocrel"/>
+<meta content="../" name="docfx:rel"/>
+<meta content="https://github.com/stride3d/stride-docs/new/master/apiSpec/new?filename=Stride_Core_Assets_Package.md&amp;value=---%0Auid%3A%20Stride.Core.Assets.Package%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" name="docfx:docurl"/>
+<meta content="本文内容" name="loc:inThisArticle"/>
+<meta content='{count} results for "{query}"' name="loc:searchResultsCount"/>
+<meta content='No results for "{query}"' name="loc:searchNoResults"/>
+<meta content="按标题筛选" name="loc:tocFilter"/>
+<meta content="下一篇" name="loc:nextArticle"/>
+<meta content="上一篇" name="loc:prevArticle"/>
+<meta content="白天" name="loc:themeLight"/>
+<meta content="夜晚" name="loc:themeDark"/>
+<meta content="自动" name="loc:themeAuto"/>
+<meta content="切换主题" name="loc:changeTheme"/>
+<meta content="复制" name="loc:copy"/>
+<meta content="下载 PDF" name="loc:downloadPdf"/>
+<script src="./../public/docfx.min.js" type="module"></script>
+<script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+<meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+<body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+<header class="bg-body border-bottom">
+<nav class="navbar navbar-expand-md" id="autocollapse" role="navigation">
+<div class="container-xxl flex-nowrap">
+<a class="navbar-brand" href="https://www.stride3d.net/">
+<img alt="" class="svg" id="logo" src="../media/stride-logo-red.svg"/>
+</a>
+<button aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation" class="btn btn-lg d-md-none border-0" data-bs-target="#navpanel" data-bs-toggle="collapse" type="button">
+<i class="bi bi-three-dots"></i>
+</button>
+<div class="collapse navbar-collapse" id="navpanel">
+<div id="navbar">
+<form class="search" id="search" role="search">
+<i class="bi bi-search"></i>
+<input aria-label="Search" autocomplete="off" class="form-control" disabled="" id="search-query" placeholder="Search" type="search"/>
+</form>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="container-xxl">
+<div class="toc-offcanvas">
+<div aria-labelledby="tocOffcanvasLabel" class="offcanvas-md offcanvas-start" id="tocOffcanvas" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<nav class="toc" id="toc"></nav>
+</div>
+</div>
+</div>
+<div class="content">
+<div class="actionbar">
+<button aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents" class="btn btn-lg border-0 d-md-none" data-bs-target="#tocOffcanvas" data-bs-toggle="offcanvas" type="button">
+<i class="bi bi-list"></i>
+</button>
+<nav id="breadcrumb"></nav>
+</div>
+<article data-uid="Stride.Core.Assets.Package">
+<h1 class="text-break" data-uid="Stride.Core.Assets.Package" id="Stride_Core_Assets_Package">
+类   Package  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L48" title="View source"><i class="bi bi-code-slash"></i></a>
+</h1>
+<div class="facts text-secondary">
+<dl><dt>命名空间</dt><dd><a class="xref" href="Stride.html">Stride</a>.<a class="xref" href="Stride.Core.html">Core</a>.<a class="xref" href="Stride.Core.Assets.html">Assets</a></dd></dl>
+<dl><dt>程序集</dt><dd>Stride.Core.Assets.dll</dd></dl>
+</div>
+<div class="markdown summary"><p>资产管理软件包。</p>
+</div>
+<div class="markdown conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataContract("Package")]
+[AssetDescription(".sdpkg")]
+[AssetFormatVersion("Assets", "3.1.0.0", "0.0.0.4")]
+[AssetUpgrader("Assets", "0.0.0.4", "3.1.0.0", typeof(Package.MovePackageInsideProject))]
+public sealed class Package : IFileSynchronizable, IAssetFinder</code></pre>
+</div>
+<dl class="typelist inheritance">
+<dt>继承</dt>
+<dd>
+<div><span class="xref">object</span></div>
+<div><span class="xref">Package</span></div>
+</dd>
+</dl>
+<dl class="typelist implements">
+<dt>实现</dt>
+<dd>
+<div><a class="xref" href="Stride.Core.Assets.IFileSynchronizable.html">IFileSynchronizable</a></div>
+<div><a class="xref" href="Stride.Core.Assets.IAssetFinder.html">IAssetFinder</a></div>
+</dd>
+</dl>
+<dl class="typelist extensionMethods">
+<dt>扩展方法</dt>
+<dd>
+<div>
+<a class="xref" href="Stride.Core.Assets.PackageExtensions.html#Stride_Core_Assets_PackageExtensions_FindAsset_Stride_Core_Assets_Package_Stride_Core_Serialization_Contents_IReference_">PackageExtensions.FindAsset(Package, IReference)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.Assets.PackageExtensions.html#Stride_Core_Assets_PackageExtensions_FindDependencies_Stride_Core_Assets_Package_System_Boolean_">PackageExtensions.FindDependencies(Package, bool)</a>
+</div>
+<div>
+<a class="xref" href="Stride.Core.UnsafeExtensions.UnsafeUtilities.html#Stride_Core_UnsafeExtensions_UnsafeUtilities_As__1_System_Object_">UnsafeUtilities.As&lt;T&gt;(object?)</a>
+</div>
+</dd></dl>
+<h2 class="section" id="constructors">构造函数</h2>
+<a data-uid="Stride.Core.Assets.Package.#ctor*" id="Stride_Core_Assets_Package__ctor_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.#ctor" id="Stride_Core_Assets_Package__ctor">
+  Package()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L78" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>初始化一个新实例<a class="xref" href="Stride.Core.Assets.Package.html">Package</a>课。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Package()</code></pre>
+</div>
+<h2 class="section" id="fields">字段</h2>
+<h3 data-uid="Stride.Core.Assets.Package.PackageFileExtension" id="Stride_Core_Assets_Package_PackageFileExtension">
+  PackageFileExtension
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.Constants.cs/#L11" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>用于文件扩展名<a class="xref" href="Stride.Core.Assets.Package.html">Package</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public const string PackageFileExtension = ".sdpkg"</code></pre>
+</div>
+<h4 class="section">字段值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="properties">属性</h2>
+<a data-uid="Stride.Core.Assets.Package.AssetAssemblies*" id="Stride_Core_Assets_Package_AssetAssemblies_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.AssetAssemblies" id="Stride_Core_Assets_Package_AssetAssemblies">
+  AssetAssemblies
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L193" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>原名称<a class="xref" href="Stride.Core.Assets.Package.html#Stride_Core_Assets_Package_HostAssemblies">HostAssemblies</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[Obsolete("Use HostAssemblies.")]
+public List&lt;AssetAssembly&gt; AssetAssemblies { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Stride.Core.Assets.AssetAssembly.html">AssetAssembly</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.AssetFolders*" id="Stride_Core_Assets_Package_AssetFolders_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.AssetFolders" id="Stride_Core_Assets_Package_AssetFolders">
+  AssetFolders
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L131" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取资产目录以查找。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(40, DataMemberMode.Assign)]
+public AssetFolderCollection AssetFolders { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.AssetFolderCollection.html">AssetFolderCollection</a></dt>
+<dd><p>资产目录。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.AssetNamespace*" id="Stride_Core_Assets_Package_AssetNamespace_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.AssetNamespace" id="Stride_Core_Assets_Package_AssetNamespace">
+  AssetNamespace
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L222" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>资产 URL 命名空间： unset = 包名(默认)，任何其他值 = 该自定义前缀。 包装的 sdpkgs 存储已解析的名称。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(106)]
+public string? AssetNamespace { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.Assets*" id="Stride_Core_Assets_Package_Assets_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.Assets" id="Stride_Core_Assets_Package_Assets">
+  Assets
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L302" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取存储在此包中的资产。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PackageAssetCollection Assets { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.PackageAssetCollection.html">PackageAssetCollection</a></dt>
+<dd><p>资产。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.AuthoredName*" id="Stride_Core_Assets_Package_AuthoredName_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.AuthoredName" id="Stride_Core_Assets_Package_AuthoredName">
+  AuthoredName
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L124" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>来自软件包文件的作者名称， 当会话重命名时<a class="xref" href="Stride.Core.Assets.Package.html#Stride_Core_Assets_Package_Meta">Meta</a>. Name 到 csproj 衍生身份； 保存此名称回写， 以便文件保留其作者身份。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public string? AuthoredName { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.Bundles*" id="Stride_Core_Assets_Package_Bundles_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.Bundles" id="Stride_Core_Assets_Package_Bundles">
+  Bundles
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L158" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取此软件包的捆绑定义。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(80)]
+public BundleCollection Bundles { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.BundleCollection.html">BundleCollection</a></dt>
+<dd><p>捆s.</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.CompanionPackages*" id="Stride_Core_Assets_Package_CompanionPackages_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.CompanionPackages" id="Stride_Core_Assets_Package_CompanionPackages">
+  CompanionPackages
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L229" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以此套件为代表的套件主机载荷(StrideCompany Project and StrideCompany Package).</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(107)]
+public List&lt;CompanionPackage&gt; CompanionPackages { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Stride.Core.Assets.CompanionPackage.html">CompanionPackage</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.Container*" id="Stride_Core_Assets_Package_Container_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.Container" id="Stride_Core_Assets_Package_Container">
+  Container
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L359" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PackageContainer Container { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.PackageContainer.html">PackageContainer</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.ExplicitFolders*" id="Stride_Core_Assets_Package_ExplicitFolders_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.ExplicitFolders" id="Stride_Core_Assets_Package_ExplicitFolders">
+  ExplicitFolders
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L151" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置明确创建但没有包含资产的文件夹列表。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(70)]
+public List&lt;UDirectory&gt; ExplicitFolders { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<span class="xref">UDirectory</span>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.FullPath*" id="Stride_Core_Assets_Package_FullPath_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.FullPath" id="Stride_Core_Assets_Package_FullPath">
+  FullPath
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L317" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取软件包文件的路径。 如果包没有装入或保存， 则可能无效。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public UFile FullPath { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">UFile</span></dt>
+<dd><p>包裹路径。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.HostAssemblies*" id="Stride_Core_Assets_Package_HostAssemblies_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.HostAssemblies" id="Stride_Core_Assets_Package_HostAssemblies">
+  HostAssemblies
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L186" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>其类型出现在资产中的组件(与本套件有关)：资产编译器和编辑器准确装载这些组件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(105)]
+[DataAlias("AssetAssemblies")]
+public List&lt;AssetAssembly&gt; HostAssemblies { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Stride.Core.Assets.AssetAssembly.html">AssetAssembly</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.IsDirty*" id="Stride_Core_Assets_Package_IsDirty_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.IsDirty" id="Stride_Core_Assets_Package_IsDirty">
+  IsDirty
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L334" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置一个值，表示此实例是否自上次保存以来已被修改。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsDirty { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p><code>true</code>如果这种情况是肮脏的；否则，<code>false</code>。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.IsImplicitProject*" id="Stride_Core_Assets_Package_IsImplicitProject_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.IsImplicitProject" id="Stride_Core_Assets_Package_IsImplicitProject">
+  IsImplicitProject
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L398" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsImplicitProject { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.IsReadOnly*" id="Stride_Core_Assets_Package_IsReadOnly_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.IsReadOnly" id="Stride_Core_Assets_Package_IsReadOnly">
+  IsReadOnly
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L110" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得一个值，显示此软件包是否只读：恢复的依赖性(或者没有可编辑的无法解决的支持)<a class="xref" href="Stride.Core.Assets.SolutionProject.html">SolutionProject</a>因此它从未编辑或保存。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public bool IsReadOnly { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.Kind*" id="Stride_Core_Assets_Package_Kind_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.Kind" id="Stride_Core_Assets_Package_Kind">
+  Kind
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L178" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>这个软件包携带的是什么(StridePackageKind)：一个同伴软件包说明了它，所以一个主机可以检查它拿走了宣布的软件包。 包装的 sdpkg 和 构建的运算表 携带； 作者的 sdpkg 不携带。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(104)]
+public PackageKind Kind { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.PackageKind.html">PackageKind</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.LoadDependencyNames*" id="Stride_Core_Assets_Package_LoadDependencyNames_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.LoadDependencyNames" id="Stride_Core_Assets_Package_LoadDependencyNames">
+  LoadDependencyNames
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L201" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>此包在组装加载时绑定的名称： 它的依赖性，没有伴机代表它加载主机，因为伴机引用了这个包而不是反之。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public IEnumerable&lt;string&gt; LoadDependencyNames { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.LoadedAssemblies*" id="Stride_Core_Assets_Package_LoadedAssemblies_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.LoadedAssemblies" id="Stride_Core_Assets_Package_LoadedAssemblies">
+  LoadedAssemblies
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L385" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得此包装的组件列表。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public List&lt;PackageLoadedAssembly&gt; LoadedAssemblies { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Stride.Core.Assets.PackageLoadedAssembly.html">PackageLoadedAssembly</a>&gt;</dt>
+<dd><p>装满的集会</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.Meta*" id="Stride_Core_Assets_Package_Meta_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.Meta" id="Stride_Core_Assets_Package_Meta">
+  Meta
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L117" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置与此软件包相关的元数据。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(10)]
+public PackageMeta Meta { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.PackageMeta.html">PackageMeta</a></dt>
+<dd><p>元a.</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.OutputGroupDirectories*" id="Stride_Core_Assets_Package_OutputGroupDirectories_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.OutputGroupDirectories" id="Stride_Core_Assets_Package_OutputGroupDirectories">
+  OutputGroupDirectories
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L145" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取输出组目录。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(50, DataMemberMode.Assign)]
+public Dictionary&lt;string, UDirectory&gt; OutputGroupDirectories { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <span class="xref">UDirectory</span>&gt;</dt>
+<dd><p>输出组目录。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.ResourceFolders*" id="Stride_Core_Assets_Package_ResourceFolders_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.ResourceFolders" id="Stride_Core_Assets_Package_ResourceFolders">
+  ResourceFolders
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L138" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取资源目录以查找。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(45, DataMemberMode.Assign)]
+public List&lt;UDirectory&gt; ResourceFolders { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<span class="xref">UDirectory</span>&gt;</dt>
+<dd><p>资源目录。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.RootAssets*" id="Stride_Core_Assets_Package_RootAssets_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.RootAssets" id="Stride_Core_Assets_Package_RootAssets">
+  RootAssets
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L171" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>即使不是直接或间接提及，也需要汇编资产参考资料(用于明确代码参考资料)。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(100)]
+public RootAssetCollection RootAssets { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.RootAssetCollection.html">RootAssetCollection</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.RootDirectory*" id="Stride_Core_Assets_Package_RootDirectory_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.RootDirectory" id="Stride_Core_Assets_Package_RootDirectory">
+  RootDirectory
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L356" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在本地磁盘上获取此软件包的顶端目录。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public UDirectory? RootDirectory { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><span class="xref">UDirectory</span></dt>
+<dd><p>上首目录。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.RootNamespace*" id="Stride_Core_Assets_Package_RootNamespace_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.RootNamespace" id="Stride_Core_Assets_Package_RootNamespace">
+  RootNamespace
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L395" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public string? RootNamespace { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.SerializedVersion*" id="Stride_Core_Assets_Package_SerializedVersion_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.SerializedVersion" id="Stride_Core_Assets_Package_SerializedVersion">
+  SerializedVersion
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L98" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取或设置该资产的版本号，在内部迁移资产时使用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(-8000, DataMemberMode.Assign)]
+[DataStyle(DataStyle.Compact)]
+[Display(null, null, Browsable = false)]
+public Dictionary&lt;string, PackageVersion&gt;? SerializedVersion { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2">Dictionary</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <span class="xref">PackageVersion</span>&gt;</dt>
+<dd><p>该版本。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.Session*" id="Stride_Core_Assets_Package_Session_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.Session" id="Stride_Core_Assets_Package_Session">
+  Session
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L367" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>得到会话。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PackageSession? Session { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.PackageSession.html">PackageSession</a></dt>
+<dd><p>会话</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd><p>无法将软件包附加到多个会话中</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.State*" id="Stride_Core_Assets_Package_State_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.State" id="Stride_Core_Assets_Package_State">
+  State
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L349" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PackageState State { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.PackageState.html">PackageState</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.TemplateFolders*" id="Stride_Core_Assets_Package_TemplateFolders_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.TemplateFolders" id="Stride_Core_Assets_Package_TemplateFolders">
+  TemplateFolders
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L165" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取模板文件夹。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(90)]
+public List&lt;TemplateFolder&gt; TemplateFolders { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Stride.Core.Assets.TemplateFolder.html">TemplateFolder</a>&gt;</dt>
+<dd><p>模板文件夹。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.Templates*" id="Stride_Core_Assets_Package_Templates_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.Templates" id="Stride_Core_Assets_Package_Templates">
+  Templates
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L295" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从中获取已载入的模板<a class="xref" href="Stride.Core.Assets.Package.html#Stride_Core_Assets_Package_TemplateFolders">TemplateFolders</a></p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public List&lt;TemplateDescription&gt; Templates { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Stride.Core.Assets.Templates.TemplateDescription.html">TemplateDescription</a>&gt;</dt>
+<dd><p>样板。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.TemporaryAssets*" id="Stride_Core_Assets_Package_TemporaryAssets_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.TemporaryAssets" id="Stride_Core_Assets_Package_TemporaryAssets">
+  TemporaryAssets
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L309" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>在进入前从磁盘中加载临时资产列表<a class="xref" href="Stride.Core.Assets.Package.html#Stride_Core_Assets_Package_Assets">Assets</a>。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public List&lt;AssetItem&gt; TemporaryAssets { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Stride.Core.Assets.AssetItem.html">AssetItem</a>&gt;</dt>
+<dd><p>临时资产。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.Toolkit*" id="Stride_Core_Assets_Package_Toolkit_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.Toolkit" id="Stride_Core_Assets_Package_Toolkit">
+  Toolkit
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L237" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>UI工具箱 一个<a class="xref" href="Stride.Core.Assets.PackageKind.html#Stride_Core_Assets_PackageKind_Editor">Editor</a>软件包的视图被写入( StrideEditorToollkit :)<a class="xref" href="Stride.Core.Assets.EditorToolkits.html#Stride_Core_Assets_EditorToolkits_Wpf">Wpf</a>或<a class="xref" href="Stride.Core.Assets.EditorToolkits.html#Stride_Core_Assets_EditorToolkits_Avalonia">Avalonia</a>; 工具包中性包无效。 包装的 sdpkg 和 构建的运算表 携带； 作者的 sdpkg 不携带。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">[DataMember(108)]
+public string? Toolkit { get; set; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.UserSettings*" id="Stride_Core_Assets_Package_UserSettings_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.UserSettings" id="Stride_Core_Assets_Package_UserSettings">
+  UserSettings
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L376" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获取软件包用户设置。 通常存储在包旁的.user文件中。 第一次就满载了</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public PackageUserSettings UserSettings { get; }</code></pre>
+</div>
+<h4 class="section">属性值</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.PackageUserSettings.html">PackageUserSettings</a></dt>
+<dd><p>软件包用户设置。</p>
+</dd>
+</dl>
+<h2 class="section" id="methods">方法</h2>
+<a data-uid="Stride.Core.Assets.Package.AddExistingProject*" id="Stride_Core_Assets_Package_AddExistingProject_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.AddExistingProject(Stride.Core.IO.UFile)" id="Stride_Core_Assets_Package_AddExistingProject_Stride_Core_IO_UFile_">
+  AddExistingProject(UFile)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L420" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将已有的工程添加到此软件包中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public LoggerResult AddExistingProject(UFile pathToMsproj)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>pathToMsproj</code> <span class="xref">UFile</span></dt>
+<dd><p>通往MSproj的道路。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Diagnostics.LoggerResult.html">LoggerResult</a></dt>
+<dd><p>洛格劳特。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.AddExistingProject*" id="Stride_Core_Assets_Package_AddExistingProject_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.AddExistingProject(Stride.Core.IO.UFile,Stride.Core.Diagnostics.LoggerResult)" id="Stride_Core_Assets_Package_AddExistingProject_Stride_Core_IO_UFile_Stride_Core_Diagnostics_LoggerResult_">
+  AddExistingProject(UFile, LoggerResult)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L432" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将已有的工程添加到此软件包中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void AddExistingProject(UFile pathToMsproj, LoggerResult logger)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>pathToMsproj</code> <span class="xref">UFile</span></dt>
+<dd><p>通往MSproj的道路。</p>
+</dd>
+<dt><code>logger</code> <a class="xref" href="Stride.Core.Diagnostics.LoggerResult.html">LoggerResult</a></dt>
+<dd><p>那个伐木工</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.Clone*" id="Stride_Core_Assets_Package_Clone_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.Clone" id="Stride_Core_Assets_Package_Clone">
+  Clone()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L500" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>深克隆这个软件包。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public Package Clone()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.Package.html">Package</a></dt>
+<dd><p>软件包被克隆了</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.FindAsset*" id="Stride_Core_Assets_Package_FindAsset_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.FindAsset(Stride.Core.Assets.AssetId)" id="Stride_Core_Assets_Package_FindAsset_Stride_Core_Assets_AssetId_">
+  FindAsset(AssetId)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L470" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>以其标识符查找资产。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AssetItem? FindAsset(AssetId assetId)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>assetId</code> <a class="xref" href="Stride.Core.Assets.AssetId.html">AssetId</a></dt>
+<dd><p>资产识别特征。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.AssetItem.html">AssetItem</a></dt>
+<dd><p>相应<a class="xref" href="Stride.Core.Assets.AssetItem.html">资产项目</a>如果找到； 否则，<code>null</code>。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Assets_Package_FindAsset_Stride_Core_Assets_AssetId__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>在当前软件包及其附属物中寻找资产。</p>
+</div>
+<a data-uid="Stride.Core.Assets.Package.FindAsset*" id="Stride_Core_Assets_Package_FindAsset_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.FindAsset(Stride.Core.IO.UFile)" id="Stride_Core_Assets_Package_FindAsset_Stride_Core_IO_UFile_">
+  FindAsset(UFile)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L477" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>按其位置查找资产。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AssetItem? FindAsset(UFile location)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>location</code> <span class="xref">UFile</span></dt>
+<dd><p>资产所在地。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.AssetItem.html">AssetItem</a></dt>
+<dd><p>相应<a class="xref" href="Stride.Core.Assets.AssetItem.html">资产项目</a>如果找到； 否则，<code>null</code>。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Assets_Package_FindAsset_Stride_Core_IO_UFile__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>在当前软件包及其附属物中寻找资产。</p>
+</div>
+<a data-uid="Stride.Core.Assets.Package.FindAssetFromProxyObject*" id="Stride_Core_Assets_Package_FindAssetFromProxyObject_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.FindAssetFromProxyObject(System.Object)" id="Stride_Core_Assets_Package_FindAssetFromProxyObject_System_Object_">
+  FindAssetFromProxyObject(object?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L484" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从代理对象中查找资产。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AssetItem? FindAssetFromProxyObject(object? proxyObject)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>proxyObject</code> <span class="xref">object</span></dt>
+<dd><p>代表目标资产的代理对象。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.AssetItem.html">AssetItem</a></dt>
+<dd><p>相应<a class="xref" href="Stride.Core.Assets.AssetItem.html">资产项目</a>如果找到； 否则，<code>null</code>。</p>
+</dd>
+</dl>
+<h4 class="section" id="Stride_Core_Assets_Package_FindAssetFromProxyObject_System_Object__remarks">备注</h4>
+<div class="markdown level1 remarks"><p>在当前软件包及其附属物中寻找资产。</p>
+</div>
+<a data-uid="Stride.Core.Assets.Package.FindAssetsInProject*" id="Stride_Core_Assets_Package_FindAssetsInProject_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.FindAssetsInProject(System.String,System.String@)" id="Stride_Core_Assets_Package_FindAssetsInProject_System_String_System_String__">
+  FindAssetsInProject(string, out string?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L1559" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static List&lt;(UFile FilePath, UFile? Link)&gt; FindAssetsInProject(string projectFullPath, out string? nameSpace)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>projectFullPath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+<dt><code>nameSpace</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;(<span class="xref">UFile</span> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-stride.core.io.ufile,stride.core.io.ufile-.filepath">FilePath</a>, <span class="xref">UFile</span> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-stride.core.io.ufile,stride.core.io.ufile-.link">Link</a>)&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.GetDefaultAssetFolder*" id="Stride_Core_Assets_Package_GetDefaultAssetFolder_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.GetDefaultAssetFolder" id="Stride_Core_Assets_Package_GetDefaultAssetFolder">
+  GetDefaultAssetFolder()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L490" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public UDirectory GetDefaultAssetFolder()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">UDirectory</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.GetDistinctAssetFolderPaths*" id="Stride_Core_Assets_Package_GetDistinctAssetFolderPaths_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.GetDistinctAssetFolderPaths" id="Stride_Core_Assets_Package_GetDistinctAssetFolderPaths">
+  GetDistinctAssetFolderPaths()
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L1434" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得完整路径<a class="xref" href="Stride.Core.Assets.Package.html#Stride_Core_Assets_Package_AssetFolders">AssetFolders</a>中，不重复。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public List&lt;UDirectory&gt; GetDistinctAssetFolderPaths()</code></pre>
+</div>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<span class="xref">UDirectory</span>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.GetPackageIdFromFile*" id="Stride_Core_Assets_Package_GetPackageIdFromFile_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.GetPackageIdFromFile(System.String)" id="Stride_Core_Assets_Package_GetPackageIdFromFile_System_String_">
+  GetPackageIdFromFile(string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L622" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从文件中获取软件包标识符。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Guid GetPackageIdFromFile(string filePath)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>filePath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>文件路径。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.guid">Guid</a></dt>
+<dd><p>指导。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>日志或文件Path</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.GetProjectAssetLocation*" id="Stride_Core_Assets_Package_GetProjectAssetLocation_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.GetProjectAssetLocation(Stride.Core.IO.UFile,Stride.Core.IO.UFile,Stride.Core.IO.UDirectory)" id="Stride_Core_Assets_Package_GetProjectAssetLocation_Stride_Core_IO_UFile_Stride_Core_IO_UFile_Stride_Core_IO_UDirectory_">
+  GetProjectAssetLocation(UFile, UFile?, UDirectory)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L1174" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>获得位置<a class="xref" href="Stride.Core.Assets.Package.html#Stride_Core_Assets_Package_LoadProjectAsset_Stride_Core_Diagnostics_ILogger_Stride_Core_IO_UFile_Stride_Core_IO_UFile_Stride_Core_IO_UDirectory_">LoadProjectAsset(ILogger, UFile, UFile?, UDirectory)</a>给一个文件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public UFile GetProjectAssetLocation(UFile filePath, UFile? link, UDirectory projectDirectory)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>filePath</code> <span class="xref">UFile</span></dt>
+<dd></dd>
+<dt><code>link</code> <span class="xref">UFile</span></dt>
+<dd></dd>
+<dt><code>projectDirectory</code> <span class="xref">UDirectory</span></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><span class="xref">UFile</span></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.ListAssetFiles*" id="Stride_Core_Assets_Package_ListAssetFiles_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.ListAssetFiles(Stride.Core.Assets.Package,System.Boolean,System.Boolean,System.Boolean)" id="Stride_Core_Assets_Package_ListAssetFiles_Stride_Core_Assets_Package_System_Boolean_System_Boolean_System_Boolean_">
+  ListAssetFiles(Package, bool, bool, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L1455" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>列出软件包的资产文件</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static List&lt;PackageLoadingAssetFile&gt; ListAssetFiles(Package package, bool listAssetsInMsbuild, bool listUnregisteredAssets, bool listAssetsOfUnknownType = false)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>package</code> <a class="xref" href="Stride.Core.Assets.Package.html">Package</a></dt>
+<dd><p>资产被列出的软件包。</p>
+</dd>
+<dt><code>listAssetsInMsbuild</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>是否评价MSBuild项目的资产。</p>
+</dd>
+<dt><code>listUnregisteredAssets</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>每个<code>.sd*</code>文件是一个资产文件，无论它的类型(包装)。</p>
+</dd>
+<dt><code>listAssetsOfUnknownType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>又列表<code>.sd*</code>文件以未装入的 Yaml 类型标记开始。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Stride.Core.Assets.PackageLoadingAssetFile.html">PackageLoadingAssetFile</a>&gt;</dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.Load*" id="Stride_Core_Assets_Package_Load_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.Load(Stride.Core.Diagnostics.ILogger,System.String,Stride.Core.Assets.PackageLoadParameters)" id="Stride_Core_Assets_Package_Load_Stride_Core_Diagnostics_ILogger_System_String_Stride_Core_Assets_PackageLoadParameters_">
+  Load(ILogger, string, PackageLoadParameters?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L658" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>只装入软件包描述，而不装入资产或插件。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static Package? Load(ILogger log, string filePath, PackageLoadParameters? loadParametersArg = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>log</code> <a class="xref" href="Stride.Core.Diagnostics.ILogger.html">ILogger</a></dt>
+<dd><p>接收错误消息的日志。</p>
+</dd>
+<dt><code>filePath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd><p>文件路径。</p>
+</dd>
+<dt><code>loadParametersArg</code> <a class="xref" href="Stride.Core.Assets.PackageLoadParameters.html">PackageLoadParameters</a></dt>
+<dd><p>负载参数参数参数。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.Package.html">Package</a></dt>
+<dd><p>一个包裹</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+<dd><p>日志或文件Path</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.LoadAssetFromContent*" id="Stride_Core_Assets_Package_LoadAssetFromContent_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.LoadAssetFromContent(Stride.Core.IO.UFile,System.Byte[],Stride.Core.Diagnostics.ILogger)" id="Stride_Core_Assets_Package_LoadAssetFromContent_Stride_Core_IO_UFile_System_Byte___Stride_Core_Diagnostics_ILogger_">
+  LoadAssetFromContent(UFile, byte[], ILogger)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L1063" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>从给定的内容中装入一个资产，仿佛它是这个包中给定路径的文件(如果需要运行其升级器，有绝对路径)，而不读取或写入该文件，也不将资产添加到包中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AssetItem? LoadAssetFromContent(UFile filePath, byte[] content, ILogger log)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>filePath</code> <span class="xref">UFile</span></dt>
+<dd><p>资产文件的全部路径，在一个<a class="xref" href="Stride.Core.Assets.Package.html#Stride_Core_Assets_Package_AssetFolders">资产保值器</a>。</p>
+</dd>
+<dt><code>content</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</dt>
+<dd><p>资产文件的内容。</p>
+</dd>
+<dt><code>log</code> <a class="xref" href="Stride.Core.Diagnostics.ILogger.html">ILogger</a></dt>
+<dd><p>接收负载错误的日志。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.AssetItem.html">AssetItem</a></dt>
+<dd><p>装载的资产，肮脏，或<code>null</code>如果无法加载(原因已记录)。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.LoadAssetFromFile*" id="Stride_Core_Assets_Package_LoadAssetFromFile_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.LoadAssetFromFile(Stride.Core.IO.UFile,Stride.Core.Diagnostics.ILogger)" id="Stride_Core_Assets_Package_LoadAssetFromFile_Stride_Core_IO_UFile_Stride_Core_Diagnostics_ILogger_">
+  LoadAssetFromFile(UFile, ILogger)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L1053" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>将存储在此包文件中的资产装入该包装入其资产的方式(如有必要运行其升级器，带有绝对路径)，而不将其添加到包中。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AssetItem? LoadAssetFromFile(UFile filePath, ILogger log)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>filePath</code> <span class="xref">UFile</span></dt>
+<dd><p>资产文件的完整路径， 在其中之一<a class="xref" href="Stride.Core.Assets.Package.html#Stride_Core_Assets_Package_AssetFolders">资产保值器</a>。</p>
+</dd>
+<dt><code>log</code> <a class="xref" href="Stride.Core.Diagnostics.ILogger.html">ILogger</a></dt>
+<dd><p>接收负载错误的日志。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.AssetItem.html">AssetItem</a></dt>
+<dd><p>装载的资产，或<code>null</code>如果无法加载(原因已记录)。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.LoadProject*" id="Stride_Core_Assets_Package_LoadProject_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.LoadProject(Stride.Core.Diagnostics.ILogger,System.String)" id="Stride_Core_Assets_Package_LoadProject_Stride_Core_Diagnostics_ILogger_System_String_">
+  LoadProject(ILogger, string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L730" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static PackageContainer LoadProject(ILogger log, string filePath)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>log</code> <a class="xref" href="Stride.Core.Diagnostics.ILogger.html">ILogger</a></dt>
+<dd></dd>
+<dt><code>filePath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.PackageContainer.html">PackageContainer</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.LoadProjectAsset*" id="Stride_Core_Assets_Package_LoadProjectAsset_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.LoadProjectAsset(Stride.Core.Diagnostics.ILogger,Stride.Core.IO.UFile,Stride.Core.IO.UFile,Stride.Core.IO.UDirectory)" id="Stride_Core_Assets_Package_LoadProjectAsset_Stride_Core_Diagnostics_ILogger_Stride_Core_IO_UFile_Stride_Core_IO_UFile_Stride_Core_IO_UDirectory_">
+  LoadProjectAsset(ILogger, UFile, UFile?, UDirectory)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L1154" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>装入此套装后出现的工程资产( . csproj 文件)， 其资产类型、 位置和ID 与装入该套装时相同。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public AssetItem? LoadProjectAsset(ILogger log, UFile filePath, UFile? link, UDirectory projectDirectory)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>log</code> <a class="xref" href="Stride.Core.Diagnostics.ILogger.html">ILogger</a></dt>
+<dd><p>木头</p>
+</dd>
+<dt><code>filePath</code> <span class="xref">UFile</span></dt>
+<dd><p>文件的完整路径。</p>
+</dd>
+<dt><code>link</code> <span class="xref">UFile</span></dt>
+<dd><p>项目项的链接， 如无则无效。</p>
+</dd>
+<dt><code>projectDirectory</code> <span class="xref">UDirectory</span></dt>
+<dd><p>工程文件的文件夹。</p>
+</dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.AssetItem.html">AssetItem</a></dt>
+<dd><p>资产项目，未添加到<a class="xref" href="Stride.Core.Assets.Package.html#Stride_Core_Assets_Package_Assets">资产</a>然而，或者如果无法装入文件，或者如果资产已经存在其位置(这个文件，或者另一个名称相同的文件，另一个扩展名)，则无效。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.LoadTemporaryAssets*" id="Stride_Core_Assets_Package_LoadTemporaryAssets_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.LoadTemporaryAssets(Stride.Core.Diagnostics.ILogger,System.Collections.Generic.List{Stride.Core.Assets.PackageLoadingAssetFile},System.Boolean,System.Func{Stride.Core.Assets.PackageLoadingAssetFile,System.Boolean},System.Threading.CancellationToken,System.Boolean)" id="Stride_Core_Assets_Package_LoadTemporaryAssets_Stride_Core_Diagnostics_ILogger_System_Collections_Generic_List_Stride_Core_Assets_PackageLoadingAssetFile__System_Boolean_System_Func_Stride_Core_Assets_PackageLoadingAssetFile_System_Boolean__System_Threading_CancellationToken_System_Boolean_">
+  LoadTemporaryAssets(ILogger, List&lt;PackageLoadingAssetFile&gt;?, bool, Func&lt;PackageLoadingAssetFile, bool&gt;?, CancellationToken, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L958" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>通过加载或重新装入所有资产从磁盘中刷新此软件包。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void LoadTemporaryAssets(ILogger log, List&lt;PackageLoadingAssetFile&gt;? assetFiles = null, bool listAssetsInMsbuild = true, Func&lt;PackageLoadingAssetFile, bool&gt;? filterFunc = null, CancellationToken cancellationToken = default, bool listAssetsOfUnknownType = false)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>log</code> <a class="xref" href="Stride.Core.Diagnostics.ILogger.html">ILogger</a></dt>
+<dd><p>木头</p>
+</dd>
+<dt><code>assetFiles</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Stride.Core.Assets.PackageLoadingAssetFile.html">PackageLoadingAssetFile</a>&gt;</dt>
+<dd><p>资产文件(从<a class="xref" href="Stride.Core.Assets.Package.html#Stride_Core_Assets_Package_ListAssetFiles_Stride_Core_Assets_Package_System_Boolean_System_Boolean_System_Boolean_">ListAssetFiles( 套件、 套件、 套件、 套件)</a>如果无效)</p>
+</dd>
+<dt><code>listAssetsInMsbuild</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>指定是否需要评价资产方面的MSBuild文件。</p>
+</dd>
+<dt><code>filterFunc</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-2">Func</a>&lt;<a class="xref" href="Stride.Core.Assets.PackageLoadingAssetFile.html">PackageLoadingAssetFile</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</dt>
+<dd><p>过滤资产加载的函数</p>
+</dd>
+<dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+<dd><p>取消标志。</p>
+</dd>
+<dt><code>listAssetsOfUnknownType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>是否包含未加载标记类型的资产文件。</p>
+</dd>
+</dl>
+<h4 class="section">异常</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></dt>
+<dd><p>软件包 Root Directory 是无效的或软件包 Root Directory [{0}] 不存在。 ToFormat( Root Directory ) (英语).</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.SaveSingleAsset*" id="Stride_Core_Assets_Package_SaveSingleAsset_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.SaveSingleAsset(Stride.Core.Assets.AssetItem,Stride.Core.Diagnostics.ILogger)" id="Stride_Core_Assets_Package_SaveSingleAsset_Stride_Core_Assets_AssetItem_Stride_Core_Diagnostics_ILogger_">
+  SaveSingleAsset(AssetItem, ILogger)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L573" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public static bool SaveSingleAsset(AssetItem asset, ILogger log)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>asset</code> <a class="xref" href="Stride.Core.Assets.AssetItem.html">AssetItem</a></dt>
+<dd></dd>
+<dt><code>log</code> <a class="xref" href="Stride.Core.Diagnostics.ILogger.html">ILogger</a></dt>
+<dd></dd>
+</dl>
+<h4 class="section">返回</h4>
+<dl class="parameters">
+<dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.SetCompanionDeclarations*" id="Stride_Core_Assets_Package_SetCompanionDeclarations_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.SetCompanionDeclarations(Stride.Core.Assets.AssetBuildManifest,System.String)" id="Stride_Core_Assets_Package_SetCompanionDeclarations_Stride_Core_Assets_AssetBuildManifest_System_String_">
+  SetCompanionDeclarations(AssetBuildManifest, string)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L244" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>应用建筑运算表的种类，工具包和同伴；完成同类和名称的同伴，增加其他。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetCompanionDeclarations(AssetBuildManifest manifest, string manifestDirectory)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>manifest</code> <a class="xref" href="Stride.Core.Assets.AssetBuildManifest.html">AssetBuildManifest</a></dt>
+<dd></dd>
+<dt><code>manifestDirectory</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+<dd></dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.SetPackagePath*" id="Stride_Core_Assets_Package_SetPackagePath_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.SetPackagePath(Stride.Core.IO.UFile,System.Boolean)" id="Stride_Core_Assets_Package_SetPackagePath_Stride_Core_IO_UFile_System_Boolean_">
+  SetPackagePath(UFile, bool)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L527" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>设置软件包路径。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void SetPackagePath(UFile newPath, bool copyAssets = true)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>newPath</code> <span class="xref">UFile</span></dt>
+<dd><p>新途径。</p>
+</dd>
+<dt><code>copyAssets</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd><p>如果设置为<code>true</code>资产将相对复制到新地点。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.UpdateAssemblyReferences*" id="Stride_Core_Assets_Package_UpdateAssemblyReferences_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.UpdateAssemblyReferences(Stride.Core.Diagnostics.ILogger,Stride.Core.Assets.PackageLoadParameters)" id="Stride_Core_Assets_Package_UpdateAssemblyReferences_Stride_Core_Diagnostics_ILogger_Stride_Core_Assets_PackageLoadParameters_">
+  UpdateAssemblyReferences(ILogger, PackageLoadParameters?)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L1193" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>装入以前没有装入的组件引用。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void UpdateAssemblyReferences(ILogger log, PackageLoadParameters? loadParametersArg = null)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>log</code> <a class="xref" href="Stride.Core.Diagnostics.ILogger.html">ILogger</a></dt>
+<dd><p>木头</p>
+</dd>
+<dt><code>loadParametersArg</code> <a class="xref" href="Stride.Core.Assets.PackageLoadParameters.html">PackageLoadParameters</a></dt>
+<dd><p>负载参数参数参数。</p>
+</dd>
+</dl>
+<a data-uid="Stride.Core.Assets.Package.ValidateAssets*" id="Stride_Core_Assets_Package_ValidateAssets_"></a>
+<h3 data-uid="Stride.Core.Assets.Package.ValidateAssets(System.Boolean,System.Boolean,Stride.Core.Diagnostics.ILogger)" id="Stride_Core_Assets_Package_ValidateAssets_System_Boolean_System_Boolean_Stride_Core_Diagnostics_ILogger_">
+  ValidateAssets(bool, bool, ILogger)
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L882" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"></div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public void ValidateAssets(bool alwaysGenerateNewAssetId, bool removeUnloadableObjects, ILogger log)</code></pre>
+</div>
+<h4 class="section">参数</h4>
+<dl class="parameters">
+<dt><code>alwaysGenerateNewAssetId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+<dt><code>removeUnloadableObjects</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+<dd></dd>
+<dt><code>log</code> <a class="xref" href="Stride.Core.Diagnostics.ILogger.html">ILogger</a></dt>
+<dd></dd>
+</dl>
+<h2 class="section" id="events">事件</h2>
+<h3 data-uid="Stride.Core.Assets.Package.AssetDirtyChanged" id="Stride_Core_Assets_Package_AssetDirtyChanged">
+  AssetDirtyChanged
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L73" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>资产脏化发生时的情况。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event DirtyFlagChangedDelegate&lt;AssetItem&gt; AssetDirtyChanged</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.DirtyFlagChangedDelegate-1.html">DirtyFlagChangedDelegate</a>&lt;<a class="xref" href="Stride.Core.Assets.AssetItem.html">AssetItem</a>&gt;</dt>
+<dd></dd>
+</dl>
+<h3 data-uid="Stride.Core.Assets.Package.PackageDirtyChanged" id="Stride_Core_Assets_Package_PackageDirtyChanged">
+  PackageDirtyChanged
+  <a class="header-action link-secondary" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L68" title="View source"><i class="bi bi-code-slash"></i></a>
+</h3>
+<div class="markdown level1 summary"><p>当软件包变脏时发生意外。</p>
+</div>
+<div class="markdown level1 conceptual"></div>
+<div class="codewrapper">
+<pre><code class="lang-csharp hljs">public event DirtyFlagChangedDelegate&lt;Package&gt; PackageDirtyChanged</code></pre>
+</div>
+<h4 class="section">事件类型</h4>
+<dl class="parameters">
+<dt><a class="xref" href="Stride.Core.Assets.DirtyFlagChangedDelegate-1.html">DirtyFlagChangedDelegate</a>&lt;<a class="xref" href="Stride.Core.Assets.Package.html">Package</a>&gt;</dt>
+<dd></dd>
+</dl>
+</article>
+<div class="contribution d-print-none">
+<a class="edit-link" href="https://github.com/stride3d/stride/blob/master/sources/assets/Stride.Core.Assets/Package.cs/#L48">编辑此页</a>
+</div>
+</div>
+<div class="affix">
+<nav id="affix"></nav>
+</div>
+</main>
+<div class="container-xxl search-results" id="search-results"></div>
+<footer class="border-top text-secondary">
+<div class="container-xxl">
+<div class="flex-fill">
+<div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+</div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>碰撞体 | Stride 手册 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="碰撞体 | Stride 手册 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="碰撞体">碰撞体</h1>
+
+<p><span class="badge text-bg-primary">入门</span>
+<span class="badge text-bg-success">设计</span>
+<span class="badge text-bg-secondary">Bepu</span></p>
+<p>碰撞体是物理对象的基础实体组件。主要有三种类型：</p>
+<ul>
+<li><a href="static-colliders.html">静态</a>：不会移动的对象（地形、墙壁、地板、大石头）</li>
+<li><a href="rigid-bodies.html">刚体</a>：受重力和碰撞影响的移动对象（罐子、球、箱子），或<a href="kinematic-rigid-bodies.html">运动学刚体</a>（移动平台、门）</li>
+<li><a href="characters.html">角色</a>：基本角色（玩家角色、动物、NPC）的碰撞体</li>
+</ul>
+<p><img src="media/rigid-bodies-static-and-rigid-body-colliders.png" alt="静态碰撞体与刚体"></p>
+<p>你还可以：</p>
+<ul>
+<li>定义<a href="collider-shapes.html">碰撞体组件的形状</a></li>
+<li>创建<a href="triggers.html">触发器</a>，检测其他物理对象何时穿过它们</li>
+<li>用<a href="constraints.html">约束</a>限制碰撞体的运动</li>
+</ul>
+<h2 id="碰撞">碰撞</h2>
+<p>碰撞体按照下表进行交互。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>角色</th>
+<th>刚体</th>
+<th>静态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>角色</td>
+<td>碰撞</td>
+<td>碰撞并弹开</td>
+<td>碰撞</td>
+</tr>
+<tr>
+<td>刚体</td>
+<td>碰撞并弹开</td>
+<td>碰撞并弹开</td>
+<td>碰撞并弹开</td>
+</tr>
+<tr>
+<td>静态</td>
+<td>碰撞</td>
+<td>碰撞并弹开</td>
+<td>穿过</td>
+</tr>
+</tbody>
+</table>
+<p>角色没有任何惯性，因此与刚体或静态碰撞时不会弹开。</p>
+<p>还有三个因素决定两个碰撞体是否会互相碰撞：它们的 <code>Collision Layer</code>、<code>Collision Group</code> 和 <code>Contact Event Handler</code>。</p>
+<h2 id="碰撞层">碰撞层</h2>
+<p>碰撞层控制该对象是否会与其他层上的对象碰撞。</p>
+<p>这种关系通过<a href="simulation.html">模拟的碰撞矩阵</a>控制。</p>
+<h2 id="碰撞组">碰撞组</h2>
+<p>此属性用于过滤一组对象内部的碰撞，适用于两个或多个对象必须共享同一个 <code>Collision Layer</code>，但不应该互相碰撞的情况。</p>
+<p>当对象的 <code>CollisionGroup.Id</code> 相同，且它们的 <code>IndexA</code>、<code>IndexB</code> 和 <code>IndexC</code> 之间的绝对差值小于 2 时，它们可以互相穿过。</p>
+<p>通过具体示例最能说明它的用途。</p>
+<ul>
+<li><p>你有多个角色 <code>A、B、C、D</code>，它们都设置为同一个 <code>CollisionLayer</code>，被分成两队 <code>A、B</code> 和 <code>C、D</code>。同队成员不能互相碰撞，可以把 <code>A、B</code> 的 Id 设为 1，<code>C、D</code> 的 Id 设为 2。</p>
+</li>
+<li><p>你有一条由三个互相连接的碰撞体组成的链 <code>A、B、C</code>，你不希望 A 和 C 与 B 碰撞，但 A 和 C 应该能互相碰撞。
+把 A、B、C 的 Id 都设为 1 以开始过滤，让 A 的 <code>IndexA</code> 保持为 0，B 的设为 1，C 的设为 2。
+A 和 C 会碰撞，因为它们的 <code>IndexA</code> 差值等于 2，
+但它们都不会与 B 碰撞，因为它们与 B 的 <code>IndexA</code> 值都只相差 1。</p>
+</li>
+</ul>
+<h2 id="接触事件处理器">接触事件处理器</h2>
+<p>接触事件处理器是一个类，当与它关联的对象与世界发生碰撞时，它会接收碰撞数据。</p>
+<p>它最常用于把物理对象变成“触发器盒”，即当对象（例如玩家角色）穿过时运行事件的区域。请参阅<a href="triggers.html">触发器</a>。</p>
+<p>如果你绑定到对象的接触事件处理器设置为 <code>NoContactResponse</code>，对象永远不会阻止任何东西穿过它，只会收集碰撞事件。</p>
+<h2 id="另请参阅">另请参阅</h2>
+<ul>
+<li><a href="configuration.html">配置</a></li>
+<li><a href="static-colliders.html">静态</a></li>
+<li><a href="rigid-bodies.html">刚体</a></li>
+<li><a href="characters.html">角色</a></li>
+<li><a href="colliders.html">碰撞体</a></li>
+<li><a href="tutorials.html">物理教程</a></li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

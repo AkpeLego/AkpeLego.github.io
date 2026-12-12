@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>编辑器框架 — 概述 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="编辑器框架 — 概述 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="编辑器框架--概述">编辑器框架 — 概述</h1>
+
+<p>Stride 的编辑器建立在位于 Quantum 和资产系统之上的 ViewModel 层上。每一次变更都要经过一个事务栈，由它驱动撤销/重做。另一个独立的选择历史栈共享同一套底层基础设施，用于实现前进/后退导航。两个系统都使用 <code>Stride.Core.Transactions</code> 命名空间（程序集：<code>Stride.Core.Design</code>）中的 <code>ITransactionStack</code> 和 <code>Operation</code>。</p>
+<h2 id="共享基础设施">共享基础设施</h2>
+<pre><code>flowchart TD
+    A[&quot;ITransactionStack + Operation&lt;br/&gt;Stride.Core.Design · Stride.Core.Transactions&lt;br/&gt;sources/core/Stride.Core.Design/Transactions/&lt;br/&gt;共享接口与基类 —— 每个使用者创建自己的实例&quot;]
+    B[&quot;IUndoRedoService&lt;br/&gt;Stride.Core.Presentation&lt;br/&gt;sources/presentation/Stride.Core.Presentation/Services/&lt;br/&gt;用命名、脏标记同步和保存点跟踪包装该栈&quot;]
+    C[&quot;SelectionService&lt;br/&gt;Stride.Core.Assets.Editor.Wpf&lt;br/&gt;sources/editor/Stride.Core.Assets.Editor.Wpf/Services/&lt;br/&gt;独立且无界的选择栈；记录选择快照&quot;]
+
+    A -. &quot;uses&quot; .-&gt; B
+    A -. &quot;uses&quot; .-&gt; C
+</code></pre>
+<h2 id="项目">项目</h2>
+<p>编辑器代码库横跨 <code>sources/presentation/</code>（MVVM 框架、Quantum 到 UI 的绑定、共享控件）和 <code>sources/editor/</code>（编辑器基础设施与具体的资产编辑器）。ViewModel 是平台无关的；WPF 耦合应放在 XAML 文件、代码隐藏文件以及 WPF 专用服务实现中。完整的项目映射和程序集参考参见 <a href="projects.html">projects.md</a>。</p>
+<h2 id="何时需要这些系统">何时需要这些系统</h2>
+<blockquote>
+<p><strong>决策树：</strong></p>
+<ul>
+<li>要把一次属性或集合变更包装成可撤销的操作？
+→ <strong><code>IUndoRedoService.CreateTransaction()</code> + <code>AnonymousDirtyingOperation</code>。</strong> 参见 <a href="undo-redo.html">undo-redo.md</a>。</li>
+<li>要编写一个可复用的操作，用于合并对同一目标的连续编辑？
+→ <strong><code>DirtyingOperation</code> 子类 + <code>IMergeableOperation</code>。</strong> 参见 <a href="undo-redo.html">undo-redo.md</a>。</li>
+<li>要跟踪变更后哪些对象是&quot;脏&quot;的（未保存）？
+→ <strong><code>IDirtiable</code> / <code>DirtiableManager</code>。</strong> 参见 <a href="undo-redo.html">undo-redo.md</a>。</li>
+<li>要通过 Quantum 节点呈现器修改某个值（属性网格编辑）？
+→ <strong>无需 <code>PushOperation</code></strong> —— <code>ContentValueChangeOperation</code> 会由 Quantum 基础设施自动压入。参见 <a href="undo-redo.html#quantum-%E5%A6%82%E4%BD%95%E8%87%AA%E5%8A%A8%E5%A1%AB%E5%85%85%E6%A0%88">undo-redo.md</a>。</li>
+<li>想了解前进/后退选择历史是如何工作的？
+→ <strong><code>SelectionService</code>。</strong> 参见 <a href="navigation.html">navigation.md</a>。</li>
+<li>要为一种新的资产类型创建专用的编辑界面？
+→ <strong>编写自定义编辑器。</strong> 参见 <a href="custom-editor.html">custom-editor.md</a>。</li>
+<li>要理解或修改某个现有编辑器？
+→ <strong>现有编辑器目录。</strong> 参见 <a href="editors.html">editors.md</a>。</li>
+</ul>
+</blockquote>
+<h2 id="分支文件">分支文件</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>涵盖内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="undo-redo.html">undo-redo.md</a></td>
+<td><code>ITransactionStack</code>、<code>IUndoRedoService</code>、<code>DirtyingOperation</code>、<code>IMergeableOperation</code>、<code>IDirtiable</code>、脏标记同步</td>
+</tr>
+<tr>
+<td><a href="navigation.html">navigation.md</a></td>
+<td><code>SelectionService</code>、选择历史快照、前进/后退导航</td>
+</tr>
+<tr>
+<td><a href="projects.html">projects.md</a></td>
+<td>项目清单、WPF 边界规则、程序集映射</td>
+</tr>
+<tr>
+<td><a href="custom-editor.html">custom-editor.md</a></td>
+<td>自定义资产编辑器：基类、注册、生命周期、服务、MVVM 模式</td>
+</tr>
+<tr>
+<td><a href="editors.html">editors.md</a></td>
+<td>现有编辑器目录：SpriteSheet、Scene、Prefab、UIPage、UILibrary、GraphicsCompositor、Script、VisualScript</td>
+</tr>
+</tbody>
+</table>
+<p>要在干净的机器上试用某处编辑器改动（Windows Sandbox 中的 Game Studio，由脚本驱动），参见 <a href="https://github.com/stride3d/stride/tree/master/../build/tools/sandbox/README.md">build/tools/sandbox</a>。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>GitHub Actions | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="GitHub Actions | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="github-actions">GitHub Actions</h1>
+
+<p>Stride Docs 由 <a href="https://github.com/stride3d/stride-docs/tree/master/.github/workflows">GitHub Actions</a> 构建和发布。每个工作流做的事情本质上相同：运行 <a href="documentation-generation-pipeline.html"><code>BuildDocs.ps1</code></a> 将文档渲染到 <code>_site</code> 文件夹中；区别只在于<strong>触发方式</strong>和<strong>输出去向</strong>。</p>
+<p>贡献内容时你无需改动这些工作流。本页的作用是：当你打开 <strong>Actions</strong> 选项卡看到某次运行时，能理解它在做什么、为什么做。</p>
+<table>
+<thead>
+<tr>
+<th>工作流文件</th>
+<th>Actions 选项卡中的名称</th>
+<th>触发器</th>
+<th>目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/stride3d/stride-docs/blob/master/.github/workflows/stride-docs-deploy-azure.yml">stride-docs-deploy-azure.yml</a></td>
+<td>Deploy Stride Docs to Azure Web App 🚀</td>
+<td>手动，从对应版本的分支触发</td>
+<td>Azure Web App <code>stride-doc</code> 的版本文件夹（即 <code>4.4/</code>），以及从 <code>master</code> 部署未版本化章节（<code>en/</code>）和根目录文件（<code>versions.json</code>、<code>web.config</code>、<code>robots.txt</code>），槽为 <strong>staging</strong> 或 <strong>Production</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/stride3d/stride-docs/blob/master/.github/workflows/stride-docs-github.yml">stride-docs-github.yml</a></td>
+<td>Build Stride Docs for GitHub Staging</td>
+<td>仅手动</td>
+<td>你自己分叉仓库中的 GitHub Pages</td>
+</tr>
+<tr>
+<td><a href="https://github.com/stride3d/stride-docs/blob/master/.github/workflows/stride-docs-test-build.yml">stride-docs-test-build.yml</a></td>
+<td>Build Stride Docs - Test Build</td>
+<td>仅手动</td>
+<td>什么都不部署，只生成构建产物</td>
+</tr>
+</tbody>
+</table>
+<h2 id="全局概览">全局概览</h2>
+<pre><code class="lang-mermaid">flowchart LR
+    PR[Pull request] --&gt; master[master branch]
+    master -.-&gt;|manual| WD[stride-docs-deploy-azure.yml]
+    old[master-4.3, ... branches] -.-&gt;|manual| WD
+    master -.-&gt;|manual dispatch only| WG[stride-docs-github.yml]
+    master -.-&gt;|manual dispatch only| WT[stride-docs-test-build.yml]
+
+    WD --&gt; AV[&quot;Azure: version folder (4.4/, 4.3/, ...),&lt;br/&gt;and from master en/, versions.json, web.config, robots.txt&quot;]
+    WG --&gt; GH[GitHub Pages]
+    WT --&gt; AA[Artifact only, no deployment]
+</code></pre>
+<p>该网站承载多个版本的文档，每个版本位于自己的文件夹（<code>4.4/</code>、<code>4.3/</code> 等），未版本化的章节位于 <code>en/</code> 中（贡献、社区资源和发布说明，见 <code>versions.json</code> 中的 <code>unversioned</code>），根目录还有几个所有版本共享的文件：</p>
+<ul>
+<li><code>versions.json</code> 列出版本选择器中显示的版本以及哪个是最新版</li>
+<li><code>web.config</code> 让 <code>/latest/</code> 指向最新版本文件夹，并包含重定向规则，例如从每个版本的未版本化章节指向 <code>en/</code>，以及从网站上没有文件夹的版本（即开发中的版本）指向 <code>/latest/</code></li>
+<li><code>robots.txt</code> 让搜索引擎只关注 <code>/latest/</code></li>
+</ul>
+<p>每个版本都从自己的分支部署（开发中的版本用 <code>master</code>，4.3 用 <code>master-4.3</code>，等等），并且只替换自己的文件夹。根目录文件始终从 <code>master</code> 部署，因此部署旧版本永远不会改变哪个版本是最新版。让某个版本成为最新版，只需修改 <code>versions.json</code> 然后部署根目录文件（<strong>Sections</strong> <code>root</code>），无需重建任何文档。</p>
+<p><code>master</code> 是默认分支，也是拉取请求的目标分支。<strong>不会自动部署任何内容</strong>，由维护者从 <strong>Actions</strong> 选项卡手动运行部署，选择分支、Azure 槽（staging 或 production）以及章节。</p>
+<h2 id="谁可以运行这些工作流">谁可以运行这些工作流</h2>
+<p>在 <a href="https://github.com/stride3d/stride-docs">stride3d/stride-docs</a> 仓库中，运行工作流需要写入权限，因此实际上<strong>只有维护者能触发部署</strong>。如果你没有写入权限，可以查看运行记录、阅读日志和下载构建产物，但 <strong>Run workflow</strong> 按钮对你不可用。</p>
+<p>打开拉取请求也不会部署任何内容。这些工作流都没有声明 <code>pull_request</code> 触发器，所以你的 PR 是通过 diff 和你自己提供的任何预览来审核的。</p>
+<p>Azure 工作流通过一项仓库检查来保护其作业：</p>
+<pre><code class="lang-yaml">if: github.repository == 'stride3d/stride-docs'
+</code></pre>
+<p>这意味着在分叉中，它的作业不仅会失败，而是<strong>被完全跳过</strong>，运行记录以灰色而非红色结束。要从分叉部署到 Azure，需要你自己的 Azure Web App、你自己的发布配置文件机密，并移除这项保护，具体见<a href="deployment-azure.html#%E8%AE%BE%E7%BD%AE%E6%96%B0%E7%9A%84-azure-web-app">设置新的 Azure Web App</a>。</p>
+<p>没有这项保护的两个工作流 <code>stride-docs-github.yml</code> 和 <code>stride-docs-test-build.yml</code>，是面向贡献者的：</p>
+<table>
+<thead>
+<tr>
+<th>工作流</th>
+<th>在你的分叉中</th>
+<th>需要什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stride-docs-github.yml</code></td>
+<td>✅ 发布到你的 GitHub Pages</td>
+<td>Pages 已启用，且来源为 <strong>GitHub Actions</strong></td>
+</tr>
+<tr>
+<td><code>stride-docs-test-build.yml</code></td>
+<td>✅ 构建并为你提供产物</td>
+<td>无</td>
+</tr>
+<tr>
+<td>Azure 工作流</td>
+<td>⏭️ 其作业被跳过</td>
+<td>你自己的 Azure 基础设施</td>
+</tr>
+</tbody>
+</table>
+<div class="TIP">
+<h5>提示</h5>
+<p><strong>部署到 GitHub Pages 是迄今为止更简单的途径</strong>，我们推荐用它来展示改动。它免费、不需要 Azure 账号，只需一次性设置仓库即可。按照<a href="deployment-azure.html#%E9%83%A8%E7%BD%B2%E5%88%B0-github-pages">部署到 GitHub Pages</a> 操作，并在拉取请求中分享得到的链接。你也可以选择在本地运行，使用<a href="installation.html">安装</a>并分享本地预览的截图。</p>
+</div>
+<p>请注意，GitHub 默认在新分叉的仓库上禁用 Actions。第一次在分叉中打开 <strong>Actions</strong> 选项卡时，你需要确认要启用它们，之后才会出现 <strong>Run workflow</strong> 按钮。</p>
+<h2 id="共享的构建过程">共享的构建过程</h2>
+<p>每个工作流都通过同一个复合操作来构建文档（仅部署根目录文件不构建任何内容）：<a href="https://github.com/stride3d/stride-docs/blob/master/.github/actions/setup-stride/action.yml"><code>.github/actions/setup-stride</code></a>。把构建放在一处意味着这些工作流会自动保持同步；如果你需要修改文档的构建方式，几乎总是要编辑这个文件。</p>
+<p>所有构建都在 <strong>Windows</strong> 运行器（<code>windows-2025-vs2026</code>）上运行。必须使用 Windows，因为构建会编译 Stride 解决方案以提取 API 文档。</p>
+<pre><code class="lang-mermaid">flowchart TD
+    A[Checkout stride-docs&lt;br/&gt;with Git LFS] --&gt; B[setup-stride composite action]
+
+    subgraph B[setup-stride]
+      direction TB
+      B1[Install .NET 10 SDK] --&gt; B3[Checkout stride3d/stride&lt;br/&gt;with Git LFS]
+      B3 --&gt; B6[Install DocFX]
+      B6 --&gt; B7[&quot;build-all.bat&lt;br/&gt;(runs BuildDocs.ps1)&quot;]
+    end
+
+    B --&gt; C[_site folder]
+</code></pre>
+<p>分步说明：</p>
+<ol>
+<li><strong>签出 Stride Docs</strong> 到 <code>stride-docs</code> 文件夹，使用 <code>lfs: true</code> 以便拉取图片和其他大型资产，而不是留下指针文件</li>
+<li><strong>安装 .NET 10 SDK</strong></li>
+<li><strong>签出 <a href="https://github.com/stride3d/stride">stride3d/stride</a></strong> 到同级文件夹，同样启用 Git LFS。引擎源码是生成 API 参考所必需的，它的 <code>docs</code> 文件夹还提供了升级指南、诊断页面以及贡献者章节中的引擎架构页面</li>
+<li><strong>安装 DocFX</strong> 作为全局工具，使用特定版本（见<a href="docfx.html#%E5%8D%87%E7%BA%A7-docfx">升级 Docfx</a>）</li>
+<li><strong>构建文档</strong>，运行 <code>build-all.bat</code>，它以非交互方式驱动 <code>BuildDocs.ps1</code> 并将结果写入 <code>_site</code></li>
+</ol>
+<p>每次构建都可以追溯到其来源：每个页面的页脚都链接到构建它的 stride-docs 和 stride 提交，版本文件夹中的 <code>build.json</code>（即 <a href="https://doc.stride3d.net/4.4/build.json">/4.4/build.json</a>）以及 <code>/en/</code> 中的 <code>build.json</code> 会列出这些提交及其分支、构建日期和 GitHub Actions 运行记录。部署还会为根目录文件写入一个 <code>/build.json</code>，其中只包含 stride-docs 提交。</p>
+<p>关于最后一步内部发生的事情、语言、版本、API 元数据和后处理步骤，请参阅<a href="documentation-generation-pipeline.html">生成管线</a>。</p>
+<div class="NOTE">
+<h5>注意</h5>
+<p>由于构建会编译 Stride 并生成完整的 API 参考，它比典型的静态网站构建要重得多。这就是为什么可以跳过 PDF 和 API 步骤，如下所述。</p>
+</div>
+<h3 id="手动运行输入项">手动运行输入项</h3>
+<p>每个可手动触发的工作流都提供相同的三个输入项：</p>
+<table>
+<thead>
+<tr>
+<th>输入项</th>
+<th>默认值</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Skip PDF building</strong></td>
+<td><code>true</code></td>
+<td>传入 <code>-SkipPdfBuilding</code>，跳过 PDF 生成步骤</td>
+</tr>
+<tr>
+<td><strong>Skip API building</strong></td>
+<td><code>true</code></td>
+<td>传入 <code>-SkipApiBuilding</code>，跳过 Stride API 参考</td>
+</tr>
+<tr>
+<td><strong>Stride branch to checkout</strong></td>
+<td>空</td>
+<td>从 <code>stride3d/stride</code> 的哪个分支生成 API 参考。为空时，使用与工作流运行所在分支匹配的分支：<code>master-4.3</code> 对应 <code>master-4.3</code>（或例如 <code>master-4.3-fix</code>），其他情况用 <code>master</code></td>
+</tr>
+</tbody>
+</table>
+<p>两个跳过选项默认为 <code>true</code>，因为它们是构建中最慢的部分。快速预览内容时保持开启；确实需要检查 API 参考或 PDF 输出时再关闭。</p>
+<p>部署工作流是例外：两个选项只适用于 staging，生产部署始终会构建 API 参考和 PDF。一次部署会替换整个版本文件夹，所以未包含它们的版本会丢失这些内容。<strong>Skip API building</strong> 也默认为 <code>false</code>。</p>
+<h2 id="azure-工作流">Azure 工作流</h2>
+<p>Azure 工作流 <code>stride-docs-deploy-azure.yml</code> 部署到 Azure Web App <code>stride-doc</code>。<strong>slot</strong> 输入项决定部署到哪里：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Production</th>
+<th>Staging</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app-name</code></td>
+<td><code>stride-doc</code></td>
+<td><code>stride-doc</code></td>
+</tr>
+<tr>
+<td><code>slot-name</code></td>
+<td><code>Production</code></td>
+<td><code>staging</code></td>
+</tr>
+<tr>
+<td>GitHub 环境</td>
+<td><code>Production</code></td>
+<td>来自 <code>master</code> 和 <code>master-*</code> 时为 <code>Staging</code>，来自其他分支时为 <code>Staging-branch</code></td>
+</tr>
+<tr>
+<td>发布配置文件</td>
+<td><code>Production</code> 环境的机密 <code>AZURE_PUBLISH_PROFILE</code></td>
+<td><code>Staging</code> 和 <code>Staging-branch</code> 环境的机密 <code>AZURE_PUBLISH_PROFILE</code>（同一个 staging 槽配置文件）</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><a href="https://doc.stride3d.net/">doc.stride3d.net</a></td>
+<td><a href="https://stride-doc-staging.azurewebsites.net/latest/en/index.html">stride-doc-staging.azurewebsites.net</a></td>
+</tr>
+</tbody>
+</table>
+<p>对于生产环境，它还会清除为 <code>doc.stride3d.net</code> 提供服务的 <a href="deployment-azure.html#azure-front-door-%E7%BC%93%E5%AD%98">Azure Front Door</a> 缓存。它使用 <code>Production</code> 环境的变量 <code>AZURE_CLIENT_ID</code>、<code>AZURE_TENANT_ID</code> 和 <code>AZURE_SUBSCRIPTION_ID</code> 登录 Azure，不需要任何机密。</p>
+<p>每个发布配置文件都是其环境的机密，因此只有在该环境中运行的作业才能使用它：</p>
+<ul>
+<li><code>Production</code> 只接受 <code>master</code> 和 <code>master-*</code> 分支，并将团队 <code>stride-website-publishers</code> 设为必需的审核者：部署会一直等待其中一名成员批准（运行页面上的 <strong>Review deployments</strong>），即使部署是他们自己发起的</li>
+<li><code>Staging</code> 只接受 <code>master</code> 和 <code>master-*</code> 分支，无需批准，因为到达这些分支的内容已经过拉取请求或管理员审核</li>
+<li><code>Staging-branch</code> 接受任何分支，用于在 staging 上测试某个分支，审核者要求与 <code>Production</code> 相同：分支可以更改它运行的工作流，因此只有审批才能阻止它获取 staging 发布配置文件</li>
+</ul>
+<p>它使用 <a href="https://github.com/Azure/webapps-deploy">Azure Web Apps Deploy v3</a> 并带有 <code>target-path</code>，只部署到网站的该路径中。该路径之外的任何内容都不会被移除，因此其他版本不受影响。</p>
+<p>关于 Azure Web App 本身的配置，请参阅<a href="deployment-azure.html">部署</a>。</p>
+<h3 id="sections">Sections</h3>
+<p>工作流从要部署的版本所在分支运行，例如开发中的版本用 <code>master</code>，4.3 用 <code>master-4.3</code>。它的 <strong>Sections</strong> 输入项决定部署内容：</p>
+<table>
+<thead>
+<tr>
+<th>Sections</th>
+<th>部署内容</th>
+<th>耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>all</code>（默认）</td>
+<td>版本文件夹（即 <code>4.4/</code>），以及从 <code>master</code> 部署未版本化章节（<code>en/</code>）和根目录文件，按此顺序</td>
+<td>约 19 分钟，其中大部分是 API 和版本文件夹的上传</td>
+</tr>
+<tr>
+<td><code>versioned</code></td>
+<td>仅版本文件夹</td>
+<td>几乎和 <code>all</code> 一样长</td>
+</tr>
+<tr>
+<td><code>unversioned</code></td>
+<td>仅未版本化章节：发布说明、贡献、社区资源、升级指南。只能从 <code>master</code> 部署，从其他分支运行会失败</td>
+<td>约 5 分钟，不包含 API</td>
+</tr>
+<tr>
+<td><code>root</code></td>
+<td>仅根目录文件：<code>versions.json</code>、<code>web.config</code> 和 <code>robots.txt</code>。只能从 <code>master</code> 部署，从其他分支运行会失败</td>
+<td>约一分钟，在 Linux 运行器上，不进行任何构建</td>
+</tr>
+</tbody>
+</table>
+<p>两次构建之间的链接不依赖另一次构建（见<a href="documentation-generation-pipeline.html">生成管线</a>），因此部署其中一方时，链接到另一方的方式与完整部署相同。跨越多个章节的改动需要 <code>all</code>，例如手册页面链接到新的发布说明或升级指南页面、页面在两者之间移动，或新增未版本化章节（其页面在 <code>en/</code> 中，重定向在 <code>web.config</code> 中）。</p>
+<p>从 <code>master-4.3</code> 运行 <code>all</code> 或 <code>versioned</code> 只部署版本：未版本化章节和根目录文件由 <code>master</code> 维护。</p>
+<ol>
+<li>在部署作业等待审批之前，先用一个简短的独立作业写入运行摘要（见下方的<a href="#%E8%BF%90%E8%A1%8C%E5%8F%98%E6%9B%B4">运行变更</a>）</li>
+<li>构建文档（<code>BuildDocs.ps1</code> 的 <code>-Sections</code>）：<code>_site</code> 中的版本文件夹（即 <code>4.4/</code>）是分支 <code>versions.json</code> 中版本最高的那个，以及未版本化章节（<code>_site/en</code>）。<code>root</code> 不构建任何内容</li>
+<li>将版本文件夹部署到 <code>/home/site/wwwroot/4.4</code>，使用 <code>clean: true</code>，这会替换其全部内容，因此从文档中移除的页面也会从网站上移除</li>
+<li>以同样方式将未版本化章节部署到 <code>/home/site/wwwroot/en</code></li>
+<li>为每个未构建的文件夹部署搜索索引，不使用 <code>clean</code>（见下方的<a href="#%E6%90%9C%E7%B4%A2%E7%B4%A2%E5%BC%95">搜索索引</a>）</li>
+<li>在 Azure Web App 上检查每个已部署文件夹的 <code>build.json</code> 是否包含刚构建的提交，以及每个单独部署的搜索索引是否是刚合并的那个</li>
+<li>部署根目录文件并检查它们（见下方的<a href="#%E6%A0%B9%E7%9B%AE%E5%BD%95%E6%96%87%E4%BB%B6">根目录文件</a>）。它们最后部署，这样它们的重定向只会指向已部署的页面</li>
+<li>对于生产环境，除 <code>root</code> 外，创建一个标记为 <code>2.0.0.&lt;运行编号&gt;</code> 的<strong>草稿</strong> GitHub Release，这就是此工作流请求 <code>contents: write</code> 权限的原因</li>
+<li>对于生产环境，清除它所部署内容的 Azure Front Door 缓存：版本文件夹（即 <code>/4.4/*</code>）、当它是最新版本时的 <code>/latest/*</code>、<code>/en/*</code>，以及每个单独部署的搜索索引。对于根目录文件，它清除所有内容：因为 <code>web.config</code> 会改变每个版本的重定向以及 <code>/latest/</code> 提供的内容</li>
+</ol>
+<p>整个部署是一个作业，因此生产部署只需等待一次审批，而且在文档和根目录文件之间不会有其他运行部署到该槽。</p>
+<p>工作流每次只向一个槽部署一次运行，其他运行会排队等待。来自同一分支、相同槽和相同章节的较新运行会取消较旧的运行，即使它正在等待审批，因此只有最新的运行可以被批准。要回到较早的版本，请在其分支上回滚它，或重新运行较早的那次工作流。</p>
+<h4 id="运行变更">运行变更</h4>
+<p>运行摘要会列出它在槽上更改的内容，以便审核者在 <strong>Review deployments</strong> 之前在运行页面上核对。对于运行部署的每个文件夹，它读取槽为该文件夹提供的 <code>build.json</code>，并给出：</p>
+<ul>
+<li>部署它的提交和运行，以及自其 Stride 提交以来的 Stride 提交，这些提交会更改 API 和架构页面</li>
+<li>指向 GitHub 上两个提交比较的链接</li>
+<li>更改该文件夹页面的提交：版本文件夹为不含未版本化章节的 <code>en/</code>，<code>en/</code> 为未版本化章节，根目录文件为 <code>versions.json</code>、<code>web.config</code>、<code>robots.txt</code> 和 <code>BuildSiteRoot.ps1</code></li>
+<li>它们的文件，每个都链接到比较中的差异</li>
+<li>此后的其他提交，例如构建脚本、工作流或其他章节</li>
+<li>当已部署的提交包含运行提交所没有的提交时发出警告，运行会移除这些更改带来的内容</li>
+</ul>
+<p>在部署过程开始写入 <code>build.json</code> 之前就已经部署的文件夹（<code>4.2/</code> 及更早版本）没有摘要。摘要仅供参考：即使它失败，部署仍会继续。</p>
+<h4 id="搜索索引">搜索索引</h4>
+<p>页面的搜索索引包含两次构建的页面：<code>&lt;version&gt;/en/index.json</code> 包含该版本和未版本化章节，<code>/en/index.json</code> 包含最新版本（已部署 <code>versions.json</code> 中的 <code>latest</code>）和未版本化章节，因此其结果会在 <code>/latest/</code> 中打开。一次部署会将它构建的内容与其槽上已部署索引的另一半合并（<code>BuildDocs.ps1</code> 的 <code>-SearchIndexSite</code>），并同时更新另一侧的索引：</p>
+<ul>
+<li>部署版本文件夹时，会从 <code>/en/index.json</code> 获取未版本化页面。当它是最新版本时，还会用新的版本化页面部署 <code>/en/index.json</code>。</li>
+<li>部署未版本化章节时，会从 <code>/&lt;latest&gt;/en/index.json</code> 获取版本化页面（如果它构建的是最新版本，则从自己的构建中获取），并会用新的未版本化页面部署 <code>/&lt;latest&gt;/en/index.json</code>。</li>
+</ul>
+<p>其他版本的索引会在其下一次部署时获得当前的未版本化页面。</p>
+<p>尚未发布的版本（beta）的文档也可以部署到生产环境：它位于自己的文件夹中，但不作为最新版。Game Studio 从那里加载其入门链接，Stride Launcher 从未版本化章节加载发布说明，而后者包含每个版本的发布说明。</p>
+<h4 id="根目录文件">根目录文件</h4>
+<p>工作流运行 <a href="documentation-generation-pipeline.html"><code>BuildSiteRoot.ps1</code></a> 从 <code>master</code> 为该槽生成根目录文件，并将它们打包为一个 zip 一起部署，不进行清理（文件夹保持原样）：</p>
+<ul>
+<li><code>versions.json</code>，原样部署。每个版本的版本选择器都会读取它，包括那些无法再更新的旧版本，因此其格式只能新增字段</li>
+<li><code>web.config</code>，其中 <code>%latest_version%</code> 被替换为 <code>versions.json</code> 中的最新版本，<code>%unversioned_sections%</code> 被替换为其未版本化章节，<code>%client_cache_mode%</code> 被替换为浏览器保留文件的时间：生产环境为一小时，staging 为 <code>no-cache</code>，此时浏览器会重新检查每个文件，以便部署立即显示</li>
+<li><code>robots.txt</code>，为 <code>versions.json</code> 中的每个版本添加一条 <code>Disallow</code></li>
+</ul>
+<p>与它们一起部署的还有 <code>build.json</code>，即它们所来自的提交。随后会在 Azure Web App 上检查它们：<code>versions.json</code> 是刚生成的那个，<code>build.json</code> 包含本次运行的提交，<code>Cache-Control</code> 与该槽匹配，并且 <code>web.config</code> 的重定向按预期响应。</p>
+<p>最新版本变更后，请从 <code>master</code> 部署未版本化章节（<strong>Sections</strong> <code>unversioned</code>）：在此之前，搜索 <code>/en/</code> 页面找到的仍是上一个最新版本的页面。</p>
+<h2 id="github-pages-工作流">GitHub Pages 工作流</h2>
+<pre><code class="lang-mermaid">flowchart TD
+    D[workflow_dispatch only] --&gt; A[Checkout + setup-stride]
+    A --&gt; B[&quot;upload-pages-artifact&lt;br/&gt;path: stride-docs/_site&quot;]
+    B --&gt;|needs: build| C[deploy job]
+    C --&gt; E[actions/deploy-pages]
+    E --&gt; F[GitHub Pages]
+</code></pre>
+<p>这个工作流使用 GitHub 的<strong>原生 Pages 部署</strong>：<code>actions/upload-pages-artifact</code> 打包 <code>_site</code>，<code>actions/deploy-pages</code> 将其直接发布到 Pages 服务。</p>
+<div class="IMPORTANT">
+<h5>重要事项</h5>
+<p>其中<strong>不涉及 <code>gh-pages</code> 分支</strong>。不会向你的仓库提交任何内容，所以运行结束后不要去找什么分支，网站直接从上传的产物中提供服务。在你的分叉中，将 <strong>设置</strong> → <strong>Pages</strong> → <strong>Source</strong> 设为 <strong>GitHub Actions</strong>，而不是 <em>Deploy from a branch</em>。</p>
+</div>
+<p>有两点让这个工作流与众不同：</p>
+<ul>
+<li>它声明 <code>pages: write</code> 和 <code>id-token: write</code> 权限，Pages 部署需要这些权限才能在不存储任何机密的情况下进行身份验证</li>
+<li>它设置 <code>concurrency: group: pages</code> 和 <code>cancel-in-progress: true</code>，因此启动新运行会取消任何仍在进行中的部署，最后一次运行总是生效</li>
+</ul>
+<p>由于文档发布在版本和语言文件夹下，你的网站地址会是 <code>https://[your-username].github.io/stride-docs/4.4/en</code>，而不是根目录。完整流程见<a href="deployment-azure.html#%E9%83%A8%E7%BD%B2%E5%88%B0-github-pages">部署到 GitHub Pages</a>。</p>
+<h2 id="测试构建工作流">测试构建工作流</h2>
+<p><code>stride-docs-test-build.yml</code> 是构建文档的工作流中最简单的一个：一个单独的 <code>build</code> 作业，运行共享设置并上传 <code>DocFX-app</code> 产物。根本没有部署步骤。</p>
+<p>当你想确认某个改动确实能构建时可以使用它，尤其是涉及 <code>BuildDocs.ps1</code>、<code>docfx.json</code> 或目录的改动，而不会在任何地方发布。从运行页面下载产物以检查生成的 HTML。</p>
+<h2 id="手动运行工作流">手动运行工作流</h2>
+<ol>
+<li>进入仓库的 <strong>Actions</strong> 选项卡</li>
+<li>在左侧边栏选择工作流</li>
+<li>点击 <strong>Run workflow</strong>，选择分支，如有需要调整输入项，然后确认</li>
+</ol>
+<div class="CAUTION">
+<h5>小心</h5>
+<p>对于版本部署，请选择要部署的版本所在分支。从功能分支使用 <strong>production</strong> 槽运行，会构建该分支的内容并直接发布到 <a href="https://doc.stride3d.net/">doc.stride3d.net</a>，替换它所记录的那个版本文件夹。</p>
+</div>
+<h2 id="相关页面">相关页面</h2>
+<ul>
+<li><a href="deployment-azure.html">部署</a> - 设置 Azure Web App 并部署到 GitHub Pages</li>
+<li><a href="documentation-generation-pipeline.html">生成管线</a> - <code>BuildDocs.ps1</code> 在构建期间做什么</li>
+<li><a href="installation.html">安装</a> - 在你的机器上运行同样的构建</li>
+<li><a href="major-release-workflow.html">重大版本发布流程</a> - 文档发布如何协调</li>
+</ul>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

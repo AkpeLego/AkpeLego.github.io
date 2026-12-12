@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>属性网格呈现层 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="属性网格呈现层 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../../../favicon.ico">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="属性网格呈现层">属性网格呈现层</h1>
+
+<h2 id="作用">作用</h2>
+<p>呈现层让 Quantum 节点图适配 UI。<code>INodePresenter</code> 是属性网格中单行属性的视图模型。<code>INodePresenterUpdater</code> 实现在属性网格绑定到呈现树之前定制它——显示、隐藏和增强节点。</p>
+<p>对于大多数新资产类型，只需编写一个 <code>INodePresenterUpdater</code> 子类。本文件的其余部分解释如何做。</p>
+<h2 id="inodepresenter-关键成员"><code>INodePresenter</code> 关键成员</h2>
+<table>
+<thead>
+<tr>
+<th>成员</th>
+<th>类型</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Name</code></td>
+<td><code>string</code></td>
+<td>内部标识符——与 C# 属性名匹配</td>
+</tr>
+<tr>
+<td><code>DisplayName</code></td>
+<td><code>string</code></td>
+<td>属性网格中显示的标签（可设置）</td>
+</tr>
+<tr>
+<td><code>Type</code></td>
+<td><code>Type</code></td>
+<td>属性类型</td>
+</tr>
+<tr>
+<td><code>Value</code></td>
+<td><code>object</code></td>
+<td>当前值（读取）</td>
+</tr>
+<tr>
+<td><code>UpdateValue(object)</code></td>
+<td>方法</td>
+<td>设置新值（触发撤销/重做、通知）</td>
+</tr>
+<tr>
+<td><code>IsVisible</code></td>
+<td><code>bool</code></td>
+<td>此行是否出现在属性网格中（可设置）</td>
+</tr>
+<tr>
+<td><code>IsReadOnly</code></td>
+<td><code>bool</code></td>
+<td>值是否可编辑（可设置）</td>
+</tr>
+<tr>
+<td><code>Children</code></td>
+<td><code>IReadOnlyList&lt;INodePresenter&gt;</code></td>
+<td>子呈现器（嵌套属性）</td>
+</tr>
+<tr>
+<td><code>Parent</code></td>
+<td><code>INodePresenter?</code></td>
+<td>父呈现器</td>
+</tr>
+<tr>
+<td><code>this[string]</code></td>
+<td><code>INodePresenter</code></td>
+<td>按名称访问子项（找不到则抛异常）</td>
+</tr>
+<tr>
+<td><code>TryGetChild(string)</code></td>
+<td><code>INodePresenter?</code></td>
+<td>按名称访问子项而不抛异常</td>
+</tr>
+<tr>
+<td><code>AttachedProperties</code></td>
+<td><code>PropertyContainerClass</code></td>
+<td>UI 元数据袋（最小值/最大值、类别等）</td>
+</tr>
+<tr>
+<td><code>Commands</code></td>
+<td><code>List&lt;INodePresenterCommand&gt;</code></td>
+<td>显示为按钮或上下文菜单条目的命令</td>
+</tr>
+<tr>
+<td><code>Order</code></td>
+<td><code>int?</code></td>
+<td>在父项中的排序顺序（可设置）</td>
+</tr>
+<tr>
+<td><code>AddDependency(node, bool)</code></td>
+<td>方法</td>
+<td>当另一个节点变化时刷新此节点</td>
+</tr>
+<tr>
+<td><code>AddValueDependency(node)</code></td>
+<td>方法</td>
+<td>显示另一个节点的值：当只有那个值变化时，此节点也改变其值，而不进行刷新</td>
+</tr>
+<tr>
+<td><code>RefreshOnValueChange</code></td>
+<td><code>bool</code></td>
+<td>值的每次变化都刷新此节点，即使只有值变化（可设置）</td>
+</tr>
+<tr>
+<td><code>Factory</code></td>
+<td><code>INodePresenterFactory</code></td>
+<td>用于创建虚拟呈现器的工厂</td>
+</tr>
+</tbody>
+</table>
+<h2 id="iassetnodepresenter-扩展"><code>IAssetNodePresenter</code> 扩展</h2>
+<p><code>IAssetNodePresenter</code> 用资产感知的成员扩展了 <code>INodePresenter</code>：</p>
+<table>
+<thead>
+<tr>
+<th>成员</th>
+<th>类型</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HasBase</code></td>
+<td><code>bool</code></td>
+<td>如果此属性在基础资产中有对应项则为 <code>true</code></td>
+</tr>
+<tr>
+<td><code>IsInherited</code></td>
+<td><code>bool</code></td>
+<td>如果值继承自基础（未被覆盖）则为 <code>true</code></td>
+</tr>
+<tr>
+<td><code>IsOverridden</code></td>
+<td><code>bool</code></td>
+<td>如果值已被显式覆盖则为 <code>true</code></td>
+</tr>
+<tr>
+<td><code>Asset</code></td>
+<td><code>AssetViewModel</code></td>
+<td>此呈现器所属的资产</td>
+</tr>
+<tr>
+<td><code>ResetOverride()</code></td>
+<td>方法</td>
+<td>把此属性恢复为它的继承值</td>
+</tr>
+<tr>
+<td><code>IsObjectReference(value)</code></td>
+<td>方法</td>
+<td>如果给定值是对象引用则返回 <code>true</code></td>
+</tr>
+<tr>
+<td><code>Factory</code></td>
+<td><code>AssetNodePresenterFactory</code></td>
+<td>收窄工厂类型以用于资产感知的虚拟节点创建</td>
+</tr>
+</tbody>
+</table>
+<h2 id="呈现器管线">呈现器管线</h2>
+<p>当某个资产的属性网格打开时，<code>AssetNodePresenterFactory</code> 运行以下序列：</p>
+<ol>
+<li>深度优先遍历资产的 Quantum 节点图。</li>
+<li>对每个节点，创建一个 <code>IAssetNodePresenter</code>。</li>
+<li>对每个已注册的 <code>INodePresenterUpdater</code> 调用 <code>UpdateNode(presenter)</code> —— 每个节点一次，在该节点的所有子节点都创建之后。</li>
+<li>整棵树构建完成后，对每个已注册的 <code>INodePresenterUpdater</code> 调用 <code>FinalizeTree(root)</code> —— 一次，传入根呈现器。</li>
+</ol>
+<p>当某个节点的值变化时，该节点被刷新：它的子节点被重新构建，对它们和该节点再次调用 <code>UpdateNode</code>，并对整棵树再次调用 <code>FinalizeTree</code>。</p>
+<p>例外是这种情况：节点的值是一个叶节点（基元、枚举、字符串、向量、颜色、内容引用），且新值与旧值类型相同。此时只有它的值变化：节点保留其子节点和附加属性，不运行任何更新器，它的 <code>ValueChanged</code> 事件会说明这一点（<code>ValueChangedEventArgs.IsValueOnly</code>）。因此，一个读取叶节点值以改变树、在 <code>FinalizeTree</code> 中显示或隐藏其他成员、或在 <code>UpdateNode</code> 中设置节点自身附加属性的更新器，要在那个节点上设置 <code>RefreshOnValueChange</code>，使其变化能刷新它。而从那个值改变另一个节点的更新器则应改为添加依赖（参见 <a href="#adddependency"><code>AddDependency</code></a>）：依赖在每次变化时都会刷新，无论是否只是值变化。</p>
+<p><strong>更新器注册：</strong> 更新器不会被自动发现。你必须在程序集的插件类中显式注册你的更新器。对于引擎资产，在 <code>StrideNodePresenters.Register</code>（<code>sources/editor/Stride.Assets.Editor/Quantum/NodePresenters/StrideNodePresenters.cs</code>）中注册：两个编辑器的默认插件都会调用它，因此更新器在两者中都运行。只用于一个编辑器的更新器放在该编辑器的插件 <code>InitializeSession</code> 中，且在该调用之后（对于 WPF 编辑器，是 <code>StrideDefaultAssetsWpfPlugin</code>）。你自己的插件在其 <code>InitializeSession</code> 中注册它的更新器：</p>
+<pre><code>// 在插件的 InitializeSession(ISessionPluginContext context) 中：
+context.NodePresenterUpdaters.Register(new %%AssetName%%AssetNodeUpdater());
+</code></pre>
+<h2 id="inodepresenterupdater--主要扩展点"><code>INodePresenterUpdater</code> —— 主要扩展点</h2>
+<p>继承 <code>AssetNodePresenterUpdaterBase</code> 并重写 <code>UpdateNode</code> 和/或 <code>FinalizeTree</code>。注意框架调用的公共 <code>UpdateNode(INodePresenter)</code> 和 <code>FinalizeTree(INodePresenter)</code> 方法在 <code>AssetNodePresenterUpdaterBase</code> 中是 <code>sealed</code> 的。只有接受 <code>IAssetNodePresenter</code> 的 <code>protected</code> 重载可以重写——这些才是你要实现的：</p>
+<pre><code>// sources/editor/Stride.Assets.Editor.Wpf/NodePresenters/Updaters/%%AssetName%%AssetNodeUpdater.cs
+using Stride.Core.Assets.Editor.Quantum.NodePresenters;
+using Stride.Core.Assets.Editor.Quantum.NodePresenters.Keys;
+using Stride.Assets.%%AssetName%%;
+
+namespace Stride.Assets.Presentation.NodePresenters.Updaters;
+
+internal sealed class %%AssetName%%AssetNodeUpdater : AssetNodePresenterUpdaterBase
+{
+    // 在该节点的所有子节点创建后，每个节点调用一次。
+    // 可以：设置 IsVisible、IsReadOnly、Order、DisplayName；设置 AttachedProperties；
+    //       创建虚拟节点呈现器；添加命令。
+    // 不可以：导航到兄弟节点或依赖父节点的兄弟节点已存在。
+    protected override void UpdateNode(IAssetNodePresenter node)
+    {
+        // 守卫：只对属于 %%AssetName%%Asset 的节点操作
+        if (node.Asset?.Asset is not %%AssetName%%Asset asset)
+            return;
+
+        // 示例：基于另一个属性的值隐藏某个属性
+        if (node.Name == nameof(%%AssetName%%Asset.SomeProperty))
+        {
+            node.IsVisible = asset.SomeFlag;
+        }
+
+        // 示例：限制一个数值属性
+        if (node.Name == nameof(%%AssetName%%Asset.Iterations))
+        {
+            node.AttachedProperties.Set(NumericData.MinimumKey, 1);
+            node.AttachedProperties.Set(NumericData.MaximumKey, 64);
+            node.AttachedProperties.Set(NumericData.DecimalPlacesKey, 0);
+        }
+    }
+
+    // 在完整呈现器树构建后调用一次。
+    // 可以：遍历整棵树；添加跨节点依赖。
+    // 不可以：添加或移除节点。
+    protected override void FinalizeTree(IAssetNodePresenter root)
+    {
+        if (root.Asset?.Asset is not %%AssetName%%Asset)
+            return;
+
+        // 示例：当 SomeFlag 变化时刷新 SomeProperty
+        root[nameof(%%AssetName%%Asset.SomeProperty)]
+            .AddDependency(root[nameof(%%AssetName%%Asset.SomeFlag)], false);
+    }
+}
+</code></pre>
+<p><strong><code>UpdateNode</code> 会为树中的每个节点调用</strong>，包括嵌套节点。在做任何事之前，始终用 <code>node.Asset?.Asset is YourAssetType</code> 守卫，然后检查 <code>node.Name</code> 以定位你要修改的具体属性。</p>
+<h2 id="attachedproperties"><code>AttachedProperties</code></h2>
+<p><code>AttachedProperties</code> 是一个带类型的 UI 元数据属性袋。用 <code>node.AttachedProperties.Set(key, value)</code> 设置值。</p>
+<p>常用键（都在 <code>Stride.Core.Assets.Editor.Quantum.NodePresenters.Keys</code> 中）：</p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>类型</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NumericData.MinimumKey</code></td>
+<td><code>object</code></td>
+<td>数值输入的最小值</td>
+</tr>
+<tr>
+<td><code>NumericData.MaximumKey</code></td>
+<td><code>object</code></td>
+<td>数值输入的最大值</td>
+</tr>
+<tr>
+<td><code>NumericData.DecimalPlacesKey</code></td>
+<td><code>int?</code></td>
+<td>显示的小数位数（整数为 <code>0</code>）</td>
+</tr>
+<tr>
+<td><code>NumericData.LargeStepKey</code></td>
+<td><code>double?</code></td>
+<td>大幅增量（滚动/拖动）的步长</td>
+</tr>
+<tr>
+<td><code>NumericData.SmallStepKey</code></td>
+<td><code>double?</code></td>
+<td>小幅增量的步长</td>
+</tr>
+<tr>
+<td><code>DisplayData.AttributeDisplayNameKey</code></td>
+<td><code>string</code></td>
+<td>覆盖属性网格中显示的显示名称</td>
+</tr>
+<tr>
+<td><code>DisplayData.AutoExpandRuleKey</code></td>
+<td><code>ExpandRule</code></td>
+<td>控制对象节点的自动展开/折叠</td>
+</tr>
+</tbody>
+</table>
+<pre><code>// 把 float 限制在 0 到 1 之间
+node.AttachedProperties.Set(NumericData.MinimumKey, 0f);
+node.AttachedProperties.Set(NumericData.MaximumKey, 1f);
+node.AttachedProperties.Set(NumericData.DecimalPlacesKey, 3);
+
+// 覆盖显示名称
+node.AttachedProperties.Set(DisplayData.AttributeDisplayNameKey, &quot;Radius (units)&quot;);
+</code></pre>
+<h2 id="虚拟节点呈现器">虚拟节点呈现器</h2>
+<p>虚拟节点呈现器是<strong>没有资产上真实属性支撑</strong>的呈现器行。把它用于应出现在属性网格中的计算值或派生值。</p>
+<pre><code>// 签名（所有参数都必需）：
+INodePresenter virtualNode = node.Factory.CreateVirtualNodePresenter(
+    parent:      node.Parent,            // 虚拟节点挂载的位置
+    name:        &quot;AbsoluteWidth&quot;,        // 在父节点中唯一的名称
+    type:        typeof(int),            // 值类型
+    order:       node.Order,             // 排序顺序（与相邻节点匹配以显示在它旁边）
+    getter:      () =&gt; node.Value,       // 读取显示值
+    setter:      node.UpdateValue,       // 用户编辑时写回
+    hasBase:     () =&gt; node.HasBase,     // 用于覆盖指示
+    isInerited:  () =&gt; node.IsInherited,   // 注意：API 中拼写错误（&quot;isInerited&quot;，非 &quot;isInherited&quot;）
+    isOverridden:() =&gt; node.IsOverridden);
+</code></pre>
+<p>虚拟节点在<strong>每次呈现器树重建时都会重新创建</strong>。创建前先检查虚拟节点是否已存在，以避免重复：</p>
+<pre><code>var existing = node.Parent.TryGetChild(&quot;AbsoluteWidth&quot;);
+var virtualNode = existing
+    ?? node.Factory.CreateVirtualNodePresenter(node.Parent, &quot;AbsoluteWidth&quot;, typeof(int), node.Order,
+         () =&gt; node.Value, node.UpdateValue,
+         () =&gt; node.HasBase, () =&gt; node.IsInherited, () =&gt; node.IsOverridden);
+</code></pre>
+<h2 id="adddependency"><code>AddDependency</code></h2>
+<p><code>AddDependency</code> 让节点 A 在节点 B 变化时刷新。在 <code>FinalizeTree</code> 中使用它，使计算得到的/条件可见性保持最新：</p>
+<pre><code>// 当节点 B 的值变化时节点 A 刷新
+nodeA.AddDependency(nodeB, refreshOnNestedNodeChanges: false);
+
+// 当节点 B 的任何子节点变化时节点 A 也刷新
+nodeA.AddDependency(nodeB, refreshOnNestedNodeChanges: true);
+</code></pre>
+<p><code>AddValueDependency</code> 用于只显示另一个节点值的节点（一个内联成员，或由另一个值计算出的值，例如纹理由其尺寸计算出的绝对大小）。当只有依赖项的值变化时，节点引发自身值的变化，而不进行刷新；任何其他变化都会刷新它，就像 <code>AddDependency</code> 一样：</p>
+<pre><code>// 节点 A 显示由节点 B 的值计算出的值，并就地跟随它
+nodeA.AddValueDependency(nodeB);
+</code></pre>
+<p>导航类别节点：如果你的资产使用 <code>[Display(category: &quot;Size&quot;)]</code>，类别节点用 <code>CategoryData.ComputeCategoryNodeName(&quot;Size&quot;)</code> 命名。用这个辅助方法构建节点名称：</p>
+<pre><code>// 来自 TextureAssetNodeUpdater：
+var sizeCategory = CategoryData.ComputeCategoryNodeName(&quot;Size&quot;);
+root[sizeCategory][nameof(TextureAsset.Width)]
+    .AddDependency(root[sizeCategory][nameof(TextureAsset.IsSizeInPercentage)], false);
+root[sizeCategory][nameof(TextureAsset.Height)]
+    .AddDependency(root[sizeCategory][nameof(TextureAsset.IsSizeInPercentage)], false);
+</code></pre>
+<h2 id="程序集位置">程序集位置</h2>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>程序集</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INodePresenter</code>、<code>INodePresenterUpdater</code> 接口</td>
+<td><code>Stride.Core.Presentation.Quantum</code></td>
+<td><code>sources/presentation/Stride.Core.Presentation.Quantum/Presenters/</code></td>
+</tr>
+<tr>
+<td><code>IAssetNodePresenter</code>、<code>AssetNodePresenterUpdaterBase</code></td>
+<td><code>Stride.Core.Assets.Editor.Wpf</code></td>
+<td><code>sources/editor/Stride.Core.Assets.Editor.Wpf/Quantum/NodePresenters/</code></td>
+</tr>
+<tr>
+<td>附加属性键类（<code>NumericData</code>、<code>DisplayData</code>、<code>CategoryData</code>）</td>
+<td><code>Stride.Core.Assets.Editor.Wpf</code></td>
+<td><code>sources/editor/Stride.Core.Assets.Editor.Wpf/Quantum/NodePresenters/Keys/</code></td>
+</tr>
+<tr>
+<td>你的 <code>%%AssetName%%AssetNodeUpdater</code></td>
+<td><code>Stride.Assets.Editor.Wpf</code></td>
+<td><code>sources/editor/Stride.Assets.Editor.Wpf/NodePresenters/Updaters/</code></td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

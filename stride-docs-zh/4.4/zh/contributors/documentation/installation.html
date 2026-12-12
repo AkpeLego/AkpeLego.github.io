@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>本地安装 | Stride 贡献者 </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="本地安装 | Stride 贡献者 ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本文内容">
+      <meta name="loc:searchResultsCount" content="找到{count}个“{query}”的搜索结果">
+      <meta name="loc:searchNoResults" content="没有找到“{query}”的搜索结果">
+      <meta name="loc:tocFilter" content="按标题筛选">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:pagePrev" content="上一页">
+      <meta name="loc:pageNext" content="下一页">
+      <meta name="loc:anchor" content="锚点">
+      <meta name="loc:themeLight" content="白天">
+      <meta name="loc:themeDark" content="夜晚">
+      <meta name="loc:themeAuto" content="自动">
+      <meta name="loc:changeTheme" content="切换主题">
+      <meta name="loc:changeVersion" content="更改版本">
+      <meta name="loc:changeLocale" content="更改区域设置">
+      <meta name="loc:changeMoniker" content="更改名字对象">
+      <meta name="loc:copy" content="复制">
+      <meta name="loc:downloadPdf" content="下载 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
+<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-locale" content="zh-CN">
+<meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
+<meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+</head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="https://www.stride3d.net/">
+            <img id="logo" class="svg" src="../../media/stride-logo-red.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="切换导航">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜索" autocomplete="off" aria-label="搜索">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">目录</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="关闭"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="显示目录">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="本地安装">本地安装</h1>
+
+<p>本指南将带你完成在本地机器上安装 Stride Docs 网站以进行开发的步骤。虽然我们使用 Windows 操作系统进行开发，但其他操作系统上的步骤应该类似。</p>
+<p><a href="content.html#%E5%B0%8F%E6%94%B9%E5%8A%A8">小改动</a>可以直接在 GitHub 上完成。不过，对于影响多个页面的<a href="content.html#%E8%BE%83%E5%A4%A7%E6%94%B9%E5%8A%A8">较大改动</a>，我们建议使用本地开发环境，这样你可以事先看到改动的影响。这是因为我们使用 <a href="https://dotnet.github.io/docfx/index.html">Docfx</a> 静态网站生成器，在某些情况下需要重新生成所有页面。这种做法能帮助你在提交拉取请求之前评估改动。</p>
+<p>本指南假定你对 Stride 文档网站所使用的技术有基本了解。</p>
+<h2 id="先决条件">先决条件</h2>
+<p>在更新 Stride Docs 之前，请确保你熟悉以下先决条件：</p>
+<ol>
+<li>熟悉命令行</li>
+<li><strong>.NET SDK 10.0 或更高版本：</strong> 你可以从 <a href="https://dotnet.microsoft.com/en-us/download">.NET SDK 网站</a>下载安装程序
+<ul>
+<li>如果已安装 .NET SDK，请确保版本为 10.0 或更高。你可以在终端运行 <code>dotnet --info</code> 查看版本。</li>
+</ul>
+</li>
+<li><strong>已安装 Git：</strong> 你需要 Git 进行版本控制。如果尚未安装 Git，可以从 <a href="https://git-scm.com/downloads">Git 网站</a>下载</li>
+<li><strong>所选的开发 IDE：</strong> 选择你熟悉且习惯使用的集成开发环境（IDE）。虽然有许多常见选择，例如 Visual Studio、Visual Studio Code 等，本指南将重点介绍 <strong>Visual Studio</strong>，它是 Stride 工程的主要 IDE，撰写本文时我们使用 <strong>Visual Studio 2026</strong>。你可以从 <a href="https://visualstudio.microsoft.com/downloads/">Visual Studio 网站</a>下载免费的 Community 版本</li>
+</ol>
+<h2 id="安装步骤">安装步骤</h2>
+<ol>
+<li>❓你可能需要创建一个 issue，以便我们跟踪你的贡献并避免重复工作。如果你不确定是否需要你的贡献，欢迎创建 issue 提问</li>
+<li>🍴 访问 <a href="https://github.com/stride3d/stride-docs">Stride Docs 仓库</a>并点击右上角的 <strong>Fork</strong> 按钮来分叉仓库</li>
+<li>📥 使用以下命令克隆你的分叉仓库，将 <code>your-username</code> 替换为你的 GitHub 用户名：<code>git clone https://github.com/your-username/stride-docs.git</code>
+<ul>
+<li>💡<strong>提示：</strong> 为你处理的每个功能或 bug 修复创建新分支是个好主意。这有助于保持分叉仓库井然有序，也更容易管理多个拉取请求</li>
+</ul>
+</li>
+<li>确保你也在<strong>同一层级</strong>克隆了 Stride 仓库，与 stride-docs 并列。更多信息请阅读<a href="https://github.com/stride3d/stride">这里</a>
+<ul>
+<li>生成 API 文档需要此仓库</li>
+</ul>
+</li>
+<li>📁 进入工程文件夹 <code>cd stride-docs</code></li>
+<li>🚀 让我们从 <strong>Docfx</strong> 开始</li>
+</ol>
+<p>输入以下命令安装最新版 docfx</p>
+<pre><code>dotnet tool install -g docfx
+</code></pre>
+<p>或者检查已安装的版本是否是 GitHub Actions 构建所使用的版本（<code>2.81.0</code>，见<a href="docfx.html#%E5%8D%87%E7%BA%A7-docfx">升级 Docfx</a>）</p>
+<pre><code>docfx --version
+</code></pre>
+<p><strong>其他选项</strong></p>
+<p>更新到最新版 Docfx</p>
+<pre><code>dotnet tool update -g docfx
+</code></pre>
+<p>安装特定版本的 Docfx</p>
+<pre><code>dotnet tool update -g docfx --version 2.81.0
+</code></pre>
+<p>如需降级，先卸载 Docfx</p>
+<pre><code>dotnet tool uninstall -g docfx
+</code></pre>
+<h2 id="运行开发服务器">运行开发服务器</h2>
+<p>我们创建了一个 PowerShell 脚本 <a href="https://github.com/stride3d/stride-docs/blob/master/BuildDocs.ps1">BuildDocs.ps1</a>，带有一个上下文菜单，你可以在其中选择语言、是否包含 API 构建，以及运行开发服务器。</p>
+<ol>
+<li>🚀 在命令行中运行 <code>run.bat</code> 启动脚本</li>
+<li>📋 你会看到如下不言自明的菜单：
+<pre><code>Please select an option:
+
+  [en] Build English documentation
+  [jp] Build Japanese documentation
+  [all] Build documentation in all available languages
+  [r] Run local website
+  [c] Cancel
+
+Your choice:
+</code></pre>
+</li>
+<li>🌐 选择用你偏好的语言构建文档
+<ul>
+<li>选择 <code>[n]</code> 表示不构建 API</li>
+</ul>
+</li>
+<li>🖥️ 如果选择 <code>[r]</code>，文档网站会自动在浏览器中打开 <code>http://localhost:8080/en/index.html</code>
+<ul>
+<li>如果你用英语以外的语言构建了文档，需要手动更改 URL 中的语言</li>
+</ul>
+</li>
+<li>💻 通过打开 <code>Stride.Docs.slnx</code> 解决方案文件在 Visual Studio 中打开工程，或使用你选择的 IDE</li>
+<li>🔄 保存更新后的文件后，需要再次运行脚本重新构建文档</li>
+<li>😃 编码愉快！</li>
+</ol>
+<p>现在让我们<a href="content.html">更新内容</a>吧！</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2 text-center small"><p class="m-0">由 <a href="https://dotnetfoundation.org/" target="_blank" rel="noopener">.NET Foundation</a> 赞助</p><p class="m-0">使用 <a href="https://dotnet.github.io/docfx">docfx</a> 制作</p><p class="m-0"><p class="m-0">基于 stride-docs <a href="https://github.com/stride3d/stride-docs/commit/b0f5feb157cf163aac23afa003ebd5143d8d3e43" title="master">b0f5feb</a> &middot; stride <a href="https://github.com/stride3d/stride/commit/678eb10de1683ba25fa2e34e162afbcae6d30c57" title="master">678eb10</a> 构建</p></p><p class="m-0">&copy; .NET Foundation 与各位贡献者</p></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
