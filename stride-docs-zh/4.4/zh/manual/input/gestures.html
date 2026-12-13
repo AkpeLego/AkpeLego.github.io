@@ -46,10 +46,11 @@
       </script>
 
   <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
-<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-build" content="4.4-20261213-prod-zh">
 <meta name="stride-docs-locale" content="zh-CN">
 <meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
 <meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+  <meta name="stride-docs-environment" content="production">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -120,14 +121,14 @@
 <p>激活某个手势的识别后，就不能再修改该手势的参数。如果需要修改，请从 @'Stride.Input.InputManager.Gestures' 集合中删除该手势，然后用新参数创建新条目。</p>
 </div>
 <h3 id="关闭手势识别">关闭手势识别</h3>
-<p>从 <a href="xref:Stride.Input.InputManager.Gestures">InputManager.Gestures</a> 集合中删除手势。</p>
+<p>从 <a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_Gestures">InputManager.Gestures</a> 集合中删除手势。</p>
 <h2 id="手势识别">手势识别</h2>
-<p>当输入系统检测到手势时，会向 <a href="xref:Stride.Input.InputManager.GestureEvents">InputManager.GestureEvents</a> 列表添加一个 @'Stride.Input.GestureEvent'。事件包含手势及其状态的信息，例如位置和使用的手指数。</p>
+<p>当输入系统检测到手势时，会向 <a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_GestureEvents">InputManager.GestureEvents</a> 列表添加一个 @'Stride.Input.GestureEvent'。事件包含手势及其状态的信息，例如位置和使用的手指数。</p>
 <div class="NOTE">
 <h5>注意</h5>
 <p>每个手势都有自己的关联手势事件类（见下文）。</p>
 </div>
-<p><a href="xref:Stride.Input.GestureEvent.Type">GestureEvent.Type</a> 字段指示识别出了哪种手势。然后可以把基础手势事件转换为手势专用事件类型，以获取该手势类型的特定信息。</p>
+<p><a href="../../api/Stride.Input.GestureEvent.html#Stride_Input_GestureEvent_Type">GestureEvent.Type</a> 字段指示识别出了哪种手势。然后可以把基础手势事件转换为手势专用事件类型，以获取该手势类型的特定信息。</p>
 <p>Stride 可以同时检测多个手势，因此一次更新中事件列表可能包含多个项。</p>
 <p>列表会在每次更新时清空，因此无需手动清除。</p>
 <h2 id="配置手势">配置手势</h2>
@@ -175,7 +176,7 @@
 <p>手势期间屏幕上的手指数不能变化。要设置点击所需的手指数，请修改 @'Stride.Input.GestureConfig.RequiredNumberOfFingers'。</p>
 <div class="TIP">
 <h5>提示</h5>
-<p>为区分单击和多击，系统会在点击事件中使用延迟。要禁用此功能，请把 <a href="xref:Stride.Input.GestureConfigTap.MaximumTimeBetweenTaps">GestureConfigTap.MaximumTimeBetweenTaps</a> 字段设为 <strong>0</strong>。</p>
+<p>为区分单击和多击，系统会在点击事件中使用延迟。要禁用此功能，请把 <a href="../../api/Stride.Input.GestureConfigTap.html#Stride_Input_GestureConfigTap_MaximumTimeBetweenTaps">GestureConfigTap.MaximumTimeBetweenTaps</a> 字段设为 <strong>0</strong>。</p>
 </div>
 <h4 id="-轻扫"><a name="Flick"> 轻扫</a></h4>
 <p><img src="media/gestures_flick_gesture.png" alt="轻扫手势"></p>
@@ -183,24 +184,24 @@
 <p><strong>配置类</strong>：@'Stride.Input.GestureConfigFlick'</p>
 <p><strong>事件类</strong>：@'Stride.Input.GestureEventFlick'</p>
 <p>手势期间屏幕上的手指数不能变化。</p>
-<p>要设置轻扫手势的最小长度，请使用 <a href="xref:Stride.Input.GestureConfigFlick.MinimumFlickLength">GestureConfigFlick.MinimumFlickLength</a>。</p>
-<p>要把轻扫方向限制为<strong>垂直</strong>或<strong>水平</strong>，请使用 <a href="xref:Stride.Input.GestureConfigFlick.FlickShape">GestureConfigFlick.FlickShape</a>。</p>
+<p>要设置轻扫手势的最小长度，请使用 <a href="../../api/Stride.Input.GestureConfigFlick.html#Stride_Input_GestureConfigFlick_MinimumFlickLength">GestureConfigFlick.MinimumFlickLength</a>。</p>
+<p>要把轻扫方向限制为<strong>垂直</strong>或<strong>水平</strong>，请使用 <a href="../../api/Stride.Input.GestureConfigFlick.html#Stride_Input_GestureConfigFlick_FlickShape">GestureConfigFlick.FlickShape</a>。</p>
 <h4 id="-长按"><a name="Long-press"> 长按</a></h4>
 <p><img src="media/gestures_long_pres_gesture.png" alt="长按手势"></p>
 <p>用户触摸屏幕并保持压力，在一定时间内不移动手指（默认时间为一秒）。</p>
-<p><strong>配置类</strong>：<a href="xref:Stride.Input.GestureConfigLongPress">GestureConfigLongPress</a></p>
-<p><strong>事件类</strong>：<a href="xref:Stride.Input.GestureEventLongPress">GestureEventLongPress</a></p>
+<p><strong>配置类</strong>：<a href="../../api/Stride.Input.GestureConfigLongPress.html">GestureConfigLongPress</a></p>
+<p><strong>事件类</strong>：<a href="../../api/Stride.Input.GestureEventLongPress.html">GestureEventLongPress</a></p>
 <p>手势期间屏幕上的手指数不能变化。</p>
-<p>要更改长按手势的最短按压时间，请修改 <a href="xref:Stride.Input.GestureConfigLongPress.RequiredPressTime">GestureConfigLongPress.RequiredPressTime</a>。</p>
+<p>要更改长按手势的最短按压时间，请修改 <a href="../../api/Stride.Input.GestureConfigLongPress.html#Stride_Input_GestureConfigLongPress_RequiredPressTime">GestureConfigLongPress.RequiredPressTime</a>。</p>
 <h3 id="连续手势">连续手势</h3>
 <h4 id="-拖拽"><a name="Drag"> 拖拽</a></h4>
 <p><img src="media/gestures_drag_gesture.png" alt="拖拽手势"></p>
 <p>用户触摸屏幕，滑动，然后移开手指。</p>
-<p><strong>配置类</strong>：<a href="xref:Stride.Input.GestureConfigDrag">GestureConfigDrag</a></p>
-<p><strong>事件类</strong>：<a href="xref:Stride.Input.GestureEventDrag">GestureEventDrag</a></p>
+<p><strong>配置类</strong>：<a href="../../api/Stride.Input.GestureConfigDrag.html">GestureConfigDrag</a></p>
+<p><strong>事件类</strong>：<a href="../../api/Stride.Input.GestureEventDrag.html">GestureEventDrag</a></p>
 <p>手势期间屏幕上的手指数不能变化。</p>
-<p>要检测更小的拖拽，请减小 <a href="xref:Stride.Input.GestureConfigDrag.MinimumDragDistance">GestureConfigDrag.MinimumDragDistance</a>。</p>
-<p>要把拖拽方向限制为<strong>垂直</strong>或<strong>水平</strong>，请使用 <a href="xref:Stride.Input.GestureConfigDrag.DragShape">GestureConfigDrag.DragShape</a>。</p>
+<p>要检测更小的拖拽，请减小 <a href="../../api/Stride.Input.GestureConfigDrag.html#Stride_Input_GestureConfigDrag_MinimumDragDistance">GestureConfigDrag.MinimumDragDistance</a>。</p>
+<p>要把拖拽方向限制为<strong>垂直</strong>或<strong>水平</strong>，请使用 <a href="../../api/Stride.Input.GestureConfigDrag.html#Stride_Input_GestureConfigDrag_DragShape">GestureConfigDrag.DragShape</a>。</p>
 <h4 id="-复合"><a name="Composite"> 复合</a></h4>
 <p><img src="media/gestures_translation_gesture.png" alt="平移手势"> <img src="media/gestures_scale_gesture.png" alt="缩放手势"> <img src="media/gestures_rotation_gesture.png" alt="旋转手势"></p>
 <p>用户用两根手指触摸屏幕并独立移动它们。</p>
@@ -225,7 +226,7 @@
 </li>
 </ul>
 <p><strong>离散</strong>手势（点击、轻扫、长按）始终具有 <em>occurred</em> 状态。<strong>连续</strong>手势（拖拽和复合）始终以 <em>began</em> 状态开始，随后是任意 <em>changed</em> 状态，最后以 <em>ended</em> 状态结束。</p>
-<p>要查询手势的当前状态，请使用触发的 gesture event 的 <a href="xref:Stride.Input.GestureEvent.State">GestureEvent.State</a> 字段。</p>
+<p>要查询手势的当前状态，请使用触发的 gesture event 的 <a href="../../api/Stride.Input.GestureEvent.html#Stride_Input_GestureEvent_State">GestureEvent.State</a> 字段。</p>
 <h2 id="示例代码">示例代码</h2>
 <h3 id="激活或停用手势识别">激活或停用手势识别</h3>
 <p>创建要识别的手势配置：</p>
@@ -264,11 +265,11 @@ var doubleTapConfig = new GestureConfigTap(2, 2);
 var noLatencyTap = new GestureConfigTap() { MaximumTimeBetweenTaps= TimeSpan.Zero };
 </code></pre>
 <h3 id="访问手势事件">访问手势事件</h3>
-<p>你可以使用 <a href="xref:Stride.Input.InputManager.GestureEvents">InputManager.GestureEvents</a> 集合访问已识别手势触发的事件列表。该集合在每次更新时自动清空。</p>
+<p>你可以使用 <a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_GestureEvents">InputManager.GestureEvents</a> 集合访问已识别手势触发的事件列表。该集合在每次更新时自动清空。</p>
 <pre><code class="lang-cs">var currentFrameGestureEvents = Input.GestureEvents;
 </code></pre>
 <h3 id="识别手势类型">识别手势类型</h3>
-<p>使用 <a href="xref:Stride.Input.GestureEvent.Type">GestureEvent.Type</a> 字段识别手势类型，然后转换为相应的事件类型以获取事件的额外信息。</p>
+<p>使用 <a href="../../api/Stride.Input.GestureEvent.html#Stride_Input_GestureEvent_Type">GestureEvent.Type</a> 字段识别手势类型，然后转换为相应的事件类型以获取事件的额外信息。</p>
 <pre><code class="lang-cs">foreach( var gestureEvent in Input.GestureEvents)
 {
    	// 判断事件是否来自点击手势
@@ -283,7 +284,7 @@ var noLatencyTap = new GestureConfigTap() { MaximumTimeBetweenTaps= TimeSpan.Zer
 }
 </code></pre>
 <h3 id="识别手势状态">识别手势状态</h3>
-<p>使用 <a href="xref:Stride.Input.GestureEvent.State">GestureEvent.State</a> 字段获取手势事件状态。</p>
+<p>使用 <a href="../../api/Stride.Input.GestureEvent.html#Stride_Input_GestureEvent_State">GestureEvent.State</a> 字段获取手势事件状态。</p>
 <pre><code class="lang-cs">switch(compositeGestureEvent.State)
 {
 case GestureState.Began:

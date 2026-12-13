@@ -46,10 +46,11 @@
       </script>
 
   <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
-<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-build" content="4.4-20261213-prod-zh">
 <meta name="stride-docs-locale" content="zh-CN">
 <meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
 <meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+  <meta name="stride-docs-environment" content="production">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -106,10 +107,10 @@
 <p>在 Stride 中有两种处理鼠标输入的方式：</p>
 <ul>
 <li>查询<strong>鼠标按钮状态</strong>。</li>
-<li>对于面向移动设备的跨平台游戏，可以使用 <a href="xref:Stride.Input.PointerEvent">PointerEvent</a> 列表。
+<li>对于面向移动设备的跨平台游戏，可以使用 <a href="../../api/Stride.Input.PointerEvent.html">PointerEvent</a> 列表。
 更多信息请参阅<a href="pointers.html">指针</a>。</li>
 </ul>
-<p>你可以从<a href="xref:Stride.Input.InputManager">输入管理器</a>访问<strong>鼠标按钮状态</strong>和<strong>指针事件列表</strong>。</p>
+<p>你可以从<a href="../../api/Stride.Input.InputManager.html">输入管理器</a>访问<strong>鼠标按钮状态</strong>和<strong>指针事件列表</strong>。</p>
 <table>
 <thead>
 <tr>
@@ -120,12 +121,12 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="xref:Stride.Input.InputManager">InputManager</a></td>
+<td><a href="../../api/Stride.Input.InputManager.html">InputManager</a></td>
 <td>仅桌面</td>
 <td>对于桌面游戏，你通常要处理多个鼠标按钮。这意味着应使用<strong>鼠标按钮状态</strong>。</td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Input.PointerEvent">PointerEvent</a></td>
+<td><a href="../../api/Stride.Input.PointerEvent.html">PointerEvent</a></td>
 <td>跨平台</td>
 <td>对于移动游戏，你通常只用左键模拟指针。这意味着可以把鼠标输入当作指针处理，无需单独创建鼠标专用控件。更多信息请参阅<a href="pointers.html">指针</a>。</td>
 </tr>
@@ -133,7 +134,7 @@
 </table>
 <p>有关这些选项的更多信息，请参阅<a href="index.html">输入索引</a>。</p>
 <h2 id="检查鼠标是否可用">检查鼠标是否可用</h2>
-<p>处理鼠标输入之前，请使用 <a href="xref:Stride.Input.InputManager.HasMouse">Input.HasMouse</a> 检查是否连接了鼠标。</p>
+<p>处理鼠标输入之前，请使用 <a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_HasMouse">Input.HasMouse</a> 检查是否连接了鼠标。</p>
 <h2 id="获取鼠标位置">获取鼠标位置</h2>
 <p>你可以用归一化坐标或绝对坐标获取鼠标位置。</p>
 <h3 id="归一化坐标">归一化坐标</h3>
@@ -143,16 +144,16 @@
 <li>(1,1)：指针位于屏幕右下角</li>
 </ul>
 <h3 id="绝对坐标">绝对坐标</h3>
-<p><a href="xref:Stride.Input.InputManager.AbsoluteMousePosition">InputManager.AbsoluteMousePosition</a> 以绝对 X、Y 坐标（实际屏幕像素尺寸）返回鼠标指针位置。例如，如果指针位于屏幕左上角，值为 (0,0)。如果指针位于右下角，值取决于屏幕分辨率（例如 1280, 720）。</p>
+<p><a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_AbsoluteMousePosition">InputManager.AbsoluteMousePosition</a> 以绝对 X、Y 坐标（实际屏幕像素尺寸）返回鼠标指针位置。例如，如果指针位于屏幕左上角，值为 (0,0)。如果指针位于右下角，值取决于屏幕分辨率（例如 1280, 720）。</p>
 <div class="TIP">
 <h5>提示</h5>
-<p>要获取屏幕的实际大小，请访问 <a href="xref:Stride.Input.IPointerDevice.SurfaceSize">IPointerDevice.SurfaceSize</a>。例如：</p>
+<p>要获取屏幕的实际大小，请访问 <a href="../../api/Stride.Input.IPointerDevice.html#Stride_Input_IPointerDevice_SurfaceSize">IPointerDevice.SurfaceSize</a>。例如：</p>
 <pre><code class="lang-cs">var surfaceSize = Input.Mouse.SurfaceSize;
 </code></pre>
 </div>
 <h2 id="查询鼠标按钮状态变化">查询鼠标按钮状态变化</h2>
 <p>你可以使用鼠标按钮在工程中触发操作。例如，在第一人称射击游戏中，鼠标左键通常用于射击。</p>
-<p><a href="xref:Stride.Input.InputManager">输入管理器</a>有几个检查鼠标按钮状态（<em>按下</em>、<em>按住</em> 或 <em>释放</em>）的方法：</p>
+<p><a href="../../api/Stride.Input.InputManager.html">输入管理器</a>有几个检查鼠标按钮状态（<em>按下</em>、<em>按住</em> 或 <em>释放</em>）的方法：</p>
 <table>
 <thead>
 <tr>
@@ -162,36 +163,36 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="xref:Stride.Input.InputManager.HasDownMouseButtons">HasDownMouseButtons</a></td>
+<td><a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_HasDownMouseButtons">HasDownMouseButtons</a></td>
 <td>检查当前是否有一个或多个鼠标按钮被按住。</td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Input.InputManager.HasPressedMouseButtons">HasPressedMouseButtons</a></td>
+<td><a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_HasPressedMouseButtons">HasPressedMouseButtons</a></td>
 <td>检查上次更新中是否有一个或多个鼠标按钮被按下。</td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Input.InputManager.HasReleasedMouseButtons">HasReleasedMouseButtons</a></td>
+<td><a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_HasReleasedMouseButtons">HasReleasedMouseButtons</a></td>
 <td>检查上次更新中是否有一个或多个鼠标按钮被释放。</td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Input.InputManager.IsMouseButtonDown(Stride.Input.MouseButton)">IsMouseButtonDown (MouseButton)</a></td>
+<td><a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_IsMouseButtonDown_Stride_Input_MouseButton_">IsMouseButtonDown (MouseButton)</a></td>
 <td>检查指定鼠标按钮当前是否被按住。</td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Input.InputManager.IsMouseButtonPressed(Stride.Input.MouseButton)">IsMouseButtonPressed (MouseButton)</a></td>
+<td><a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_IsMouseButtonPressed_Stride_Input_MouseButton_">IsMouseButtonPressed (MouseButton)</a></td>
 <td>检查上次更新中指定鼠标按钮是否被按下。</td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Input.InputManager.IsMouseButtonReleased(Stride.Input.MouseButton)">IsMouseButtonReleased (MouseButton)</a></td>
+<td><a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_IsMouseButtonReleased_Stride_Input_MouseButton_">IsMouseButtonReleased (MouseButton)</a></td>
 <td>检查上次更新中指定鼠标按钮是否被释放。</td>
 </tr>
 </tbody>
 </table>
 <h3 id="鼠标增量">鼠标增量</h3>
-<p>使用 <a href="xref:Stride.Input.InputManager.MouseDelta">InputManager.MouseDelta</a> 获取自上次更新以来归一化坐标中的鼠标位置变化。你可以用它分析鼠标移动速度和方向。</p>
+<p>使用 <a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_MouseDelta">InputManager.MouseDelta</a> 获取自上次更新以来归一化坐标中的鼠标位置变化。你可以用它分析鼠标移动速度和方向。</p>
 <h3 id="鼠标滚轮增量">鼠标滚轮增量</h3>
 <p>你可以使用鼠标滚轮在工程中触发操作。例如，在第一人称射击游戏中，滚动鼠标滚轮可能切换武器或缩放摄像机。</p>
-<p><a href="xref:Stride.Input.InputManager.MouseWheelDelta">InputManager.MouseWheelDelta</a> 在用户向前滚动时返回正值，向后滚动时返回负值。值 <code>0</code> 表示没有移动。</p>
+<p><a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_MouseWheelDelta">InputManager.MouseWheelDelta</a> 在用户向前滚动时返回正值，向后滚动时返回负值。值 <code>0</code> 表示没有移动。</p>
 <h2 id="锁定鼠标位置">锁定鼠标位置</h2>
 <p>对于某些工程，用户需要把鼠标光标移出屏幕边界。例如，第一人称射击游戏通常需要 360 度摄像机旋转。这些情况下，你可能还希望隐藏鼠标光标。</p>
 <p>你可以使用以下属性和方法锁定鼠标位置并隐藏光标：</p>
@@ -204,22 +205,22 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="xref:Stride.Input.InputManager.LockMousePosition(System.Boolean)">LockMousePosition(Boolean)</a></td>
-<td>锁定鼠标位置，直到下一次调用 <a href="xref:Stride.Input.InputManager.UnlockMousePosition">UnlockMousePosition()</a> 事件。</td>
+<td><a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_LockMousePosition_System_Boolean_">LockMousePosition(Boolean)</a></td>
+<td>锁定鼠标位置，直到下一次调用 <a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_UnlockMousePosition">UnlockMousePosition()</a> 事件。</td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Input.InputManager.UnlockMousePosition">UnlockMousePosition()</a></td>
-<td>解锁由 <a href="xref:Stride.Input.InputManager.LockMousePosition(System.Boolean)">LockMousePosition(Boolean)</a> 事件锁定的鼠标位置。</td>
+<td><a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_UnlockMousePosition">UnlockMousePosition()</a></td>
+<td>解锁由 <a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_LockMousePosition_System_Boolean_">LockMousePosition(Boolean)</a> 事件锁定的鼠标位置。</td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Input.InputManager.IsMousePositionLocked">IsMousePositionLocked</a></td>
+<td><a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_IsMousePositionLocked">IsMousePositionLocked</a></td>
 <td>检查鼠标位置是否已锁定。</td>
 </tr>
 </tbody>
 </table>
 <div class="TIP">
 <h5>提示</h5>
-<p>你可以使用 <a href="xref:Stride.Games.GameWindow.IsMouseVisible">GameWindow.IsMouseVisible</a> 获取或设置鼠标可见性。</p>
+<p>你可以使用 <a href="../../api/Stride.Games.GameWindow.html#Stride_Games_GameWindow_IsMouseVisible">GameWindow.IsMouseVisible</a> 获取或设置鼠标可见性。</p>
 </div>
 <h2 id="示例代码">示例代码</h2>
 <pre><code class="lang-cs">public class MouseInputScript : SyncScript

@@ -46,10 +46,11 @@
       </script>
 
   <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
-<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-build" content="4.4-20261213-prod-zh">
 <meta name="stride-docs-locale" content="zh-CN">
 <meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
 <meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+  <meta name="stride-docs-environment" content="production">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -106,7 +107,7 @@
 <p><strong>射线检测</strong>是最常用的物理查询类型。它沿某个方向投射一条射线，并返回它碰撞到的对象。用更基础的话说，<strong>就像发射一束看不见的激光，看它击中了什么</strong>。</p>
 <p>射线检测可用于射击武器或 NPC AI。</p>
 <h2 id="射线检测查询">射线检测查询</h2>
-<p>要执行射线检测，请使用 <a href="xref:Stride.BepuPhysics.BepuSimulation.RayCast*"><code>Simulation.RayCast</code></a>。如果成功击中某物，该方法返回 true。此时，关于命中的所有信息都包含在 <a href="xref:Stride.BepuPhysics.HitInfo">HitInfo</a> 中。</p>
+<p>要执行射线检测，请使用 <span class="xref">Stride.BepuPhysics.BepuSimulation.RayCast*</span><code>Simulation.RayCast</code></a>。如果成功击中某物，该方法返回 true。此时，关于命中的所有信息都包含在 <span class="xref">Stride.BepuPhysics.HitInfo</span>HitInfo</a> 中。</p>
 <pre><code class="lang-csharp">public void Shoot()
 {
     var simulation = Entity.GetSimulation();
@@ -129,7 +130,7 @@
 </code></pre>
 <h2 id="穿透射线检测查询">穿透射线检测查询</h2>
 <p>这种查询与普通查询的区别在于，当射线到达一个对象时不会停下，而是继续前进，直到达到最大长度。</p>
-<p>要执行穿透射线检测，请使用 <a href="xref:Stride.BepuPhysics.BepuSimulation.RayCastPenetrating*"><code>Simulation.RayCastPenetrating</code></a>。</p>
+<p>要执行穿透射线检测，请使用 <span class="xref">Stride.BepuPhysics.BepuSimulation.RayCastPenetrating*</span><code>Simulation.RayCastPenetrating</code></a>。</p>
 <pre><code class="lang-csharp">public void Shoot()
 {
     var hits = new List&lt;HitInfo&gt;();
@@ -165,20 +166,20 @@
 <p><strong>span 能包含的元素数量有限</strong>。如果命中数超过缓冲区大小，只会返回最近的那些。</p>
 </div>
 <h2 id="处理命中">处理命中</h2>
-<p>每次命中都由 <a href="xref:Stride.BepuPhysics.HitInfo"><code>HitInfo</code></a> 表示，其中包含关于该命中的所有信息。</p>
+<p>每次命中都由 <span class="xref">Stride.BepuPhysics.HitInfo</span><code>HitInfo</code></a> 表示，其中包含关于该命中的所有信息。</p>
 <ul>
-<li><a href="xref:Stride.BepuPhysics.HitInfo.Point"><code>Point</code></a> — 碰撞体被击中的世界位置。</li>
-<li><a href="xref:Stride.BepuPhysics.HitInfo.Normal"><code>Normal</code></a> — 被击中表面的法线向量。</li>
-<li><a href="xref:Stride.BepuPhysics.HitInfo.Distance"><code>Distance</code></a> — 当 <code>Direction</code> 为单位长度时，原点到 <code>Point</code> 的距离。如果不是单位长度，可以预期 <code>actualDistance = Direction.Length * Distance</code></li>
-<li><a href="xref:Stride.BepuPhysics.HitInfo.Collidable"><code>Collidable</code></a> — 被击中的<a href="xref:Stride.BepuPhysics.CollidableComponent">碰撞体组件</a>。</li>
-<li><a href="xref:Stride.BepuPhysics.HitInfo.ChildIndex"><code>ChildIndex</code></a> — 如果它是<a href="../collider-shapes.html#%E5%A4%8D%E5%90%88">复合碰撞体</a>，则为<a href="xref:Stride.BepuPhysics.HitInfo.Distance">碰撞体</a>的<a href="xref:Stride.BepuPhysics.CollidableComponent.Collider">碰撞器</a>中所用形状的索引。</li>
+<li><span class="xref">Stride.BepuPhysics.HitInfo.Point</span><code>Point</code></a> — 碰撞体被击中的世界位置。</li>
+<li><span class="xref">Stride.BepuPhysics.HitInfo.Normal</span><code>Normal</code></a> — 被击中表面的法线向量。</li>
+<li><span class="xref">Stride.BepuPhysics.HitInfo.Distance</span><code>Distance</code></a> — 当 <code>Direction</code> 为单位长度时，原点到 <code>Point</code> 的距离。如果不是单位长度，可以预期 <code>actualDistance = Direction.Length * Distance</code></li>
+<li><span class="xref">Stride.BepuPhysics.HitInfo.Collidable</span><code>Collidable</code></a> — 被击中的<span class="xref">Stride.BepuPhysics.CollidableComponent</span>碰撞体组件</a>。</li>
+<li><span class="xref">Stride.BepuPhysics.HitInfo.ChildIndex</span><code>ChildIndex</code></a> — 如果它是<a href="../collider-shapes.html#%E5%A4%8D%E5%90%88">复合碰撞体</a>，则为<span class="xref">Stride.BepuPhysics.HitInfo.Distance</span>碰撞体</a>的<span class="xref">Stride.BepuPhysics.CollidableComponent.Collider</span>碰撞器</a>中所用形状的索引。</li>
 </ul>
 <h3 id="获取实体">获取实体</h3>
-<p>因为 <a href="xref:Stride.BepuPhysics.HitInfo.Collidable"><code>Collidable</code></a> 是一个组件，你可以从中获取实体。</p>
+<p>因为 <span class="xref">Stride.BepuPhysics.HitInfo.Collidable</span><code>Collidable</code></a> 是一个组件，你可以从中获取实体。</p>
 <pre><code class="lang-csharp">var entity = hit.Collidable.Entity;
 </code></pre>
 <h3 id="获取命中距离">获取命中距离</h3>
-<p>可以使用 <a href="xref:Stride.Core.Mathematics.Vector3.Distance*">Vector3.Distance</a> 传入射线原点和 <a href="xref:Stride.BepuPhysics.HitInfo.Point"><code>Point</code></a> 来计算命中距离。</p>
+<p>可以使用 <a href="../../../api/Stride.Core.Mathematics.Vector3.html#Stride_Core_Mathematics_Vector3_Distance_">Vector3.Distance</a> 传入射线原点和 <span class="xref">Stride.BepuPhysics.HitInfo.Point</span><code>Point</code></a> 来计算命中距离。</p>
 <pre><code class="lang-csharp">var actualDistance = Vector3.Distance(origin, hit.Point);
 </code></pre>
 <h2 id="使用碰撞掩码">使用碰撞掩码</h2>

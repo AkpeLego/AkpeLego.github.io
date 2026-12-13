@@ -46,10 +46,11 @@
       </script>
 
   <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
-<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-build" content="4.4-20261213-prod-zh">
 <meta name="stride-docs-locale" content="zh-CN">
 <meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
 <meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+  <meta name="stride-docs-environment" content="production">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -136,11 +137,11 @@
 </tr>
 <tr>
 <td><a href="https://docs.unity3d.com/ScriptReference/GameObject.html"><code>GameObject</code></a></td>
-<td><a href="xref:Stride.Engine.Entity"><code>Entity</code></a></td>
+<td><a href="../../api/Stride.Engine.Entity.html"><code>Entity</code></a></td>
 </tr>
 <tr>
 <td><a href="https://docs.unity3d.com/ScriptReference/MonoBehaviour.html"><code>MonoBehaviour</code></a></td>
-<td><a href="xref:Stride.Engine.SyncScript"><code>SyncScript</code></a>、<a href="xref:Stride.Engine.AsyncScript"><code>AsyncScript</code></a>、<a href="xref:Stride.Engine.StartupScript"><code>StartupScript</code></a></td>
+<td><a href="../../api/Stride.Engine.SyncScript.html"><code>SyncScript</code></a>、<a href="../../api/Stride.Engine.AsyncScript.html"><code>AsyncScript</code></a>、<a href="../../api/Stride.Engine.StartupScript.html"><code>StartupScript</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -213,7 +214,7 @@
 </li>
 </ol>
 <h3 id="变换组件">变换组件</h3>
-<p>与 Unity® 中的 GameObject 一样，Stride 中的每个实体都有一个<a href="xref:Stride.Engine.TransformComponent">变换组件</a>，用于设置它在世界中的位置、旋转和缩放。</p>
+<p>与 Unity® 中的 GameObject 一样，Stride 中的每个实体都有一个<a href="../../api/Stride.Engine.TransformComponent.html">变换组件</a>，用于设置它在世界中的位置、旋转和缩放。</p>
 <p><img src="media/stride-vs-unity-entity-transform-component.png" alt="变换组件"></p>
 <p>默认情况下，所有实体创建时都会带有变换组件。</p>
 <p>在 Stride 中，变换组件包含 LocalMatrix 和 WorldMatrix，它们会在每个 Update 帧更新。如果需要更早地强制更新，可以视需求使用 <code>TransformComponent.UpdateLocalMatrix()</code>、<code>Transform.UpdateWorldMatrix()</code> 或 <code>Transform.UpdateLocalFromWorld()</code>。</p>
@@ -246,7 +247,7 @@
 </tbody>
 </table>
 <h4 id="世界位置旋转缩放">世界位置/旋转/缩放</h4>
-<p>与 Unity 相比，Stride 变换组件中许多与世界位置相关的属性已经移到 <a href="xref:Stride.Engine.TransformComponent.WorldMatrix">WorldMatrix</a>。</p>
+<p>与 Unity 相比，Stride 变换组件中许多与世界位置相关的属性已经移到 <a href="../../api/Stride.Engine.TransformComponent.html#Stride_Engine_TransformComponent_WorldMatrix">WorldMatrix</a>。</p>
 <table>
 <thead>
 <tr>
@@ -704,16 +705,16 @@ while (Game.IsRunning)
 <h3 id="创建脚本">创建脚本</h3>
 <p>要创建脚本，请点击<strong>添加资产</strong>按钮并选择<strong>脚本</strong>。</p>
 <p><img src="media/stride-vs-unity-create-script.png" alt="在 Stride 中创建脚本"></p>
-<p>在 Unity® 中，创建 <a href="https://docs.unity3d.com/ScriptReference/MonoBehaviour.html"><code>MonoBehaviour</code></a> 脚本时，它有两个基础函数：<a href="https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html"><code>MonoBehaviour.Start()</code></a> 和 <a href="https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html"><code>MonoBehaviour.Update()</code></a>。Stride 有工作方式类似的 <a href="xref:Stride.Engine.SyncScript"><code>SyncScript</code></a>。与 <a href="https://docs.unity3d.com/ScriptReference/MonoBehaviour.html"><code>MonoBehaviour</code></a> 一样，<a href="xref:Stride.Engine.SyncScript"><code>SyncScript</code></a> 有两个方法：</p>
+<p>在 Unity® 中，创建 <a href="https://docs.unity3d.com/ScriptReference/MonoBehaviour.html"><code>MonoBehaviour</code></a> 脚本时，它有两个基础函数：<a href="https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html"><code>MonoBehaviour.Start()</code></a> 和 <a href="https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html"><code>MonoBehaviour.Update()</code></a>。Stride 有工作方式类似的 <a href="../../api/Stride.Engine.SyncScript.html"><code>SyncScript</code></a>。与 <a href="https://docs.unity3d.com/ScriptReference/MonoBehaviour.html"><code>MonoBehaviour</code></a> 一样，<a href="../../api/Stride.Engine.SyncScript.html"><code>SyncScript</code></a> 有两个方法：</p>
 <ul>
-<li><a href="xref:Stride.Engine.StartupScript.Start"><code>SyncScript.Start()</code></a> 在脚本加载时调用。</li>
-<li><a href="xref:Stride.Engine.SyncScript.Update"><code>SyncScript.Update()</code></a> 每次更新时调用。</li>
+<li><a href="../../api/Stride.Engine.StartupScript.html#Stride_Engine_StartupScript_Start"><code>SyncScript.Start()</code></a> 在脚本加载时调用。</li>
+<li><a href="../../api/Stride.Engine.SyncScript.html#Stride_Engine_SyncScript_Update"><code>SyncScript.Update()</code></a> 每次更新时调用。</li>
 </ul>
-<p>与 <a href="https://docs.unity3d.com/ScriptReference/MonoBehaviour.html"><code>MonoBehaviour</code></a> 不同，实现 <a href="xref:Stride.Engine.SyncScript.Update"><code>SyncScript.Update()</code></a> 方法不是可选的，因此每个 <a href="xref:Stride.Engine.SyncScript"><code>SyncScript</code></a> 都必须实现它。</p>
+<p>与 <a href="https://docs.unity3d.com/ScriptReference/MonoBehaviour.html"><code>MonoBehaviour</code></a> 不同，实现 <a href="../../api/Stride.Engine.SyncScript.html#Stride_Engine_SyncScript_Update"><code>SyncScript.Update()</code></a> 方法不是可选的，因此每个 <a href="../../api/Stride.Engine.SyncScript.html"><code>SyncScript</code></a> 都必须实现它。</p>
 <p>如果希望脚本是启动脚本或异步脚本，请使用相应的脚本类型：</p>
 <ul>
-<li><a href="xref:Stride.Engine.StartupScript"><code>StartupScript</code></a>：此脚本只有一个 <a href="xref:Stride.Engine.StartupScript.Start"><code>StartupScript.Start()</code></a> 方法。它在启动时初始化场景及其内容。</li>
-<li><a href="xref:Stride.Engine.AsyncScript"><code>AsyncScript</code></a>：异步脚本只有一个方法 <a href="xref:Stride.Engine.AsyncScript.Execute"><code>AsyncScript.Execute()</code></a>，你可以在该方法内使用 async/await。异步脚本不会像同步脚本那样逐个加载，而是全部并行加载。</li>
+<li><a href="../../api/Stride.Engine.StartupScript.html"><code>StartupScript</code></a>：此脚本只有一个 <a href="../../api/Stride.Engine.StartupScript.html#Stride_Engine_StartupScript_Start"><code>StartupScript.Start()</code></a> 方法。它在启动时初始化场景及其内容。</li>
+<li><a href="../../api/Stride.Engine.AsyncScript.html"><code>AsyncScript</code></a>：异步脚本只有一个方法 <a href="../../api/Stride.Engine.AsyncScript.html#Stride_Engine_AsyncScript_Execute"><code>AsyncScript.Execute()</code></a>，你可以在该方法内使用 async/await。异步脚本不会像同步脚本那样逐个加载，而是全部并行加载。</li>
 </ul>
 <h3 id="重新加载程序集">重新加载程序集</h3>
 <p>创建脚本后，可能需要手动重新加载程序集。为此，请点击 Game Studio 工具栏中的<strong>重新加载程序集</strong>。</p>

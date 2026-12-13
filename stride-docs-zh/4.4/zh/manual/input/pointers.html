@@ -46,10 +46,11 @@
       </script>
 
   <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
-<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-build" content="4.4-20261213-prod-zh">
 <meta name="stride-docs-locale" content="zh-CN">
 <meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
 <meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+  <meta name="stride-docs-environment" content="production">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -127,8 +128,8 @@
 </div>
 <p>你可以启用手势识别来检测长按和点击等手势。更多信息请参阅<a href="gestures.html">手势</a>。</p>
 <h2 id="pointerevent-类">PointerEvent 类</h2>
-<p><a href="xref:Stride.Input.PointerEvent">PointerEvent</a> 报告指针事件。它包含当前<strong>指针状态</strong>和时间信息。每次<strong>指针</strong>被修改时都会抛出。</p>
-<p>你可以使用 <a href="xref:Stride.Input.InputManager.PointerEvents">InputManager.PointerEvents</a> 访问自上次更新以来的<strong>指针事件</strong>列表。Stride 按时间顺序列出指针事件。列表在每次更新时清空，因此无需手动清除。</p>
+<p><a href="../../api/Stride.Input.PointerEvent.html">PointerEvent</a> 报告指针事件。它包含当前<strong>指针状态</strong>和时间信息。每次<strong>指针</strong>被修改时都会抛出。</p>
+<p>你可以使用 <a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_PointerEvents">InputManager.PointerEvents</a> 访问自上次更新以来的<strong>指针事件</strong>列表。Stride 按时间顺序列出指针事件。列表在每次更新时清空，因此无需手动清除。</p>
 <h3 id="获取指针信息">获取指针信息</h3>
 <p>你可以使用以下属性获取触发事件的指针信息：</p>
 <table>
@@ -140,7 +141,7 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="xref:Stride.Input.PointerEvent.PointerId">PointerEvent.PointerId</a></td>
+<td><a href="../../api/Stride.Input.PointerEvent.html#Stride_Input_PointerEvent_PointerId">PointerEvent.PointerId</a></td>
 <td>指示触发事件的指针 ID。</td>
 </tr>
 </tbody>
@@ -167,15 +168,15 @@
 <li>(1,1)：指针位于屏幕右下角</li>
 </ul>
 <h4 id="绝对坐标">绝对坐标</h4>
-<p><a href="xref:Stride.Input.PointerEvent.AbsolutePosition">PointerEvent.AbsolutePosition</a> 以绝对 X 和 Y 坐标（实际屏幕像素尺寸）返回指针位置。例如，如果指针位于屏幕左上角，值为 (0,0)。如果指针位于右下角，值取决于屏幕分辨率（例如 1280, 720）。</p>
+<p><a href="../../api/Stride.Input.PointerEvent.html#Stride_Input_PointerEvent_AbsolutePosition">PointerEvent.AbsolutePosition</a> 以绝对 X 和 Y 坐标（实际屏幕像素尺寸）返回指针位置。例如，如果指针位于屏幕左上角，值为 (0,0)。如果指针位于右下角，值取决于屏幕分辨率（例如 1280, 720）。</p>
 <div class="TIP">
 <h5>提示</h5>
-<p>要获取屏幕的实际大小，请访问 <a href="xref:Stride.Input.IPointerDevice.SurfaceSize">IPointerDevice.SurfaceSize</a>。例如：</p>
+<p>要获取屏幕的实际大小，请访问 <a href="../../api/Stride.Input.IPointerDevice.html#Stride_Input_IPointerDevice_SurfaceSize">IPointerDevice.SurfaceSize</a>。例如：</p>
 <pre><code class="lang-cs">var surfaceSize = Input.Pointer.SurfaceSize;
 </code></pre>
 </div>
 <h3 id="获取指针事件">获取指针事件</h3>
-<p>使用 <a href="xref:Stride.Input.PointerEvent.EventType">PointerEvent.EventType</a> 检查指针事件。</p>
+<p>使用 <a href="../../api/Stride.Input.PointerEvent.html#Stride_Input_PointerEvent_EventType">PointerEvent.EventType</a> 检查指针事件。</p>
 <p>指针事件有五种类型：</p>
 <ul>
 <li><strong>Pressed</strong>：手指触摸屏幕。</li>
@@ -188,16 +189,16 @@
 <p>一个指针的指针事件序列总是以 <strong>Pressed</strong> 事件开始。之后可能有一个或多个 <strong>Moved</strong> 事件，并且总是以 <strong>Released</strong> 或 <strong>Canceled</strong> 事件结束。</p>
 </div>
 <h3 id="获取增量值">获取增量值</h3>
-<p><a href="xref:Stride.Input.PointerEvent.DeltaTime">PointerEvent.DeltaTime</a> 获取自上一个 @'Stride.Input.PointerEvent' 以来经过的时间。</p>
+<p><a href="../../api/Stride.Input.PointerEvent.html#Stride_Input_PointerEvent_DeltaTime">PointerEvent.DeltaTime</a> 获取自上一个 @'Stride.Input.PointerEvent' 以来经过的时间。</p>
 <p>你可以用归一化坐标或绝对坐标获取增量位置。</p>
 <h3 id="归一化增量值">归一化增量值</h3>
-<p><a href="xref:Stride.Input.PointerEvent.DeltaPosition">PointerEvent.DeltaPosition</a> 以<strong>归一化</strong> X、Y 坐标获取自上一个 @'Stride.Input.PointerEvent' 以来的位置变化。</p>
+<p><a href="../../api/Stride.Input.PointerEvent.html#Stride_Input_PointerEvent_DeltaPosition">PointerEvent.DeltaPosition</a> 以<strong>归一化</strong> X、Y 坐标获取自上一个 @'Stride.Input.PointerEvent' 以来的位置变化。</p>
 <div class="NOTE">
 <h5>注意</h5>
 <p>在指针事件序列开始时（即<strong>指针状态</strong>为<strong>按下</strong>时），增量值始终为 null。</p>
 </div>
 <h3 id="绝对增量值">绝对增量值</h3>
-<p><a href="xref:Stride.Input.PointerEvent.AbsoluteDeltaPosition">PointerEvent.DeltaPosition</a> 以<strong>绝对</strong> (X,Y) 坐标获取自上一个 @'Stride.Input.PointerEvent' 以来的位置变化。</p>
+<p><a href="../../api/Stride.Input.PointerEvent.html#Stride_Input_PointerEvent_AbsoluteDeltaPosition">PointerEvent.DeltaPosition</a> 以<strong>绝对</strong> (X,Y) 坐标获取自上一个 @'Stride.Input.PointerEvent' 以来的位置变化。</p>
 <h2 id="示例代码">示例代码</h2>
 <p>这个脚本跟踪指针移动并打印其位置：</p>
 <pre><code class="lang-cs">using System;

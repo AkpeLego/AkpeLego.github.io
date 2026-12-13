@@ -46,10 +46,11 @@
       </script>
 
   <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
-<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-build" content="4.4-20261213-prod-zh">
 <meta name="stride-docs-locale" content="zh-CN">
 <meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
 <meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+  <meta name="stride-docs-environment" content="production">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -120,7 +121,7 @@
 <p>Stride 会自动处理加载和卸载。如果你想更精细地控制资产加载方式，可以考虑使用 <a href="#url-%E5%BC%95%E7%94%A8">url 引用</a>。</p>
 <h2 id="url-引用">Url 引用</h2>
 <p><strong>Url 引用</strong>提供了一种在属性面板中指定资产但<strong>不加载它</strong>的方式。</p>
-<p>你可以使用 <a href="xref:Stride.Core.Serialization.UrlReference%601"><code>UrlReference&lt;T&gt;</code></a> 在脚本中创建可指定的资产 url 引用，其中 <code>T</code> 是要使用的资产类型。</p>
+<p>你可以使用 <a href="../../api/Stride.Core.Serialization.UrlReference-1.html"><code>UrlReference&lt;T&gt;</code></a> 在脚本中创建可指定的资产 url 引用，其中 <code>T</code> 是要使用的资产类型。</p>
 <pre><code class="lang-csharp">public class Example : StartupScript
 {
     public UrlReference&lt;Model&gt; MyAssetReference { get; set; }
@@ -128,7 +129,7 @@
 </code></pre>
 <p>它会在<strong>属性面板</strong>中显示如下：</p>
 <p><img src="media/property-grid-url-reference-example.webp" alt="属性面板中的脚本图像，显示属性文本“未选择资产”，以及手形和橡皮擦两个图标，还有一个带手形图标的空方块。"></p>
-<p>可以通过<strong>内容系统</strong>使用 <a href="xref:Stride.Core.Serialization.UrlReferenceContentManagerExtenstions.Load*"><code>Content.Load</code></a> 或 <a href="xref:Stride.Engine.ContentManagerAsyncExtensions.LoadAsync%60%601(Stride.Core.Serialization.Contents.IContentManager,Stride.Core.Serialization.UrlReference%7B%60%600%7D,Stride.Core.Serialization.Contents.ContentManagerLoaderSettings)"><code>Content.LoadAsync</code></a> 加载资产，然后使用扩展方法 <a href="xref:Stride.Core.Serialization.Contents.ContentManager.Unload*"><code>Content.Unload</code></a> 卸载。</p>
+<p>可以通过<strong>内容系统</strong>使用 <a href="../../api/Stride.Core.Serialization.UrlReferenceContentManagerExtenstions.html#Stride_Core_Serialization_UrlReferenceContentManagerExtenstions_Load_"><code>Content.Load</code></a> 或 <a href="../../api/Stride.Engine.ContentManagerAsyncExtensions.html#Stride_Engine_ContentManagerAsyncExtensions_LoadAsync__1_Stride_Core_Serialization_Contents_IContentManager_Stride_Core_Serialization_UrlReference___0__Stride_Core_Serialization_Contents_ContentManagerLoaderSettings_"><code>Content.LoadAsync</code></a> 加载资产，然后使用扩展方法 <a href="../../api/Stride.Core.Serialization.Contents.ContentManager.html#Stride_Core_Serialization_Contents_ContentManager_Unload_"><code>Content.Unload</code></a> 卸载。</p>
 <div class="NOTE">
 <h5>注意</h5>
 <p>这些方法需要引用 <code>Stride.Core.Serialization</code> 才可用。</p>
@@ -171,7 +172,7 @@ public override void Cancel()
 <h5>警告</h5>
 <p>你可能需要重新构建工程并重新加载 IDE，资产才会显示出来。如果仍然显示缺失，说明它没有被包含在构建中。更多信息请访问<a href="#%E7%BC%BA%E5%A4%B1%E8%B5%84%E4%BA%A7">缺失资产</a>。</p>
 </div>
-<p>或者，你可以使用<strong>内容系统</strong>按路径加载资产：使用 <a href="xref:Stride.Core.Serialization.Contents.ContentManager.Load%60%601(System.String,Stride.Core.Serialization.Contents.ContentManagerLoaderSettings)"><code>Content.Load&lt;T&gt;</code></a> 或 <a href="xref:Stride.Engine.ContentManagerAsyncExtensions.LoadAsync%60%601(Stride.Core.Serialization.Contents.IContentManager,System.String,Stride.Core.Serialization.Contents.ContentManagerLoaderSettings)"><code>Content.LoadAsync&lt;T&gt;</code></a>，然后使用 <a href="xref:Stride.Core.Serialization.Contents.ContentManager.Unload*"><code>Content.Unload</code></a> 卸载它们。</p>
+<p>或者，你可以使用<strong>内容系统</strong>按路径加载资产：使用 <a href="../../api/Stride.Core.Serialization.Contents.ContentManager.html#Stride_Core_Serialization_Contents_ContentManager_Load__1_System_String_Stride_Core_Serialization_Contents_ContentManagerLoaderSettings_"><code>Content.Load&lt;T&gt;</code></a> 或 <a href="../../api/Stride.Engine.ContentManagerAsyncExtensions.html#Stride_Engine_ContentManagerAsyncExtensions_LoadAsync__1_Stride_Core_Serialization_Contents_IContentManager_System_String_Stride_Core_Serialization_Contents_ContentManagerLoaderSettings_"><code>Content.LoadAsync&lt;T&gt;</code></a>，然后使用 <a href="../../api/Stride.Core.Serialization.Contents.ContentManager.html#Stride_Core_Serialization_Contents_ContentManager_Unload_"><code>Content.Unload</code></a> 卸载它们。</p>
 <pre><code class="lang-csharp">public override void Start()
 {
     var loadedModel = Content.Load&lt;Model&gt;(&quot;path/to/asset&quot;);

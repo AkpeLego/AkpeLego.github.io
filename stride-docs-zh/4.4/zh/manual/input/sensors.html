@@ -46,10 +46,11 @@
       </script>
 
   <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
-<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-build" content="4.4-20261213-prod-zh">
 <meta name="stride-docs-locale" content="zh-CN">
 <meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
 <meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+  <meta name="stride-docs-environment" content="production">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -138,7 +139,7 @@
 <h2 id="使用方向传感器">使用方向传感器</h2>
 <p><strong>方向传感器</strong>指示<strong>设备相对于重力和地球北极的方向</strong>。当设备的 Y 轴与磁北极对齐、Z 轴与重力对齐时，方向为 null。你可以使用方向数据控制游戏中的各种操作。</p>
 <p><img src="media/sensor-overview-orientation-sensor.png" alt="方向传感器"></p>
-<p>使用 <a href="xref:Stride.Input.InputManager.Orientation">Input.Orientation</a> 获取设备的当前方向。</p>
+<p>使用 <a href="../../api/Stride.Input.InputManager.html#Stride_Input_InputManager_Orientation">Input.Orientation</a> 获取设备的当前方向。</p>
 <table>
 <thead>
 <tr>
@@ -149,27 +150,27 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="xref:Stride.Input.IOrientationSensor.Roll">Roll</a></td>
+<td><a href="../../api/Stride.Input.IOrientationSensor.html#Stride_Input_IOrientationSensor_Roll">Roll</a></td>
 <td>绕 X 轴的旋转</td>
 <td><code>public float Roll { get; }</code></td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Input.IOrientationSensor.Pitch">Pitch</a></td>
+<td><a href="../../api/Stride.Input.IOrientationSensor.html#Stride_Input_IOrientationSensor_Pitch">Pitch</a></td>
 <td>绕 Y 轴的旋转</td>
 <td><code>public float Pitch { get; }</code></td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Input.IOrientationSensor.Yaw">Yaw</a></td>
+<td><a href="../../api/Stride.Input.IOrientationSensor.html#Stride_Input_IOrientationSensor_Yaw">Yaw</a></td>
 <td>绕 Z 轴的旋转</td>
 <td><code>public float Yaw { get; }</code></td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Input.IOrientationSensor.RotationMatrix">旋转矩阵</a></td>
+<td><a href="../../api/Stride.Input.IOrientationSensor.html#Stride_Input_IOrientationSensor_RotationMatrix">旋转矩阵</a></td>
 <td>设备旋转</td>
 <td><code>public Matrix RotationMatrix { get; }</code></td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Input.IOrientationSensor.Quaternion">四元数</a></td>
+<td><a href="../../api/Stride.Input.IOrientationSensor.html#Stride_Input_IOrientationSensor_Quaternion">四元数</a></td>
 <td>设备方向和旋转</td>
 <td><code>public Quaternion Quaternion { get; }</code></td>
 </tr>
@@ -200,29 +201,29 @@
 <h5>注意</h5>
 <p>当用户没有施加力时，<strong>设备加速度</strong>等于其<strong>重力</strong>。</p>
 </div>
-<p>要获取原始加速度，请使用 <a href="xref:Stride.Input.IAccelerometerSensor.Acceleration">Accelerometer.Acceleration</a>。例如：</p>
+<p>要获取原始加速度，请使用 <a href="../../api/Stride.Input.IAccelerometerSensor.html#Stride_Input_IAccelerometerSensor_Acceleration">Accelerometer.Acceleration</a>。例如：</p>
 <pre><code>var acceleration = Input.Accelerometer.Acceleration;
 </code></pre>
 <h3 id="使用用户加速度传感器">使用用户加速度传感器</h3>
 <p><strong>用户加速度传感器</strong>类似于加速度计，但只测量用户施加的加速度（不包含重力加速度）。</p>
-<p>要获取用户加速度，请使用 <a href="xref:Stride.Input.IUserAccelerationSensor.Acceleration">UserAcceleration.Acceleration</a>。例如：</p>
+<p>要获取用户加速度，请使用 <a href="../../api/Stride.Input.IUserAccelerationSensor.html#Stride_Input_IUserAccelerationSensor_Acceleration">UserAcceleration.Acceleration</a>。例如：</p>
 <pre><code class="lang-cs">var userAcceleration = Input.UserAcceleration.Acceleration;
 </code></pre>
 <h3 id="使用重力传感器">使用重力传感器</h3>
 <p>重力传感器提供一个 3D 向量，指示作用在设备上的重力方向和大小（米每二次方秒）。</p>
-<p>要获取重力向量，请使用 <a href="xref:Stride.Input.IGravitySensor">GravitySensor</a>。例如：</p>
+<p>要获取重力向量，请使用 <a href="../../api/Stride.Input.IGravitySensor.html">GravitySensor</a>。例如：</p>
 <pre><code class="lang-cs"> var gravityVector = Input.Gravity.Vector;
 </code></pre>
 <h3 id="使用指南针传感器">使用指南针传感器</h3>
 <p><strong>指南针</strong>测量设备顶部与<strong>北极</strong>之间的角度。例如，这对于旋转和对齐数字地图很有用。</p>
 <p><img src="media/sensor-overview-compasss.png" alt="指南针"></p>
-<p>要获取此角度，请使用 <a href="xref:Stride.Input.ICompassSensor.Heading">CompassSensor.Heading</a>。例如：</p>
+<p>要获取此角度，请使用 <a href="../../api/Stride.Input.ICompassSensor.html#Stride_Input_ICompassSensor_Heading">CompassSensor.Heading</a>。例如：</p>
 <pre><code class="lang-cs">var heading = Input.Compass.Heading;
 </code></pre>
 <h3 id="使用陀螺仪">使用陀螺仪</h3>
 <p>陀螺仪测量设备的<strong>旋转速度</strong>（<strong>弧度每秒</strong>）。</p>
 <p><img src="media/sensor-overview-gyroscope-sensor.png" alt="陀螺仪"></p>
-<p>要获取旋转速度，请使用 <a href="xref:Stride.Input.IGyroscopeSensor.RotationRate">GyroscopeSensor.RotationRate</a>。例如：</p>
+<p>要获取旋转速度，请使用 <a href="../../api/Stride.Input.IGyroscopeSensor.html#Stride_Input_IGyroscopeSensor_RotationRate">GyroscopeSensor.RotationRate</a>。例如：</p>
 <pre><code class="lang-cs">  var rotationRate = Input.Gyroscope.RotationRate; 
   var rotationSpeedX =  rotationRate.X;
   var rotationSpeedY =  rotationRate.Y;

@@ -46,10 +46,11 @@
       </script>
 
   <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
-<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-build" content="4.4-20261213-prod-zh">
 <meta name="stride-docs-locale" content="zh-CN">
 <meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
 <meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+  <meta name="stride-docs-environment" content="production">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -114,7 +115,7 @@
 <span class="badge text-bg-secondary">Bullet</span></p>
 <p><strong>约束</strong>将刚体限制为特定的运动模式。例如，逼真的膝关节只能沿一个轴运动，而且不能向前弯曲。</p>
 <p>约束可以将两个刚体链接在一起，也可以将单个刚体链接到世界中的某个点。它们允许刚体之间产生交互和依赖。</p>
-<p>共有六种<a href="xref:Stride.Physics.ConstraintTypes">约束类型</a>：</p>
+<p>共有六种<span class="xref">Stride.Physics.ConstraintTypes</span>约束类型</a>：</p>
 <ul>
 <li>铰链</li>
 <li>齿轮</li>
@@ -129,33 +130,33 @@
 <h5>注意</h5>
 <p>目前只能通过脚本使用约束。</p>
 </div>
-<p>要创建约束，请使用 <a href="xref:Stride.Physics.Simulation">Simulation</a> 的静态方法 <a href="xref:Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)">CreateConstraint</a>：</p>
+<p>要创建约束，请使用 <span class="xref">Stride.Physics.Simulation</span>Simulation</a> 的静态方法 <span class="xref">Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)</span>CreateConstraint</a>：</p>
 <pre><code class="lang-cs">CreateConstraint(ConstraintTypes type, RigidbodyComponent rigidBodyA, Matrix frameA, bool useReferenceFrameA);
 </code></pre>
-<p>这会将 <a href="xref:Stride.Physics.Constraint.RigidBodyA">RigidBodyA</a> 链接到其当前位置的世界。
-布尔值 <a href="xref:Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)">useReferenceFrameA</a> 指定限制条件应用到哪个坐标系（<a href="xref:Stride.Physics.Constraint.RigidBodyA">RigidBodyA</a> 或世界）。</p>
+<p>这会将 <span class="xref">Stride.Physics.Constraint.RigidBodyA</span>RigidBodyA</a> 链接到其当前位置的世界。
+布尔值 <span class="xref">Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)</span>useReferenceFrameA</a> 指定限制条件应用到哪个坐标系（<span class="xref">Stride.Physics.Constraint.RigidBodyA</span>RigidBodyA</a> 或世界）。</p>
 <div class="NOTE">
 <h5>注意</h5>
 <ul>
-<li>对于 <a href="xref:Stride.Physics.ConstraintTypes">ConstraintTypes.Point2Point</a>，frame 表示 A 中的一个轴心。只考虑平移向量。<a href="xref:Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)">useReferenceFrameA</a> 会被忽略。</li>
-<li>对于 <a href="xref:Stride.Physics.ConstraintTypes">ConstraintTypes.Hinge</a>，frame 表示 A 中的轴心和 A 中的轴。这是因为铰链只允许刚体与世界之间存在有限的角度旋转。</li>
-<li>对于 <a href="xref:Stride.Physics.ConstraintTypes">ConstraintTypes.ConeTwist</a>，<a href="xref:Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)">useReferenceFrameA</a> 会被忽略。</li>
-<li><a href="xref:Stride.Physics.ConstraintTypes">ConstraintTypes.Gear</a> 需要两个刚体才能创建。此函数会抛出异常。</li>
+<li>对于 <span class="xref">Stride.Physics.ConstraintTypes</span>ConstraintTypes.Point2Point</a>，frame 表示 A 中的一个轴心。只考虑平移向量。<span class="xref">Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)</span>useReferenceFrameA</a> 会被忽略。</li>
+<li>对于 <span class="xref">Stride.Physics.ConstraintTypes</span>ConstraintTypes.Hinge</a>，frame 表示 A 中的轴心和 A 中的轴。这是因为铰链只允许刚体与世界之间存在有限的角度旋转。</li>
+<li>对于 <span class="xref">Stride.Physics.ConstraintTypes</span>ConstraintTypes.ConeTwist</a>，<span class="xref">Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)</span>useReferenceFrameA</a> 会被忽略。</li>
+<li><span class="xref">Stride.Physics.ConstraintTypes</span>ConstraintTypes.Gear</a> 需要两个刚体才能创建。此函数会抛出异常。</li>
 </ul>
 </div>
 <pre><code class="lang-cs">CreateConstraint(ConstraintTypes type, RigidbodyComponent rigidBodyA, RigidbodyComponent rigidBodyB, Matrix frameA, Matrix frameB, bool useReferenceFrameA)
 </code></pre>
-<p>此方法将 <a href="xref:Stride.Physics.Constraint.RigidBodyA">RigidBodyA</a> 链接到 <a href="xref:Stride.Physics.Constraint.RigidBodyB">RigidBodyB</a>。</p>
+<p>此方法将 <span class="xref">Stride.Physics.Constraint.RigidBodyA</span>RigidBodyA</a> 链接到 <span class="xref">Stride.Physics.Constraint.RigidBodyB</span>RigidBodyB</a>。</p>
 <div class="NOTE">
 <h5>注意</h5>
 <ul>
-<li>对于 <a href="xref:Stride.Physics.ConstraintTypes">ConstraintTypes.Point2Point</a>，frame 表示 A 或 B 中的一个轴心。只考虑平移向量。<a href="xref:Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)">useReferenceFrameA</a> 会被忽略。</li>
-<li>对于 <a href="xref:Stride.Physics.ConstraintTypes">ConstraintTypes.Hinge</a>，frame 表示 A/B 中的轴心和 A/B 中的轴。这是因为在这种情况下，铰链只允许刚体与世界之间存在有限的角度旋转。</li>
-<li>对于 <a href="xref:Stride.Physics.ConstraintTypes">ConstraintTypes.ConeTwist</a>，<a href="xref:Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)">useReferenceFrameA</a> 会被忽略。</li>
-<li>对于 <a href="xref:Stride.Physics.ConstraintTypes">ConstraintTypes.Gear</a>，<a href="xref:Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)">useReferenceFrameA</a> 会被忽略。frame 只表示 A 或 B 中的轴；只使用平移向量（其中应包含该轴）。</li>
+<li>对于 <span class="xref">Stride.Physics.ConstraintTypes</span>ConstraintTypes.Point2Point</a>，frame 表示 A 或 B 中的一个轴心。只考虑平移向量。<span class="xref">Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)</span>useReferenceFrameA</a> 会被忽略。</li>
+<li>对于 <span class="xref">Stride.Physics.ConstraintTypes</span>ConstraintTypes.Hinge</a>，frame 表示 A/B 中的轴心和 A/B 中的轴。这是因为在这种情况下，铰链只允许刚体与世界之间存在有限的角度旋转。</li>
+<li>对于 <span class="xref">Stride.Physics.ConstraintTypes</span>ConstraintTypes.ConeTwist</a>，<span class="xref">Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)</span>useReferenceFrameA</a> 会被忽略。</li>
+<li>对于 <span class="xref">Stride.Physics.ConstraintTypes</span>ConstraintTypes.Gear</a>，<span class="xref">Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)</span>useReferenceFrameA</a> 会被忽略。frame 只表示 A 或 B 中的轴；只使用平移向量（其中应包含该轴）。</li>
 </ul>
 </div>
-<p>布尔值 <a href="xref:Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)">useReferenceFrameA</a> 决定限制条件应用到哪个坐标系（<a href="xref:Stride.Physics.Constraint.RigidBodyA">RigidBodyA</a> 或 <a href="xref:Stride.Physics.Constraint.RigidBodyB">RigidBodyB</a>）。</p>
+<p>布尔值 <span class="xref">Stride.Physics.Simulation.CreateConstraint(Stride.Physics.ConstraintTypes,Stride.Physics.RigidbodyComponent,Stride.Core.Mathematics.Matrix,System.Boolean)</span>useReferenceFrameA</a> 决定限制条件应用到哪个坐标系（<span class="xref">Stride.Physics.Constraint.RigidBodyA</span>RigidBodyA</a> 或 <span class="xref">Stride.Physics.Constraint.RigidBodyB</span>RigidBodyB</a>）。</p>
 <h2 id="将约束添加到模拟中">将约束添加到模拟中</h2>
 <p>创建约束后，在脚本中调用下面的方法将其添加到模拟中：</p>
 <pre><code class="lang-cs">this.GetSimulation().AddConstraint(constraint);
@@ -164,7 +165,7 @@
 <pre><code class="lang-cs">var disableCollisionsBetweenLinkedBodies = true;
 this.GetSimulation().AddConstraint(constraint, disableCollisionsBetweenLinkedBodies);
 </code></pre>
-<p>参数 <a href="xref:Stride.Physics.Simulation.AddConstraint(Stride.Physics.Constraint,System.Boolean)">disableCollisionsBetweenLinkedBodies</a> 会阻止被链接的刚体互相碰撞。</p>
+<p>参数 <span class="xref">Stride.Physics.Simulation.AddConstraint(Stride.Physics.Constraint,System.Boolean)</span>disableCollisionsBetweenLinkedBodies</a> 会阻止被链接的刚体互相碰撞。</p>
 <p>同样，要从模拟中移除约束：</p>
 <pre><code class="lang-cs">this.GetSimulation().RemoveConstraint(constraint);
 </code></pre>

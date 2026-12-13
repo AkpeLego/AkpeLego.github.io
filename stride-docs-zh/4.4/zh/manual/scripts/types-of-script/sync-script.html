@@ -46,10 +46,11 @@
       </script>
 
   <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
-<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-build" content="4.4-20261213-prod-zh">
 <meta name="stride-docs-locale" content="zh-CN">
 <meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
 <meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+  <meta name="stride-docs-environment" content="production">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -144,7 +145,7 @@
 }
 </code></pre>
 <h2 id="update-之间的时间">Update 之间的时间</h2>
-<p>同步脚本经常使用帧与帧之间的时间来计算某些值（例如每帧改变实体的位置，使其以恒定速度移动）。为此，我们使用 <a href="xref:Stride.Games.GameTime.Elapsed"><code>Game.UpdateTime.Elapsed</code></a>。</p>
+<p>同步脚本经常使用帧与帧之间的时间来计算某些值（例如每帧改变实体的位置，使其以恒定速度移动）。为此，我们使用 <a href="../../../api/Stride.Games.GameTime.html#Stride_Games_GameTime_Elapsed"><code>Game.UpdateTime.Elapsed</code></a>。</p>
 <pre><code class="lang-csharp">public class Example : SyncScript
 {
     public override void Update()
@@ -154,8 +155,8 @@
     }
 }
 </code></pre>
-<p>请记住，<strong>这个值不受<a href="xref:Stride.Games.GameTime.Factor">时间系数</a>的影响</strong>，时间系数是一个可以修改的变量，用于加快或减慢游戏。最常见的情况是<strong>暂停游戏</strong>，在上面的例子中，暂停<strong>不会起任何作用</strong>。</p>
-<p>要改变这一点，可以把 <a href="xref:Stride.Games.GameTime.Elapsed"><code>Elapsed</code></a> 乘以 <a href="xref:Stride.Games.GameTime.Factor"><code>Factor</code></a>，或者直接使用 <a href="xref:Stride.Games.GameTime.WarpElapsed"><code>WarpElapsed</code></a>。</p>
+<p>请记住，<strong>这个值不受<a href="../../../api/Stride.Games.GameTime.html#Stride_Games_GameTime_Factor">时间系数</a>的影响</strong>，时间系数是一个可以修改的变量，用于加快或减慢游戏。最常见的情况是<strong>暂停游戏</strong>，在上面的例子中，暂停<strong>不会起任何作用</strong>。</p>
+<p>要改变这一点，可以把 <a href="../../../api/Stride.Games.GameTime.html#Stride_Games_GameTime_Elapsed"><code>Elapsed</code></a> 乘以 <a href="../../../api/Stride.Games.GameTime.html#Stride_Games_GameTime_Factor"><code>Factor</code></a>，或者直接使用 <a href="../../../api/Stride.Games.GameTime.html#Stride_Games_GameTime_WarpElapsed"><code>WarpElapsed</code></a>。</p>
 <pre><code class="lang-csharp">public class Example : SyncScript
 {
     public override void Start()
@@ -178,7 +179,7 @@
 <p>这些方法<strong>只在运行时调用</strong> —— 在 Game Studio 中永远不会被调用。</p>
 </div>
 <h3 id="start"><code>Start()</code></h3>
-<p><a href="xref:Stride.Engine.StartupScript.Start">Start</a> 方法在脚本被添加到游戏时调用。例如：</p>
+<p><a href="../../../api/Stride.Engine.StartupScript.html#Stride_Engine_StartupScript_Start">Start</a> 方法在脚本被添加到游戏时调用。例如：</p>
 <ul>
 <li>脚本所在的场景被加载时</li>
 <li>包含脚本的新实体被添加到场景时</li>
@@ -186,9 +187,9 @@
 </ul>
 <p>如果脚本所附加的实体被移出场景后又重新添加，此方法可能会执行多次。</p>
 <h3 id="update"><code>Update()</code></h3>
-<p><a href="xref:Stride.Engine.SyncScript.Update">Update</a> 方法在脚本位于场景中时每帧调用。</p>
+<p><a href="../../../api/Stride.Engine.SyncScript.html#Stride_Engine_SyncScript_Update">Update</a> 方法在脚本位于场景中时每帧调用。</p>
 <h3 id="cancel"><code>Cancel()</code></h3>
-<p><a href="xref:Stride.Engine.ScriptComponent.Cancel">Cancel</a> 方法在脚本从游戏中移除时调用。这包括：</p>
+<p><a href="../../../api/Stride.Engine.ScriptComponent.html#Stride_Engine_ScriptComponent_Cancel">Cancel</a> 方法在脚本从游戏中移除时调用。这包括：</p>
 <ul>
 <li>脚本所在的场景被卸载时</li>
 <li>脚本所附加的实体从其场景中被移除时</li>

@@ -46,10 +46,11 @@
       </script>
 
   <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
-<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-build" content="4.4-20261213-prod-zh">
 <meta name="stride-docs-locale" content="zh-CN">
 <meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
 <meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+  <meta name="stride-docs-environment" content="production">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -189,7 +190,7 @@
 <p>变形权重动画随模型的动画一起导入。把该动画添加到<a href="set-up-animations.html">动画组件</a>上，然后像其他剪辑一样播放它。</p>
 <p>动画曲线通过路径 <code>[ModelComponent.Key].MorphWeights[TargetName]</code> 驱动权重。指定的目标会在模型的每个拥有该目标的网格上做动画。没有该目标的模型会忽略这条曲线，这意味着同一个动画可以在多种类型的模型上复用。</p>
 <h2 id="在脚本中设置权重">在脚本中设置权重</h2>
-<p><a href="xref:Stride.Engine.ModelComponent">模型组件</a>提供了读取和设置权重的方法。下面这个脚本让模型反复微笑、停止微笑：</p>
+<p><a href="../../api/Stride.Engine.ModelComponent.html">模型组件</a>提供了读取和设置权重的方法。下面这个脚本让模型反复微笑、停止微笑：</p>
 <pre><code class="lang-cs">public class Smile : SyncScript
 {
     public ModelComponent Model { get; set; }
@@ -213,31 +214,31 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="xref:Stride.Engine.ModelComponent.MorphTargetNames"><code>MorphTargetNames</code></a></td>
+<td><a href="../../api/Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_MorphTargetNames"><code>MorphTargetNames</code></a></td>
 <td>模型的目标名称。某个名称的索引就是它的槽位。</td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Engine.ModelComponent.FindMorphTarget*"><code>FindMorphTarget(name)</code></a></td>
+<td><a href="../../api/Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_FindMorphTarget_"><code>FindMorphTarget(name)</code></a></td>
 <td>某个目标的槽位；如果模型没有该名称的目标则返回 -1。</td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Engine.ModelComponent.GetMorphWeight*"><code>GetMorphWeight(slot)</code></a></td>
+<td><a href="../../api/Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_GetMorphWeight_"><code>GetMorphWeight(slot)</code></a></td>
 <td>获取给定目标当前渲染所用的权重。</td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Engine.ModelComponent.SetMorphWeight(System.Int32,System.Single)"><code>SetMorphWeight(slot, value)</code></a></td>
+<td><a href="../../api/Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_SetMorphWeight_System_Int32_System_Single_"><code>SetMorphWeight(slot, value)</code></a></td>
 <td>按槽位 id 设置权重。这是每帧更改权重最快的方式。</td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Engine.ModelComponent.SetMorphWeight(System.String,System.Single)"><code>SetMorphWeight(name, value)</code></a></td>
+<td><a href="../../api/Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_SetMorphWeight_System_String_System_Single_"><code>SetMorphWeight(name, value)</code></a></td>
 <td>按名称设置权重。每次调用都会查找该名称。</td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Engine.ModelComponent.SetAllMorphWeights*"><code>SetAllMorphWeights(value)</code></a></td>
+<td><a href="../../api/Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_SetAllMorphWeights_"><code>SetAllMorphWeights(value)</code></a></td>
 <td>设置所有权重，例如设为 0 以回到基础形状。</td>
 </tr>
 <tr>
-<td><a href="xref:Stride.Engine.ModelComponent.Morphs"><code>Morphs</code></a></td>
+<td><a href="../../api/Stride.Engine.ModelComponent.html#Stride_Engine_ModelComponent_Morphs"><code>Morphs</code></a></td>
 <td>在 Game Studio 中设置的权重，以及是否启用了变形。</td>
 </tr>
 </tbody>

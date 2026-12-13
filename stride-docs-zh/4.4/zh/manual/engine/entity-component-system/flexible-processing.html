@@ -46,10 +46,11 @@
       </script>
 
   <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
-<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-build" content="4.4-20261213-prod-zh">
 <meta name="stride-docs-locale" content="zh-CN">
 <meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
 <meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+  <meta name="stride-docs-environment" content="production">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -101,8 +102,8 @@
 <h1 id="灵活处理">灵活处理</h1>
 
 <p>本文假设读者熟悉 ECS，请先阅读<a href="usage.html">用法</a>。</p>
-<p>在某些情况下，通过 <a href="xref:Stride.Engine.EntityProcessor"><code>EntityProcessor</code></a> 处理组件可能过于死板，例如当你尝试处理的组件无法共享同一个基类实现时。</p>
-<p><a href="xref:Stride.Engine.FlexibleProcessing.IComponent%602"><code>Stride.Engine.FlexibleProcessing.IComponent&lt;TProcessor, TThis&gt;</code></a> 提供了与 <a href="xref:Stride.Engine.EntityProcessor"><code>EntityProcessor</code></a> 类似的功能，但对组件类型更灵活。本文介绍这个特定接口的一些用法。</p>
+<p>在某些情况下，通过 <a href="../../../api/Stride.Engine.EntityProcessor.html"><code>EntityProcessor</code></a> 处理组件可能过于死板，例如当你尝试处理的组件无法共享同一个基类实现时。</p>
+<p><a href="../../../api/Stride.Engine.FlexibleProcessing.IComponent-2.html"><code>Stride.Engine.FlexibleProcessing.IComponent&lt;TProcessor, TThis&gt;</code></a> 提供了与 <a href="../../../api/Stride.Engine.EntityProcessor.html"><code>EntityProcessor</code></a> 类似的功能，但对组件类型更灵活。本文介绍这个特定接口的一些用法。</p>
 <p><code>IComponent</code> 接口需要两个类型参数：</p>
 <ul>
 <li><code>TProcessor</code>，即处理器的类型。</li>
@@ -124,7 +125,7 @@
     }
 }
 </code></pre>
-<p>与 <a href="xref:Stride.Engine.EntityProcessor"><code>EntityProcessor</code></a> 相比，主要区别在于 <a href="xref:Stride.Engine.FlexibleProcessing.IComponent%602"><code>IComponent</code></a> 不限于具体类型，你的处理器也可以操作接口；</p>
+<p>与 <a href="../../../api/Stride.Engine.EntityProcessor.html"><code>EntityProcessor</code></a> 相比，主要区别在于 <a href="../../../api/Stride.Engine.FlexibleProcessing.IComponent-2.html"><code>IComponent</code></a> 不限于具体类型，你的处理器也可以操作接口；</p>
 <pre><code class="lang-cs">// 这里声明接口，它将是处理器接收的类型
 public interface IInteractable : IComponent&lt;IInteractable.InteractableProcessor, IInteractable&gt;
 {
@@ -148,7 +149,7 @@ public class Character : SyncScript, IInteractable
 }
 </code></pre>
 <h2 id="更新处理器">更新处理器</h2>
-<p>默认情况下，<a href="xref:Stride.Engine.FlexibleProcessing.IComponent%602"><code>Processors</code></a> 不会收到任何更新，你必须实现 <a href="xref:Stride.Engine.FlexibleProcessing.IUpdateProcessor"><code>IUpdateProcessor</code></a> 或 <a href="xref:Stride.Engine.FlexibleProcessing.IDrawProcessor"><code>IDrawProcessor</code></a> 接口才能收到更新：</p>
+<p>默认情况下，<a href="../../../api/Stride.Engine.FlexibleProcessing.IComponent-2.html"><code>Processors</code></a> 不会收到任何更新，你必须实现 <a href="../../../api/Stride.Engine.FlexibleProcessing.IUpdateProcessor.html"><code>IUpdateProcessor</code></a> 或 <a href="../../../api/Stride.Engine.FlexibleProcessing.IDrawProcessor.html"><code>IDrawProcessor</code></a> 接口才能收到更新：</p>
 <pre><code class="lang-cs">public interface ISpecialTick : IComponent&lt;ISpecialTick.Processor, ISpecialTick&gt;
 {
     void Tick();

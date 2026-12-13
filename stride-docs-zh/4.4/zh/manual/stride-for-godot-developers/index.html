@@ -46,10 +46,11 @@
       </script>
 
   <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
-<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-build" content="4.4-20261213-prod-zh">
 <meta name="stride-docs-locale" content="zh-CN">
 <meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
 <meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+  <meta name="stride-docs-environment" content="production">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -145,11 +146,11 @@
 </tr>
 <tr>
 <td>节点</td>
-<td><a href="xref:Stride.Engine.Entity"><code>Entity</code></a></td>
+<td><a href="../../api/Stride.Engine.Entity.html"><code>Entity</code></a></td>
 </tr>
 <tr>
 <td>附加到节点的脚本</td>
-<td>脚本组件（<a href="xref:Stride.Engine.SyncScript"><code>SyncScript</code></a>、<a href="xref:Stride.Engine.AsyncScript"><code>AsyncScript</code></a>、<a href="xref:Stride.Engine.StartupScript"><code>StartupScript</code></a>）</td>
+<td>脚本组件（<a href="../../api/Stride.Engine.SyncScript.html"><code>SyncScript</code></a>、<a href="../../api/Stride.Engine.AsyncScript.html"><code>AsyncScript</code></a>、<a href="../../api/Stride.Engine.StartupScript.html"><code>StartupScript</code></a>）</td>
 </tr>
 <tr>
 <td><code>[Export]</code></td>
@@ -225,7 +226,7 @@
 </li>
 </ol>
 <h3 id="变换组件">变换组件</h3>
-<p>与 Godot 中的 <code>Node3D</code> / <code>Node2D</code> 一样，Stride 中的每个实体都有一个<a href="xref:Stride.Engine.TransformComponent">变换组件</a>，用于设置它在世界中的位置、旋转和缩放。</p>
+<p>与 Godot 中的 <code>Node3D</code> / <code>Node2D</code> 一样，Stride 中的每个实体都有一个<a href="../../api/Stride.Engine.TransformComponent.html">变换组件</a>，用于设置它在世界中的位置、旋转和缩放。</p>
 <p><img src="../stride-for-unity-developers/media/stride-vs-unity-entity-transform-component.png" alt="变换组件"></p>
 <p>默认情况下，所有实体创建时都会带有变换组件。</p>
 <p>在 Stride 中，变换组件包含 LocalMatrix 和 WorldMatrix，它们会在每个 Update 帧更新。如果需要更早地强制更新，可以视需求使用 <code>TransformComponent.UpdateLocalMatrix()</code>、<code>Transform.UpdateWorldMatrix()</code> 或 <code>Transform.UpdateLocalFromWorld()</code>。</p>
@@ -260,10 +261,10 @@
 <div class="TIP">
 <h5>提示</h5>
 <p>在 Godot 中，<code>Node3D.rotation</code> 是以<strong>弧度</strong>表示的欧拉角，Godot 还提供了 <code>rotation_degrees</code> 这样的便捷属性。</p>
-<p>要使用度来获取和设置旋转，请配合 <code>Transform.RotationEulerXYZ</code> 使用工具方法 <a href="xref:Stride.Core.Mathematics.MathUtil.DegreesToRadians*"><code>MathUtil.DegreesToRadians</code></a> 和 <a href="xref:Stride.Core.Mathematics.MathUtil.RadiansToDegrees*"><code>MathUtil.RadiansToDegrees</code></a>。</p>
+<p>要使用度来获取和设置旋转，请配合 <code>Transform.RotationEulerXYZ</code> 使用工具方法 <a href="../../api/Stride.Core.Mathematics.MathUtil.html#Stride_Core_Mathematics_MathUtil_DegreesToRadians_"><code>MathUtil.DegreesToRadians</code></a> 和 <a href="../../api/Stride.Core.Mathematics.MathUtil.html#Stride_Core_Mathematics_MathUtil_RadiansToDegrees_"><code>MathUtil.RadiansToDegrees</code></a>。</p>
 </div>
 <h4 id="世界位置旋转缩放">世界位置/旋转/缩放</h4>
-<p>在 Godot 中，世界空间变换值通常通过 <code>global_*</code> 属性或 <code>global_transform</code> 访问。与 Godot 相比，Stride 变换组件中许多与世界位置相关的属性都通过 <a href="xref:Stride.Engine.TransformComponent.WorldMatrix">WorldMatrix</a> 访问。</p>
+<p>在 Godot 中，世界空间变换值通常通过 <code>global_*</code> 属性或 <code>global_transform</code> 访问。与 Godot 相比，Stride 变换组件中许多与世界位置相关的属性都通过 <a href="../../api/Stride.Engine.TransformComponent.html#Stride_Engine_TransformComponent_WorldMatrix">WorldMatrix</a> 访问。</p>
 <table>
 <thead>
 <tr>
@@ -680,15 +681,15 @@ func _exit_tree() -&gt; void:
 <h4 id="stride-2">Stride</h4>
 <p>要创建脚本，请点击<strong>添加资产</strong>按钮并选择<strong>脚本</strong>。</p>
 <p><img src="../stride-for-unity-developers/media/stride-vs-unity-create-script.png" alt="在 Stride 中创建脚本"></p>
-<p>Stride 有 <a href="xref:Stride.Engine.SyncScript">SyncScript</a> 类，它带有如下方法：</p>
+<p>Stride 有 <a href="../../api/Stride.Engine.SyncScript.html">SyncScript</a> 类，它带有如下方法：</p>
 <ul>
-<li><a href="xref:Stride.Engine.StartupScript.Start"><code>SyncScript.Start()</code></a> 在脚本加载时调用。</li>
-<li><a href="xref:Stride.Engine.SyncScript.Update"><code>SyncScript.Update()</code></a> 每次更新时调用。</li>
+<li><a href="../../api/Stride.Engine.StartupScript.html#Stride_Engine_StartupScript_Start"><code>SyncScript.Start()</code></a> 在脚本加载时调用。</li>
+<li><a href="../../api/Stride.Engine.SyncScript.html#Stride_Engine_SyncScript_Update"><code>SyncScript.Update()</code></a> 每次更新时调用。</li>
 </ul>
 <p>如果希望脚本是启动脚本或异步脚本，请使用相应的脚本类型：</p>
 <ul>
-<li><a href="xref:Stride.Engine.StartupScript"><code>StartupScript</code></a>：此脚本只有一个 <a href="xref:Stride.Engine.StartupScript.Start"><code>StartupScript.Start()</code></a> 方法。它在启动时初始化场景及其内容。</li>
-<li><a href="xref:Stride.Engine.AsyncScript"><code>AsyncScript</code></a>：异步脚本只有一个方法 <a href="xref:Stride.Engine.AsyncScript.Execute"><code>AsyncScript.Execute()</code></a>，你可以在该方法内使用 async/await。异步脚本不会像同步脚本那样逐个加载，而是全部并行加载。</li>
+<li><a href="../../api/Stride.Engine.StartupScript.html"><code>StartupScript</code></a>：此脚本只有一个 <a href="../../api/Stride.Engine.StartupScript.html#Stride_Engine_StartupScript_Start"><code>StartupScript.Start()</code></a> 方法。它在启动时初始化场景及其内容。</li>
+<li><a href="../../api/Stride.Engine.AsyncScript.html"><code>AsyncScript</code></a>：异步脚本只有一个方法 <a href="../../api/Stride.Engine.AsyncScript.html#Stride_Engine_AsyncScript_Execute"><code>AsyncScript.Execute()</code></a>，你可以在该方法内使用 async/await。异步脚本不会像同步脚本那样逐个加载，而是全部并行加载。</li>
 </ul>
 <h4 id="godot-2">Godot</h4>
 <p>在 Godot 中，你可以从编辑器创建脚本，也可以通过检查器把现有脚本附加到节点。</p>

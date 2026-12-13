@@ -46,10 +46,11 @@
       </script>
 
   <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
-<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-build" content="4.4-20261213-prod-zh">
 <meta name="stride-docs-locale" content="zh-CN">
 <meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
 <meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+  <meta name="stride-docs-environment" content="production">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -104,7 +105,7 @@
 <span class="badge text-bg-success">程序员</span></p>
 <p>编辑器和序列化系统使用四个特性来决定哪些内容会被序列化以及在编辑器中可见。</p>
 <h3 id="datacontractattribute">DataContractAttribute</h3>
-<p>把 <a href="xref:Stride.Core.DataContractAttribute"><code>DataContractAttribute</code></a> 添加到 <code>class</code> 或 <code>struct</code> 上，会通知序列化器应该序列化它所包含的数据，并通知编辑器应该显示该类型的字段和属性，以及可能包含它的场景或资产。</p>
+<p>把 <a href="../../api/Stride.Core.DataContractAttribute.html"><code>DataContractAttribute</code></a> 添加到 <code>class</code> 或 <code>struct</code> 上，会通知序列化器应该序列化它所包含的数据，并通知编辑器应该显示该类型的字段和属性，以及可能包含它的场景或资产。</p>
 <pre><code class="lang-cs">[Stride.Core.DataContract(Inherited = true)]
 public class MySerializedClass
 {
@@ -124,7 +125,7 @@ public class MyDerivedSerializedClass : MySerializedClass
 请确保你的 <code>DataContract</code> 来自 <code>Stride.Core</code>，必要时像上面那样显式指定命名空间。</p>
 </div>
 <h3 id="datamemberattribute">DataMemberAttribute</h3>
-<p><a href="xref:Stride.Core.DataMemberAttribute"><code>DataMemberAttribute</code></a> 通知编辑器和序列化器：这个带有 <a href="#datacontractattribute"><code>DataContract</code></a> 的 <code>class</code> 或 <code>struct</code> 上的属性或字段应该被序列化。注意，大多数公共字段和属性可以省略此特性，因为它们默认会被包含。具体请参阅<a href="#%E5%AD%97%E6%AE%B5">字段</a>和<a href="#%E5%B1%9E%E6%80%A7">属性</a>。</p>
+<p><a href="../../api/Stride.Core.DataMemberAttribute.html"><code>DataMemberAttribute</code></a> 通知编辑器和序列化器：这个带有 <a href="#datacontractattribute"><code>DataContract</code></a> 的 <code>class</code> 或 <code>struct</code> 上的属性或字段应该被序列化。注意，大多数公共字段和属性可以省略此特性，因为它们默认会被包含。具体请参阅<a href="#%E5%AD%97%E6%AE%B5">字段</a>和<a href="#%E5%B1%9E%E6%80%A7">属性</a>。</p>
 <pre><code class="lang-cs">[Stride.Core.DataContract]
 public class MySerializedClass
 {
@@ -133,7 +134,7 @@ public class MySerializedClass
 }
 </code></pre>
 <h3 id="dataaliasattribute">DataAliasAttribute</h3>
-<p><a href="xref:Stride.Core.DataAliasAttribute"><code>DataAliasAttribute</code></a> 可用于确保当你必须更改源码中某个成员的名称时，不会破坏之前序列化的数据。</p>
+<p><a href="../../api/Stride.Core.DataAliasAttribute.html"><code>DataAliasAttribute</code></a> 可用于确保当你必须更改源码中某个成员的名称时，不会破坏之前序列化的数据。</p>
 <pre><code class="lang-cs">[Stride.Core.DataAlias(&quot;PreviousNameOfProp&quot;)]
 public string MyRenamedProp { get; set; }
 </code></pre>
@@ -142,7 +143,7 @@ public string MyRenamedProp { get; set; }
 <p>别名只在编辑器中重映射值；此功能特定于 YAML 序列化系统。别名在构建时和运行时会被忽略。</p>
 </div>
 <h3 id="datamemberignoreattribute">DataMemberIgnoreAttribute</h3>
-<p><a href="xref:Stride.Core.DataMemberIgnoreAttribute"><code>DataMemberIgnoreAttribute</code></a> 通知编辑器和序列化器：这个带有 <a href="#datacontractattribute"><code>DataContract</code></a> 的 <code>class</code> 或 <code>struct</code> 上的属性或字段<em><strong>不应</strong></em>被序列化。</p>
+<p><a href="../../api/Stride.Core.DataMemberIgnoreAttribute.html"><code>DataMemberIgnoreAttribute</code></a> 通知编辑器和序列化器：这个带有 <a href="#datacontractattribute"><code>DataContract</code></a> 的 <code>class</code> 或 <code>struct</code> 上的属性或字段<em><strong>不应</strong></em>被序列化。</p>
 <pre><code class="lang-cs">[Stride.Core.DataContract]
 public class MySerializedClass
 {
@@ -152,8 +153,8 @@ public class MySerializedClass
 </code></pre>
 <h4 id="待办">待办</h4>
 <ul>
-<li><a href="xref:Stride.Core.DataMemberCustomSerializerAttribute">DataMemberCustomSerializerAttribute</a></li>
-<li><a href="xref:Stride.Updater.DataMemberUpdatableAttribute">DataMemberUpdatableAttribute</a></li>
+<li><a href="../../api/Stride.Core.DataMemberCustomSerializerAttribute.html">DataMemberCustomSerializerAttribute</a></li>
+<li><a href="../../api/Stride.Updater.DataMemberUpdatableAttribute.html">DataMemberUpdatableAttribute</a></li>
 </ul>
 <h2 id="经验法则">经验法则</h2>
 <p>序列化和编辑器对你属性的访问与查看，与 C# 中访问修饰符的工作方式一致。</p>

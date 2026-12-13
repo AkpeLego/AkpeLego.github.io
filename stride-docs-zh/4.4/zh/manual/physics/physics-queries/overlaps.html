@@ -46,10 +46,11 @@
       </script>
 
   <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
-<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-build" content="4.4-20261213-prod-zh">
 <meta name="stride-docs-locale" content="zh-CN">
 <meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
 <meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+  <meta name="stride-docs-environment" content="production">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -105,18 +106,18 @@
 <span class="badge text-bg-secondary">Bepu</span></p>
 <p><strong>重叠检测</strong>检查某个形状边界内的相交碰撞。用更基础的话说，<strong>它检查哪些碰撞器位于某个形状内部或部分位于其中</strong>。</p>
 <h2 id="重叠检测查询">重叠检测查询</h2>
-<p>要查询<strong>重叠</strong>，请使用 <a href="xref:Stride.BepuPhysics.BepuSimulation.Overlap*"><code>Simulation.Overlap</code></a>。</p>
+<p>要查询<strong>重叠</strong>，请使用 <span class="xref">Stride.BepuPhysics.BepuSimulation.Overlap*</span><code>Simulation.Overlap</code></a>。</p>
 <h3 id="形状">形状</h3>
 <p>重叠检测需要一个<strong>形状</strong>，可以是以下之一：<a href="https://docs.bepuphysics.com/api/BepuPhysics.Collidables.Box.html"><code>Box</code></a>、<a href="https://docs.bepuphysics.com/api/BepuPhysics.Collidables.Capsule.html"><code>Capsule</code></a>、<a href="https://docs.bepuphysics.com/api/BepuPhysics.Collidables.ConvexHull.html"><code>ConvexHull</code></a>、<a href="https://docs.bepuphysics.com/api/BepuPhysics.Collidables.Sphere.html"><code>Sphere</code></a>、<a href="https://docs.bepuphysics.com/api/BepuPhysics.Collidables.Triangle.html"><code>Triangle</code></a>。</p>
 <h3 id="姿态">姿态</h3>
 <p><strong>姿态</strong>描述形状在世界中的位置和朝向。</p>
-<p>创建新的 <a href="xref:Stride.BepuPhysics.Definitions.RigidPose">RigidPose</a> 实例需要两个参数：位置和旋转。</p>
-<p>如果想使用场景中实体的位置和旋转，可以使用 <a href="xref:Stride.Engine.EntityTransformExtensions.GetWorldTransformation*"><code>Transform.GetWorldTransform</code></a>。</p>
+<p>创建新的 <span class="xref">Stride.BepuPhysics.Definitions.RigidPose</span>RigidPose</a> 实例需要两个参数：位置和旋转。</p>
+<p>如果想使用场景中实体的位置和旋转，可以使用 <a href="../../../api/Stride.Engine.EntityTransformExtensions.html#Stride_Engine_EntityTransformExtensions_GetWorldTransformation_"><code>Transform.GetWorldTransform</code></a>。</p>
 <pre><code class="lang-csharp">Entity.Transform.GetWorldTransformation(out var position, out var rotation, out _);
 var pose = new RigidPose(position, rotation);
 </code></pre>
 <h3 id="集合">集合</h3>
-<p><strong>集合</strong>用于从重叠检测中获取相交的<a href="xref:Stride.BepuPhysics.CollidableComponent">碰撞体</a>。</p>
+<p><strong>集合</strong>用于从重叠检测中获取相交的<span class="xref">Stride.BepuPhysics.CollidableComponent</span>碰撞体</a>。</p>
 <p>最简单可用的集合是<a href="https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1">列表</a>。</p>
 <pre><code class="lang-csharp">var collection = new List&lt;OverlapInfo&gt;();
 </code></pre>
@@ -140,7 +141,7 @@ var pose = new RigidPose(position, rotation);
 <p><strong>span 能包含的元素数量有限</strong>。如果命中数超过缓冲区大小，只会返回最近的那些。</p>
 </div>
 <h2 id="overlapinfo-查询">OverlapInfo 查询</h2>
-<p>此查询的工作方式与其他查询几乎相同。主要区别在于它会分别处理<a href="../collider-shapes.html#%E5%A4%8D%E5%90%88">复合碰撞体</a>的每个形状。这可能导致同一个<a href="xref:Stride.BepuPhysics.CollidableComponent">碰撞体</a>被多次返回。</p>
+<p>此查询的工作方式与其他查询几乎相同。主要区别在于它会分别处理<a href="../collider-shapes.html#%E5%A4%8D%E5%90%88">复合碰撞体</a>的每个形状。这可能导致同一个<span class="xref">Stride.BepuPhysics.CollidableComponent</span>碰撞体</a>被多次返回。</p>
 <pre><code class="lang-csharp">public void Overlap()
 {
     // 分配一个最多可容纳 16 个元素的缓冲区

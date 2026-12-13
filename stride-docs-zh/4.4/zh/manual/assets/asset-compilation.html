@@ -46,10 +46,11 @@
       </script>
 
   <meta name="generator" content="Stride Docs 4.4 (DocFX 2.82.0)">
-<meta name="stride-docs-build" content="4.4-20261212-gh-pages-zh">
+<meta name="stride-docs-build" content="4.4-20261213-prod-zh">
 <meta name="stride-docs-locale" content="zh-CN">
 <meta name="stride-docs-source" content="stride-docs@b0f5feb stride@678eb10">
 <meta name="stride-docs-built" content="2026-12-12T01:27:19+08:00">
+  <meta name="stride-docs-environment" content="production">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -128,7 +129,7 @@
 <p>要为其他工程包执行此操作，可以选择 <strong>🔵 作为根资产包含在构建中 &gt; [工程包名称]</strong>。</p>
 <p><img src="media/asset-view-include-root-specific.webp" alt=""></p>
 <h2 id="检查资产">检查资产</h2>
-<p>你可以使用 <a href="xref:Stride.Core.Serialization.Contents.IContentIndexMap"><code>Content.FileProvider.ContentIndexMap</code></a> 检查哪些资产可用。</p>
+<p>你可以使用 <a href="../../api/Stride.Core.Serialization.Contents.IContentIndexMap.html"><code>Content.FileProvider.ContentIndexMap</code></a> 检查哪些资产可用。</p>
 <pre><code class="lang-csharp">if (Content.FileProvider.ContentIndexMap.Contains(&quot;Models/Enemy&quot;))
 {
     // 如果资产存在，则执行代码
@@ -139,7 +140,7 @@ var allContent = Content.FileProvider.ContentIndexMap.GetMergedIdMap()
 </code></pre>
 <div class="NOTE">
 <h5>注意</h5>
-<p>内容系统还包含着色器和着色器信息。如果你想使用 <a href="xref:Stride.Core.Serialization.Contents.IContentIndexMap.GetMergedIdMap"><code>GetMergedIdMap</code></a> 检查哪些资产已加载，可以考虑过滤掉以 <code>shaders/</code> 和 <code>__shaders_bytecode__/</code> 开头的路径。</p>
+<p>内容系统还包含着色器和着色器信息。如果你想使用 <a href="../../api/Stride.Core.Serialization.Contents.IContentIndexMap.html#Stride_Core_Serialization_Contents_IContentIndexMap_GetMergedIdMap"><code>GetMergedIdMap</code></a> 检查哪些资产已加载，可以考虑过滤掉以 <code>shaders/</code> 和 <code>__shaders_bytecode__/</code> 开头的路径。</p>
 <pre><code class="lang-csharp">var allAssets = Content.FileProvider.ContentIndexMap.GetMergedIdMap()
     .Select(x =&gt; x.Key)
     .Where(x =&gt; !x.StartsWith(&quot;shaders/&quot;) &amp;&amp; !x.StartsWith(&quot;__shaders_bytecode__/&quot;));
