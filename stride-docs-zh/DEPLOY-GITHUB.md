@@ -1,8 +1,8 @@
 # Stride 文档站（简体中文）· GitHub Pages 部署说明
 
-本目录是 **GitHub Pages 专用、仅简体中文** 的静态包。内容是站点文件本身，不需要 Jekyll、Node、Python 或任何构建步骤。
+本目录是 **GitHub Pages 正式上线版、仅简体中文** 的静态包。生产信息见 `PRODUCTION.md`。内容是站点文件本身，不需要 Jekyll、Node、Python 或任何构建步骤。
 
-- 构建标识：`4.4-20261212-gh-pages-zh`
+- 构建标识：`4.4-20261213-prod-zh`
 - 内容：简体中文 2911 页
 - 站点入口：`index.html`（自动跳转到中文文档首页）
 - 每个 HTML 页面都带 `lang="zh-CN"`、`keywords`、`description`，供搜索引擎抓取
@@ -39,5 +39,5 @@ python deploy_to_user_site.py             # 推送到用户站点子目录
 - 手册 PDF 依赖外网 `doc.stride3d.net`，离线点不开。其余 PDF（17 MB 及以下）在包内。
 - 只有 4.4 中文版。版本选择器已精简，正文里指向旧版本的文字链接仍可能跳到官网。
 - 少量正文保留的英文文档链接会指向官网或 404，属于原文本内容。
-- `xref` 占位符：API 页由 DocFX 从引擎源码生成，本地无源码，未解析的交叉引用保留为原始 uid。
+- `xref` 占位符已修复：有对应 API 页的改为真实链接；官网映射也不存在的 UID 降级为纯文本。
 - `meta keywords` 对 Google/Bing 权重极低，`lang` + `description` 才是抓取关键。已全部补齐。

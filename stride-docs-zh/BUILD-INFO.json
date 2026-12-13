@@ -1,50 +1,51 @@
 {
-  "product": "Stride 文档站（简体中文 · GitHub Pages 单语言版）",
-  "build_id": "4.4-20261212-gh-pages-zh",
+  "product": "Stride 文档站（简体中文 · GitHub Pages 正式上线版）",
+  "build_id": "4.4-20261213-prod-zh",
   "version": "4.4",
-  "built_at": "2026-12-12T01:27:19+08:00",
+  "built_at": "2026-12-13T23:27:41+08:00",
   "release_status": "production",
-  "locales": {
-    "zh": {
-      "code": "zh-CN",
-      "pages": 2911,
-      "primary": true,
-      "source": "本地翻译构建（en/* 为底本 + zh/ 覆盖）"
-    }
+  "environment": "production",
+  "locale": {
+    "code": "zh-CN",
+    "label": "简体中文",
+    "primary": true
   },
-  "toolchain": {
-    "docfx": "2.82.0+313077c44426d596596696a799f0d672bf347920",
-    "generator": "DocFX",
-    "build_script": "build_zh_test.py（复刻 BuildDocs.ps1 的 Build-NonEnglishDoc）"
+  "baseline": {
+    "source_package": "release/stride-docs-gh-pages-20261212-zh",
+    "previous_build_id": "4.4-20261212-gh-pages-zh",
+    "note": "基于已修复 DocFX xref 断链的中文包，不重新构建站点内容。"
   },
-  "upstream": {
-    "stride-docs": {
-      "repo": "https://github.com/stride3d/stride-docs",
-      "commit": "b0f5feb157cf163aac23afa003ebd5143d8d3e43"
-    },
-    "stride": {
-      "repo": "https://github.com/stride3d/stride",
-      "commit": "678eb10de1683ba25fa2e34e162afbcae6d30c57"
-    }
-  },
-  "totals": {
-    "files": 5070,
-    "bytes": 425185371,
-    "html_pages": 2913
-  },
-  "notes": [
-    "站点全部使用相对路径，可部署到任意子目录。",
-    "sitemap.xml 中的 URL 为相对路径，如需绝对地址请运行 tools/set-base-url.py。",
-    "API 页由 docfx metadata 生成，本地无引擎源码，xref 未解析项保留为占位文本。",
-    "仅含简体中文：未打包英文站，中文目录自包含（favicon / public / media 均在 zh/ 下）。"
+  "fixes": [
+    "中文 DocFX 构建原使用 135 字节空壳 xrefmap，384 处 xref 链接输出为 href=\"xref:UID\"，点击 404。",
+    "使用官网完整 xrefmap（28100 UID）解析：241 处改为真实相对 API 链接，143 处无目标降级为纯文本。",
+    "另修复 2 处指向不存在 .md 文件的链接。"
   ],
+  "verification": {
+    "internal_a_href_checked": 51515,
+    "internal_a_href_broken": 0,
+    "xref_href_remaining": 0,
+    "manifest_entries": 5070,
+    "manifest_hash_mismatch": 0,
+    "oversized_file_over_100mb": 0
+  },
   "deployment": {
     "target": "GitHub Pages",
-    "site_url_pattern": "https://<user>.github.io/<repo>/",
-    "entry": "index.html（直接进入中文文档）",
-    "requires_nojekyll": true,
-    "locales": [
-      "zh"
-    ]
+    "mode": "user site subdirectory",
+    "repository": "AkpeLego/AkpeLego.github.io",
+    "subdirectory": "stride-docs-zh",
+    "public_url": "https://akpelego.github.io/stride-docs-zh/",
+    "pages_source": "main:/ (build_type=legacy)",
+    "status": "packaged_pending_publish",
+    "warning": "线上仍为旧构建 ca6cce98；本生产包尚未推送。"
+  },
+  "constraints": [
+    "域名根必须保留 /versions.json；包内 4.4/ui.json 与 4.4/languages.json 不可删除。",
+    "单文件不得超过 GitHub Pages 100 MB 上限；110.8 MB 手册 PDF 已改为官网外链。",
+    ".gitattributes 写 * -text，避免 LF 被转成 CRLF 导致清单哈希失效。"
+  ],
+  "totals": {
+    "files": 5070,
+    "bytes": 425985865,
+    "html_pages": 2913
   }
 }
